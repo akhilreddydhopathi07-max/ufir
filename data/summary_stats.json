@@ -1,0 +1,142 @@
+{
+ "cases_total": 300,
+ "cases_per_district": {
+  "East Godavari": 75,
+  "Krishna": 88,
+  "Guntur": 137
+ },
+ "cases_per_station": {
+  "PDP": 25,
+  "GNV": 32,
+  "STP": 18,
+  "MGL": 15,
+  "MTM": 7,
+  "CLP": 6,
+  "TNL": 31,
+  "NRT": 12,
+  "PDN": 10,
+  "AMP": 13,
+  "GNT_E": 26,
+  "NZV": 11,
+  "VJA_N": 10,
+  "PNR": 14,
+  "GDV": 11,
+  "SMK": 11,
+  "VJA_S": 7,
+  "GNT_W": 15,
+  "RCP": 10,
+  "KKD": 8,
+  "RJY": 5,
+  "KVR": 3
+ },
+ "cases_per_year": {
+  "2021": 50,
+  "2022": 50,
+  "2023": 53,
+  "2024": 54,
+  "2025": 54,
+  "2026": 39
+ },
+ "cases_per_offence": {
+  "ganja": 51,
+  "id_arrack": 61,
+  "wash_destruction": 46,
+  "decoy": 29,
+  "ndpl_transport": 72,
+  "sale_without_licence": 41
+ },
+ "cases_ipc_era": 185,
+ "cases_bns_era": 115,
+ "cases_unknown_accused": 123,
+ "persons_total": 156,
+ "persons_accused_pool": 138,
+ "persons_witness_pool": 18,
+ "persons_with_cases_as_accused": 138,
+ "repeat_offenders": 34,
+ "repeat_offender_case_counts": {
+  "2": 7,
+  "3": 11,
+  "4": 9,
+  "5": 6,
+  "6": 1
+ },
+ "repeaters_cross_station": 25,
+ "repeaters_cross_district": 10,
+ "networks": {
+  "N1": {
+   "name": "Kolakaluru Lanka arrack suppliers",
+   "members": 6,
+   "cases": 8,
+   "vehicles": 3,
+   "stations": [
+    "PNR",
+    "TNL"
+   ]
+  },
+  "N2": {
+   "name": "NH-16 NDPL transport ring",
+   "members": 7,
+   "cases": 8,
+   "vehicles": 3,
+   "stations": [
+    "GNV",
+    "NZV"
+   ]
+  },
+  "N3": {
+   "name": "Peddapuram\u2013Kakinada ganja transit",
+   "members": 6,
+   "cases": 8,
+   "vehicles": 2,
+   "stations": [
+    "KKD",
+    "PDP",
+    "SMK"
+   ]
+  },
+  "N4": {
+   "name": "Guntur East belt-shop syndicate",
+   "members": 5,
+   "cases": 7,
+   "vehicles": 3,
+   "stations": [
+    "GNT_E",
+    "GNT_W"
+   ]
+  },
+  "N5": {
+   "name": "Amalapuram\u2013Machilipatnam coastal ring",
+   "members": 5,
+   "cases": 6,
+   "vehicles": 2,
+   "stations": [
+    "AMP",
+    "MTM",
+    "RCP"
+   ]
+  }
+ },
+ "hotspot_cases": {
+  "H1": 18,
+  "H2": 19,
+  "H3": 17,
+  "H4": 18
+ },
+ "vehicles_total": 129,
+ "cases_with_vehicle": 142,
+ "documents_total": 1017,
+ "documents_by_type": {
+  "fir": 300,
+  "case_diary": 617,
+  "chargesheet": 100
+ },
+ "documents_by_language": {
+  "mixed": 326,
+  "en": 572,
+  "te": 119
+ },
+ "name_variants_used_total": 1112,
+ "reoffence_rows": 554,
+ "reoffence_positive": 97,
+ "reoffence_positive_rate": 0.1751
+}

@@ -1,0 +1,1789 @@
+{
+ "generated": "synthetic",
+ "districts": [
+  {
+   "district": "Guntur",
+   "district_te": "గుంటూరు",
+   "lat": 16.306,
+   "lon": 80.436,
+   "circles": [
+    {
+     "circle": "Guntur Urban",
+     "circle_inspector": {
+      "officer_id": "OFF001",
+      "name": "Pilli Anjaneyulu",
+      "name_te": "పిల్లి ఆంజనేయులు",
+      "rank": "Circle Inspector of Excise",
+      "station": "GNT_E"
+     },
+     "stations": [
+      {
+       "station": "Guntur East",
+       "station_te": "గుంటూరు తూర్పు",
+       "code": "GNT_E",
+       "lat": 16.306,
+       "lon": 80.455,
+       "sub_inspector": {
+        "officer_id": "OFF002",
+        "name": "Nalluri Suresh",
+        "name_te": "నల్లూరి సురేష్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "GNT_E"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF003",
+         "name": "Bandaru Mallikarjuna",
+         "name_te": "బండారు మల్లికార్జున",
+         "rank": "Excise Constable",
+         "station": "GNT_E"
+        },
+        {
+         "officer_id": "OFF004",
+         "name": "Pilli Nagaraju",
+         "name_te": "పిల్లి నాగరాజు",
+         "rank": "Excise Constable",
+         "station": "GNT_E"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL001",
+         "name": "Sangadigunta",
+         "station": "GNT_E",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.31,
+         "lon": 80.461,
+         "hotspot": "H4"
+        },
+        {
+         "place_id": "PL002",
+         "name": "Nallapadu Road",
+         "station": "GNT_E",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.294,
+         "lon": 80.437,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL003",
+         "name": "Etukuru",
+         "station": "GNT_E",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.276,
+         "lon": 80.475,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL004",
+         "name": "Budampadu",
+         "station": "GNT_E",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.266,
+         "lon": 80.485,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL005",
+         "name": "Gorantla",
+         "station": "GNT_E",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.326,
+         "lon": 80.485,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Guntur West",
+       "station_te": "గుంటూరు పశ్చిమ",
+       "code": "GNT_W",
+       "lat": 16.3,
+       "lon": 80.41,
+       "sub_inspector": {
+        "officer_id": "OFF005",
+        "name": "Pothula Mohan",
+        "name_te": "పోతుల మోహన్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "GNT_W"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF006",
+         "name": "Pamarthi Siva",
+         "name_te": "పామర్తి శివ",
+         "rank": "Excise Constable",
+         "station": "GNT_W"
+        },
+        {
+         "officer_id": "OFF007",
+         "name": "Tummala Gopi",
+         "name_te": "తుమ్మల గోపి",
+         "rank": "Excise Constable",
+         "station": "GNT_W"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL006",
+         "name": "Pattabhipuram",
+         "station": "GNT_W",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.308,
+         "lon": 80.414,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL007",
+         "name": "Ankireddypalem",
+         "station": "GNT_W",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.28,
+         "lon": 80.38,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL008",
+         "name": "Chowdavaram",
+         "station": "GNT_W",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.335,
+         "lon": 80.4,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL009",
+         "name": "Perecherla",
+         "station": "GNT_W",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.35,
+         "lon": 80.37,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Mangalagiri",
+       "station_te": "మంగళగిరి",
+       "code": "MGL",
+       "lat": 16.43,
+       "lon": 80.552,
+       "sub_inspector": {
+        "officer_id": "OFF008",
+        "name": "Dadi Srinivas",
+        "name_te": "దాడి శ్రీనివాస్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "MGL"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF009",
+         "name": "Yarlagadda Nagaraju",
+         "name_te": "యార్లగడ్డ నాగరాజు",
+         "rank": "Excise Constable",
+         "station": "MGL"
+        },
+        {
+         "officer_id": "OFF010",
+         "name": "Pilli Ganesh",
+         "name_te": "పిల్లి గణేష్",
+         "rank": "Excise Constable",
+         "station": "MGL"
+        },
+        {
+         "officer_id": "OFF011",
+         "name": "Pothula Mohan",
+         "name_te": "పోతుల మోహన్",
+         "rank": "Excise Constable",
+         "station": "MGL"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL010",
+         "name": "Chinakakani",
+         "station": "MGL",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.45,
+         "lon": 80.542,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL011",
+         "name": "Nidamarru",
+         "station": "MGL",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.4,
+         "lon": 80.532,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL012",
+         "name": "Kuragallu",
+         "station": "MGL",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.44,
+         "lon": 80.592,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL013",
+         "name": "Atmakur",
+         "station": "MGL",
+         "circle": "Guntur Urban",
+         "district": "Guntur",
+         "lat": 16.42,
+         "lon": 80.562,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "circle": "Tenali",
+     "circle_inspector": {
+      "officer_id": "OFF012",
+      "name": "Nalluri Rafi",
+      "name_te": "నల్లూరి రఫీ",
+      "rank": "Circle Inspector of Excise",
+      "station": "TNL"
+     },
+     "stations": [
+      {
+       "station": "Tenali",
+       "station_te": "తెనాలి",
+       "code": "TNL",
+       "lat": 16.243,
+       "lon": 80.64,
+       "sub_inspector": {
+        "officer_id": "OFF013",
+        "name": "Kakarla Raghu",
+        "name_te": "కాకర్ల రఘు",
+        "rank": "Sub-Inspector of Excise",
+        "station": "TNL"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF014",
+         "name": "Dasari Srinivas",
+         "name_te": "దాసరి శ్రీనివాస్",
+         "rank": "Excise Constable",
+         "station": "TNL"
+        },
+        {
+         "officer_id": "OFF015",
+         "name": "Chintala Mallikarjuna",
+         "name_te": "చింతల మల్లికార్జున",
+         "rank": "Excise Constable",
+         "station": "TNL"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL014",
+         "name": "Kolakaluru Lanka",
+         "station": "TNL",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.283,
+         "lon": 80.67,
+         "hotspot": "H1"
+        },
+        {
+         "place_id": "PL015",
+         "name": "Pedaravuru",
+         "station": "TNL",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.223,
+         "lon": 80.65,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL016",
+         "name": "Burripalem",
+         "station": "TNL",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.273,
+         "lon": 80.61,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL017",
+         "name": "Angalakuduru",
+         "station": "TNL",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.258,
+         "lon": 80.66,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL018",
+         "name": "Chinaravuru",
+         "station": "TNL",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.233,
+         "lon": 80.645,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Ponnur",
+       "station_te": "పొన్నూరు",
+       "code": "PNR",
+       "lat": 16.071,
+       "lon": 80.549,
+       "sub_inspector": {
+        "officer_id": "OFF016",
+        "name": "Pothula Gopi",
+        "name_te": "పోతుల గోపి",
+        "rank": "Sub-Inspector of Excise",
+        "station": "PNR"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF017",
+         "name": "Kotha Satyanarayana",
+         "name_te": "కొత్త సత్యనారాయణ",
+         "rank": "Excise Constable",
+         "station": "PNR"
+        },
+        {
+         "officer_id": "OFF018",
+         "name": "Bandaru Nagaraju",
+         "name_te": "బండారు నాగరాజు",
+         "rank": "Excise Constable",
+         "station": "PNR"
+        },
+        {
+         "officer_id": "OFF019",
+         "name": "Pamarthi Venkatesh",
+         "name_te": "పామర్తి వెంకటేష్",
+         "rank": "Excise Constable",
+         "station": "PNR"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL019",
+         "name": "Nidubrolu",
+         "station": "PNR",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.086,
+         "lon": 80.559,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL020",
+         "name": "Chintalapudi",
+         "station": "PNR",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.051,
+         "lon": 80.579,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL021",
+         "name": "Aravapalli",
+         "station": "PNR",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.101,
+         "lon": 80.529,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL022",
+         "name": "Kasukarru",
+         "station": "PNR",
+         "circle": "Tenali",
+         "district": "Guntur",
+         "lat": 16.031,
+         "lon": 80.539,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "circle": "Narasaraopet",
+     "circle_inspector": {
+      "officer_id": "OFF020",
+      "name": "Pilli Hanumantha Rao",
+      "name_te": "పిల్లి హనుమంతరావు",
+      "rank": "Circle Inspector of Excise",
+      "station": "NRT"
+     },
+     "stations": [
+      {
+       "station": "Narasaraopet",
+       "station_te": "నరసరావుపేట",
+       "code": "NRT",
+       "lat": 16.234,
+       "lon": 80.046,
+       "sub_inspector": {
+        "officer_id": "OFF021",
+        "name": "Pothula Rajesh",
+        "name_te": "పోతుల రాజేష్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "NRT"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF022",
+         "name": "Palli Sambasiva Rao",
+         "name_te": "పల్లి సాంబశివరావు",
+         "rank": "Excise Constable",
+         "station": "NRT"
+        },
+        {
+         "officer_id": "OFF023",
+         "name": "Chekka Kondaiah",
+         "name_te": "చెక్క కొండయ్య",
+         "rank": "Excise Constable",
+         "station": "NRT"
+        },
+        {
+         "officer_id": "OFF024",
+         "name": "Nalluri Yesu",
+         "name_te": "నల్లూరి యేసు",
+         "rank": "Excise Constable",
+         "station": "NRT"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL023",
+         "name": "Ravipadu",
+         "station": "NRT",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.254,
+         "lon": 80.076,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL024",
+         "name": "Yelamanda",
+         "station": "NRT",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.204,
+         "lon": 80.056,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL025",
+         "name": "Palapadu",
+         "station": "NRT",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.274,
+         "lon": 80.026,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL026",
+         "name": "Kotappakonda Road",
+         "station": "NRT",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.224,
+         "lon": 80.016,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Sattenapalli",
+       "station_te": "సత్తెనపల్లి",
+       "code": "STP",
+       "lat": 16.395,
+       "lon": 80.15,
+       "sub_inspector": {
+        "officer_id": "OFF025",
+        "name": "Palli Sambasiva Rao",
+        "name_te": "పల్లి సాంబశివరావు",
+        "rank": "Sub-Inspector of Excise",
+        "station": "STP"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF026",
+         "name": "Karri Appa Rao",
+         "name_te": "కర్రి అప్పారావు",
+         "rank": "Excise Constable",
+         "station": "STP"
+        },
+        {
+         "officer_id": "OFF027",
+         "name": "Mulpuri Lakshmaiah",
+         "name_te": "ముల్పూరి లక్ష్మయ్య",
+         "rank": "Excise Constable",
+         "station": "STP"
+        },
+        {
+         "officer_id": "OFF028",
+         "name": "Dadi Govind",
+         "name_te": "దాడి గోవింద్",
+         "rank": "Excise Constable",
+         "station": "STP"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL027",
+         "name": "Dhulipalla",
+         "station": "STP",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.425,
+         "lon": 80.17,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL028",
+         "name": "Panidem",
+         "station": "STP",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.375,
+         "lon": 80.12,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL029",
+         "name": "Nandigampadu",
+         "station": "STP",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.405,
+         "lon": 80.19,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Chilakaluripet",
+       "station_te": "చిలకలూరిపేట",
+       "code": "CLP",
+       "lat": 16.09,
+       "lon": 80.167,
+       "sub_inspector": {
+        "officer_id": "OFF029",
+        "name": "Bandaru Anjaneyulu",
+        "name_te": "బండారు ఆంజనేయులు",
+        "rank": "Sub-Inspector of Excise",
+        "station": "CLP"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF030",
+         "name": "Dasari Satyanarayana",
+         "name_te": "దాసరి సత్యనారాయణ",
+         "rank": "Excise Constable",
+         "station": "CLP"
+        },
+        {
+         "officer_id": "OFF031",
+         "name": "Bandaru Raghu",
+         "name_te": "బండారు రఘు",
+         "rank": "Excise Constable",
+         "station": "CLP"
+        },
+        {
+         "officer_id": "OFF032",
+         "name": "Dasari Narayana",
+         "name_te": "దాసరి నారాయణ",
+         "rank": "Excise Constable",
+         "station": "CLP"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL030",
+         "name": "Pasumarru",
+         "station": "CLP",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.11,
+         "lon": 80.177,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL031",
+         "name": "Boppudi",
+         "station": "CLP",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.06,
+         "lon": 80.187,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL032",
+         "name": "Ganapavaram",
+         "station": "CLP",
+         "circle": "Narasaraopet",
+         "district": "Guntur",
+         "lat": 16.12,
+         "lon": 80.137,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "district": "Krishna",
+   "district_te": "కృష్ణా",
+   "lat": 16.51,
+   "lon": 80.63,
+   "circles": [
+    {
+     "circle": "Vijayawada",
+     "circle_inspector": {
+      "officer_id": "OFF033",
+      "name": "Kondru Peddi Raju",
+      "name_te": "కొండ్రు పెద్దిరాజు",
+      "rank": "Circle Inspector of Excise",
+      "station": "VJA_N"
+     },
+     "stations": [
+      {
+       "station": "Vijayawada North",
+       "station_te": "విజయవాడ ఉత్తర",
+       "code": "VJA_N",
+       "lat": 16.53,
+       "lon": 80.64,
+       "sub_inspector": {
+        "officer_id": "OFF034",
+        "name": "Palli Durga Rao",
+        "name_te": "పల్లి దుర్గారావు",
+        "rank": "Sub-Inspector of Excise",
+        "station": "VJA_N"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF035",
+         "name": "Boddu Appa Rao",
+         "name_te": "బొడ్డు అప్పారావు",
+         "rank": "Excise Constable",
+         "station": "VJA_N"
+        },
+        {
+         "officer_id": "OFF036",
+         "name": "Pilli Mallikarjuna",
+         "name_te": "పిల్లి మల్లికార్జున",
+         "rank": "Excise Constable",
+         "station": "VJA_N"
+        },
+        {
+         "officer_id": "OFF037",
+         "name": "Maddala Satyanarayana",
+         "name_te": "మద్దాల సత్యనారాయణ",
+         "rank": "Excise Constable",
+         "station": "VJA_N"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL033",
+         "name": "Gollapudi",
+         "station": "VJA_N",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.55,
+         "lon": 80.59,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL034",
+         "name": "Payakapuram",
+         "station": "VJA_N",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.56,
+         "lon": 80.65,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL035",
+         "name": "Ramavarappadu",
+         "station": "VJA_N",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.54,
+         "lon": 80.69,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL036",
+         "name": "Nunna",
+         "station": "VJA_N",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.58,
+         "lon": 80.67,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Vijayawada South",
+       "station_te": "విజయవాడ దక్షిణ",
+       "code": "VJA_S",
+       "lat": 16.49,
+       "lon": 80.65,
+       "sub_inspector": {
+        "officer_id": "OFF038",
+        "name": "Bathula Venkatesh",
+        "name_te": "బత్తుల వెంకటేష్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "VJA_S"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF039",
+         "name": "Kakarla Mohan",
+         "name_te": "కాకర్ల మోహన్",
+         "rank": "Excise Constable",
+         "station": "VJA_S"
+        },
+        {
+         "officer_id": "OFF040",
+         "name": "Vemula Ravi",
+         "name_te": "వేముల రవి",
+         "rank": "Excise Constable",
+         "station": "VJA_S"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL037",
+         "name": "Krishnalanka",
+         "station": "VJA_S",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.48,
+         "lon": 80.655,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL038",
+         "name": "Yanamalakuduru",
+         "station": "VJA_S",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.46,
+         "lon": 80.67,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL039",
+         "name": "Penamaluru",
+         "station": "VJA_S",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.45,
+         "lon": 80.7,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL040",
+         "name": "Kanuru",
+         "station": "VJA_S",
+         "circle": "Vijayawada",
+         "district": "Krishna",
+         "lat": 16.485,
+         "lon": 80.69,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "circle": "Nuzvid",
+     "circle_inspector": {
+      "officer_id": "OFF041",
+      "name": "Kotha Bhaskar",
+      "name_te": "కొత్త భాస్కర్",
+      "rank": "Circle Inspector of Excise",
+      "station": "GNV"
+     },
+     "stations": [
+      {
+       "station": "Gannavaram",
+       "station_te": "గన్నవరం",
+       "code": "GNV",
+       "lat": 16.541,
+       "lon": 80.802,
+       "sub_inspector": {
+        "officer_id": "OFF042",
+        "name": "Bathula Kondaiah",
+        "name_te": "బత్తుల కొండయ్య",
+        "rank": "Sub-Inspector of Excise",
+        "station": "GNV"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF043",
+         "name": "Boddu Narayana",
+         "name_te": "బొడ్డు నారాయణ",
+         "rank": "Excise Constable",
+         "station": "GNV"
+        },
+        {
+         "officer_id": "OFF044",
+         "name": "Gudivada Prasad",
+         "name_te": "గుడివాడ ప్రసాద్",
+         "rank": "Excise Constable",
+         "station": "GNV"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL041",
+         "name": "NH-16 Keesara Checkpost",
+         "station": "GNV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.553,
+         "lon": 80.82,
+         "hotspot": "H2"
+        },
+        {
+         "place_id": "PL042",
+         "name": "Surampalli",
+         "station": "GNV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.521,
+         "lon": 80.772,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL043",
+         "name": "Buddhavaram",
+         "station": "GNV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.571,
+         "lon": 80.792,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL044",
+         "name": "Mustabada",
+         "station": "GNV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.581,
+         "lon": 80.832,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Nuzvid",
+       "station_te": "నూజివీడు",
+       "code": "NZV",
+       "lat": 16.788,
+       "lon": 80.846,
+       "sub_inspector": {
+        "officer_id": "OFF045",
+        "name": "Shaik Rafi",
+        "name_te": "షేక్ రఫీ",
+        "rank": "Sub-Inspector of Excise",
+        "station": "NZV"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF046",
+         "name": "Bandaru Naresh",
+         "name_te": "బండారు నరేష్",
+         "rank": "Excise Constable",
+         "station": "NZV"
+        },
+        {
+         "officer_id": "OFF047",
+         "name": "Vemula Veeraiah",
+         "name_te": "వేముల వీరయ్య",
+         "rank": "Excise Constable",
+         "station": "NZV"
+        },
+        {
+         "officer_id": "OFF048",
+         "name": "Shaik Naresh",
+         "name_te": "షేక్ నరేష్",
+         "rank": "Excise Constable",
+         "station": "NZV"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL045",
+         "name": "Ramannagudem",
+         "station": "NZV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.808,
+         "lon": 80.866,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL046",
+         "name": "Digavalli",
+         "station": "NZV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.758,
+         "lon": 80.856,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL047",
+         "name": "Kokilampadu",
+         "station": "NZV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.798,
+         "lon": 80.806,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL048",
+         "name": "Meerjapuram",
+         "station": "NZV",
+         "circle": "Nuzvid",
+         "district": "Krishna",
+         "lat": 16.773,
+         "lon": 80.881,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "circle": "Machilipatnam",
+     "circle_inspector": {
+      "officer_id": "OFF049",
+      "name": "Gorantla Hanumantha Rao",
+      "name_te": "గోరంట్ల హనుమంతరావు",
+      "rank": "Circle Inspector of Excise",
+      "station": "MTM"
+     },
+     "stations": [
+      {
+       "station": "Machilipatnam",
+       "station_te": "మచిలీపట్నం",
+       "code": "MTM",
+       "lat": 16.187,
+       "lon": 81.138,
+       "sub_inspector": {
+        "officer_id": "OFF050",
+        "name": "Mekala Prasad",
+        "name_te": "మేకల ప్రసాద్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "MTM"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF051",
+         "name": "Madala Venkatesh",
+         "name_te": "మాదల వెంకటేష్",
+         "rank": "Excise Constable",
+         "station": "MTM"
+        },
+        {
+         "officer_id": "OFF052",
+         "name": "Nalluri Adi Narayana",
+         "name_te": "నల్లూరి ఆదినారాయణ",
+         "rank": "Excise Constable",
+         "station": "MTM"
+        },
+        {
+         "officer_id": "OFF053",
+         "name": "Bathula Anjaneyulu",
+         "name_te": "బత్తుల ఆంజనేయులు",
+         "rank": "Excise Constable",
+         "station": "MTM"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL049",
+         "name": "Chilakalapudi",
+         "station": "MTM",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.197,
+         "lon": 81.148,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL050",
+         "name": "Manginapudi Beach Road",
+         "station": "MTM",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.217,
+         "lon": 81.178,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL051",
+         "name": "Rudravaram",
+         "station": "MTM",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.177,
+         "lon": 81.108,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL052",
+         "name": "Tallapalem",
+         "station": "MTM",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.157,
+         "lon": 81.158,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Pedana",
+       "station_te": "పెడన",
+       "code": "PDN",
+       "lat": 16.258,
+       "lon": 81.144,
+       "sub_inspector": {
+        "officer_id": "OFF054",
+        "name": "Gudivada Kondaiah",
+        "name_te": "గుడివాడ కొండయ్య",
+        "rank": "Sub-Inspector of Excise",
+        "station": "PDN"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF055",
+         "name": "Madala Yesu",
+         "name_te": "మాదల యేసు",
+         "rank": "Excise Constable",
+         "station": "PDN"
+        },
+        {
+         "officer_id": "OFF056",
+         "name": "Kommineni Bhaskar",
+         "name_te": "కొమ్మినేని భాస్కర్",
+         "rank": "Excise Constable",
+         "station": "PDN"
+        },
+        {
+         "officer_id": "OFF057",
+         "name": "Kotha Koteswara Rao",
+         "name_te": "కొత్త కోటేశ్వరరావు",
+         "rank": "Excise Constable",
+         "station": "PDN"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL053",
+         "name": "Kappaladoddi",
+         "station": "PDN",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.288,
+         "lon": 81.124,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL054",
+         "name": "Chennuru",
+         "station": "PDN",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.248,
+         "lon": 81.174,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL055",
+         "name": "Gudur",
+         "station": "PDN",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.298,
+         "lon": 81.154,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Gudivada",
+       "station_te": "గుడివాడ",
+       "code": "GDV",
+       "lat": 16.436,
+       "lon": 80.992,
+       "sub_inspector": {
+        "officer_id": "OFF058",
+        "name": "Dadi Raghu",
+        "name_te": "దాడి రఘు",
+        "rank": "Sub-Inspector of Excise",
+        "station": "GDV"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF059",
+         "name": "Gorantla Ramu",
+         "name_te": "గోరంట్ల రాము",
+         "rank": "Excise Constable",
+         "station": "GDV"
+        },
+        {
+         "officer_id": "OFF060",
+         "name": "Shaik Peddi Raju",
+         "name_te": "షేక్ పెద్దిరాజు",
+         "rank": "Excise Constable",
+         "station": "GDV"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL056",
+         "name": "Moturu",
+         "station": "GDV",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.456,
+         "lon": 80.962,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL057",
+         "name": "Doddipatla",
+         "station": "GDV",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.406,
+         "lon": 81.012,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL058",
+         "name": "Nandivada",
+         "station": "GDV",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.476,
+         "lon": 81.022,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL059",
+         "name": "Lingavaram",
+         "station": "GDV",
+         "circle": "Machilipatnam",
+         "district": "Krishna",
+         "lat": 16.446,
+         "lon": 81.032,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "district": "East Godavari",
+   "district_te": "తూర్పు గోదావరి",
+   "lat": 17.0,
+   "lon": 81.8,
+   "circles": [
+    {
+     "circle": "Rajamahendravaram",
+     "circle_inspector": {
+      "officer_id": "OFF061",
+      "name": "Gudivada Hanumantha Rao",
+      "name_te": "గుడివాడ హనుమంతరావు",
+      "rank": "Circle Inspector of Excise",
+      "station": "RJY"
+     },
+     "stations": [
+      {
+       "station": "Rajamahendravaram",
+       "station_te": "రాజమహేంద్రవరం",
+       "code": "RJY",
+       "lat": 17.005,
+       "lon": 81.777,
+       "sub_inspector": {
+        "officer_id": "OFF062",
+        "name": "Chintala Rajesh",
+        "name_te": "చింతల రాజేష్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "RJY"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF063",
+         "name": "Kotha Mallikarjuna",
+         "name_te": "కొత్త మల్లికార్జున",
+         "rank": "Excise Constable",
+         "station": "RJY"
+        },
+        {
+         "officer_id": "OFF064",
+         "name": "Kommineni Basha",
+         "name_te": "కొమ్మినేని బాషా",
+         "rank": "Excise Constable",
+         "station": "RJY"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL060",
+         "name": "Bommuru",
+         "station": "RJY",
+         "circle": "Rajamahendravaram",
+         "district": "East Godavari",
+         "lat": 16.985,
+         "lon": 81.807,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL061",
+         "name": "Dowleswaram",
+         "station": "RJY",
+         "circle": "Rajamahendravaram",
+         "district": "East Godavari",
+         "lat": 16.965,
+         "lon": 81.787,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL062",
+         "name": "Katheru",
+         "station": "RJY",
+         "circle": "Rajamahendravaram",
+         "district": "East Godavari",
+         "lat": 17.015,
+         "lon": 81.757,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL063",
+         "name": "Rajavolu",
+         "station": "RJY",
+         "circle": "Rajamahendravaram",
+         "district": "East Godavari",
+         "lat": 17.035,
+         "lon": 81.807,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Kovvur",
+       "station_te": "కొవ్వూరు",
+       "code": "KVR",
+       "lat": 17.016,
+       "lon": 81.727,
+       "sub_inspector": {
+        "officer_id": "OFF065",
+        "name": "Yarlagadda Rajesh",
+        "name_te": "యార్లగడ్డ రాజేష్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "KVR"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF066",
+         "name": "Tummala Rafi",
+         "name_te": "తుమ్మల రఫీ",
+         "rank": "Excise Constable",
+         "station": "KVR"
+        },
+        {
+         "officer_id": "OFF067",
+         "name": "Palli Basha",
+         "name_te": "పల్లి బాషా",
+         "rank": "Excise Constable",
+         "station": "KVR"
+        },
+        {
+         "officer_id": "OFF068",
+         "name": "Kondru Ganesh",
+         "name_te": "కొండ్రు గణేష్",
+         "rank": "Excise Constable",
+         "station": "KVR"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL064",
+         "name": "Vadapalli",
+         "station": "KVR",
+         "circle": "Rajamahendravaram",
+         "district": "East Godavari",
+         "lat": 17.046,
+         "lon": 81.707,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL065",
+         "name": "Pasivedala",
+         "station": "KVR",
+         "circle": "Rajamahendravaram",
+         "district": "East Godavari",
+         "lat": 17.036,
+         "lon": 81.687,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL066",
+         "name": "Madduru",
+         "station": "KVR",
+         "circle": "Rajamahendravaram",
+         "district": "East Godavari",
+         "lat": 17.006,
+         "lon": 81.697,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "circle": "Kakinada",
+     "circle_inspector": {
+      "officer_id": "OFF069",
+      "name": "Ganta Mohan",
+      "name_te": "గంట మోహన్",
+      "rank": "Circle Inspector of Excise",
+      "station": "KKD"
+     },
+     "stations": [
+      {
+       "station": "Kakinada",
+       "station_te": "కాకినాడ",
+       "code": "KKD",
+       "lat": 16.989,
+       "lon": 82.247,
+       "sub_inspector": {
+        "officer_id": "OFF070",
+        "name": "Bathula Bhaskar",
+        "name_te": "బత్తుల భాస్కర్",
+        "rank": "Sub-Inspector of Excise",
+        "station": "KKD"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF071",
+         "name": "Mekala Lakshmaiah",
+         "name_te": "మేకల లక్ష్మయ్య",
+         "rank": "Excise Constable",
+         "station": "KKD"
+        },
+        {
+         "officer_id": "OFF072",
+         "name": "Chekka Mallikarjuna",
+         "name_te": "చెక్క మల్లికార్జున",
+         "rank": "Excise Constable",
+         "station": "KKD"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL067",
+         "name": "Jagannaickpur",
+         "station": "KKD",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 16.979,
+         "lon": 82.257,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL068",
+         "name": "Sarpavaram",
+         "station": "KKD",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.019,
+         "lon": 82.217,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL069",
+         "name": "Turangi",
+         "station": "KKD",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 16.959,
+         "lon": 82.237,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL070",
+         "name": "Vakalapudi",
+         "station": "KKD",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.029,
+         "lon": 82.257,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Peddapuram",
+       "station_te": "పెద్దాపురం",
+       "code": "PDP",
+       "lat": 17.077,
+       "lon": 82.138,
+       "sub_inspector": {
+        "officer_id": "OFF073",
+        "name": "Karri Subbarao",
+        "name_te": "కర్రి సుబ్బారావు",
+        "rank": "Sub-Inspector of Excise",
+        "station": "PDP"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF074",
+         "name": "Chekka Rajesh",
+         "name_te": "చెక్క రాజేష్",
+         "rank": "Excise Constable",
+         "station": "PDP"
+        },
+        {
+         "officer_id": "OFF075",
+         "name": "Bathula Rafi",
+         "name_te": "బత్తుల రఫీ",
+         "rank": "Excise Constable",
+         "station": "PDP"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL071",
+         "name": "Kandrakota",
+         "station": "PDP",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.092,
+         "lon": 82.126,
+         "hotspot": "H3"
+        },
+        {
+         "place_id": "PL072",
+         "name": "Divili",
+         "station": "PDP",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.057,
+         "lon": 82.158,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL073",
+         "name": "Valuthimmapuram",
+         "station": "PDP",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.107,
+         "lon": 82.148,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL074",
+         "name": "Rajupalem",
+         "station": "PDP",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.047,
+         "lon": 82.118,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Samalkot",
+       "station_te": "సామర్లకోట",
+       "code": "SMK",
+       "lat": 17.053,
+       "lon": 82.171,
+       "sub_inspector": {
+        "officer_id": "OFF076",
+        "name": "Karri Mallikarjuna",
+        "name_te": "కర్రి మల్లికార్జున",
+        "rank": "Sub-Inspector of Excise",
+        "station": "SMK"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF077",
+         "name": "Madala Khaja",
+         "name_te": "మాదల ఖాజా",
+         "rank": "Excise Constable",
+         "station": "SMK"
+        },
+        {
+         "officer_id": "OFF078",
+         "name": "Shaik Rajesh",
+         "name_te": "షేక్ రాజేష్",
+         "rank": "Excise Constable",
+         "station": "SMK"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL075",
+         "name": "Pedabrahmadevam",
+         "station": "SMK",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.063,
+         "lon": 82.191,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL076",
+         "name": "Vetlapalem",
+         "station": "SMK",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.033,
+         "lon": 82.181,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL077",
+         "name": "Undur",
+         "station": "SMK",
+         "circle": "Kakinada",
+         "district": "East Godavari",
+         "lat": 17.073,
+         "lon": 82.141,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "circle": "Amalapuram",
+     "circle_inspector": {
+      "officer_id": "OFF079",
+      "name": "Nalluri Subbarao",
+      "name_te": "నల్లూరి సుబ్బారావు",
+      "rank": "Circle Inspector of Excise",
+      "station": "AMP"
+     },
+     "stations": [
+      {
+       "station": "Amalapuram",
+       "station_te": "అమలాపురం",
+       "code": "AMP",
+       "lat": 16.578,
+       "lon": 82.006,
+       "sub_inspector": {
+        "officer_id": "OFF080",
+        "name": "Dadi Kondaiah",
+        "name_te": "దాడి కొండయ్య",
+        "rank": "Sub-Inspector of Excise",
+        "station": "AMP"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF081",
+         "name": "Bathula Lakshmaiah",
+         "name_te": "బత్తుల లక్ష్మయ్య",
+         "rank": "Excise Constable",
+         "station": "AMP"
+        },
+        {
+         "officer_id": "OFF082",
+         "name": "Mekala Mohan",
+         "name_te": "మేకల మోహన్",
+         "rank": "Excise Constable",
+         "station": "AMP"
+        },
+        {
+         "officer_id": "OFF083",
+         "name": "Bandaru Rajesh",
+         "name_te": "బండారు రాజేష్",
+         "rank": "Excise Constable",
+         "station": "AMP"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL078",
+         "name": "Muktheswaram",
+         "station": "AMP",
+         "circle": "Amalapuram",
+         "district": "East Godavari",
+         "lat": 16.608,
+         "lon": 82.016,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL079",
+         "name": "Bhatlapalem",
+         "station": "AMP",
+         "circle": "Amalapuram",
+         "district": "East Godavari",
+         "lat": 16.558,
+         "lon": 81.986,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL080",
+         "name": "Indupalli",
+         "station": "AMP",
+         "circle": "Amalapuram",
+         "district": "East Godavari",
+         "lat": 16.588,
+         "lon": 81.976,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL081",
+         "name": "Palagummi",
+         "station": "AMP",
+         "circle": "Amalapuram",
+         "district": "East Godavari",
+         "lat": 16.548,
+         "lon": 82.036,
+         "hotspot": null
+        }
+       ]
+      },
+      {
+       "station": "Ramachandrapuram",
+       "station_te": "రామచంద్రపురం",
+       "code": "RCP",
+       "lat": 16.838,
+       "lon": 82.028,
+       "sub_inspector": {
+        "officer_id": "OFF084",
+        "name": "Bandaru Subbarao",
+        "name_te": "బండారు సుబ్బారావు",
+        "rank": "Sub-Inspector of Excise",
+        "station": "RCP"
+       },
+       "constables": [
+        {
+         "officer_id": "OFF085",
+         "name": "Maddala Bhaskar",
+         "name_te": "మద్దాల భాస్కర్",
+         "rank": "Excise Constable",
+         "station": "RCP"
+        },
+        {
+         "officer_id": "OFF086",
+         "name": "Gorantla Raghu",
+         "name_te": "గోరంట్ల రఘు",
+         "rank": "Excise Constable",
+         "station": "RCP"
+        },
+        {
+         "officer_id": "OFF087",
+         "name": "Kakarla Narayana",
+         "name_te": "కాకర్ల నారాయణ",
+         "rank": "Excise Constable",
+         "station": "RCP"
+        }
+       ],
+       "places": [
+        {
+         "place_id": "PL082",
+         "name": "Draksharama",
+         "station": "RCP",
+         "circle": "Amalapuram",
+         "district": "East Godavari",
+         "lat": 16.858,
+         "lon": 82.048,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL083",
+         "name": "Vedurupaka",
+         "station": "RCP",
+         "circle": "Amalapuram",
+         "district": "East Godavari",
+         "lat": 16.818,
+         "lon": 82.038,
+         "hotspot": null
+        },
+        {
+         "place_id": "PL084",
+         "name": "Kapavaram",
+         "station": "RCP",
+         "circle": "Amalapuram",
+         "district": "East Godavari",
+         "lat": 16.868,
+         "lon": 82.008,
+         "hotspot": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "roles": {
+  "station_si": {
+   "scope": "station",
+   "description": "Station Sub-Inspector — sees own station's cases"
+  },
+  "circle_inspector": {
+   "scope": "circle",
+   "description": "Circle Inspector — all stations in the circle"
+  },
+  "district_superintendent": {
+   "scope": "district",
+   "description": "District Prohibition & Excise Officer / Superintendent — all circles in the district"
+  },
+  "hq_commissioner": {
+   "scope": "state",
+   "description": "Commissioner / HQ — all districts"
+  }
+ },
+ "hotspots": {
+  "H1": "Kolakaluru Lanka (Tenali) — ID arrack distillation belt",
+  "H2": "NH-16 Keesara Checkpost (Gannavaram) — NDPL transport interceptions",
+  "H3": "Kandrakota (Peddapuram) — ganja transit from Agency area",
+  "H4": "Sangadigunta (Guntur East) — belt shops / sale without licence"
+ }
+}

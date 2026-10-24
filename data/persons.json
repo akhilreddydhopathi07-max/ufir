@@ -1,0 +1,7906 @@
+{
+ "generated": "synthetic",
+ "persons": [
+  {
+   "person_id": "P0001",
+   "kind": "accused",
+   "canonical_name": "Karri Hanumantha Rao",
+   "canonical_name_te": "కర్రి హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Karri",
+   "father": "Durga Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1992,
+   "village": "Kasukarru",
+   "village_id": "PL022",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": "8858914122",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Hanmanth S/o Durga Rao",
+    "K. Hanumantha Rao",
+    "Karri Hanmanth s/o Durga Rao"
+   ],
+   "name_variants_possible": [
+    "Hanumantha Rao Karri",
+    "K. Hanumantha Rao",
+    "Karri Hanmanth",
+    "Karri Hanumantha Rao",
+    "Karri Hanumanthu",
+    "కర్రి హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0002",
+   "kind": "accused",
+   "canonical_name": "Jonnalagadda Sambasiva Rao",
+   "canonical_name_te": "జొన్నలగడ్డ సాంబశివరావు",
+   "given": "Sambasiva Rao",
+   "given_variants": [
+    "Samba",
+    "Sambasivarao"
+   ],
+   "surname": "Jonnalagadda",
+   "father": "Satyanarayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1994,
+   "village": "Vetlapalem",
+   "village_id": "PL076",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "JONNALAGADDA SAMBASIVARAO S/O SATYANARAYANA",
+    "Jonnalagadda Sambasivarao",
+    "Sambasiva Rao Jonnalagadda",
+    "సాంబశివరావు జొన్నలగడ్డ"
+   ],
+   "name_variants_possible": [
+    "J. Sambasiva Rao",
+    "Jonnalagadda Samba",
+    "Jonnalagadda Sambasiva Rao",
+    "Jonnalagadda Sambasivarao",
+    "Sambasiva Rao Jonnalagadda",
+    "జొన్నలగడ్డ సాంబశివరావు"
+   ]
+  },
+  {
+   "person_id": "P0003",
+   "kind": "accused",
+   "canonical_name": "Kotha Satyanarayana",
+   "canonical_name_te": "కొత్త సత్యనారాయణ",
+   "given": "Satyanarayana",
+   "given_variants": [
+    "Satyam",
+    "Satti Babu",
+    "Sathyanarayana"
+   ],
+   "surname": "Kotha",
+   "father": "Adi Narayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1987,
+   "village": "Kuragallu",
+   "village_id": "PL012",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": "8753670287",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Kotha Satyanarayana",
+    "Satyam"
+   ],
+   "name_variants_possible": [
+    "K. Satyanarayana",
+    "Kotha Sathyanarayana",
+    "Kotha Satti Babu",
+    "Kotha Satyam",
+    "Kotha Satyanarayana",
+    "Satyanarayana Kotha",
+    "కొత్త సత్యనారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0004",
+   "kind": "accused",
+   "canonical_name": "Pamarthi Srinivas",
+   "canonical_name_te": "పామర్తి శ్రీనివాస్",
+   "given": "Srinivas",
+   "given_variants": [
+    "Srinivasulu",
+    "Seenu",
+    "Sreenivas",
+    "Srinu"
+   ],
+   "surname": "Pamarthi",
+   "father": "Anjaneyulu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1975,
+   "village": "Dowleswaram",
+   "village_id": "PL061",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "P. Srinivas",
+    "PAMARTHI SRINIVAS",
+    "Srinivas Pamarthi",
+    "ప. శ్రీనివాస్"
+   ],
+   "name_variants_possible": [
+    "P. Srinivas",
+    "Pamarthi Seenu",
+    "Pamarthi Sreenivas",
+    "Pamarthi Srinivas",
+    "Pamarthi Srinivasulu",
+    "Pamarthi Srinu",
+    "Srinivas Pamarthi",
+    "పామర్తి శ్రీనివాస్"
+   ]
+  },
+  {
+   "person_id": "P0005",
+   "kind": "accused",
+   "canonical_name": "Sunkara Anjaneyulu",
+   "canonical_name_te": "సుంకర ఆంజనేయులు",
+   "given": "Anjaneyulu",
+   "given_variants": [
+    "Anjaiah",
+    "Anji",
+    "Anjaneyalu"
+   ],
+   "surname": "Sunkara",
+   "father": "Ganesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Payakapuram",
+   "village_id": "PL034",
+   "home_station": "VJA_N",
+   "home_district": "Krishna",
+   "phone": "7160366583",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Anjaiah S/o Ganesh",
+    "Anjaneyulu Sunkara",
+    "Sunkara Anjaneyulu s/o Ganesh",
+    "Sunkara Anjaneyulu, s/o Sunkara Ganesh"
+   ],
+   "name_variants_possible": [
+    "Anjaneyulu Sunkara",
+    "S. Anjaneyulu",
+    "Sunkara Anjaiah",
+    "Sunkara Anjaneyalu",
+    "Sunkara Anjaneyulu",
+    "Sunkara Anji",
+    "సుంకర ఆంజనేయులు"
+   ]
+  },
+  {
+   "person_id": "P0006",
+   "kind": "accused",
+   "canonical_name": "Shaik Rafi",
+   "canonical_name_te": "షేక్ రఫీ",
+   "given": "Rafi",
+   "given_variants": [
+    "Rafee",
+    "Mohammad Rafi"
+   ],
+   "surname": "Shaik",
+   "father": "Yesu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1999,
+   "village": "Kanuru",
+   "village_id": "PL040",
+   "home_station": "VJA_S",
+   "home_district": "Krishna",
+   "phone": "6490234410",
+   "repeat_offender": true,
+   "network_group": null,
+   "n_cases_as_accused": 2,
+   "name_variants_used": [
+    "Rafee Shaik",
+    "Rafi",
+    "Rafi S/o Yesu",
+    "SHAIK MOHAMMAD RAFI",
+    "Shaik Mohammad Rafi s/o Yesu",
+    "Shaik Rafi",
+    "Shaik Rafi, s/o Shaik Yesu"
+   ],
+   "name_variants_possible": [
+    "Rafi Shaik",
+    "S. Rafi",
+    "Shaik Mohammad Rafi",
+    "Shaik Rafee",
+    "Shaik Rafi",
+    "షేక్ రఫీ"
+   ]
+  },
+  {
+   "person_id": "P0007",
+   "kind": "accused",
+   "canonical_name": "Dadi Basha",
+   "canonical_name_te": "దాడి బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Dadi",
+   "father": "Siva",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1966,
+   "village": "Ankireddypalem",
+   "village_id": "PL007",
+   "home_station": "GNT_W",
+   "home_district": "Guntur",
+   "phone": "8857742295",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Basha S/o Siva",
+    "D. Basha",
+    "Dadi Baasha"
+   ],
+   "name_variants_possible": [
+    "Basha Dadi",
+    "D. Basha",
+    "Dadi Baasha",
+    "Dadi Basha",
+    "Dadi Mastan Basha",
+    "దాడి బాషా"
+   ]
+  },
+  {
+   "person_id": "P0008",
+   "kind": "accused",
+   "canonical_name": "Madala Anjaneyulu",
+   "canonical_name_te": "మాదల ఆంజనేయులు",
+   "given": "Anjaneyulu",
+   "given_variants": [
+    "Anjaiah",
+    "Anji",
+    "Anjaneyalu"
+   ],
+   "surname": "Madala",
+   "father": "Adi Narayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1991,
+   "village": "Chintalapudi",
+   "village_id": "PL020",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": "N1",
+   "n_cases_as_accused": 5,
+   "name_variants_used": [
+    "ANJAIAH S/O ADI NARAYANA",
+    "Anjaiah S/o Adi Narayana",
+    "Anjaneyalu Madala",
+    "Anjaneyulu",
+    "Anjaneyulu Madala",
+    "Anjaneyulu S/o Adi Narayana",
+    "M. ANJANEYULU",
+    "M. Anji",
+    "MADALA ANJAIAH",
+    "Madala Anjaiah",
+    "Madala Anjaneyalu",
+    "Madala Anjaneyalu, s/o Madala Adi Narayana",
+    "Madala Anjaneyulu",
+    "Madala Anjaneyulu, s/o Madala Adi Narayana",
+    "Madala Anji",
+    "మ. ఆంజనేయులు"
+   ],
+   "name_variants_possible": [
+    "Anjaneyulu Madala",
+    "M. Anjaneyulu",
+    "Madala Anjaiah",
+    "Madala Anjaneyalu",
+    "Madala Anjaneyulu",
+    "Madala Anji",
+    "మాదల ఆంజనేయులు"
+   ]
+  },
+  {
+   "person_id": "P0009",
+   "kind": "accused",
+   "canonical_name": "Mekala Satyanarayana",
+   "canonical_name_te": "మేకల సత్యనారాయణ",
+   "given": "Satyanarayana",
+   "given_variants": [
+    "Satyam",
+    "Satti Babu",
+    "Sathyanarayana"
+   ],
+   "surname": "Mekala",
+   "father": "Nagaraju",
+   "alias": "Munna",
+   "gender": "M",
+   "birth_year": 1995,
+   "village": "Yanamalakuduru",
+   "village_id": "PL038",
+   "home_station": "VJA_S",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Mekala Satti Babu",
+    "Satyanarayana"
+   ],
+   "name_variants_possible": [
+    "M. Satyanarayana",
+    "Mekala Sathyanarayana",
+    "Mekala Satti Babu",
+    "Mekala Satyam",
+    "Mekala Satyanarayana",
+    "Mekala Satyanarayana @ Munna",
+    "Satyanarayana Mekala",
+    "మేకల సత్యనారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0010",
+   "kind": "accused",
+   "canonical_name": "Kommineni Sambasiva Rao",
+   "canonical_name_te": "కొమ్మినేని సాంబశివరావు",
+   "given": "Sambasiva Rao",
+   "given_variants": [
+    "Samba",
+    "Sambasivarao"
+   ],
+   "surname": "Kommineni",
+   "father": "Rafi",
+   "alias": "Gudu",
+   "gender": "M",
+   "birth_year": 1983,
+   "village": "Yelamanda",
+   "village_id": "PL024",
+   "home_station": "NRT",
+   "home_district": "Guntur",
+   "phone": "6600394134",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "K. Sambasiva Rao",
+    "Kommineni Sambasiva Rao s/o Rafi",
+    "Kommineni Sambasivarao",
+    "Sambasivarao Kommineni"
+   ],
+   "name_variants_possible": [
+    "K. Sambasiva Rao",
+    "Kommineni Samba",
+    "Kommineni Sambasiva Rao",
+    "Kommineni Sambasiva Rao @ Gudu",
+    "Kommineni Sambasivarao",
+    "Sambasiva Rao Kommineni",
+    "కొమ్మినేని సాంబశివరావు"
+   ]
+  },
+  {
+   "person_id": "P0011",
+   "kind": "accused",
+   "canonical_name": "Kondru Raghu",
+   "canonical_name_te": "కొండ్రు రఘు",
+   "given": "Raghu",
+   "given_variants": [
+    "Raghava",
+    "Raghavulu"
+   ],
+   "surname": "Kondru",
+   "father": "Ganesh",
+   "alias": "Chinna",
+   "gender": "M",
+   "birth_year": 1965,
+   "village": "Budampadu",
+   "village_id": "PL004",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "7564488979",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "K. Raghavulu",
+    "K. Raghu",
+    "Kondru Raghu alias Chinna",
+    "Kondru Raghu s/o Ganesh"
+   ],
+   "name_variants_possible": [
+    "K. Raghu",
+    "Kondru Raghava",
+    "Kondru Raghavulu",
+    "Kondru Raghu",
+    "Kondru Raghu @ Chinna",
+    "Raghu Kondru",
+    "కొండ్రు రఘు"
+   ]
+  },
+  {
+   "person_id": "P0012",
+   "kind": "accused",
+   "canonical_name": "Chintala Subbarao",
+   "canonical_name_te": "చింతల సుబ్బారావు",
+   "given": "Subbarao",
+   "given_variants": [
+    "Subba Rao",
+    "Subbarayudu",
+    "Subbu"
+   ],
+   "surname": "Chintala",
+   "father": "Suresh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1991,
+   "village": "Kasukarru",
+   "village_id": "PL022",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": "6128596165",
+   "repeat_offender": true,
+   "network_group": "N1",
+   "n_cases_as_accused": 6,
+   "name_variants_used": [
+    "C. Subbarao",
+    "C. Subbarayudu",
+    "CHINTALA SUBBARAO",
+    "CHINTALA SUBBU",
+    "Chintala Subbarao",
+    "Chintala Subbarayudu",
+    "Chintala Subbarayudu s/o Suresh",
+    "Chintala Subbu",
+    "Subba Rao Chintala",
+    "Subbarao",
+    "Subbarao S/o Suresh",
+    "Subbu S/o Suresh",
+    "చ. సుబ్బారావు",
+    "చింతల సుబ్బారావు",
+    "సుబ్బారావు చింతల"
+   ],
+   "name_variants_possible": [
+    "C. Subbarao",
+    "Chintala Subba Rao",
+    "Chintala Subbarao",
+    "Chintala Subbarayudu",
+    "Chintala Subbu",
+    "Subbarao Chintala",
+    "చింతల సుబ్బారావు"
+   ]
+  },
+  {
+   "person_id": "P0013",
+   "kind": "accused",
+   "canonical_name": "Chekka Nagamani",
+   "canonical_name_te": "చెక్క నాగమణి",
+   "given": "Nagamani",
+   "given_variants": [
+    "Naga Mani"
+   ],
+   "surname": "Chekka",
+   "father": "Srinivas",
+   "alias": "Bullodu",
+   "gender": "F",
+   "birth_year": 1997,
+   "village": "Kuragallu",
+   "village_id": "PL012",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": "7410652717",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Chekka Nagamani",
+    "NAGAMANI CHEKKA",
+    "Nagamani"
+   ],
+   "name_variants_possible": [
+    "C. Nagamani",
+    "Chekka Naga Mani",
+    "Chekka Nagamani",
+    "Chekka Nagamani @ Bullodu",
+    "Nagamani Chekka",
+    "చెక్క నాగమణి"
+   ]
+  },
+  {
+   "person_id": "P0014",
+   "kind": "accused",
+   "canonical_name": "Kakarla Hanumantha Rao",
+   "canonical_name_te": "కాకర్ల హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Kakarla",
+   "father": "Satyanarayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1993,
+   "village": "Kokilampadu",
+   "village_id": "PL047",
+   "home_station": "NZV",
+   "home_district": "Krishna",
+   "phone": "9720985287",
+   "repeat_offender": true,
+   "network_group": "N2",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "Hanmanth S/o Satyanarayana",
+    "Hanumantha Rao",
+    "Hanumantha Rao Kakarla",
+    "Hanumanthu Kakarla",
+    "K. Hanumantha Rao",
+    "Kakarla Hanmanth",
+    "Kakarla Hanumantha Rao",
+    "క. హనుమంతరావు",
+    "కాకర్ల హనుమంతరావు",
+    "హనుమంతరావు కాకర్ల"
+   ],
+   "name_variants_possible": [
+    "Hanumantha Rao Kakarla",
+    "K. Hanumantha Rao",
+    "Kakarla Hanmanth",
+    "Kakarla Hanumantha Rao",
+    "Kakarla Hanumanthu",
+    "కాకర్ల హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0015",
+   "kind": "accused",
+   "canonical_name": "Vemula Appa Rao",
+   "canonical_name_te": "వేముల అప్పారావు",
+   "given": "Appa Rao",
+   "given_variants": [
+    "Apparao",
+    "Appala Naidu"
+   ],
+   "surname": "Vemula",
+   "father": "Ganesh",
+   "alias": "Munna",
+   "gender": "M",
+   "birth_year": 1995,
+   "village": "Nandivada",
+   "village_id": "PL058",
+   "home_station": "GDV",
+   "home_district": "Krishna",
+   "phone": "6855425385",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "APPA RAO S/O GANESH",
+    "V. Appala Naidu",
+    "VEMULA APPALA NAIDU @ MUNNA",
+    "Vemula Appa Rao"
+   ],
+   "name_variants_possible": [
+    "Appa Rao Vemula",
+    "V. Appa Rao",
+    "Vemula Appa Rao",
+    "Vemula Appa Rao @ Munna",
+    "Vemula Appala Naidu",
+    "Vemula Apparao",
+    "వేముల అప్పారావు"
+   ]
+  },
+  {
+   "person_id": "P0016",
+   "kind": "accused",
+   "canonical_name": "Tummala Prasad",
+   "canonical_name_te": "తుమ్మల ప్రసాద్",
+   "given": "Prasad",
+   "given_variants": [
+    "Prasada Rao",
+    "Prasadu"
+   ],
+   "surname": "Tummala",
+   "father": "Bhaskar",
+   "alias": "Simham",
+   "gender": "M",
+   "birth_year": 1989,
+   "village": "Palagummi",
+   "village_id": "PL081",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": "8204034820",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "T. Prasadu",
+    "Tummala Prasada Rao",
+    "ప్రసాద్ తుమ్మల"
+   ],
+   "name_variants_possible": [
+    "Prasad Tummala",
+    "T. Prasad",
+    "Tummala Prasad",
+    "Tummala Prasad @ Simham",
+    "Tummala Prasada Rao",
+    "Tummala Prasadu",
+    "తుమ్మల ప్రసాద్"
+   ]
+  },
+  {
+   "person_id": "P0017",
+   "kind": "accused",
+   "canonical_name": "Mekala Sambasiva Rao",
+   "canonical_name_te": "మేకల సాంబశివరావు",
+   "given": "Sambasiva Rao",
+   "given_variants": [
+    "Samba",
+    "Sambasivarao"
+   ],
+   "surname": "Mekala",
+   "father": "Anjaneyulu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1990,
+   "village": "Penamaluru",
+   "village_id": "PL039",
+   "home_station": "VJA_S",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Mekala Samba",
+    "Mekala Sambasiva Rao"
+   ],
+   "name_variants_possible": [
+    "M. Sambasiva Rao",
+    "Mekala Samba",
+    "Mekala Sambasiva Rao",
+    "Mekala Sambasivarao",
+    "Sambasiva Rao Mekala",
+    "మేకల సాంబశివరావు"
+   ]
+  },
+  {
+   "person_id": "P0018",
+   "kind": "accused",
+   "canonical_name": "Palli Prasad",
+   "canonical_name_te": "పల్లి ప్రసాద్",
+   "given": "Prasad",
+   "given_variants": [
+    "Prasada Rao",
+    "Prasadu"
+   ],
+   "surname": "Palli",
+   "father": "Sambasiva Rao",
+   "alias": "Vadde",
+   "gender": "M",
+   "birth_year": 1974,
+   "village": "Buddhavaram",
+   "village_id": "PL043",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": "9223393001",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "P. Prasad",
+    "Palli Prasad @ Vadde"
+   ],
+   "name_variants_possible": [
+    "P. Prasad",
+    "Palli Prasad",
+    "Palli Prasad @ Vadde",
+    "Palli Prasada Rao",
+    "Palli Prasadu",
+    "Prasad Palli",
+    "పల్లి ప్రసాద్"
+   ]
+  },
+  {
+   "person_id": "P0019",
+   "kind": "accused",
+   "canonical_name": "Kakarla Siva",
+   "canonical_name_te": "కాకర్ల శివ",
+   "given": "Siva",
+   "given_variants": [
+    "Sivaiah",
+    "Shiva",
+    "Sivudu"
+   ],
+   "surname": "Kakarla",
+   "father": "Lakshmaiah",
+   "alias": "Chinna",
+   "gender": "M",
+   "birth_year": 1973,
+   "village": "Kuragallu",
+   "village_id": "PL012",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": "9713551728",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Kakarla Siva",
+    "Kakarla Sivaiah",
+    "Siva",
+    "Sivudu",
+    "కాకర్ల శివ"
+   ],
+   "name_variants_possible": [
+    "K. Siva",
+    "Kakarla Shiva",
+    "Kakarla Siva",
+    "Kakarla Siva @ Chinna",
+    "Kakarla Sivaiah",
+    "Kakarla Sivudu",
+    "Siva Kakarla",
+    "కాకర్ల శివ"
+   ]
+  },
+  {
+   "person_id": "P0020",
+   "kind": "accused",
+   "canonical_name": "Dasari Koteswara Rao",
+   "canonical_name_te": "దాసరి కోటేశ్వరరావు",
+   "given": "Koteswara Rao",
+   "given_variants": [
+    "Koti",
+    "Koteswar Rao",
+    "Koteswararao"
+   ],
+   "surname": "Dasari",
+   "father": "Appa Rao",
+   "alias": "Nani",
+   "gender": "M",
+   "birth_year": 1989,
+   "village": "Nidamarru",
+   "village_id": "PL011",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "D. Koteswar Rao",
+    "D. Koteswara Rao",
+    "Dasari Koti",
+    "Koteswararao S/o Appa Rao",
+    "కోటేశ్వరరావు దాసరి"
+   ],
+   "name_variants_possible": [
+    "D. Koteswara Rao",
+    "Dasari Koteswar Rao",
+    "Dasari Koteswara Rao",
+    "Dasari Koteswara Rao @ Nani",
+    "Dasari Koteswararao",
+    "Dasari Koti",
+    "Koteswara Rao Dasari",
+    "దాసరి కోటేశ్వరరావు"
+   ]
+  },
+  {
+   "person_id": "P0021",
+   "kind": "accused",
+   "canonical_name": "Sunkara Govind",
+   "canonical_name_te": "సుంకర గోవింద్",
+   "given": "Govind",
+   "given_variants": [
+    "Govindu",
+    "Govinda Rao"
+   ],
+   "surname": "Sunkara",
+   "father": "Mallikarjuna",
+   "alias": "Gandhi",
+   "gender": "M",
+   "birth_year": 1985,
+   "village": "Lingavaram",
+   "village_id": "PL059",
+   "home_station": "GDV",
+   "home_district": "Krishna",
+   "phone": "9896682207",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Govind",
+    "SUNKARA GOVIND",
+    "Sunkara Govind",
+    "Sunkara Govind alias Gandhi"
+   ],
+   "name_variants_possible": [
+    "Govind Sunkara",
+    "S. Govind",
+    "Sunkara Govind",
+    "Sunkara Govind @ Gandhi",
+    "Sunkara Govinda Rao",
+    "Sunkara Govindu",
+    "సుంకర గోవింద్"
+   ]
+  },
+  {
+   "person_id": "P0022",
+   "kind": "accused",
+   "canonical_name": "Bathula Krishna",
+   "canonical_name_te": "బత్తుల కృష్ణ",
+   "given": "Krishna",
+   "given_variants": [
+    "Krishnaiah",
+    "Kistaiah",
+    "Kishna"
+   ],
+   "surname": "Bathula",
+   "father": "Mallikarjuna",
+   "alias": "Chinna",
+   "gender": "M",
+   "birth_year": 1973,
+   "village": "Vakalapudi",
+   "village_id": "PL070",
+   "home_station": "KKD",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Bathula Kistaiah",
+    "Bathula Krishna, s/o Bathula Mallikarjuna",
+    "Kishna @ Chinna"
+   ],
+   "name_variants_possible": [
+    "B. Krishna",
+    "Bathula Kishna",
+    "Bathula Kistaiah",
+    "Bathula Krishna",
+    "Bathula Krishna @ Chinna",
+    "Bathula Krishnaiah",
+    "Krishna Bathula",
+    "బత్తుల కృష్ణ"
+   ]
+  },
+  {
+   "person_id": "P0023",
+   "kind": "accused",
+   "canonical_name": "Kakarla Basha",
+   "canonical_name_te": "కాకర్ల బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Kakarla",
+   "father": "Yesu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1991,
+   "village": "Gudur",
+   "village_id": "PL055",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": "9646815374",
+   "repeat_offender": true,
+   "network_group": null,
+   "n_cases_as_accused": 5,
+   "name_variants_used": [
+    "Baasha Kakarla",
+    "Basha",
+    "K. Baasha",
+    "K. Basha",
+    "K. Mastan Basha",
+    "KAKARLA BAASHA",
+    "Kakarla Baasha",
+    "Kakarla Basha",
+    "Kakarla Basha s/o Yesu",
+    "Kakarla Basha, s/o Kakarla Yesu",
+    "Kakarla Mastan Basha",
+    "Kakarla Mastan Basha s/o Yesu",
+    "క. బాషా",
+    "కాకర్ల బాషా",
+    "బాషా కాకర్ల"
+   ],
+   "name_variants_possible": [
+    "Basha Kakarla",
+    "K. Basha",
+    "Kakarla Baasha",
+    "Kakarla Basha",
+    "Kakarla Mastan Basha",
+    "కాకర్ల బాషా"
+   ]
+  },
+  {
+   "person_id": "P0024",
+   "kind": "accused",
+   "canonical_name": "Shaik Basha",
+   "canonical_name_te": "షేక్ బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Shaik",
+   "father": "Rafi",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1980,
+   "village": "Kandrakota",
+   "village_id": "PL071",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Basha S/o Rafi",
+    "S. BASHA",
+    "S. Basha",
+    "Shaik Basha"
+   ],
+   "name_variants_possible": [
+    "Basha Shaik",
+    "S. Basha",
+    "Shaik Baasha",
+    "Shaik Basha",
+    "Shaik Mastan Basha",
+    "షేక్ బాషా"
+   ]
+  },
+  {
+   "person_id": "P0025",
+   "kind": "accused",
+   "canonical_name": "Kondru Naresh",
+   "canonical_name_te": "కొండ్రు నరేష్",
+   "given": "Naresh",
+   "given_variants": [
+    "Naresh Babu"
+   ],
+   "surname": "Kondru",
+   "father": "Basha",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1993,
+   "village": "Etukuru",
+   "village_id": "PL003",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "6387442993",
+   "repeat_offender": true,
+   "network_group": null,
+   "n_cases_as_accused": 2,
+   "name_variants_used": [
+    "K. Naresh Babu",
+    "KONDRU NARESH",
+    "Kondru Naresh",
+    "Kondru Naresh Babu",
+    "Kondru Naresh Babu s/o Basha",
+    "NARESH BABU KONDRU",
+    "Naresh Babu S/o Basha",
+    "కొండ్రు నరేష్"
+   ],
+   "name_variants_possible": [
+    "K. Naresh",
+    "Kondru Naresh",
+    "Kondru Naresh Babu",
+    "Naresh Kondru",
+    "కొండ్రు నరేష్"
+   ]
+  },
+  {
+   "person_id": "P0026",
+   "kind": "accused",
+   "canonical_name": "Gudivada Hanumantha Rao",
+   "canonical_name_te": "గుడివాడ హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Gudivada",
+   "father": "Khaja",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1993,
+   "village": "Pattabhipuram",
+   "village_id": "PL006",
+   "home_station": "GNT_W",
+   "home_district": "Guntur",
+   "phone": "7205031836",
+   "repeat_offender": true,
+   "network_group": "N4",
+   "n_cases_as_accused": 5,
+   "name_variants_used": [
+    "G. Hanmanth",
+    "G. Hanumantha Rao",
+    "GUDIVADA HANMANTH",
+    "GUDIVADA HANUMANTHA RAO",
+    "Gudivada Hanmanth",
+    "Gudivada Hanmanth, s/o Gudivada Khaja",
+    "Gudivada Hanumantha Rao",
+    "Gudivada Hanumantha Rao, s/o Gudivada Khaja",
+    "Gudivada Hanumanthu",
+    "Gudivada Hanumanthu s/o Khaja",
+    "Gudivada Hanumanthu, s/o Gudivada Khaja",
+    "Hanmanth Gudivada",
+    "Hanmanth S/o Khaja",
+    "Hanumanthu Gudivada",
+    "Hanumanthu S/o Khaja",
+    "గ. హనుమంతరావు",
+    "గుడివాడ హనుమంతరావు"
+   ],
+   "name_variants_possible": [
+    "G. Hanumantha Rao",
+    "Gudivada Hanmanth",
+    "Gudivada Hanumantha Rao",
+    "Gudivada Hanumanthu",
+    "Hanumantha Rao Gudivada",
+    "గుడివాడ హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0027",
+   "kind": "accused",
+   "canonical_name": "Pamarthi Khaja",
+   "canonical_name_te": "పామర్తి ఖాజా",
+   "given": "Khaja",
+   "given_variants": [
+    "Khaja Bhai",
+    "Khaza"
+   ],
+   "surname": "Pamarthi",
+   "father": "Adi Narayana",
+   "alias": "Pedda",
+   "gender": "M",
+   "birth_year": 1990,
+   "village": "Penamaluru",
+   "village_id": "PL039",
+   "home_station": "VJA_S",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Pamarthi Khaja Bhai s/o Adi Narayana",
+    "Pamarthi Khaza",
+    "Pamarthi Khaza s/o Adi Narayana"
+   ],
+   "name_variants_possible": [
+    "Khaja Pamarthi",
+    "P. Khaja",
+    "Pamarthi Khaja",
+    "Pamarthi Khaja @ Pedda",
+    "Pamarthi Khaja Bhai",
+    "Pamarthi Khaza",
+    "పామర్తి ఖాజా"
+   ]
+  },
+  {
+   "person_id": "P0028",
+   "kind": "accused",
+   "canonical_name": "Ganta Ganesh",
+   "canonical_name_te": "గంట గణేష్",
+   "given": "Ganesh",
+   "given_variants": [
+    "Ganesha",
+    "Ganapathi"
+   ],
+   "surname": "Ganta",
+   "father": "Kondaiah",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1997,
+   "village": "Kolakaluru Lanka",
+   "village_id": "PL014",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": "9609744767",
+   "repeat_offender": true,
+   "network_group": "N1",
+   "n_cases_as_accused": 5,
+   "name_variants_used": [
+    "G. Ganesha",
+    "GANESHA GANTA",
+    "GANTA GANESH",
+    "GANTA GANESHA",
+    "Ganapathi",
+    "Ganesh",
+    "Ganesh Ganta",
+    "Ganesh S/o Kondaiah",
+    "Ganesha",
+    "Ganesha S/o Kondaiah",
+    "Ganta Ganesh",
+    "Ganta Ganesh, s/o Ganta Kondaiah",
+    "Ganta Ganesha",
+    "గంట గణేష్"
+   ],
+   "name_variants_possible": [
+    "G. Ganesh",
+    "Ganesh Ganta",
+    "Ganta Ganapathi",
+    "Ganta Ganesh",
+    "Ganta Ganesha",
+    "గంట గణేష్"
+   ]
+  },
+  {
+   "person_id": "P0029",
+   "kind": "accused",
+   "canonical_name": "Gorantla Peddi Raju",
+   "canonical_name_te": "గోరంట్ల పెద్దిరాజు",
+   "given": "Peddi Raju",
+   "given_variants": [
+    "Peddiraju"
+   ],
+   "surname": "Gorantla",
+   "father": "Ravi",
+   "alias": "Babu",
+   "gender": "M",
+   "birth_year": 1974,
+   "village": "Dowleswaram",
+   "village_id": "PL061",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": "6257116015",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Gorantla Peddi Raju",
+    "Peddi Raju Gorantla",
+    "గోరంట్ల పెద్దిరాజు @ బాబు"
+   ],
+   "name_variants_possible": [
+    "G. Peddi Raju",
+    "Gorantla Peddi Raju",
+    "Gorantla Peddi Raju @ Babu",
+    "Gorantla Peddiraju",
+    "Peddi Raju Gorantla",
+    "గోరంట్ల పెద్దిరాజు"
+   ]
+  },
+  {
+   "person_id": "P0030",
+   "kind": "accused",
+   "canonical_name": "Gudivada Bhaskar",
+   "canonical_name_te": "గుడివాడ భాస్కర్",
+   "given": "Bhaskar",
+   "given_variants": [
+    "Bhaskara Rao",
+    "Bhasker"
+   ],
+   "surname": "Gudivada",
+   "father": "Venkatesh",
+   "alias": "Munna",
+   "gender": "M",
+   "birth_year": 1999,
+   "village": "Kolakaluru Lanka",
+   "village_id": "PL014",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Bhaskar",
+    "Gudivada Bhaskar",
+    "Gudivada Bhaskar alias Munna",
+    "భాస్కర్ గుడివాడ"
+   ],
+   "name_variants_possible": [
+    "Bhaskar Gudivada",
+    "G. Bhaskar",
+    "Gudivada Bhaskar",
+    "Gudivada Bhaskar @ Munna",
+    "Gudivada Bhaskara Rao",
+    "Gudivada Bhasker",
+    "గుడివాడ భాస్కర్"
+   ]
+  },
+  {
+   "person_id": "P0031",
+   "kind": "accused",
+   "canonical_name": "Vemula Balaji",
+   "canonical_name_te": "వేముల బాలాజీ",
+   "given": "Balaji",
+   "given_variants": [
+    "Balaji"
+   ],
+   "surname": "Vemula",
+   "father": "Hanumantha Rao",
+   "alias": "Gudu",
+   "gender": "M",
+   "birth_year": 1989,
+   "village": "Dowleswaram",
+   "village_id": "PL061",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "BALAJI",
+    "BALAJI @ GUDU",
+    "Balaji",
+    "Vemula Balaji",
+    "Vemula Balaji s/o Hanumantha Rao"
+   ],
+   "name_variants_possible": [
+    "Balaji Vemula",
+    "V. Balaji",
+    "Vemula Balaji",
+    "Vemula Balaji @ Gudu",
+    "వేముల బాలాజీ"
+   ]
+  },
+  {
+   "person_id": "P0032",
+   "kind": "accused",
+   "canonical_name": "Ganta Satyanarayana",
+   "canonical_name_te": "గంట సత్యనారాయణ",
+   "given": "Satyanarayana",
+   "given_variants": [
+    "Satyam",
+    "Satti Babu",
+    "Sathyanarayana"
+   ],
+   "surname": "Ganta",
+   "father": "Bhaskar",
+   "alias": "Babu",
+   "gender": "M",
+   "birth_year": 1996,
+   "village": "Nunna",
+   "village_id": "PL036",
+   "home_station": "VJA_N",
+   "home_district": "Krishna",
+   "phone": "7719804767",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Ganta Satyanarayana",
+    "Satyam Ganta",
+    "గ. సత్యనారాయణ"
+   ],
+   "name_variants_possible": [
+    "G. Satyanarayana",
+    "Ganta Sathyanarayana",
+    "Ganta Satti Babu",
+    "Ganta Satyam",
+    "Ganta Satyanarayana",
+    "Ganta Satyanarayana @ Babu",
+    "Satyanarayana Ganta",
+    "గంట సత్యనారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0033",
+   "kind": "accused",
+   "canonical_name": "Bandaru Narayana",
+   "canonical_name_te": "బండారు నారాయణ",
+   "given": "Narayana",
+   "given_variants": [
+    "Narayana Rao",
+    "Narayanudu"
+   ],
+   "surname": "Bandaru",
+   "father": "Bhaskar",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1987,
+   "village": "Indupalli",
+   "village_id": "PL080",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Bandaru Narayana",
+    "Narayana"
+   ],
+   "name_variants_possible": [
+    "B. Narayana",
+    "Bandaru Narayana",
+    "Bandaru Narayana Rao",
+    "Bandaru Narayanudu",
+    "Narayana Bandaru",
+    "బండారు నారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0034",
+   "kind": "accused",
+   "canonical_name": "Chekka Nagaraju",
+   "canonical_name_te": "చెక్క నాగరాజు",
+   "given": "Nagaraju",
+   "given_variants": [
+    "Naga Raju",
+    "Nagaraj",
+    "Nagaraju"
+   ],
+   "surname": "Chekka",
+   "father": "Hanumantha Rao",
+   "alias": "Gandhi",
+   "gender": "M",
+   "birth_year": 2002,
+   "village": "Divili",
+   "village_id": "PL072",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "C. NAGARAJU",
+    "Nagaraju",
+    "Nagaraju Chekka",
+    "చ. నాగరాజు",
+    "చెక్క నాగరాజు"
+   ],
+   "name_variants_possible": [
+    "C. Nagaraju",
+    "Chekka Naga Raju",
+    "Chekka Nagaraj",
+    "Chekka Nagaraju",
+    "Chekka Nagaraju @ Gandhi",
+    "Nagaraju Chekka",
+    "చెక్క నాగరాజు"
+   ]
+  },
+  {
+   "person_id": "P0035",
+   "kind": "accused",
+   "canonical_name": "Pothula Prasad",
+   "canonical_name_te": "పోతుల ప్రసాద్",
+   "given": "Prasad",
+   "given_variants": [
+    "Prasada Rao",
+    "Prasadu"
+   ],
+   "surname": "Pothula",
+   "father": "Narayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1967,
+   "village": "Kapavaram",
+   "village_id": "PL084",
+   "home_station": "RCP",
+   "home_district": "East Godavari",
+   "phone": "7765773960",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "P. Prasad",
+    "POTHULA PRASAD S/O NARAYANA",
+    "Prasada Rao S/o Narayana"
+   ],
+   "name_variants_possible": [
+    "P. Prasad",
+    "Pothula Prasad",
+    "Pothula Prasada Rao",
+    "Pothula Prasadu",
+    "Prasad Pothula",
+    "పోతుల ప్రసాద్"
+   ]
+  },
+  {
+   "person_id": "P0036",
+   "kind": "accused",
+   "canonical_name": "Pothula Appa Rao",
+   "canonical_name_te": "పోతుల అప్పారావు",
+   "given": "Appa Rao",
+   "given_variants": [
+    "Apparao",
+    "Appala Naidu"
+   ],
+   "surname": "Pothula",
+   "father": "Balaji",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1988,
+   "village": "Nandivada",
+   "village_id": "PL058",
+   "home_station": "GDV",
+   "home_district": "Krishna",
+   "phone": "6706064258",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "P. Apparao",
+    "Pothula Appa Rao"
+   ],
+   "name_variants_possible": [
+    "Appa Rao Pothula",
+    "P. Appa Rao",
+    "Pothula Appa Rao",
+    "Pothula Appala Naidu",
+    "Pothula Apparao",
+    "పోతుల అప్పారావు"
+   ]
+  },
+  {
+   "person_id": "P0037",
+   "kind": "accused",
+   "canonical_name": "Maddala Naresh",
+   "canonical_name_te": "మద్దాల నరేష్",
+   "given": "Naresh",
+   "given_variants": [
+    "Naresh Babu"
+   ],
+   "surname": "Maddala",
+   "father": "Satyanarayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Nandivada",
+   "village_id": "PL058",
+   "home_station": "GDV",
+   "home_district": "Krishna",
+   "phone": "8899275417",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "M. Naresh Babu",
+    "Maddala Naresh Babu",
+    "Naresh",
+    "Naresh S/o Satyanarayana"
+   ],
+   "name_variants_possible": [
+    "M. Naresh",
+    "Maddala Naresh",
+    "Maddala Naresh Babu",
+    "Naresh Maddala",
+    "మద్దాల నరేష్"
+   ]
+  },
+  {
+   "person_id": "P0038",
+   "kind": "accused",
+   "canonical_name": "Vemula Rafi",
+   "canonical_name_te": "వేముల రఫీ",
+   "given": "Rafi",
+   "given_variants": [
+    "Rafee",
+    "Mohammad Rafi"
+   ],
+   "surname": "Vemula",
+   "father": "Nagaraju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1970,
+   "village": "Nidubrolu",
+   "village_id": "PL019",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Vemula Rafee, s/o Vemula Nagaraju",
+    "Vemula Rafi",
+    "వేముల రఫీ"
+   ],
+   "name_variants_possible": [
+    "Rafi Vemula",
+    "V. Rafi",
+    "Vemula Mohammad Rafi",
+    "Vemula Rafee",
+    "Vemula Rafi",
+    "వేముల రఫీ"
+   ]
+  },
+  {
+   "person_id": "P0039",
+   "kind": "accused",
+   "canonical_name": "Nalluri Ramu",
+   "canonical_name_te": "నల్లూరి రాము",
+   "given": "Ramu",
+   "given_variants": [
+    "Ramudu",
+    "Rama Rao",
+    "Ramaiah"
+   ],
+   "surname": "Nalluri",
+   "father": "Sambasiva Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1997,
+   "village": "Rajavolu",
+   "village_id": "PL063",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "N. Ramu",
+    "Nalluri Ramu"
+   ],
+   "name_variants_possible": [
+    "N. Ramu",
+    "Nalluri Rama Rao",
+    "Nalluri Ramaiah",
+    "Nalluri Ramu",
+    "Nalluri Ramudu",
+    "Ramu Nalluri",
+    "నల్లూరి రాము"
+   ]
+  },
+  {
+   "person_id": "P0040",
+   "kind": "accused",
+   "canonical_name": "Dasari Yesu",
+   "canonical_name_te": "దాసరి యేసు",
+   "given": "Yesu",
+   "given_variants": [
+    "Yesu Babu",
+    "Yesaiah"
+   ],
+   "surname": "Dasari",
+   "father": "Naresh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1966,
+   "village": "Undur",
+   "village_id": "PL077",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Dasari Yesu s/o Naresh",
+    "Yesu"
+   ],
+   "name_variants_possible": [
+    "D. Yesu",
+    "Dasari Yesaiah",
+    "Dasari Yesu",
+    "Dasari Yesu Babu",
+    "Yesu Dasari",
+    "దాసరి యేసు"
+   ]
+  },
+  {
+   "person_id": "P0041",
+   "kind": "accused",
+   "canonical_name": "Vemula Suresh",
+   "canonical_name_te": "వేముల సురేష్",
+   "given": "Suresh",
+   "given_variants": [
+    "Suresh Babu",
+    "Suri"
+   ],
+   "surname": "Vemula",
+   "father": "Siva",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1997,
+   "village": "Gudur",
+   "village_id": "PL055",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": "6351162338",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Suresh",
+    "V. Suresh",
+    "Vemula Suresh"
+   ],
+   "name_variants_possible": [
+    "Suresh Vemula",
+    "V. Suresh",
+    "Vemula Suresh",
+    "Vemula Suresh Babu",
+    "Vemula Suri",
+    "వేముల సురేష్"
+   ]
+  },
+  {
+   "person_id": "P0042",
+   "kind": "accused",
+   "canonical_name": "Dasari Govind",
+   "canonical_name_te": "దాసరి గోవింద్",
+   "given": "Govind",
+   "given_variants": [
+    "Govindu",
+    "Govinda Rao"
+   ],
+   "surname": "Dasari",
+   "father": "Bhaskar",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1978,
+   "village": "Bhatlapalem",
+   "village_id": "PL079",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": "8102571039",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Dasari Govind s/o Bhaskar",
+    "Dasari Govindu, s/o Dasari Bhaskar",
+    "ద. గోవింద్"
+   ],
+   "name_variants_possible": [
+    "D. Govind",
+    "Dasari Govind",
+    "Dasari Govinda Rao",
+    "Dasari Govindu",
+    "Govind Dasari",
+    "దాసరి గోవింద్"
+   ]
+  },
+  {
+   "person_id": "P0043",
+   "kind": "accused",
+   "canonical_name": "Yarlagadda Lakshmaiah",
+   "canonical_name_te": "యార్లగడ్డ లక్ష్మయ్య",
+   "given": "Lakshmaiah",
+   "given_variants": [
+    "Lakshmayya",
+    "Laxmaiah",
+    "Lachaiah"
+   ],
+   "surname": "Yarlagadda",
+   "father": "Nagaraju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1992,
+   "village": "Kasukarru",
+   "village_id": "PL022",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Lachaiah Yarlagadda",
+    "Yarlagadda Lakshmaiah",
+    "Yarlagadda Lakshmayya"
+   ],
+   "name_variants_possible": [
+    "Lakshmaiah Yarlagadda",
+    "Y. Lakshmaiah",
+    "Yarlagadda Lachaiah",
+    "Yarlagadda Lakshmaiah",
+    "Yarlagadda Lakshmayya",
+    "Yarlagadda Laxmaiah",
+    "యార్లగడ్డ లక్ష్మయ్య"
+   ]
+  },
+  {
+   "person_id": "P0044",
+   "kind": "accused",
+   "canonical_name": "Mulpuri Sambasiva Rao",
+   "canonical_name_te": "ముల్పూరి సాంబశివరావు",
+   "given": "Sambasiva Rao",
+   "given_variants": [
+    "Samba",
+    "Sambasivarao"
+   ],
+   "surname": "Mulpuri",
+   "father": "Durga Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 2001,
+   "village": "Nandigampadu",
+   "village_id": "PL029",
+   "home_station": "STP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "MULPURI SAMBASIVARAO",
+    "Mulpuri Samba",
+    "Mulpuri Sambasiva Rao",
+    "Sambasivarao S/o Durga Rao"
+   ],
+   "name_variants_possible": [
+    "M. Sambasiva Rao",
+    "Mulpuri Samba",
+    "Mulpuri Sambasiva Rao",
+    "Mulpuri Sambasivarao",
+    "Sambasiva Rao Mulpuri",
+    "ముల్పూరి సాంబశివరావు"
+   ]
+  },
+  {
+   "person_id": "P0045",
+   "kind": "accused",
+   "canonical_name": "Vemula Gopi",
+   "canonical_name_te": "వేముల గోపి",
+   "given": "Gopi",
+   "given_variants": [
+    "Gopi Krishna",
+    "Gopaiah"
+   ],
+   "surname": "Vemula",
+   "father": "Srinivas",
+   "alias": "Vadde",
+   "gender": "M",
+   "birth_year": 1977,
+   "village": "Pedaravuru",
+   "village_id": "PL015",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": "6128596165",
+   "repeat_offender": true,
+   "network_group": "N1",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "Gopi",
+    "Gopi Krishna alias Vadde",
+    "V. GOPI",
+    "Vemula Gopaiah",
+    "Vemula Gopi",
+    "Vemula Gopi Krishna",
+    "Vemula Gopi Krishna @ Vadde",
+    "వ. గోపి",
+    "వేముల గోపి @ వడ్డే"
+   ],
+   "name_variants_possible": [
+    "Gopi Vemula",
+    "V. Gopi",
+    "Vemula Gopaiah",
+    "Vemula Gopi",
+    "Vemula Gopi @ Vadde",
+    "Vemula Gopi Krishna",
+    "వేముల గోపి"
+   ]
+  },
+  {
+   "person_id": "P0046",
+   "kind": "accused",
+   "canonical_name": "Bathula Ravi",
+   "canonical_name_te": "బత్తుల రవి",
+   "given": "Ravi",
+   "given_variants": [
+    "Ravi Kumar",
+    "Ravindra"
+   ],
+   "surname": "Bathula",
+   "father": "Govind",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1996,
+   "village": "Undur",
+   "village_id": "PL077",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": "8289542122",
+   "repeat_offender": true,
+   "network_group": "N3",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "B. Ravi",
+    "B. Ravindra",
+    "BATHULA RAVI S/O GOVIND",
+    "BATHULA RAVI, S/O BATHULA GOVIND",
+    "Bathula Ravi",
+    "Bathula Ravi, s/o Bathula Govind",
+    "Bathula Ravindra",
+    "Ravi S/o Govind",
+    "Ravindra S/o Govind",
+    "బ. రవి",
+    "బత్తుల రవి",
+    "రవి బత్తుల"
+   ],
+   "name_variants_possible": [
+    "B. Ravi",
+    "Bathula Ravi",
+    "Bathula Ravi Kumar",
+    "Bathula Ravindra",
+    "Ravi Bathula",
+    "బత్తుల రవి"
+   ]
+  },
+  {
+   "person_id": "P0047",
+   "kind": "accused",
+   "canonical_name": "Kommineni Raghu",
+   "canonical_name_te": "కొమ్మినేని రఘు",
+   "given": "Raghu",
+   "given_variants": [
+    "Raghava",
+    "Raghavulu"
+   ],
+   "surname": "Kommineni",
+   "father": "Yesu",
+   "alias": "Pulla",
+   "gender": "M",
+   "birth_year": 1983,
+   "village": "Palagummi",
+   "village_id": "PL081",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Kommineni Raghava s/o Yesu",
+    "Kommineni Raghu",
+    "Kommineni Raghu, s/o Kommineni Yesu"
+   ],
+   "name_variants_possible": [
+    "K. Raghu",
+    "Kommineni Raghava",
+    "Kommineni Raghavulu",
+    "Kommineni Raghu",
+    "Kommineni Raghu @ Pulla",
+    "Raghu Kommineni",
+    "కొమ్మినేని రఘు"
+   ]
+  },
+  {
+   "person_id": "P0048",
+   "kind": "accused",
+   "canonical_name": "Pamarthi Srinivas",
+   "canonical_name_te": "పామర్తి శ్రీనివాస్",
+   "given": "Srinivas",
+   "given_variants": [
+    "Srinivasulu",
+    "Seenu",
+    "Sreenivas",
+    "Srinu"
+   ],
+   "surname": "Pamarthi",
+   "father": "Ravi",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1981,
+   "village": "Nandivada",
+   "village_id": "PL058",
+   "home_station": "GDV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Pamarthi Srinivas",
+    "Pamarthi Srinivas, s/o Pamarthi Ravi",
+    "Srinivas"
+   ],
+   "name_variants_possible": [
+    "P. Srinivas",
+    "Pamarthi Seenu",
+    "Pamarthi Sreenivas",
+    "Pamarthi Srinivas",
+    "Pamarthi Srinivasulu",
+    "Pamarthi Srinu",
+    "Srinivas Pamarthi",
+    "పామర్తి శ్రీనివాస్"
+   ]
+  },
+  {
+   "person_id": "P0049",
+   "kind": "accused",
+   "canonical_name": "Madala Hanumantha Rao",
+   "canonical_name_te": "మాదల హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Madala",
+   "father": "Sambasiva Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1975,
+   "village": "Surampalli",
+   "village_id": "PL042",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": "6957282181",
+   "repeat_offender": true,
+   "network_group": "N2",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "HANUMANTHA RAO",
+    "Hanumantha Rao",
+    "Hanumantha Rao S/o Sambasiva Rao",
+    "Hanumanthu",
+    "M. Hanmanth",
+    "M. Hanumantha Rao",
+    "M. Hanumanthu",
+    "Madala Hanmanth",
+    "Madala Hanumantha Rao",
+    "Madala Hanumanthu",
+    "మ. హనుమంతరావు",
+    "మాదల హనుమంతరావు"
+   ],
+   "name_variants_possible": [
+    "Hanumantha Rao Madala",
+    "M. Hanumantha Rao",
+    "Madala Hanmanth",
+    "Madala Hanumantha Rao",
+    "Madala Hanumanthu",
+    "మాదల హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0050",
+   "kind": "accused",
+   "canonical_name": "Kotha Khaja",
+   "canonical_name_te": "కొత్త ఖాజా",
+   "given": "Khaja",
+   "given_variants": [
+    "Khaja Bhai",
+    "Khaza"
+   ],
+   "surname": "Kotha",
+   "father": "Lakshmaiah",
+   "alias": "Dora",
+   "gender": "M",
+   "birth_year": 1972,
+   "village": "Vetlapalem",
+   "village_id": "PL076",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": "7282230315",
+   "repeat_offender": true,
+   "network_group": "N3",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "K. Khaja Bhai",
+    "K. Khaza",
+    "KOTHA KHAJA",
+    "Khaja @ Dora",
+    "Khaja Bhai Kotha",
+    "Khaza @ Dora",
+    "Kotha Khaja",
+    "Kotha Khaja Bhai",
+    "Kotha Khaja Bhai @ Dora",
+    "Kotha Khaza",
+    "క. ఖాజా",
+    "కొత్త ఖాజా",
+    "కొత్త ఖాజా @ దొర",
+    "ఖాజా కొత్త"
+   ],
+   "name_variants_possible": [
+    "K. Khaja",
+    "Khaja Kotha",
+    "Kotha Khaja",
+    "Kotha Khaja @ Dora",
+    "Kotha Khaja Bhai",
+    "Kotha Khaza",
+    "కొత్త ఖాజా"
+   ]
+  },
+  {
+   "person_id": "P0051",
+   "kind": "accused",
+   "canonical_name": "Yarlagadda Nagaraju",
+   "canonical_name_te": "యార్లగడ్డ నాగరాజు",
+   "given": "Nagaraju",
+   "given_variants": [
+    "Naga Raju",
+    "Nagaraj",
+    "Nagaraju"
+   ],
+   "surname": "Yarlagadda",
+   "father": "Suresh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1970,
+   "village": "Undur",
+   "village_id": "PL077",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": "7552701271",
+   "repeat_offender": true,
+   "network_group": "N3",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "Naga Raju Yarlagadda",
+    "Nagaraju",
+    "Y. Nagaraj",
+    "Y. Nagaraju",
+    "Yarlagadda Nagaraju",
+    "Yarlagadda Nagaraju, s/o Yarlagadda Suresh",
+    "య. నాగరాజు",
+    "యార్లగడ్డ నాగరాజు"
+   ],
+   "name_variants_possible": [
+    "Nagaraju Yarlagadda",
+    "Y. Nagaraju",
+    "Yarlagadda Naga Raju",
+    "Yarlagadda Nagaraj",
+    "Yarlagadda Nagaraju",
+    "యార్లగడ్డ నాగరాజు"
+   ]
+  },
+  {
+   "person_id": "P0052",
+   "kind": "accused",
+   "canonical_name": "Chintala Durga Rao",
+   "canonical_name_te": "చింతల దుర్గారావు",
+   "given": "Durga Rao",
+   "given_variants": [
+    "Durgarao",
+    "Durga"
+   ],
+   "surname": "Chintala",
+   "father": "Srinivas",
+   "alias": "Pulla",
+   "gender": "M",
+   "birth_year": 1984,
+   "village": "Rajupalem",
+   "village_id": "PL074",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": "6678033483",
+   "repeat_offender": false,
+   "network_group": "N3",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "C. Durga Rao",
+    "Chintala Durga",
+    "Chintala Durgarao",
+    "DURGA RAO CHINTALA",
+    "Durga Rao",
+    "Durga Rao S/o Srinivas",
+    "Durgarao S/o Srinivas",
+    "Durgarao alias Pulla",
+    "చింతల దుర్గారావు",
+    "చింతల దుర్గారావు @ పుల్ల",
+    "దుర్గారావు చింతల"
+   ],
+   "name_variants_possible": [
+    "C. Durga Rao",
+    "Chintala Durga",
+    "Chintala Durga Rao",
+    "Chintala Durga Rao @ Pulla",
+    "Chintala Durgarao",
+    "Durga Rao Chintala",
+    "చింతల దుర్గారావు"
+   ]
+  },
+  {
+   "person_id": "P0053",
+   "kind": "accused",
+   "canonical_name": "Kondru Adi Narayana",
+   "canonical_name_te": "కొండ్రు ఆదినారాయణ",
+   "given": "Adi Narayana",
+   "given_variants": [
+    "Adinarayana",
+    "Adi"
+   ],
+   "surname": "Kondru",
+   "father": "Govind",
+   "alias": "Chanti",
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Chintalapudi",
+   "village_id": "PL020",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Adi Narayana S/o Govind",
+    "Adinarayana Kondru",
+    "K. ADINARAYANA",
+    "Kondru Adi s/o Govind"
+   ],
+   "name_variants_possible": [
+    "Adi Narayana Kondru",
+    "K. Adi Narayana",
+    "Kondru Adi",
+    "Kondru Adi Narayana",
+    "Kondru Adi Narayana @ Chanti",
+    "Kondru Adinarayana",
+    "కొండ్రు ఆదినారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0054",
+   "kind": "accused",
+   "canonical_name": "Sunkara Peddi Raju",
+   "canonical_name_te": "సుంకర పెద్దిరాజు",
+   "given": "Peddi Raju",
+   "given_variants": [
+    "Peddiraju"
+   ],
+   "surname": "Sunkara",
+   "father": "Lakshmaiah",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1983,
+   "village": "Budampadu",
+   "village_id": "PL004",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "7205031836",
+   "repeat_offender": true,
+   "network_group": "N4",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "Peddi Raju",
+    "Peddi Raju Sunkara",
+    "S. PEDDI RAJU",
+    "S. Peddiraju",
+    "SUNKARA PEDDI RAJU",
+    "Sunkara Peddi Raju",
+    "Sunkara Peddiraju",
+    "Sunkara Peddiraju s/o Lakshmaiah",
+    "పెద్దిరాజు సుంకర"
+   ],
+   "name_variants_possible": [
+    "Peddi Raju Sunkara",
+    "S. Peddi Raju",
+    "Sunkara Peddi Raju",
+    "Sunkara Peddiraju",
+    "సుంకర పెద్దిరాజు"
+   ]
+  },
+  {
+   "person_id": "P0055",
+   "kind": "accused",
+   "canonical_name": "Pamarthi Ramu",
+   "canonical_name_te": "పామర్తి రాము",
+   "given": "Ramu",
+   "given_variants": [
+    "Ramudu",
+    "Rama Rao",
+    "Ramaiah"
+   ],
+   "surname": "Pamarthi",
+   "father": "Hanumantha Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1967,
+   "village": "Nidubrolu",
+   "village_id": "PL019",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": "9861368237",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "PAMARTHI RAMA RAO",
+    "Pamarthi Rama Rao, s/o Pamarthi Hanumantha Rao",
+    "Ramu",
+    "Ramudu Pamarthi"
+   ],
+   "name_variants_possible": [
+    "P. Ramu",
+    "Pamarthi Rama Rao",
+    "Pamarthi Ramaiah",
+    "Pamarthi Ramu",
+    "Pamarthi Ramudu",
+    "Ramu Pamarthi",
+    "పామర్తి రాము"
+   ]
+  },
+  {
+   "person_id": "P0056",
+   "kind": "accused",
+   "canonical_name": "Yarlagadda Satyanarayana",
+   "canonical_name_te": "యార్లగడ్డ సత్యనారాయణ",
+   "given": "Satyanarayana",
+   "given_variants": [
+    "Satyam",
+    "Satti Babu",
+    "Sathyanarayana"
+   ],
+   "surname": "Yarlagadda",
+   "father": "Anjaneyulu",
+   "alias": "Babu",
+   "gender": "M",
+   "birth_year": 1979,
+   "village": "Chilakalapudi",
+   "village_id": "PL049",
+   "home_station": "MTM",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Yarlagadda Sathyanarayana",
+    "Yarlagadda Sathyanarayana, s/o Yarlagadda Anjaneyulu",
+    "సత్యనారాయణ యార్లగడ్డ"
+   ],
+   "name_variants_possible": [
+    "Satyanarayana Yarlagadda",
+    "Y. Satyanarayana",
+    "Yarlagadda Sathyanarayana",
+    "Yarlagadda Satti Babu",
+    "Yarlagadda Satyam",
+    "Yarlagadda Satyanarayana",
+    "Yarlagadda Satyanarayana @ Babu",
+    "యార్లగడ్డ సత్యనారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0057",
+   "kind": "accused",
+   "canonical_name": "Dasari Yesu",
+   "canonical_name_te": "దాసరి యేసు",
+   "given": "Yesu",
+   "given_variants": [
+    "Yesu Babu",
+    "Yesaiah"
+   ],
+   "surname": "Dasari",
+   "father": "Lakshmaiah",
+   "alias": "Bablu",
+   "gender": "M",
+   "birth_year": 1995,
+   "village": "Buddhavaram",
+   "village_id": "PL043",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": "N2",
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Dasari Yesaiah",
+    "Dasari Yesu",
+    "Yesu",
+    "Yesu Dasari",
+    "దాసరి యేసు @ బబ్లు"
+   ],
+   "name_variants_possible": [
+    "D. Yesu",
+    "Dasari Yesaiah",
+    "Dasari Yesu",
+    "Dasari Yesu @ Bablu",
+    "Dasari Yesu Babu",
+    "Yesu Dasari",
+    "దాసరి యేసు"
+   ]
+  },
+  {
+   "person_id": "P0058",
+   "kind": "accused",
+   "canonical_name": "Kakarla Ravi",
+   "canonical_name_te": "కాకర్ల రవి",
+   "given": "Ravi",
+   "given_variants": [
+    "Ravi Kumar",
+    "Ravindra"
+   ],
+   "surname": "Kakarla",
+   "father": "Naresh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1992,
+   "village": "Buddhavaram",
+   "village_id": "PL043",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Kakarla Ravindra",
+    "Ravi Kakarla"
+   ],
+   "name_variants_possible": [
+    "K. Ravi",
+    "Kakarla Ravi",
+    "Kakarla Ravi Kumar",
+    "Kakarla Ravindra",
+    "Ravi Kakarla",
+    "కాకర్ల రవి"
+   ]
+  },
+  {
+   "person_id": "P0059",
+   "kind": "accused",
+   "canonical_name": "Mulpuri Veeraiah",
+   "canonical_name_te": "ముల్పూరి వీరయ్య",
+   "given": "Veeraiah",
+   "given_variants": [
+    "Veerayya",
+    "Veera"
+   ],
+   "surname": "Mulpuri",
+   "father": "Nagaraju",
+   "alias": "Chanti",
+   "gender": "M",
+   "birth_year": 1974,
+   "village": "Digavalli",
+   "village_id": "PL046",
+   "home_station": "NZV",
+   "home_district": "Krishna",
+   "phone": "9264112848",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Veeraiah Mulpuri",
+    "Veerayya alias Chanti",
+    "ముల్పూరి వీరయ్య"
+   ],
+   "name_variants_possible": [
+    "M. Veeraiah",
+    "Mulpuri Veera",
+    "Mulpuri Veeraiah",
+    "Mulpuri Veeraiah @ Chanti",
+    "Mulpuri Veerayya",
+    "Veeraiah Mulpuri",
+    "ముల్పూరి వీరయ్య"
+   ]
+  },
+  {
+   "person_id": "P0060",
+   "kind": "accused",
+   "canonical_name": "Yarlagadda Khaja",
+   "canonical_name_te": "యార్లగడ్డ ఖాజా",
+   "given": "Khaja",
+   "given_variants": [
+    "Khaja Bhai",
+    "Khaza"
+   ],
+   "surname": "Yarlagadda",
+   "father": "Veeraiah",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Gorantla",
+   "village_id": "PL005",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "8618522868",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Y. Khaja",
+    "Yarlagadda Khaja"
+   ],
+   "name_variants_possible": [
+    "Khaja Yarlagadda",
+    "Y. Khaja",
+    "Yarlagadda Khaja",
+    "Yarlagadda Khaja Bhai",
+    "Yarlagadda Khaza",
+    "యార్లగడ్డ ఖాజా"
+   ]
+  },
+  {
+   "person_id": "P0061",
+   "kind": "accused",
+   "canonical_name": "Madala Gopi",
+   "canonical_name_te": "మాదల గోపి",
+   "given": "Gopi",
+   "given_variants": [
+    "Gopi Krishna",
+    "Gopaiah"
+   ],
+   "surname": "Madala",
+   "father": "Basha",
+   "alias": "Nani",
+   "gender": "M",
+   "birth_year": 1997,
+   "village": "Bhatlapalem",
+   "village_id": "PL079",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": "N5",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "Gopi",
+    "Gopi Madala",
+    "Gopi alias Nani",
+    "MADALA GOPI",
+    "Madala Gopi @ Nani",
+    "గోపి మాదల"
+   ],
+   "name_variants_possible": [
+    "Gopi Madala",
+    "M. Gopi",
+    "Madala Gopaiah",
+    "Madala Gopi",
+    "Madala Gopi @ Nani",
+    "Madala Gopi Krishna",
+    "మాదల గోపి"
+   ]
+  },
+  {
+   "person_id": "P0062",
+   "kind": "accused",
+   "canonical_name": "Shaik Basha",
+   "canonical_name_te": "షేక్ బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Shaik",
+   "father": "Kondaiah",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1973,
+   "village": "Chintalapudi",
+   "village_id": "PL020",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": null,
+   "n_cases_as_accused": 2,
+   "name_variants_used": [
+    "Baasha Shaik",
+    "Basha Shaik",
+    "S. BASHA",
+    "S. Mastan Basha",
+    "Shaik Basha",
+    "Shaik Mastan Basha",
+    "ష. బాషా"
+   ],
+   "name_variants_possible": [
+    "Basha Shaik",
+    "S. Basha",
+    "Shaik Baasha",
+    "Shaik Basha",
+    "Shaik Mastan Basha",
+    "షేక్ బాషా"
+   ]
+  },
+  {
+   "person_id": "P0063",
+   "kind": "accused",
+   "canonical_name": "Nalluri Rafi",
+   "canonical_name_te": "నల్లూరి రఫీ",
+   "given": "Rafi",
+   "given_variants": [
+    "Rafee",
+    "Mohammad Rafi"
+   ],
+   "surname": "Nalluri",
+   "father": "Venkatesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 2003,
+   "village": "Rajavolu",
+   "village_id": "PL063",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "NALLURI RAFI",
+    "Nalluri Mohammad Rafi",
+    "Rafi"
+   ],
+   "name_variants_possible": [
+    "N. Rafi",
+    "Nalluri Mohammad Rafi",
+    "Nalluri Rafee",
+    "Nalluri Rafi",
+    "Rafi Nalluri",
+    "నల్లూరి రఫీ"
+   ]
+  },
+  {
+   "person_id": "P0064",
+   "kind": "accused",
+   "canonical_name": "Kotha Bhaskar",
+   "canonical_name_te": "కొత్త భాస్కర్",
+   "given": "Bhaskar",
+   "given_variants": [
+    "Bhaskara Rao",
+    "Bhasker"
+   ],
+   "surname": "Kotha",
+   "father": "Ravi",
+   "alias": "Kittu",
+   "gender": "M",
+   "birth_year": 2003,
+   "village": "Nunna",
+   "village_id": "PL036",
+   "home_station": "VJA_N",
+   "home_district": "Krishna",
+   "phone": "9760355192",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "BHASKARA RAO ALIAS KITTU",
+    "K. Bhaskara Rao",
+    "K. Bhasker",
+    "Kotha Bhaskar, s/o Kotha Ravi"
+   ],
+   "name_variants_possible": [
+    "Bhaskar Kotha",
+    "K. Bhaskar",
+    "Kotha Bhaskar",
+    "Kotha Bhaskar @ Kittu",
+    "Kotha Bhaskara Rao",
+    "Kotha Bhasker",
+    "కొత్త భాస్కర్"
+   ]
+  },
+  {
+   "person_id": "P0065",
+   "kind": "accused",
+   "canonical_name": "Boddu Ravi",
+   "canonical_name_te": "బొడ్డు రవి",
+   "given": "Ravi",
+   "given_variants": [
+    "Ravi Kumar",
+    "Ravindra"
+   ],
+   "surname": "Boddu",
+   "father": "Prasad",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Nidamarru",
+   "village_id": "PL011",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "BODDU RAVI",
+    "Boddu Ravi, s/o Boddu Prasad",
+    "బొడ్డు రవి",
+    "రవి బొడ్డు"
+   ],
+   "name_variants_possible": [
+    "B. Ravi",
+    "Boddu Ravi",
+    "Boddu Ravi Kumar",
+    "Boddu Ravindra",
+    "Ravi Boddu",
+    "బొడ్డు రవి"
+   ]
+  },
+  {
+   "person_id": "P0066",
+   "kind": "accused",
+   "canonical_name": "Shaik Khaja",
+   "canonical_name_te": "షేక్ ఖాజా",
+   "given": "Khaja",
+   "given_variants": [
+    "Khaja Bhai",
+    "Khaza"
+   ],
+   "surname": "Shaik",
+   "father": "Mohan",
+   "alias": "Gudu",
+   "gender": "M",
+   "birth_year": 1978,
+   "village": "Bommuru",
+   "village_id": "PL060",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Khaja Bhai",
+    "SHAIK KHAJA ALIAS GUDU",
+    "Shaik Khaza alias Gudu",
+    "షేక్ ఖాజా @ గుడు"
+   ],
+   "name_variants_possible": [
+    "Khaja Shaik",
+    "S. Khaja",
+    "Shaik Khaja",
+    "Shaik Khaja @ Gudu",
+    "Shaik Khaja Bhai",
+    "Shaik Khaza",
+    "షేక్ ఖాజా"
+   ]
+  },
+  {
+   "person_id": "P0067",
+   "kind": "accused",
+   "canonical_name": "Vemula Appa Rao",
+   "canonical_name_te": "వేముల అప్పారావు",
+   "given": "Appa Rao",
+   "given_variants": [
+    "Apparao",
+    "Appala Naidu"
+   ],
+   "surname": "Vemula",
+   "father": "Prasad",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1980,
+   "village": "Nidamarru",
+   "village_id": "PL011",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": null,
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "APPARAO",
+    "V. APPALA NAIDU",
+    "V. Appa Rao",
+    "VEMULA APPA RAO",
+    "Vemula Appa Rao",
+    "Vemula Appa Rao, s/o Vemula Prasad",
+    "Vemula Appala Naidu",
+    "Vemula Apparao",
+    "Vemula Apparao s/o Prasad",
+    "వ. అప్పారావు"
+   ],
+   "name_variants_possible": [
+    "Appa Rao Vemula",
+    "V. Appa Rao",
+    "Vemula Appa Rao",
+    "Vemula Appala Naidu",
+    "Vemula Apparao",
+    "వేముల అప్పారావు"
+   ]
+  },
+  {
+   "person_id": "P0068",
+   "kind": "accused",
+   "canonical_name": "Sunkara Sambasiva Rao",
+   "canonical_name_te": "సుంకర సాంబశివరావు",
+   "given": "Sambasiva Rao",
+   "given_variants": [
+    "Samba",
+    "Sambasivarao"
+   ],
+   "surname": "Sunkara",
+   "father": "Satyanarayana",
+   "alias": "Pulla",
+   "gender": "M",
+   "birth_year": 1990,
+   "village": "Chowdavaram",
+   "village_id": "PL008",
+   "home_station": "GNT_W",
+   "home_district": "Guntur",
+   "phone": "6135610792",
+   "repeat_offender": true,
+   "network_group": null,
+   "n_cases_as_accused": 2,
+   "name_variants_used": [
+    "SAMBASIVA RAO @ PULLA",
+    "Sambasiva Rao",
+    "Sambasivarao S/o Satyanarayana",
+    "Sunkara Sambasiva Rao s/o Satyanarayana",
+    "స. సాంబశివరావు",
+    "సుంకర సాంబశివరావు @ పుల్ల"
+   ],
+   "name_variants_possible": [
+    "S. Sambasiva Rao",
+    "Sambasiva Rao Sunkara",
+    "Sunkara Samba",
+    "Sunkara Sambasiva Rao",
+    "Sunkara Sambasiva Rao @ Pulla",
+    "Sunkara Sambasivarao",
+    "సుంకర సాంబశివరావు"
+   ]
+  },
+  {
+   "person_id": "P0069",
+   "kind": "accused",
+   "canonical_name": "Ganta Ramu",
+   "canonical_name_te": "గంట రాము",
+   "given": "Ramu",
+   "given_variants": [
+    "Ramudu",
+    "Rama Rao",
+    "Ramaiah"
+   ],
+   "surname": "Ganta",
+   "father": "Veeraiah",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1981,
+   "village": "Muktheswaram",
+   "village_id": "PL078",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": "6161177921",
+   "repeat_offender": true,
+   "network_group": "N5",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "G. Ramu",
+    "G. Ramudu",
+    "GANTA RAMU",
+    "Ganta Rama Rao",
+    "Ganta Ramaiah",
+    "Ganta Ramu",
+    "Ganta Ramudu, s/o Ganta Veeraiah",
+    "Ramu",
+    "Ramu Ganta",
+    "Ramu S/o Veeraiah",
+    "Ramudu Ganta",
+    "గ. రాము",
+    "గంట రాము"
+   ],
+   "name_variants_possible": [
+    "G. Ramu",
+    "Ganta Rama Rao",
+    "Ganta Ramaiah",
+    "Ganta Ramu",
+    "Ganta Ramudu",
+    "Ramu Ganta",
+    "గంట రాము"
+   ]
+  },
+  {
+   "person_id": "P0070",
+   "kind": "accused",
+   "canonical_name": "Chintala Bhaskar",
+   "canonical_name_te": "చింతల భాస్కర్",
+   "given": "Bhaskar",
+   "given_variants": [
+    "Bhaskara Rao",
+    "Bhasker"
+   ],
+   "surname": "Chintala",
+   "father": "Nagaraju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1969,
+   "village": "Manginapudi Beach Road",
+   "village_id": "PL050",
+   "home_station": "MTM",
+   "home_district": "Krishna",
+   "phone": "6860765265",
+   "repeat_offender": true,
+   "network_group": "N5",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "Bhaskar Chintala",
+    "Bhaskara Rao Chintala",
+    "Bhaskara Rao S/o Nagaraju",
+    "C. BHASKAR",
+    "C. Bhasker",
+    "CHINTALA BHASKAR S/O NAGARAJU",
+    "Chintala Bhaskar",
+    "Chintala Bhaskar s/o Nagaraju",
+    "చ. భాస్కర్"
+   ],
+   "name_variants_possible": [
+    "Bhaskar Chintala",
+    "C. Bhaskar",
+    "Chintala Bhaskar",
+    "Chintala Bhaskara Rao",
+    "Chintala Bhasker",
+    "చింతల భాస్కర్"
+   ]
+  },
+  {
+   "person_id": "P0071",
+   "kind": "accused",
+   "canonical_name": "Bathula Hanumantha Rao",
+   "canonical_name_te": "బత్తుల హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Bathula",
+   "father": "Yesu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1980,
+   "village": "Turangi",
+   "village_id": "PL069",
+   "home_station": "KKD",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "B. Hanumanthu",
+    "Bathula Hanumantha Rao",
+    "Bathula Hanumantha Rao, s/o Bathula Yesu",
+    "హనుమంతరావు బత్తుల"
+   ],
+   "name_variants_possible": [
+    "B. Hanumantha Rao",
+    "Bathula Hanmanth",
+    "Bathula Hanumantha Rao",
+    "Bathula Hanumanthu",
+    "Hanumantha Rao Bathula",
+    "బత్తుల హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0072",
+   "kind": "accused",
+   "canonical_name": "Kotha Yesu",
+   "canonical_name_te": "కొత్త యేసు",
+   "given": "Yesu",
+   "given_variants": [
+    "Yesu Babu",
+    "Yesaiah"
+   ],
+   "surname": "Kotha",
+   "father": "Krishna",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1965,
+   "village": "Kolakaluru Lanka",
+   "village_id": "PL014",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Kotha Yesaiah",
+    "Kotha Yesu"
+   ],
+   "name_variants_possible": [
+    "K. Yesu",
+    "Kotha Yesaiah",
+    "Kotha Yesu",
+    "Kotha Yesu Babu",
+    "Yesu Kotha",
+    "కొత్త యేసు"
+   ]
+  },
+  {
+   "person_id": "P0073",
+   "kind": "accused",
+   "canonical_name": "Karri Naresh",
+   "canonical_name_te": "కర్రి నరేష్",
+   "given": "Naresh",
+   "given_variants": [
+    "Naresh Babu"
+   ],
+   "surname": "Karri",
+   "father": "Venkatesh",
+   "alias": "Gudu",
+   "gender": "M",
+   "birth_year": 1993,
+   "village": "Jagannaickpur",
+   "village_id": "PL067",
+   "home_station": "KKD",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "KARRI NARESH S/O VENKATESH",
+    "Naresh Karri",
+    "Naresh S/o Venkatesh"
+   ],
+   "name_variants_possible": [
+    "K. Naresh",
+    "Karri Naresh",
+    "Karri Naresh @ Gudu",
+    "Karri Naresh Babu",
+    "Naresh Karri",
+    "కర్రి నరేష్"
+   ]
+  },
+  {
+   "person_id": "P0074",
+   "kind": "accused",
+   "canonical_name": "Kotha Venkatesh",
+   "canonical_name_te": "కొత్త వెంకటేష్",
+   "given": "Venkatesh",
+   "given_variants": [
+    "Venkatesu",
+    "Venkatesam",
+    "Venkateswarlu"
+   ],
+   "surname": "Kotha",
+   "father": "Ganesh",
+   "alias": "Babu",
+   "gender": "M",
+   "birth_year": 1992,
+   "village": "Madduru",
+   "village_id": "PL066",
+   "home_station": "KVR",
+   "home_district": "East Godavari",
+   "phone": "7292141878",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "K. VENKATESU",
+    "VENKATESH KOTHA",
+    "Venkatesu S/o Ganesh"
+   ],
+   "name_variants_possible": [
+    "K. Venkatesh",
+    "Kotha Venkatesam",
+    "Kotha Venkatesh",
+    "Kotha Venkatesh @ Babu",
+    "Kotha Venkatesu",
+    "Kotha Venkateswarlu",
+    "Venkatesh Kotha",
+    "కొత్త వెంకటేష్"
+   ]
+  },
+  {
+   "person_id": "P0075",
+   "kind": "accused",
+   "canonical_name": "Kondru Rajesh",
+   "canonical_name_te": "కొండ్రు రాజేష్",
+   "given": "Rajesh",
+   "given_variants": [
+    "Rajesh Kumar",
+    "Raju"
+   ],
+   "surname": "Kondru",
+   "father": "Bhaskar",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1979,
+   "village": "Dhulipalla",
+   "village_id": "PL027",
+   "home_station": "STP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": "N5",
+   "n_cases_as_accused": 5,
+   "name_variants_used": [
+    "K. RAJESH",
+    "K. RAJESH KUMAR",
+    "K. Rajesh",
+    "K. Rajesh Kumar",
+    "K. Raju",
+    "KONDRU RAJESH",
+    "Kondru Rajesh",
+    "Kondru Rajesh Kumar",
+    "Kondru Rajesh Kumar s/o Bhaskar",
+    "Kondru Rajesh s/o Bhaskar",
+    "Kondru Raju",
+    "Kondru Raju, s/o Kondru Bhaskar",
+    "క. రాజేష్",
+    "రాజేష్ కొండ్రు"
+   ],
+   "name_variants_possible": [
+    "K. Rajesh",
+    "Kondru Rajesh",
+    "Kondru Rajesh Kumar",
+    "Kondru Raju",
+    "Rajesh Kondru",
+    "కొండ్రు రాజేష్"
+   ]
+  },
+  {
+   "person_id": "P0076",
+   "kind": "accused",
+   "canonical_name": "Dasari Anjaneyulu",
+   "canonical_name_te": "దాసరి ఆంజనేయులు",
+   "given": "Anjaneyulu",
+   "given_variants": [
+    "Anjaiah",
+    "Anji",
+    "Anjaneyalu"
+   ],
+   "surname": "Dasari",
+   "father": "Gopi",
+   "alias": "Bablu",
+   "gender": "M",
+   "birth_year": 1966,
+   "village": "Bommuru",
+   "village_id": "PL060",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": "9372877725",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "ANJANEYULU S/O GOPI",
+    "D. Anji",
+    "Dasari Anjaiah",
+    "Dasari Anji"
+   ],
+   "name_variants_possible": [
+    "Anjaneyulu Dasari",
+    "D. Anjaneyulu",
+    "Dasari Anjaiah",
+    "Dasari Anjaneyalu",
+    "Dasari Anjaneyulu",
+    "Dasari Anjaneyulu @ Bablu",
+    "Dasari Anji",
+    "దాసరి ఆంజనేయులు"
+   ]
+  },
+  {
+   "person_id": "P0077",
+   "kind": "accused",
+   "canonical_name": "Dadi Siva",
+   "canonical_name_te": "దాడి శివ",
+   "given": "Siva",
+   "given_variants": [
+    "Sivaiah",
+    "Shiva",
+    "Sivudu"
+   ],
+   "surname": "Dadi",
+   "father": "Rajesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1975,
+   "village": "Divili",
+   "village_id": "PL072",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Dadi Shiva",
+    "Dadi Siva",
+    "ద. శివ"
+   ],
+   "name_variants_possible": [
+    "D. Siva",
+    "Dadi Shiva",
+    "Dadi Siva",
+    "Dadi Sivaiah",
+    "Dadi Sivudu",
+    "Siva Dadi",
+    "దాడి శివ"
+   ]
+  },
+  {
+   "person_id": "P0078",
+   "kind": "accused",
+   "canonical_name": "Nalluri Govind",
+   "canonical_name_te": "నల్లూరి గోవింద్",
+   "given": "Govind",
+   "given_variants": [
+    "Govindu",
+    "Govinda Rao"
+   ],
+   "surname": "Nalluri",
+   "father": "Rajesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 2000,
+   "village": "Valuthimmapuram",
+   "village_id": "PL073",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": "N3",
+   "n_cases_as_accused": 2,
+   "name_variants_used": [
+    "GOVIND NALLURI",
+    "Govinda Rao Nalluri",
+    "N. Govind",
+    "NALLURI GOVINDA RAO",
+    "Nalluri Govind",
+    "న. గోవింద్",
+    "నల్లూరి గోవింద్"
+   ],
+   "name_variants_possible": [
+    "Govind Nalluri",
+    "N. Govind",
+    "Nalluri Govind",
+    "Nalluri Govinda Rao",
+    "Nalluri Govindu",
+    "నల్లూరి గోవింద్"
+   ]
+  },
+  {
+   "person_id": "P0079",
+   "kind": "accused",
+   "canonical_name": "Kakarla Ramu",
+   "canonical_name_te": "కాకర్ల రాము",
+   "given": "Ramu",
+   "given_variants": [
+    "Ramudu",
+    "Rama Rao",
+    "Ramaiah"
+   ],
+   "surname": "Kakarla",
+   "father": "Bhaskar",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1999,
+   "village": "Nallapadu Road",
+   "village_id": "PL002",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "6141113068",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "K. Ramudu",
+    "Kakarla Rama Rao, s/o Kakarla Bhaskar",
+    "Kakarla Ramu"
+   ],
+   "name_variants_possible": [
+    "K. Ramu",
+    "Kakarla Rama Rao",
+    "Kakarla Ramaiah",
+    "Kakarla Ramu",
+    "Kakarla Ramudu",
+    "Ramu Kakarla",
+    "కాకర్ల రాము"
+   ]
+  },
+  {
+   "person_id": "P0080",
+   "kind": "accused",
+   "canonical_name": "Mulpuri Raghu",
+   "canonical_name_te": "ముల్పూరి రఘు",
+   "given": "Raghu",
+   "given_variants": [
+    "Raghava",
+    "Raghavulu"
+   ],
+   "surname": "Mulpuri",
+   "father": "Prasad",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1975,
+   "village": "Gudur",
+   "village_id": "PL055",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "M. RAGHAVA",
+    "Mulpuri Raghava",
+    "Mulpuri Raghavulu",
+    "Mulpuri Raghu",
+    "ముల్పూరి రఘు"
+   ],
+   "name_variants_possible": [
+    "M. Raghu",
+    "Mulpuri Raghava",
+    "Mulpuri Raghavulu",
+    "Mulpuri Raghu",
+    "Raghu Mulpuri",
+    "ముల్పూరి రఘు"
+   ]
+  },
+  {
+   "person_id": "P0081",
+   "kind": "accused",
+   "canonical_name": "Boddu Veeraiah",
+   "canonical_name_te": "బొడ్డు వీరయ్య",
+   "given": "Veeraiah",
+   "given_variants": [
+    "Veerayya",
+    "Veera"
+   ],
+   "surname": "Boddu",
+   "father": "Appa Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Katheru",
+   "village_id": "PL062",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "B. Veeraiah",
+    "Boddu Veerayya s/o Appa Rao",
+    "Veera"
+   ],
+   "name_variants_possible": [
+    "B. Veeraiah",
+    "Boddu Veera",
+    "Boddu Veeraiah",
+    "Boddu Veerayya",
+    "Veeraiah Boddu",
+    "బొడ్డు వీరయ్య"
+   ]
+  },
+  {
+   "person_id": "P0082",
+   "kind": "accused",
+   "canonical_name": "Shaik Khaja",
+   "canonical_name_te": "షేక్ ఖాజా",
+   "given": "Khaja",
+   "given_variants": [
+    "Khaja Bhai",
+    "Khaza"
+   ],
+   "surname": "Shaik",
+   "father": "Satyanarayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1981,
+   "village": "Ramavarappadu",
+   "village_id": "PL035",
+   "home_station": "VJA_N",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Khaja Bhai Shaik",
+    "Shaik Khaja",
+    "Shaik Khaza"
+   ],
+   "name_variants_possible": [
+    "Khaja Shaik",
+    "S. Khaja",
+    "Shaik Khaja",
+    "Shaik Khaja Bhai",
+    "Shaik Khaza",
+    "షేక్ ఖాజా"
+   ]
+  },
+  {
+   "person_id": "P0083",
+   "kind": "accused",
+   "canonical_name": "Pilli Hanumantha Rao",
+   "canonical_name_te": "పిల్లి హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Pilli",
+   "father": "Sambasiva Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1984,
+   "village": "Nallapadu Road",
+   "village_id": "PL002",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "9797344032",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Hanmanth",
+    "Hanumanthu S/o Sambasiva Rao",
+    "Pilli Hanumantha Rao",
+    "Pilli Hanumantha Rao s/o Sambasiva Rao"
+   ],
+   "name_variants_possible": [
+    "Hanumantha Rao Pilli",
+    "P. Hanumantha Rao",
+    "Pilli Hanmanth",
+    "Pilli Hanumantha Rao",
+    "Pilli Hanumanthu",
+    "పిల్లి హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0084",
+   "kind": "accused",
+   "canonical_name": "Ganta Raghu",
+   "canonical_name_te": "గంట రఘు",
+   "given": "Raghu",
+   "given_variants": [
+    "Raghava",
+    "Raghavulu"
+   ],
+   "surname": "Ganta",
+   "father": "Lakshmaiah",
+   "alias": "Munna",
+   "gender": "M",
+   "birth_year": 1995,
+   "village": "Divili",
+   "village_id": "PL072",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "G. Raghu",
+    "Ganta Raghavulu",
+    "Ganta Raghu",
+    "Raghu Ganta",
+    "Raghu alias Munna"
+   ],
+   "name_variants_possible": [
+    "G. Raghu",
+    "Ganta Raghava",
+    "Ganta Raghavulu",
+    "Ganta Raghu",
+    "Ganta Raghu @ Munna",
+    "Raghu Ganta",
+    "గంట రఘు"
+   ]
+  },
+  {
+   "person_id": "P0085",
+   "kind": "accused",
+   "canonical_name": "Bandaru Khaja",
+   "canonical_name_te": "బండారు ఖాజా",
+   "given": "Khaja",
+   "given_variants": [
+    "Khaja Bhai",
+    "Khaza"
+   ],
+   "surname": "Bandaru",
+   "father": "Ganesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 2001,
+   "village": "Dowleswaram",
+   "village_id": "PL061",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "B. Khaja Bhai",
+    "BANDARU KHAJA BHAI S/O GANESH",
+    "Bandaru Khaja, s/o Bandaru Ganesh",
+    "Khaza"
+   ],
+   "name_variants_possible": [
+    "B. Khaja",
+    "Bandaru Khaja",
+    "Bandaru Khaja Bhai",
+    "Bandaru Khaza",
+    "Khaja Bandaru",
+    "బండారు ఖాజా"
+   ]
+  },
+  {
+   "person_id": "P0086",
+   "kind": "accused",
+   "canonical_name": "Nalluri Bhaskar",
+   "canonical_name_te": "నల్లూరి భాస్కర్",
+   "given": "Bhaskar",
+   "given_variants": [
+    "Bhaskara Rao",
+    "Bhasker"
+   ],
+   "surname": "Nalluri",
+   "father": "Ganesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 2000,
+   "village": "Panidem",
+   "village_id": "PL028",
+   "home_station": "STP",
+   "home_district": "Guntur",
+   "phone": "6633658907",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Bhaskar Nalluri",
+    "N. Bhaskar",
+    "Nalluri Bhasker"
+   ],
+   "name_variants_possible": [
+    "Bhaskar Nalluri",
+    "N. Bhaskar",
+    "Nalluri Bhaskar",
+    "Nalluri Bhaskara Rao",
+    "Nalluri Bhasker",
+    "నల్లూరి భాస్కర్"
+   ]
+  },
+  {
+   "person_id": "P0087",
+   "kind": "accused",
+   "canonical_name": "Vemula Naresh",
+   "canonical_name_te": "వేముల నరేష్",
+   "given": "Naresh",
+   "given_variants": [
+    "Naresh Babu"
+   ],
+   "surname": "Vemula",
+   "father": "Siva",
+   "alias": "Pulla",
+   "gender": "M",
+   "birth_year": 1982,
+   "village": "Pasivedala",
+   "village_id": "PL065",
+   "home_station": "KVR",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "NARESH S/O SIVA",
+    "Naresh Babu @ Pulla",
+    "Naresh Vemula",
+    "V. Naresh Babu"
+   ],
+   "name_variants_possible": [
+    "Naresh Vemula",
+    "V. Naresh",
+    "Vemula Naresh",
+    "Vemula Naresh @ Pulla",
+    "Vemula Naresh Babu",
+    "వేముల నరేష్"
+   ]
+  },
+  {
+   "person_id": "P0088",
+   "kind": "accused",
+   "canonical_name": "Pothula Venkatesh",
+   "canonical_name_te": "పోతుల వెంకటేష్",
+   "given": "Venkatesh",
+   "given_variants": [
+    "Venkatesu",
+    "Venkatesam",
+    "Venkateswarlu"
+   ],
+   "surname": "Pothula",
+   "father": "Anjaneyulu",
+   "alias": "Chinna",
+   "gender": "M",
+   "birth_year": 1995,
+   "village": "Nallapadu Road",
+   "village_id": "PL002",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "9320356990",
+   "repeat_offender": true,
+   "network_group": "N3",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "P. VENKATESH",
+    "P. Venkatesh",
+    "P. Venkatesu",
+    "P. Venkateswarlu",
+    "Pothula Venkatesam alias Chinna",
+    "Pothula Venkatesu alias Chinna",
+    "Venkatesh S/o Anjaneyulu",
+    "Venkatesu Pothula",
+    "ప. వెంకటేష్",
+    "పోతుల వెంకటేష్",
+    "పోతుల వెంకటేష్ @ చిన్న",
+    "వెంకటేష్ పోతుల"
+   ],
+   "name_variants_possible": [
+    "P. Venkatesh",
+    "Pothula Venkatesam",
+    "Pothula Venkatesh",
+    "Pothula Venkatesh @ Chinna",
+    "Pothula Venkatesu",
+    "Pothula Venkateswarlu",
+    "Venkatesh Pothula",
+    "పోతుల వెంకటేష్"
+   ]
+  },
+  {
+   "person_id": "P0089",
+   "kind": "accused",
+   "canonical_name": "Pamarthi Ramu",
+   "canonical_name_te": "పామర్తి రాము",
+   "given": "Ramu",
+   "given_variants": [
+    "Ramudu",
+    "Rama Rao",
+    "Ramaiah"
+   ],
+   "surname": "Pamarthi",
+   "father": "Siva",
+   "alias": "Chinna",
+   "gender": "M",
+   "birth_year": 1993,
+   "village": "Surampalli",
+   "village_id": "PL042",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "P. Ramudu",
+    "Pamarthi Ramudu alias Chinna",
+    "Pamarthi Ramudu s/o Siva",
+    "Rama Rao S/o Siva"
+   ],
+   "name_variants_possible": [
+    "P. Ramu",
+    "Pamarthi Rama Rao",
+    "Pamarthi Ramaiah",
+    "Pamarthi Ramu",
+    "Pamarthi Ramu @ Chinna",
+    "Pamarthi Ramudu",
+    "Ramu Pamarthi",
+    "పామర్తి రాము"
+   ]
+  },
+  {
+   "person_id": "P0090",
+   "kind": "accused",
+   "canonical_name": "Bathula Hanumantha Rao",
+   "canonical_name_te": "బత్తుల హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Bathula",
+   "father": "Lakshmaiah",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1971,
+   "village": "Burripalem",
+   "village_id": "PL016",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": "9245525596",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "B. Hanumantha Rao",
+    "Bathula Hanumantha Rao",
+    "Hanumantha Rao Bathula"
+   ],
+   "name_variants_possible": [
+    "B. Hanumantha Rao",
+    "Bathula Hanmanth",
+    "Bathula Hanumantha Rao",
+    "Bathula Hanumanthu",
+    "Hanumantha Rao Bathula",
+    "బత్తుల హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0091",
+   "kind": "accused",
+   "canonical_name": "Bathula Venkatesh",
+   "canonical_name_te": "బత్తుల వెంకటేష్",
+   "given": "Venkatesh",
+   "given_variants": [
+    "Venkatesu",
+    "Venkatesam",
+    "Venkateswarlu"
+   ],
+   "surname": "Bathula",
+   "father": "Anjaneyulu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1965,
+   "village": "Gorantla",
+   "village_id": "PL005",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "7398221392",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "BATHULA VENKATESAM",
+    "Bathula Venkatesu"
+   ],
+   "name_variants_possible": [
+    "B. Venkatesh",
+    "Bathula Venkatesam",
+    "Bathula Venkatesh",
+    "Bathula Venkatesu",
+    "Bathula Venkateswarlu",
+    "Venkatesh Bathula",
+    "బత్తుల వెంకటేష్"
+   ]
+  },
+  {
+   "person_id": "P0092",
+   "kind": "accused",
+   "canonical_name": "Pamarthi Hanumantha Rao",
+   "canonical_name_te": "పామర్తి హనుమంతరావు",
+   "given": "Hanumantha Rao",
+   "given_variants": [
+    "Hanumanthu",
+    "Hanmanth"
+   ],
+   "surname": "Pamarthi",
+   "father": "Siva",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1968,
+   "village": "Turangi",
+   "village_id": "PL069",
+   "home_station": "KKD",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Hanmanth Pamarthi",
+    "P. Hanumantha Rao",
+    "PAMARTHI HANMANTH",
+    "Pamarthi Hanumantha Rao"
+   ],
+   "name_variants_possible": [
+    "Hanumantha Rao Pamarthi",
+    "P. Hanumantha Rao",
+    "Pamarthi Hanmanth",
+    "Pamarthi Hanumantha Rao",
+    "Pamarthi Hanumanthu",
+    "పామర్తి హనుమంతరావు"
+   ]
+  },
+  {
+   "person_id": "P0093",
+   "kind": "accused",
+   "canonical_name": "Pilli Kondaiah",
+   "canonical_name_te": "పిల్లి కొండయ్య",
+   "given": "Kondaiah",
+   "given_variants": [
+    "Kondayya",
+    "Konda"
+   ],
+   "surname": "Pilli",
+   "father": "Ravi",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1987,
+   "village": "Digavalli",
+   "village_id": "PL046",
+   "home_station": "NZV",
+   "home_district": "Krishna",
+   "phone": "8428224883",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Kondayya",
+    "Kondayya S/o Ravi",
+    "Pilli Kondaiah s/o Ravi",
+    "Pilli Kondayya",
+    "పిల్లి కొండయ్య"
+   ],
+   "name_variants_possible": [
+    "Kondaiah Pilli",
+    "P. Kondaiah",
+    "Pilli Konda",
+    "Pilli Kondaiah",
+    "Pilli Kondayya",
+    "పిల్లి కొండయ్య"
+   ]
+  },
+  {
+   "person_id": "P0094",
+   "kind": "accused",
+   "canonical_name": "Nalluri Krishna",
+   "canonical_name_te": "నల్లూరి కృష్ణ",
+   "given": "Krishna",
+   "given_variants": [
+    "Krishnaiah",
+    "Kistaiah",
+    "Kishna"
+   ],
+   "surname": "Nalluri",
+   "father": "Ramu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1978,
+   "village": "Yanamalakuduru",
+   "village_id": "PL038",
+   "home_station": "VJA_S",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "N. KISHNA",
+    "N. Kishna",
+    "N. Kistaiah",
+    "Nalluri Krishna, s/o Nalluri Ramu"
+   ],
+   "name_variants_possible": [
+    "Krishna Nalluri",
+    "N. Krishna",
+    "Nalluri Kishna",
+    "Nalluri Kistaiah",
+    "Nalluri Krishna",
+    "Nalluri Krishnaiah",
+    "నల్లూరి కృష్ణ"
+   ]
+  },
+  {
+   "person_id": "P0095",
+   "kind": "accused",
+   "canonical_name": "Kakarla Siva",
+   "canonical_name_te": "కాకర్ల శివ",
+   "given": "Siva",
+   "given_variants": [
+    "Sivaiah",
+    "Shiva",
+    "Sivudu"
+   ],
+   "surname": "Kakarla",
+   "father": "Rajesh",
+   "alias": "Bujji",
+   "gender": "M",
+   "birth_year": 2002,
+   "village": "Draksharama",
+   "village_id": "PL082",
+   "home_station": "RCP",
+   "home_district": "East Godavari",
+   "phone": "9143658658",
+   "repeat_offender": true,
+   "network_group": "N5",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "K. SHIVA",
+    "K. Siva",
+    "Kakarla Shiva",
+    "Kakarla Siva",
+    "Kakarla Siva alias Bujji",
+    "Kakarla Siva s/o Rajesh",
+    "Kakarla Sivaiah",
+    "SHIVA @ BUJJI",
+    "Siva",
+    "Siva Kakarla",
+    "Siva alias Bujji",
+    "Sivaiah alias Bujji",
+    "క. శివ",
+    "కాకర్ల శివ @ బుజ్జి",
+    "శివ కాకర్ల"
+   ],
+   "name_variants_possible": [
+    "K. Siva",
+    "Kakarla Shiva",
+    "Kakarla Siva",
+    "Kakarla Siva @ Bujji",
+    "Kakarla Sivaiah",
+    "Kakarla Sivudu",
+    "Siva Kakarla",
+    "కాకర్ల శివ"
+   ]
+  },
+  {
+   "person_id": "P0096",
+   "kind": "accused",
+   "canonical_name": "Tummala Basha",
+   "canonical_name_te": "తుమ్మల బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Tummala",
+   "father": "Krishna",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1968,
+   "village": "Buddhavaram",
+   "village_id": "PL043",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": "N2",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "Baasha Tummala",
+    "Basha",
+    "Mastan Basha S/o Krishna",
+    "T. Basha",
+    "Tummala Baasha",
+    "Tummala Basha",
+    "Tummala Mastan Basha s/o Krishna",
+    "త. బాషా"
+   ],
+   "name_variants_possible": [
+    "Basha Tummala",
+    "T. Basha",
+    "Tummala Baasha",
+    "Tummala Basha",
+    "Tummala Mastan Basha",
+    "తుమ్మల బాషా"
+   ]
+  },
+  {
+   "person_id": "P0097",
+   "kind": "accused",
+   "canonical_name": "Kakarla Kondaiah",
+   "canonical_name_te": "కాకర్ల కొండయ్య",
+   "given": "Kondaiah",
+   "given_variants": [
+    "Kondayya",
+    "Konda"
+   ],
+   "surname": "Kakarla",
+   "father": "Venkatesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1990,
+   "village": "Gudur",
+   "village_id": "PL055",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "KONDAIAH S/O VENKATESH",
+    "Konda"
+   ],
+   "name_variants_possible": [
+    "K. Kondaiah",
+    "Kakarla Konda",
+    "Kakarla Kondaiah",
+    "Kakarla Kondayya",
+    "Kondaiah Kakarla",
+    "కాకర్ల కొండయ్య"
+   ]
+  },
+  {
+   "person_id": "P0098",
+   "kind": "accused",
+   "canonical_name": "Maddala Peddi Raju",
+   "canonical_name_te": "మద్దాల పెద్దిరాజు",
+   "given": "Peddi Raju",
+   "given_variants": [
+    "Peddiraju"
+   ],
+   "surname": "Maddala",
+   "father": "Adi Narayana",
+   "alias": "Babji",
+   "gender": "M",
+   "birth_year": 1977,
+   "village": "Vadapalli",
+   "village_id": "PL064",
+   "home_station": "KVR",
+   "home_district": "East Godavari",
+   "phone": "8751462408",
+   "repeat_offender": true,
+   "network_group": "N1",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "M. Peddi Raju",
+    "M. Peddiraju",
+    "MADDALA PEDDI RAJU @ BABJI",
+    "Maddala Peddi Raju alias Babji",
+    "Maddala Peddi Raju s/o Adi Narayana",
+    "Maddala Peddiraju",
+    "Maddala Peddiraju alias Babji",
+    "Peddi Raju",
+    "Peddi Raju Maddala",
+    "Peddi Raju S/o Adi Narayana",
+    "Peddiraju Maddala"
+   ],
+   "name_variants_possible": [
+    "M. Peddi Raju",
+    "Maddala Peddi Raju",
+    "Maddala Peddi Raju @ Babji",
+    "Maddala Peddiraju",
+    "Peddi Raju Maddala",
+    "మద్దాల పెద్దిరాజు"
+   ]
+  },
+  {
+   "person_id": "P0099",
+   "kind": "accused",
+   "canonical_name": "Dasari Veeraiah",
+   "canonical_name_te": "దాసరి వీరయ్య",
+   "given": "Veeraiah",
+   "given_variants": [
+    "Veerayya",
+    "Veera"
+   ],
+   "surname": "Dasari",
+   "father": "Venkatesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1985,
+   "village": "Kuragallu",
+   "village_id": "PL012",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": "6132520520",
+   "repeat_offender": true,
+   "network_group": "N2",
+   "n_cases_as_accused": 5,
+   "name_variants_used": [
+    "D. Veera",
+    "D. Veeraiah",
+    "D. Veerayya",
+    "DASARI VEERA S/O VENKATESH",
+    "DASARI VEERAYYA",
+    "Dasari Veera",
+    "Dasari Veera s/o Venkatesh",
+    "Dasari Veeraiah",
+    "Dasari Veerayya",
+    "Dasari Veerayya, s/o Dasari Venkatesh",
+    "Veeraiah Dasari",
+    "Veeraiah S/o Venkatesh",
+    "దాసరి వీరయ్య",
+    "వీరయ్య దాసరి"
+   ],
+   "name_variants_possible": [
+    "D. Veeraiah",
+    "Dasari Veera",
+    "Dasari Veeraiah",
+    "Dasari Veerayya",
+    "Veeraiah Dasari",
+    "దాసరి వీరయ్య"
+   ]
+  },
+  {
+   "person_id": "P0100",
+   "kind": "accused",
+   "canonical_name": "Bathula Veeraiah",
+   "canonical_name_te": "బత్తుల వీరయ్య",
+   "given": "Veeraiah",
+   "given_variants": [
+    "Veerayya",
+    "Veera"
+   ],
+   "surname": "Bathula",
+   "father": "Mallikarjuna",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1970,
+   "village": "Atmakur",
+   "village_id": "PL013",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": "7844790884",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Bathula Veerayya",
+    "Veeraiah",
+    "బ. వీరయ్య",
+    "వీరయ్య బత్తుల"
+   ],
+   "name_variants_possible": [
+    "B. Veeraiah",
+    "Bathula Veera",
+    "Bathula Veeraiah",
+    "Bathula Veerayya",
+    "Veeraiah Bathula",
+    "బత్తుల వీరయ్య"
+   ]
+  },
+  {
+   "person_id": "P0101",
+   "kind": "accused",
+   "canonical_name": "Pothula Basha",
+   "canonical_name_te": "పోతుల బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Pothula",
+   "father": "Nagaraju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1968,
+   "village": "Gudur",
+   "village_id": "PL055",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "P. BASHA",
+    "Pothula Basha"
+   ],
+   "name_variants_possible": [
+    "Basha Pothula",
+    "P. Basha",
+    "Pothula Baasha",
+    "Pothula Basha",
+    "Pothula Mastan Basha",
+    "పోతుల బాషా"
+   ]
+  },
+  {
+   "person_id": "P0102",
+   "kind": "accused",
+   "canonical_name": "Karri Rafi",
+   "canonical_name_te": "కర్రి రఫీ",
+   "given": "Rafi",
+   "given_variants": [
+    "Rafee",
+    "Mohammad Rafi"
+   ],
+   "surname": "Karri",
+   "father": "Hanumantha Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1965,
+   "village": "Dowleswaram",
+   "village_id": "PL061",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "K. Rafee",
+    "Karri Mohammad Rafi",
+    "Mohammad Rafi",
+    "Rafee"
+   ],
+   "name_variants_possible": [
+    "K. Rafi",
+    "Karri Mohammad Rafi",
+    "Karri Rafee",
+    "Karri Rafi",
+    "Rafi Karri",
+    "కర్రి రఫీ"
+   ]
+  },
+  {
+   "person_id": "P0103",
+   "kind": "accused",
+   "canonical_name": "Karri Mallikarjuna",
+   "canonical_name_te": "కర్రి మల్లికార్జున",
+   "given": "Mallikarjuna",
+   "given_variants": [
+    "Mallikharjuna",
+    "Malli",
+    "Mallesh"
+   ],
+   "surname": "Karri",
+   "father": "Suresh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1976,
+   "village": "Vadapalli",
+   "village_id": "PL064",
+   "home_station": "KVR",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Karri Mallesh",
+    "Karri Malli",
+    "Mallikarjuna"
+   ],
+   "name_variants_possible": [
+    "K. Mallikarjuna",
+    "Karri Mallesh",
+    "Karri Malli",
+    "Karri Mallikarjuna",
+    "Karri Mallikharjuna",
+    "Mallikarjuna Karri",
+    "కర్రి మల్లికార్జున"
+   ]
+  },
+  {
+   "person_id": "P0104",
+   "kind": "accused",
+   "canonical_name": "Maddala Ganesh",
+   "canonical_name_te": "మద్దాల గణేష్",
+   "given": "Ganesh",
+   "given_variants": [
+    "Ganesha",
+    "Ganapathi"
+   ],
+   "surname": "Maddala",
+   "father": "Durga Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1999,
+   "village": "Kasukarru",
+   "village_id": "PL022",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "M. Ganesh",
+    "Maddala Ganesh"
+   ],
+   "name_variants_possible": [
+    "Ganesh Maddala",
+    "M. Ganesh",
+    "Maddala Ganapathi",
+    "Maddala Ganesh",
+    "Maddala Ganesha",
+    "మద్దాల గణేష్"
+   ]
+  },
+  {
+   "person_id": "P0105",
+   "kind": "accused",
+   "canonical_name": "Vemula Anjaneyulu",
+   "canonical_name_te": "వేముల ఆంజనేయులు",
+   "given": "Anjaneyulu",
+   "given_variants": [
+    "Anjaiah",
+    "Anji",
+    "Anjaneyalu"
+   ],
+   "surname": "Vemula",
+   "father": "Nagaraju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Palagummi",
+   "village_id": "PL081",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": "7828519635",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "V. Anjaneyulu",
+    "Vemula Anjaiah",
+    "Vemula Anjaiah s/o Nagaraju",
+    "Vemula Anjaiah, s/o Vemula Nagaraju",
+    "Vemula Anjaneyulu"
+   ],
+   "name_variants_possible": [
+    "Anjaneyulu Vemula",
+    "V. Anjaneyulu",
+    "Vemula Anjaiah",
+    "Vemula Anjaneyalu",
+    "Vemula Anjaneyulu",
+    "Vemula Anji",
+    "వేముల ఆంజనేయులు"
+   ]
+  },
+  {
+   "person_id": "P0106",
+   "kind": "accused",
+   "canonical_name": "Shaik Basha",
+   "canonical_name_te": "షేక్ బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Shaik",
+   "father": "Adi Narayana",
+   "alias": "Chanti",
+   "gender": "M",
+   "birth_year": 1971,
+   "village": "Ramavarappadu",
+   "village_id": "PL035",
+   "home_station": "VJA_N",
+   "home_district": "Krishna",
+   "phone": "6705856500",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Shaik Mastan Basha",
+    "Shaik Mastan Basha @ Chanti"
+   ],
+   "name_variants_possible": [
+    "Basha Shaik",
+    "S. Basha",
+    "Shaik Baasha",
+    "Shaik Basha",
+    "Shaik Basha @ Chanti",
+    "Shaik Mastan Basha",
+    "షేక్ బాషా"
+   ]
+  },
+  {
+   "person_id": "P0107",
+   "kind": "accused",
+   "canonical_name": "Chekka Gopi",
+   "canonical_name_te": "చెక్క గోపి",
+   "given": "Gopi",
+   "given_variants": [
+    "Gopi Krishna",
+    "Gopaiah"
+   ],
+   "surname": "Chekka",
+   "father": "Venkatesh",
+   "alias": "Gandhi",
+   "gender": "M",
+   "birth_year": 1966,
+   "village": "Nandigampadu",
+   "village_id": "PL029",
+   "home_station": "STP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Chekka Gopi",
+    "Chekka Gopi Krishna",
+    "Gopi Krishna"
+   ],
+   "name_variants_possible": [
+    "C. Gopi",
+    "Chekka Gopaiah",
+    "Chekka Gopi",
+    "Chekka Gopi @ Gandhi",
+    "Chekka Gopi Krishna",
+    "Gopi Chekka",
+    "చెక్క గోపి"
+   ]
+  },
+  {
+   "person_id": "P0108",
+   "kind": "accused",
+   "canonical_name": "Yarlagadda Ravi",
+   "canonical_name_te": "యార్లగడ్డ రవి",
+   "given": "Ravi",
+   "given_variants": [
+    "Ravi Kumar",
+    "Ravindra"
+   ],
+   "surname": "Yarlagadda",
+   "father": "Sambasiva Rao",
+   "alias": "Vadde",
+   "gender": "M",
+   "birth_year": 1983,
+   "village": "Kotappakonda Road",
+   "village_id": "PL026",
+   "home_station": "NRT",
+   "home_district": "Guntur",
+   "phone": "7763336111",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Ravi Kumar S/o Sambasiva Rao",
+    "Ravindra S/o Sambasiva Rao",
+    "Yarlagadda Ravi",
+    "యార్లగడ్డ రవి"
+   ],
+   "name_variants_possible": [
+    "Ravi Yarlagadda",
+    "Y. Ravi",
+    "Yarlagadda Ravi",
+    "Yarlagadda Ravi @ Vadde",
+    "Yarlagadda Ravi Kumar",
+    "Yarlagadda Ravindra",
+    "యార్లగడ్డ రవి"
+   ]
+  },
+  {
+   "person_id": "P0109",
+   "kind": "accused",
+   "canonical_name": "Gorantla Khaja",
+   "canonical_name_te": "గోరంట్ల ఖాజా",
+   "given": "Khaja",
+   "given_variants": [
+    "Khaja Bhai",
+    "Khaza"
+   ],
+   "surname": "Gorantla",
+   "father": "Anjaneyulu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1996,
+   "village": "Budampadu",
+   "village_id": "PL004",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": "N4",
+   "n_cases_as_accused": 2,
+   "name_variants_used": [
+    "G. Khaja Bhai",
+    "Gorantla Khaja",
+    "Gorantla Khaja, s/o Gorantla Anjaneyulu",
+    "Gorantla Khaza",
+    "Gorantla Khaza s/o Anjaneyulu",
+    "Khaja Gorantla",
+    "గ. ఖాజా"
+   ],
+   "name_variants_possible": [
+    "G. Khaja",
+    "Gorantla Khaja",
+    "Gorantla Khaja Bhai",
+    "Gorantla Khaza",
+    "Khaja Gorantla",
+    "గోరంట్ల ఖాజా"
+   ]
+  },
+  {
+   "person_id": "P0110",
+   "kind": "accused",
+   "canonical_name": "Kotha Sambasiva Rao",
+   "canonical_name_te": "కొత్త సాంబశివరావు",
+   "given": "Sambasiva Rao",
+   "given_variants": [
+    "Samba",
+    "Sambasivarao"
+   ],
+   "surname": "Kotha",
+   "father": "Nagaraju",
+   "alias": "Nani",
+   "gender": "M",
+   "birth_year": 1978,
+   "village": "Sangadigunta",
+   "village_id": "PL001",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": "N4",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "K. Sambasiva Rao",
+    "KOTHA SAMBASIVA RAO S/O NAGARAJU",
+    "Kotha Samba",
+    "Kotha Sambasiva Rao",
+    "Kotha Sambasivarao",
+    "Kotha Sambasivarao @ Nani",
+    "SAMBASIVA RAO KOTHA",
+    "Sambasiva Rao",
+    "Sambasiva Rao @ Nani",
+    "Sambasiva Rao Kotha",
+    "Sambasivarao Kotha",
+    "కొత్త సాంబశివరావు @ నాని"
+   ],
+   "name_variants_possible": [
+    "K. Sambasiva Rao",
+    "Kotha Samba",
+    "Kotha Sambasiva Rao",
+    "Kotha Sambasiva Rao @ Nani",
+    "Kotha Sambasivarao",
+    "Sambasiva Rao Kotha",
+    "కొత్త సాంబశివరావు"
+   ]
+  },
+  {
+   "person_id": "P0111",
+   "kind": "accused",
+   "canonical_name": "Tummala Narayana",
+   "canonical_name_te": "తుమ్మల నారాయణ",
+   "given": "Narayana",
+   "given_variants": [
+    "Narayana Rao",
+    "Narayanudu"
+   ],
+   "surname": "Tummala",
+   "father": "Yesu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1977,
+   "village": "Chowdavaram",
+   "village_id": "PL008",
+   "home_station": "GNT_W",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Narayana",
+    "Narayanudu Tummala",
+    "Tummala Narayanudu",
+    "నారాయణ తుమ్మల"
+   ],
+   "name_variants_possible": [
+    "Narayana Tummala",
+    "T. Narayana",
+    "Tummala Narayana",
+    "Tummala Narayana Rao",
+    "Tummala Narayanudu",
+    "తుమ్మల నారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0112",
+   "kind": "accused",
+   "canonical_name": "Bathula Durga Rao",
+   "canonical_name_te": "బత్తుల దుర్గారావు",
+   "given": "Durga Rao",
+   "given_variants": [
+    "Durgarao",
+    "Durga"
+   ],
+   "surname": "Bathula",
+   "father": "Rajesh",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1986,
+   "village": "Angalakuduru",
+   "village_id": "PL017",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "B. Durga",
+    "Durgarao Bathula"
+   ],
+   "name_variants_possible": [
+    "B. Durga Rao",
+    "Bathula Durga",
+    "Bathula Durga Rao",
+    "Bathula Durgarao",
+    "Durga Rao Bathula",
+    "బత్తుల దుర్గారావు"
+   ]
+  },
+  {
+   "person_id": "P0113",
+   "kind": "accused",
+   "canonical_name": "Kondru Ramu",
+   "canonical_name_te": "కొండ్రు రాము",
+   "given": "Ramu",
+   "given_variants": [
+    "Ramudu",
+    "Rama Rao",
+    "Ramaiah"
+   ],
+   "surname": "Kondru",
+   "father": "Subbarao",
+   "alias": "Bablu",
+   "gender": "M",
+   "birth_year": 1968,
+   "village": "Pasumarru",
+   "village_id": "PL030",
+   "home_station": "CLP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Kondru Rama Rao s/o Subbarao",
+    "Kondru Ramu",
+    "Kondru Ramu alias Bablu",
+    "Kondru Ramudu @ Bablu",
+    "Ramu S/o Subbarao"
+   ],
+   "name_variants_possible": [
+    "K. Ramu",
+    "Kondru Rama Rao",
+    "Kondru Ramaiah",
+    "Kondru Ramu",
+    "Kondru Ramu @ Bablu",
+    "Kondru Ramudu",
+    "Ramu Kondru",
+    "కొండ్రు రాము"
+   ]
+  },
+  {
+   "person_id": "P0114",
+   "kind": "accused",
+   "canonical_name": "Vemula Lakshmaiah",
+   "canonical_name_te": "వేముల లక్ష్మయ్య",
+   "given": "Lakshmaiah",
+   "given_variants": [
+    "Lakshmayya",
+    "Laxmaiah",
+    "Lachaiah"
+   ],
+   "surname": "Vemula",
+   "father": "Krishna",
+   "alias": "Gandhi",
+   "gender": "M",
+   "birth_year": 1986,
+   "village": "Kapavaram",
+   "village_id": "PL084",
+   "home_station": "RCP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "LAKSHMAIAH",
+    "Lachaiah @ Gandhi",
+    "Lakshmaiah"
+   ],
+   "name_variants_possible": [
+    "Lakshmaiah Vemula",
+    "V. Lakshmaiah",
+    "Vemula Lachaiah",
+    "Vemula Lakshmaiah",
+    "Vemula Lakshmaiah @ Gandhi",
+    "Vemula Lakshmayya",
+    "Vemula Laxmaiah",
+    "వేముల లక్ష్మయ్య"
+   ]
+  },
+  {
+   "person_id": "P0115",
+   "kind": "accused",
+   "canonical_name": "Kommineni Nagaraju",
+   "canonical_name_te": "కొమ్మినేని నాగరాజు",
+   "given": "Nagaraju",
+   "given_variants": [
+    "Naga Raju",
+    "Nagaraj",
+    "Nagaraju"
+   ],
+   "surname": "Kommineni",
+   "father": "Adi Narayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1967,
+   "village": "Gorantla",
+   "village_id": "PL005",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "7205031836",
+   "repeat_offender": true,
+   "network_group": "N4",
+   "n_cases_as_accused": 4,
+   "name_variants_used": [
+    "K. Naga Raju",
+    "K. Nagaraju",
+    "Kommineni Naga Raju",
+    "Kommineni Naga Raju s/o Adi Narayana",
+    "Kommineni Nagaraj",
+    "Kommineni Nagaraju",
+    "Kommineni Nagaraju s/o Adi Narayana",
+    "NAGA RAJU KOMMINENI",
+    "Nagaraj",
+    "Nagaraj Kommineni",
+    "Nagaraju Kommineni",
+    "Nagaraju S/o Adi Narayana",
+    "క. నాగరాజు",
+    "కొమ్మినేని నాగరాజు"
+   ],
+   "name_variants_possible": [
+    "K. Nagaraju",
+    "Kommineni Naga Raju",
+    "Kommineni Nagaraj",
+    "Kommineni Nagaraju",
+    "Nagaraju Kommineni",
+    "కొమ్మినేని నాగరాజు"
+   ]
+  },
+  {
+   "person_id": "P0116",
+   "kind": "accused",
+   "canonical_name": "Karri Sambasiva Rao",
+   "canonical_name_te": "కర్రి సాంబశివరావు",
+   "given": "Sambasiva Rao",
+   "given_variants": [
+    "Samba",
+    "Sambasivarao"
+   ],
+   "surname": "Karri",
+   "father": "Kondaiah",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1968,
+   "village": "Angalakuduru",
+   "village_id": "PL017",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": "8602137999",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Karri Sambasiva Rao",
+    "Samba Karri",
+    "Sambasiva Rao",
+    "Sambasiva Rao S/o Kondaiah",
+    "Sambasivarao"
+   ],
+   "name_variants_possible": [
+    "K. Sambasiva Rao",
+    "Karri Samba",
+    "Karri Sambasiva Rao",
+    "Karri Sambasivarao",
+    "Sambasiva Rao Karri",
+    "కర్రి సాంబశివరావు"
+   ]
+  },
+  {
+   "person_id": "P0117",
+   "kind": "accused",
+   "canonical_name": "Shaik Rafi",
+   "canonical_name_te": "షేక్ రఫీ",
+   "given": "Rafi",
+   "given_variants": [
+    "Rafee",
+    "Mohammad Rafi"
+   ],
+   "surname": "Shaik",
+   "father": "Bhaskar",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1986,
+   "village": "Nallapadu Road",
+   "village_id": "PL002",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "S. MOHAMMAD RAFI",
+    "S. Rafi",
+    "SHAIK RAFI, S/O SHAIK BHASKAR",
+    "Shaik Mohammad Rafi, s/o Shaik Bhaskar"
+   ],
+   "name_variants_possible": [
+    "Rafi Shaik",
+    "S. Rafi",
+    "Shaik Mohammad Rafi",
+    "Shaik Rafee",
+    "Shaik Rafi",
+    "షేక్ రఫీ"
+   ]
+  },
+  {
+   "person_id": "P0118",
+   "kind": "accused",
+   "canonical_name": "Ganta Ganesh",
+   "canonical_name_te": "గంట గణేష్",
+   "given": "Ganesh",
+   "given_variants": [
+    "Ganesha",
+    "Ganapathi"
+   ],
+   "surname": "Ganta",
+   "father": "Prasad",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1970,
+   "village": "Vedurupaka",
+   "village_id": "PL083",
+   "home_station": "RCP",
+   "home_district": "East Godavari",
+   "phone": "8994382599",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "G. Ganesha",
+    "Ganta Ganesh",
+    "గంట గణేష్"
+   ],
+   "name_variants_possible": [
+    "G. Ganesh",
+    "Ganesh Ganta",
+    "Ganta Ganapathi",
+    "Ganta Ganesh",
+    "Ganta Ganesha",
+    "గంట గణేష్"
+   ]
+  },
+  {
+   "person_id": "P0119",
+   "kind": "accused",
+   "canonical_name": "Bandaru Narayana",
+   "canonical_name_te": "బండారు నారాయణ",
+   "given": "Narayana",
+   "given_variants": [
+    "Narayana Rao",
+    "Narayanudu"
+   ],
+   "surname": "Bandaru",
+   "father": "Balaji",
+   "alias": "Chanti",
+   "gender": "M",
+   "birth_year": 1986,
+   "village": "Undur",
+   "village_id": "PL077",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Bandaru Narayana",
+    "Narayana",
+    "Narayana S/o Balaji"
+   ],
+   "name_variants_possible": [
+    "B. Narayana",
+    "Bandaru Narayana",
+    "Bandaru Narayana @ Chanti",
+    "Bandaru Narayana Rao",
+    "Bandaru Narayanudu",
+    "Narayana Bandaru",
+    "బండారు నారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0120",
+   "kind": "accused",
+   "canonical_name": "Kotha Narayana",
+   "canonical_name_te": "కొత్త నారాయణ",
+   "given": "Narayana",
+   "given_variants": [
+    "Narayana Rao",
+    "Narayanudu"
+   ],
+   "surname": "Kotha",
+   "father": "Krishna",
+   "alias": "Bablu",
+   "gender": "M",
+   "birth_year": 1969,
+   "village": "Manginapudi Beach Road",
+   "village_id": "PL050",
+   "home_station": "MTM",
+   "home_district": "Krishna",
+   "phone": "9466571824",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "K. Narayana",
+    "Kotha Narayana Rao",
+    "Kotha Narayanudu"
+   ],
+   "name_variants_possible": [
+    "K. Narayana",
+    "Kotha Narayana",
+    "Kotha Narayana @ Bablu",
+    "Kotha Narayana Rao",
+    "Kotha Narayanudu",
+    "Narayana Kotha",
+    "కొత్త నారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0121",
+   "kind": "accused",
+   "canonical_name": "Gudivada Narayana",
+   "canonical_name_te": "గుడివాడ నారాయణ",
+   "given": "Narayana",
+   "given_variants": [
+    "Narayana Rao",
+    "Narayanudu"
+   ],
+   "surname": "Gudivada",
+   "father": "Prasad",
+   "alias": "Babu",
+   "gender": "M",
+   "birth_year": 1973,
+   "village": "Kandrakota",
+   "village_id": "PL071",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": "8531444765",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "G. Narayana",
+    "Gudivada Narayana Rao, s/o Gudivada Prasad",
+    "Narayana alias Babu",
+    "గుడివాడ నారాయణ @ బాబు"
+   ],
+   "name_variants_possible": [
+    "G. Narayana",
+    "Gudivada Narayana",
+    "Gudivada Narayana @ Babu",
+    "Gudivada Narayana Rao",
+    "Gudivada Narayanudu",
+    "Narayana Gudivada",
+    "గుడివాడ నారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0122",
+   "kind": "accused",
+   "canonical_name": "Tummala Veeraiah",
+   "canonical_name_te": "తుమ్మల వీరయ్య",
+   "given": "Veeraiah",
+   "given_variants": [
+    "Veerayya",
+    "Veera"
+   ],
+   "surname": "Tummala",
+   "father": "Siva",
+   "alias": "Chinna",
+   "gender": "M",
+   "birth_year": 1982,
+   "village": "Gorantla",
+   "village_id": "PL005",
+   "home_station": "GNT_E",
+   "home_district": "Guntur",
+   "phone": "7570946399",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "T. Veerayya",
+    "Tummala Veeraiah alias Chinna",
+    "Veera S/o Siva",
+    "Veerayya @ Chinna"
+   ],
+   "name_variants_possible": [
+    "T. Veeraiah",
+    "Tummala Veera",
+    "Tummala Veeraiah",
+    "Tummala Veeraiah @ Chinna",
+    "Tummala Veerayya",
+    "Veeraiah Tummala",
+    "తుమ్మల వీరయ్య"
+   ]
+  },
+  {
+   "person_id": "P0123",
+   "kind": "accused",
+   "canonical_name": "Gudivada Bhaskar",
+   "canonical_name_te": "గుడివాడ భాస్కర్",
+   "given": "Bhaskar",
+   "given_variants": [
+    "Bhaskara Rao",
+    "Bhasker"
+   ],
+   "surname": "Gudivada",
+   "father": "Khaja",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1975,
+   "village": "Nidamarru",
+   "village_id": "PL011",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "BHASKER GUDIVADA",
+    "Gudivada Bhasker, s/o Gudivada Khaja"
+   ],
+   "name_variants_possible": [
+    "Bhaskar Gudivada",
+    "G. Bhaskar",
+    "Gudivada Bhaskar",
+    "Gudivada Bhaskara Rao",
+    "Gudivada Bhasker",
+    "గుడివాడ భాస్కర్"
+   ]
+  },
+  {
+   "person_id": "P0124",
+   "kind": "accused",
+   "canonical_name": "Tummala Siva",
+   "canonical_name_te": "తుమ్మల శివ",
+   "given": "Siva",
+   "given_variants": [
+    "Sivaiah",
+    "Shiva",
+    "Sivudu"
+   ],
+   "surname": "Tummala",
+   "father": "Durga Rao",
+   "alias": "Pedda",
+   "gender": "M",
+   "birth_year": 1972,
+   "village": "Yelamanda",
+   "village_id": "PL024",
+   "home_station": "NRT",
+   "home_district": "Guntur",
+   "phone": "7866683666",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Siva Tummala",
+    "Sivudu",
+    "T. Shiva"
+   ],
+   "name_variants_possible": [
+    "Siva Tummala",
+    "T. Siva",
+    "Tummala Shiva",
+    "Tummala Siva",
+    "Tummala Siva @ Pedda",
+    "Tummala Sivaiah",
+    "Tummala Sivudu",
+    "తుమ్మల శివ"
+   ]
+  },
+  {
+   "person_id": "P0125",
+   "kind": "accused",
+   "canonical_name": "Dadi Ramulamma",
+   "canonical_name_te": "దాడి రాములమ్మ",
+   "given": "Ramulamma",
+   "given_variants": [
+    "Ramulu Amma"
+   ],
+   "surname": "Dadi",
+   "father": "Ramu",
+   "alias": null,
+   "gender": "F",
+   "birth_year": 1965,
+   "village": "Krishnalanka",
+   "village_id": "PL037",
+   "home_station": "VJA_S",
+   "home_district": "Krishna",
+   "phone": "9737558132",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "DADI RAMULAMMA S/O RAMU",
+    "Dadi Ramulamma",
+    "Dadi Ramulamma, s/o Dadi Ramu",
+    "Ramulamma S/o Ramu"
+   ],
+   "name_variants_possible": [
+    "D. Ramulamma",
+    "Dadi Ramulamma",
+    "Dadi Ramulu Amma",
+    "Ramulamma Dadi",
+    "దాడి రాములమ్మ"
+   ]
+  },
+  {
+   "person_id": "P0126",
+   "kind": "accused",
+   "canonical_name": "Chekka Durga Rao",
+   "canonical_name_te": "చెక్క దుర్గారావు",
+   "given": "Durga Rao",
+   "given_variants": [
+    "Durgarao",
+    "Durga"
+   ],
+   "surname": "Chekka",
+   "father": "Appa Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1973,
+   "village": "Rudravaram",
+   "village_id": "PL051",
+   "home_station": "MTM",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "CHEKKA DURGA RAO",
+    "CHEKKA DURGARAO, S/O CHEKKA APPA RAO",
+    "Chekka Durga",
+    "Chekka Durga Rao"
+   ],
+   "name_variants_possible": [
+    "C. Durga Rao",
+    "Chekka Durga",
+    "Chekka Durga Rao",
+    "Chekka Durgarao",
+    "Durga Rao Chekka",
+    "చెక్క దుర్గారావు"
+   ]
+  },
+  {
+   "person_id": "P0127",
+   "kind": "accused",
+   "canonical_name": "Dadi Ganesh",
+   "canonical_name_te": "దాడి గణేష్",
+   "given": "Ganesh",
+   "given_variants": [
+    "Ganesha",
+    "Ganapathi"
+   ],
+   "surname": "Dadi",
+   "father": "Satyanarayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1980,
+   "village": "Divili",
+   "village_id": "PL072",
+   "home_station": "PDP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Dadi Ganapathi s/o Satyanarayana",
+    "Ganapathi Dadi",
+    "గణేష్ దాడి",
+    "దాడి గణేష్"
+   ],
+   "name_variants_possible": [
+    "D. Ganesh",
+    "Dadi Ganapathi",
+    "Dadi Ganesh",
+    "Dadi Ganesha",
+    "Ganesh Dadi",
+    "దాడి గణేష్"
+   ]
+  },
+  {
+   "person_id": "P0128",
+   "kind": "accused",
+   "canonical_name": "Mulpuri Mohan",
+   "canonical_name_te": "ముల్పూరి మోహన్",
+   "given": "Mohan",
+   "given_variants": [
+    "Mohan Rao",
+    "Mohana Rao"
+   ],
+   "surname": "Mulpuri",
+   "father": "Suresh",
+   "alias": "Kanna",
+   "gender": "M",
+   "birth_year": 1999,
+   "village": "Ramannagudem",
+   "village_id": "PL045",
+   "home_station": "NZV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": true,
+   "network_group": "N2",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "M. Mohan",
+    "M. Mohan Rao",
+    "M. Mohana Rao",
+    "Mohan Rao",
+    "Mohan Rao Mulpuri",
+    "Mulpuri Mohan",
+    "Mulpuri Mohan Rao @ Kanna",
+    "Mulpuri Mohan Rao alias Kanna",
+    "ముల్పూరి మోహన్",
+    "ముల్పూరి మోహన్ @ కన్న"
+   ],
+   "name_variants_possible": [
+    "M. Mohan",
+    "Mohan Mulpuri",
+    "Mulpuri Mohan",
+    "Mulpuri Mohan @ Kanna",
+    "Mulpuri Mohan Rao",
+    "Mulpuri Mohana Rao",
+    "ముల్పూరి మోహన్"
+   ]
+  },
+  {
+   "person_id": "P0129",
+   "kind": "accused",
+   "canonical_name": "Maddala Gopi",
+   "canonical_name_te": "మద్దాల గోపి",
+   "given": "Gopi",
+   "given_variants": [
+    "Gopi Krishna",
+    "Gopaiah"
+   ],
+   "surname": "Maddala",
+   "father": "Koteswara Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1980,
+   "village": "Palapadu",
+   "village_id": "PL025",
+   "home_station": "NRT",
+   "home_district": "Guntur",
+   "phone": "8287966006",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "M. Gopi",
+    "Maddala Gopaiah",
+    "Maddala Gopi",
+    "Maddala Gopi Krishna"
+   ],
+   "name_variants_possible": [
+    "Gopi Maddala",
+    "M. Gopi",
+    "Maddala Gopaiah",
+    "Maddala Gopi",
+    "Maddala Gopi Krishna",
+    "మద్దాల గోపి"
+   ]
+  },
+  {
+   "person_id": "P0130",
+   "kind": "accused",
+   "canonical_name": "Maddala Anjaneyulu",
+   "canonical_name_te": "మద్దాల ఆంజనేయులు",
+   "given": "Anjaneyulu",
+   "given_variants": [
+    "Anjaiah",
+    "Anji",
+    "Anjaneyalu"
+   ],
+   "surname": "Maddala",
+   "father": "Gopi",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1985,
+   "village": "Perecherla",
+   "village_id": "PL009",
+   "home_station": "GNT_W",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": "N1",
+   "n_cases_as_accused": 2,
+   "name_variants_used": [
+    "M. Anjaneyulu",
+    "MADDALA ANJANEYULU, S/O MADDALA GOPI",
+    "Maddala Anjaneyalu",
+    "Maddala Anjaneyulu",
+    "Maddala Anjaneyulu s/o Gopi",
+    "Maddala Anjaneyulu, s/o Maddala Gopi",
+    "ఆంజనేయులు మద్దాల"
+   ],
+   "name_variants_possible": [
+    "Anjaneyulu Maddala",
+    "M. Anjaneyulu",
+    "Maddala Anjaiah",
+    "Maddala Anjaneyalu",
+    "Maddala Anjaneyulu",
+    "Maddala Anji",
+    "మద్దాల ఆంజనేయులు"
+   ]
+  },
+  {
+   "person_id": "P0131",
+   "kind": "accused",
+   "canonical_name": "Yarlagadda Ravi",
+   "canonical_name_te": "యార్లగడ్డ రవి",
+   "given": "Ravi",
+   "given_variants": [
+    "Ravi Kumar",
+    "Ravindra"
+   ],
+   "surname": "Yarlagadda",
+   "father": "Siva",
+   "alias": "Simham",
+   "gender": "M",
+   "birth_year": 1968,
+   "village": "Pedabrahmadevam",
+   "village_id": "PL075",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": "8717736335",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "RAVI KUMAR YARLAGADDA",
+    "Yarlagadda Ravindra s/o Siva",
+    "యార్లగడ్డ రవి"
+   ],
+   "name_variants_possible": [
+    "Ravi Yarlagadda",
+    "Y. Ravi",
+    "Yarlagadda Ravi",
+    "Yarlagadda Ravi @ Simham",
+    "Yarlagadda Ravi Kumar",
+    "Yarlagadda Ravindra",
+    "యార్లగడ్డ రవి"
+   ]
+  },
+  {
+   "person_id": "P0132",
+   "kind": "accused",
+   "canonical_name": "Sunkara Satyanarayana",
+   "canonical_name_te": "సుంకర సత్యనారాయణ",
+   "given": "Satyanarayana",
+   "given_variants": [
+    "Satyam",
+    "Satti Babu",
+    "Sathyanarayana"
+   ],
+   "surname": "Sunkara",
+   "father": "Peddi Raju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1965,
+   "village": "Bhatlapalem",
+   "village_id": "PL079",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Satyanarayana Sunkara",
+    "Sunkara Satyanarayana",
+    "సత్యనారాయణ సుంకర"
+   ],
+   "name_variants_possible": [
+    "S. Satyanarayana",
+    "Satyanarayana Sunkara",
+    "Sunkara Sathyanarayana",
+    "Sunkara Satti Babu",
+    "Sunkara Satyam",
+    "Sunkara Satyanarayana",
+    "సుంకర సత్యనారాయణ"
+   ]
+  },
+  {
+   "person_id": "P0133",
+   "kind": "accused",
+   "canonical_name": "Ganta Koteswara Rao",
+   "canonical_name_te": "గంట కోటేశ్వరరావు",
+   "given": "Koteswara Rao",
+   "given_variants": [
+    "Koti",
+    "Koteswar Rao",
+    "Koteswararao"
+   ],
+   "surname": "Ganta",
+   "father": "Khaja",
+   "alias": "Chanti",
+   "gender": "M",
+   "birth_year": 1993,
+   "village": "Gudur",
+   "village_id": "PL055",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "G. Koti",
+    "Ganta Koteswara Rao",
+    "Koti S/o Khaja"
+   ],
+   "name_variants_possible": [
+    "G. Koteswara Rao",
+    "Ganta Koteswar Rao",
+    "Ganta Koteswara Rao",
+    "Ganta Koteswara Rao @ Chanti",
+    "Ganta Koteswararao",
+    "Ganta Koti",
+    "Koteswara Rao Ganta",
+    "గంట కోటేశ్వరరావు"
+   ]
+  },
+  {
+   "person_id": "P0134",
+   "kind": "accused",
+   "canonical_name": "Boddu Subbarao",
+   "canonical_name_te": "బొడ్డు సుబ్బారావు",
+   "given": "Subbarao",
+   "given_variants": [
+    "Subba Rao",
+    "Subbarayudu",
+    "Subbu"
+   ],
+   "surname": "Boddu",
+   "father": "Ravi",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1998,
+   "village": "Chinakakani",
+   "village_id": "PL010",
+   "home_station": "MGL",
+   "home_district": "Guntur",
+   "phone": "6939955425",
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "BODDU SUBBA RAO",
+    "Boddu Subbarao",
+    "బ. సుబ్బారావు",
+    "బొడ్డు సుబ్బారావు"
+   ],
+   "name_variants_possible": [
+    "B. Subbarao",
+    "Boddu Subba Rao",
+    "Boddu Subbarao",
+    "Boddu Subbarayudu",
+    "Boddu Subbu",
+    "Subbarao Boddu",
+    "బొడ్డు సుబ్బారావు"
+   ]
+  },
+  {
+   "person_id": "P0135",
+   "kind": "accused",
+   "canonical_name": "Shaik Basha",
+   "canonical_name_te": "షేక్ బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Shaik",
+   "father": "Ravi",
+   "alias": "Tiger",
+   "gender": "M",
+   "birth_year": 1971,
+   "village": "Perecherla",
+   "village_id": "PL009",
+   "home_station": "GNT_W",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Mastan Basha @ Tiger",
+    "S. Basha",
+    "Shaik Basha, s/o Shaik Ravi"
+   ],
+   "name_variants_possible": [
+    "Basha Shaik",
+    "S. Basha",
+    "Shaik Baasha",
+    "Shaik Basha",
+    "Shaik Basha @ Tiger",
+    "Shaik Mastan Basha",
+    "షేక్ బాషా"
+   ]
+  },
+  {
+   "person_id": "P0136",
+   "kind": "accused",
+   "canonical_name": "Mekala Venkatesh",
+   "canonical_name_te": "మేకల వెంకటేష్",
+   "given": "Venkatesh",
+   "given_variants": [
+    "Venkatesu",
+    "Venkatesam",
+    "Venkateswarlu"
+   ],
+   "surname": "Mekala",
+   "father": "Durga Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1999,
+   "village": "NH-16 Keesara Checkpost",
+   "village_id": "PL041",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": "6132520520",
+   "repeat_offender": true,
+   "network_group": "N2",
+   "n_cases_as_accused": 3,
+   "name_variants_used": [
+    "M. Venkatesh",
+    "MEKALA VENKATESH",
+    "Mekala Venkatesh",
+    "Mekala Venkatesu",
+    "Mekala Venkateswarlu",
+    "VENKATESWARLU",
+    "Venkatesam Mekala",
+    "Venkatesam S/o Durga Rao",
+    "మేకల వెంకటేష్",
+    "వెంకటేష్ మేకల"
+   ],
+   "name_variants_possible": [
+    "M. Venkatesh",
+    "Mekala Venkatesam",
+    "Mekala Venkatesh",
+    "Mekala Venkatesu",
+    "Mekala Venkateswarlu",
+    "Venkatesh Mekala",
+    "మేకల వెంకటేష్"
+   ]
+  },
+  {
+   "person_id": "P0137",
+   "kind": "accused",
+   "canonical_name": "Mekala Siva",
+   "canonical_name_te": "మేకల శివ",
+   "given": "Siva",
+   "given_variants": [
+    "Sivaiah",
+    "Shiva",
+    "Sivudu"
+   ],
+   "surname": "Mekala",
+   "father": "Narayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1989,
+   "village": "Nandigampadu",
+   "village_id": "PL029",
+   "home_station": "STP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "M. Siva",
+    "Siva",
+    "Siva Mekala"
+   ],
+   "name_variants_possible": [
+    "M. Siva",
+    "Mekala Shiva",
+    "Mekala Siva",
+    "Mekala Sivaiah",
+    "Mekala Sivudu",
+    "Siva Mekala",
+    "మేకల శివ"
+   ]
+  },
+  {
+   "person_id": "P0138",
+   "kind": "accused",
+   "canonical_name": "Bathula Raghu",
+   "canonical_name_te": "బత్తుల రఘు",
+   "given": "Raghu",
+   "given_variants": [
+    "Raghava",
+    "Raghavulu"
+   ],
+   "surname": "Bathula",
+   "father": "Ravi",
+   "alias": "Simham",
+   "gender": "M",
+   "birth_year": 1978,
+   "village": "Lingavaram",
+   "village_id": "PL059",
+   "home_station": "GDV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 1,
+   "name_variants_used": [
+    "Raghu",
+    "బ. రఘు"
+   ],
+   "name_variants_possible": [
+    "B. Raghu",
+    "Bathula Raghava",
+    "Bathula Raghavulu",
+    "Bathula Raghu",
+    "Bathula Raghu @ Simham",
+    "Raghu Bathula",
+    "బత్తుల రఘు"
+   ]
+  },
+  {
+   "person_id": "P0139",
+   "kind": "witness",
+   "canonical_name": "Bandaru Padma",
+   "canonical_name_te": "బండారు పద్మ",
+   "given": "Padma",
+   "given_variants": [
+    "Padmavathi"
+   ],
+   "surname": "Bandaru",
+   "father": "Gopi",
+   "alias": null,
+   "gender": "F",
+   "birth_year": 2002,
+   "village": "Kappaladoddi",
+   "village_id": "PL053",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "B. PADMA",
+    "B. PADMAVATHI",
+    "B. Padma",
+    "B. Padmavathi",
+    "Bandaru Padma",
+    "Bandaru Padma s/o Gopi",
+    "Bandaru Padma, s/o Bandaru Gopi",
+    "Bandaru Padmavathi",
+    "Bandaru Padmavathi s/o Gopi",
+    "Bandaru Padmavathi, s/o Bandaru Gopi",
+    "PADMA S/O GOPI",
+    "Padma Bandaru",
+    "Padma S/o Gopi",
+    "Padmavathi Bandaru",
+    "Padmavathi S/o Gopi",
+    "పద్మ బండారు"
+   ],
+   "name_variants_possible": [
+    "B. Padma",
+    "Bandaru Padma",
+    "Bandaru Padmavathi",
+    "Padma Bandaru",
+    "బండారు పద్మ"
+   ]
+  },
+  {
+   "person_id": "P0140",
+   "kind": "witness",
+   "canonical_name": "Tummala Basha",
+   "canonical_name_te": "తుమ్మల బాషా",
+   "given": "Basha",
+   "given_variants": [
+    "Baasha",
+    "Mastan Basha"
+   ],
+   "surname": "Tummala",
+   "father": "Khaja",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1989,
+   "village": "Nunna",
+   "village_id": "PL036",
+   "home_station": "VJA_N",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "BASHA TUMMALA",
+    "Baasha S/o Khaja",
+    "Baasha Tummala",
+    "Basha S/o Khaja",
+    "Basha Tummala",
+    "Mastan Basha S/o Khaja",
+    "Mastan Basha Tummala",
+    "T. BASHA",
+    "T. Baasha",
+    "T. Basha",
+    "T. Mastan Basha",
+    "TUMMALA BASHA",
+    "TUMMALA MASTAN BASHA S/O KHAJA",
+    "TUMMALA MASTAN BASHA, S/O TUMMALA KHAJA",
+    "Tummala Baasha",
+    "Tummala Baasha s/o Khaja",
+    "Tummala Basha",
+    "Tummala Basha s/o Khaja",
+    "Tummala Basha, s/o Tummala Khaja",
+    "Tummala Mastan Basha",
+    "Tummala Mastan Basha, s/o Tummala Khaja",
+    "తుమ్మల బాషా"
+   ],
+   "name_variants_possible": [
+    "Basha Tummala",
+    "T. Basha",
+    "Tummala Baasha",
+    "Tummala Basha",
+    "Tummala Mastan Basha",
+    "తుమ్మల బాషా"
+   ]
+  },
+  {
+   "person_id": "P0141",
+   "kind": "witness",
+   "canonical_name": "Chintala Ganesh",
+   "canonical_name_te": "చింతల గణేష్",
+   "given": "Ganesh",
+   "given_variants": [
+    "Ganesha",
+    "Ganapathi"
+   ],
+   "surname": "Chintala",
+   "father": "Mohan",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1979,
+   "village": "Kasukarru",
+   "village_id": "PL022",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "C. GANESH",
+    "C. GANESHA",
+    "C. Ganapathi",
+    "C. Ganesh",
+    "C. Ganesha",
+    "CHINTALA GANESH",
+    "CHINTALA GANESH S/O MOHAN",
+    "Chintala Ganapathi",
+    "Chintala Ganapathi s/o Mohan",
+    "Chintala Ganapathi, s/o Chintala Mohan",
+    "Chintala Ganesh",
+    "Chintala Ganesh s/o Mohan",
+    "Chintala Ganesh, s/o Chintala Mohan",
+    "Chintala Ganesha",
+    "Chintala Ganesha s/o Mohan",
+    "Chintala Ganesha, s/o Chintala Mohan",
+    "GANAPATHI CHINTALA",
+    "GANESH CHINTALA",
+    "Ganapathi Chintala",
+    "Ganapathi S/o Mohan",
+    "Ganesh Chintala",
+    "Ganesh S/o Mohan",
+    "Ganesha Chintala",
+    "గణేష్ చింతల",
+    "చ. గణేష్",
+    "చింతల గణేష్"
+   ],
+   "name_variants_possible": [
+    "C. Ganesh",
+    "Chintala Ganapathi",
+    "Chintala Ganesh",
+    "Chintala Ganesha",
+    "Ganesh Chintala",
+    "చింతల గణేష్"
+   ]
+  },
+  {
+   "person_id": "P0142",
+   "kind": "witness",
+   "canonical_name": "Pilli Durga Rao",
+   "canonical_name_te": "పిల్లి దుర్గారావు",
+   "given": "Durga Rao",
+   "given_variants": [
+    "Durgarao",
+    "Durga"
+   ],
+   "surname": "Pilli",
+   "father": "Subbarao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1977,
+   "village": "Vetlapalem",
+   "village_id": "PL076",
+   "home_station": "SMK",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "DURGARAO PILLI",
+    "Durga Pilli",
+    "Durga Rao Pilli",
+    "Durga S/o Subbarao",
+    "Durgarao Pilli",
+    "P. Durga",
+    "P. Durga Rao",
+    "P. Durgarao",
+    "PILLI DURGA",
+    "PILLI DURGA RAO",
+    "PILLI DURGA RAO S/O SUBBARAO",
+    "PILLI DURGARAO",
+    "Pilli Durga",
+    "Pilli Durga Rao",
+    "Pilli Durga Rao s/o Subbarao",
+    "Pilli Durga Rao, s/o Pilli Subbarao",
+    "Pilli Durga s/o Subbarao",
+    "Pilli Durgarao",
+    "Pilli Durgarao s/o Subbarao",
+    "Pilli Durgarao, s/o Pilli Subbarao",
+    "దుర్గారావు పిల్లి",
+    "ప. దుర్గారావు",
+    "పిల్లి దుర్గారావు"
+   ],
+   "name_variants_possible": [
+    "Durga Rao Pilli",
+    "P. Durga Rao",
+    "Pilli Durga",
+    "Pilli Durga Rao",
+    "Pilli Durgarao",
+    "పిల్లి దుర్గారావు"
+   ]
+  },
+  {
+   "person_id": "P0143",
+   "kind": "witness",
+   "canonical_name": "Bathula Durga Rao",
+   "canonical_name_te": "బత్తుల దుర్గారావు",
+   "given": "Durga Rao",
+   "given_variants": [
+    "Durgarao",
+    "Durga"
+   ],
+   "surname": "Bathula",
+   "father": "Yesu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1995,
+   "village": "Indupalli",
+   "village_id": "PL080",
+   "home_station": "AMP",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "B. DURGARAO",
+    "B. Durga",
+    "B. Durga Rao",
+    "B. Durgarao",
+    "BATHULA DURGA RAO S/O YESU",
+    "BATHULA DURGARAO",
+    "BATHULA DURGARAO S/O YESU",
+    "Bathula Durga",
+    "Bathula Durga Rao",
+    "Bathula Durga Rao s/o Yesu",
+    "Bathula Durga, s/o Bathula Yesu",
+    "Bathula Durgarao",
+    "Bathula Durgarao s/o Yesu",
+    "Bathula Durgarao, s/o Bathula Yesu",
+    "DURGA BATHULA",
+    "DURGA RAO BATHULA",
+    "DURGA RAO S/O YESU",
+    "DURGARAO S/O YESU",
+    "Durga Bathula",
+    "Durga Rao Bathula",
+    "Durga Rao S/o Yesu",
+    "Durga S/o Yesu",
+    "Durgarao Bathula",
+    "దుర్గారావు బత్తుల",
+    "బ. దుర్గారావు",
+    "బత్తుల దుర్గారావు"
+   ],
+   "name_variants_possible": [
+    "B. Durga Rao",
+    "Bathula Durga",
+    "Bathula Durga Rao",
+    "Bathula Durgarao",
+    "Durga Rao Bathula",
+    "బత్తుల దుర్గారావు"
+   ]
+  },
+  {
+   "person_id": "P0144",
+   "kind": "witness",
+   "canonical_name": "Kakarla Siva",
+   "canonical_name_te": "కాకర్ల శివ",
+   "given": "Siva",
+   "given_variants": [
+    "Sivaiah",
+    "Shiva",
+    "Sivudu"
+   ],
+   "surname": "Kakarla",
+   "father": "Nagaraju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1999,
+   "village": "Nandivada",
+   "village_id": "PL058",
+   "home_station": "GDV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "K. SHIVA",
+    "K. SIVA",
+    "K. Shiva",
+    "K. Siva",
+    "K. Sivaiah",
+    "K. Sivudu",
+    "Kakarla Shiva, s/o Kakarla Nagaraju",
+    "Kakarla Siva",
+    "Kakarla Siva s/o Nagaraju",
+    "Kakarla Sivaiah",
+    "Kakarla Sivudu",
+    "Shiva Kakarla",
+    "Shiva S/o Nagaraju",
+    "Siva Kakarla",
+    "Sivaiah Kakarla",
+    "Sivaiah S/o Nagaraju",
+    "Sivudu S/o Nagaraju",
+    "కాకర్ల శివ",
+    "శివ కాకర్ల"
+   ],
+   "name_variants_possible": [
+    "K. Siva",
+    "Kakarla Shiva",
+    "Kakarla Siva",
+    "Kakarla Sivaiah",
+    "Kakarla Sivudu",
+    "Siva Kakarla",
+    "కాకర్ల శివ"
+   ]
+  },
+  {
+   "person_id": "P0145",
+   "kind": "witness",
+   "canonical_name": "Madala Venkatamma",
+   "canonical_name_te": "మాదల వెంకటమ్మ",
+   "given": "Venkatamma",
+   "given_variants": [
+    "Venkamma"
+   ],
+   "surname": "Madala",
+   "father": "Suresh",
+   "alias": null,
+   "gender": "F",
+   "birth_year": 1966,
+   "village": "Mustabada",
+   "village_id": "PL044",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "M. VENKAMMA",
+    "M. Venkamma",
+    "M. Venkatamma",
+    "MADALA VENKAMMA",
+    "Madala Venkamma",
+    "Madala Venkamma s/o Suresh",
+    "Madala Venkamma, s/o Madala Suresh",
+    "Madala Venkatamma",
+    "Madala Venkatamma s/o Suresh",
+    "Madala Venkatamma, s/o Madala Suresh",
+    "VENKAMMA MADALA",
+    "VENKATAMMA MADALA",
+    "VENKATAMMA S/O SURESH",
+    "Venkamma Madala",
+    "Venkamma S/o Suresh",
+    "Venkatamma Madala",
+    "Venkatamma S/o Suresh",
+    "మ. వెంకటమ్మ",
+    "మాదల వెంకటమ్మ",
+    "వెంకటమ్మ మాదల"
+   ],
+   "name_variants_possible": [
+    "M. Venkatamma",
+    "Madala Venkamma",
+    "Madala Venkatamma",
+    "Venkatamma Madala",
+    "మాదల వెంకటమ్మ"
+   ]
+  },
+  {
+   "person_id": "P0146",
+   "kind": "witness",
+   "canonical_name": "Chekka Siva",
+   "canonical_name_te": "చెక్క శివ",
+   "given": "Siva",
+   "given_variants": [
+    "Sivaiah",
+    "Shiva",
+    "Sivudu"
+   ],
+   "surname": "Chekka",
+   "father": "Adi Narayana",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1988,
+   "village": "Surampalli",
+   "village_id": "PL042",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "C. Shiva",
+    "C. Siva",
+    "CHEKKA SHIVA, S/O CHEKKA ADI NARAYANA",
+    "CHEKKA SIVA",
+    "CHEKKA SIVA S/O ADI NARAYANA",
+    "Chekka Shiva",
+    "Chekka Shiva s/o Adi Narayana",
+    "Chekka Shiva, s/o Chekka Adi Narayana",
+    "Chekka Siva",
+    "Chekka Siva s/o Adi Narayana",
+    "Chekka Siva, s/o Chekka Adi Narayana",
+    "Chekka Sivaiah",
+    "Chekka Sivaiah s/o Adi Narayana",
+    "Chekka Sivaiah, s/o Chekka Adi Narayana",
+    "Chekka Sivudu, s/o Chekka Adi Narayana",
+    "SIVA CHEKKA",
+    "SIVUDU CHEKKA",
+    "Shiva Chekka",
+    "Siva Chekka",
+    "Siva S/o Adi Narayana",
+    "చెక్క శివ"
+   ],
+   "name_variants_possible": [
+    "C. Siva",
+    "Chekka Shiva",
+    "Chekka Siva",
+    "Chekka Sivaiah",
+    "Chekka Sivudu",
+    "Siva Chekka",
+    "చెక్క శివ"
+   ]
+  },
+  {
+   "person_id": "P0147",
+   "kind": "witness",
+   "canonical_name": "Chekka Koteswara Rao",
+   "canonical_name_te": "చెక్క కోటేశ్వరరావు",
+   "given": "Koteswara Rao",
+   "given_variants": [
+    "Koti",
+    "Koteswar Rao",
+    "Koteswararao"
+   ],
+   "surname": "Chekka",
+   "father": "Rafi",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1992,
+   "village": "Panidem",
+   "village_id": "PL028",
+   "home_station": "STP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "C. Koteswar Rao",
+    "C. Koteswara Rao",
+    "C. Koteswararao",
+    "C. Koti",
+    "CHEKKA KOTESWARA RAO, S/O CHEKKA RAFI",
+    "CHEKKA KOTI",
+    "Chekka Koteswar Rao",
+    "Chekka Koteswar Rao, s/o Chekka Rafi",
+    "Chekka Koteswara Rao",
+    "Chekka Koteswara Rao s/o Rafi",
+    "Chekka Koteswara Rao, s/o Chekka Rafi",
+    "Chekka Koteswararao s/o Rafi",
+    "Chekka Koti",
+    "KOTESWARA RAO CHEKKA",
+    "Koteswar Rao Chekka",
+    "Koteswara Rao Chekka",
+    "Koteswara Rao S/o Rafi",
+    "Koteswararao Chekka",
+    "Koti Chekka",
+    "Koti S/o Rafi",
+    "కోటేశ్వరరావు చెక్క",
+    "చ. కోటేశ్వరరావు",
+    "చెక్క కోటేశ్వరరావు"
+   ],
+   "name_variants_possible": [
+    "C. Koteswara Rao",
+    "Chekka Koteswar Rao",
+    "Chekka Koteswara Rao",
+    "Chekka Koteswararao",
+    "Chekka Koti",
+    "Koteswara Rao Chekka",
+    "చెక్క కోటేశ్వరరావు"
+   ]
+  },
+  {
+   "person_id": "P0148",
+   "kind": "witness",
+   "canonical_name": "Ganta Peddi Raju",
+   "canonical_name_te": "గంట పెద్దిరాజు",
+   "given": "Peddi Raju",
+   "given_variants": [
+    "Peddiraju"
+   ],
+   "surname": "Ganta",
+   "father": "Govind",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1974,
+   "village": "Ganapavaram",
+   "village_id": "PL032",
+   "home_station": "CLP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "G. PEDDI RAJU",
+    "G. PEDDIRAJU",
+    "G. Peddi Raju",
+    "G. Peddiraju",
+    "GANTA PEDDI RAJU",
+    "GANTA PEDDI RAJU, S/O GANTA GOVIND",
+    "Ganta Peddi Raju",
+    "Ganta Peddi Raju s/o Govind",
+    "Ganta Peddi Raju, s/o Ganta Govind",
+    "Ganta Peddiraju",
+    "Ganta Peddiraju s/o Govind",
+    "Ganta Peddiraju, s/o Ganta Govind",
+    "PEDDI RAJU GANTA",
+    "Peddi Raju Ganta",
+    "Peddi Raju S/o Govind",
+    "Peddiraju Ganta",
+    "Peddiraju S/o Govind",
+    "గ. పెద్దిరాజు",
+    "గంట పెద్దిరాజు",
+    "పెద్దిరాజు గంట"
+   ],
+   "name_variants_possible": [
+    "G. Peddi Raju",
+    "Ganta Peddi Raju",
+    "Ganta Peddiraju",
+    "Peddi Raju Ganta",
+    "గంట పెద్దిరాజు"
+   ]
+  },
+  {
+   "person_id": "P0149",
+   "kind": "witness",
+   "canonical_name": "Dasari Nagamani",
+   "canonical_name_te": "దాసరి నాగమణి",
+   "given": "Nagamani",
+   "given_variants": [
+    "Naga Mani"
+   ],
+   "surname": "Dasari",
+   "father": "Koteswara Rao",
+   "alias": null,
+   "gender": "F",
+   "birth_year": 1985,
+   "village": "Kasukarru",
+   "village_id": "PL022",
+   "home_station": "PNR",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "D. NAGAMANI",
+    "D. Naga Mani",
+    "D. Nagamani",
+    "DASARI NAGA MANI",
+    "DASARI NAGAMANI",
+    "Dasari Naga Mani",
+    "Dasari Naga Mani s/o Koteswara Rao",
+    "Dasari Naga Mani, s/o Dasari Koteswara Rao",
+    "Dasari Nagamani",
+    "Dasari Nagamani s/o Koteswara Rao",
+    "Dasari Nagamani, s/o Dasari Koteswara Rao",
+    "NAGA MANI DASARI",
+    "NAGA MANI S/O KOTESWARA RAO",
+    "NAGAMANI DASARI",
+    "NAGAMANI S/O KOTESWARA RAO",
+    "Naga Mani Dasari",
+    "Naga Mani S/o Koteswara Rao",
+    "Nagamani Dasari",
+    "Nagamani S/o Koteswara Rao",
+    "ద. నాగమణి",
+    "దాసరి నాగమణి",
+    "నాగమణి దాసరి"
+   ],
+   "name_variants_possible": [
+    "D. Nagamani",
+    "Dasari Naga Mani",
+    "Dasari Nagamani",
+    "Nagamani Dasari",
+    "దాసరి నాగమణి"
+   ]
+  },
+  {
+   "person_id": "P0150",
+   "kind": "witness",
+   "canonical_name": "Nalluri Rafi",
+   "canonical_name_te": "నల్లూరి రఫీ",
+   "given": "Rafi",
+   "given_variants": [
+    "Rafee",
+    "Mohammad Rafi"
+   ],
+   "surname": "Nalluri",
+   "father": "Raghu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1976,
+   "village": "Rajavolu",
+   "village_id": "PL063",
+   "home_station": "RJY",
+   "home_district": "East Godavari",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "Mohammad Rafi Nalluri",
+    "N. MOHAMMAD RAFI",
+    "N. Mohammad Rafi",
+    "N. RAFI",
+    "N. Rafee",
+    "N. Rafi",
+    "NALLURI MOHAMMAD RAFI, S/O NALLURI RAGHU",
+    "NALLURI RAFI",
+    "NALLURI RAFI S/O RAGHU",
+    "Nalluri Mohammad Rafi",
+    "Nalluri Mohammad Rafi, s/o Nalluri Raghu",
+    "Nalluri Rafee",
+    "Nalluri Rafee, s/o Nalluri Raghu",
+    "Nalluri Rafi",
+    "Nalluri Rafi s/o Raghu",
+    "RAFI S/O RAGHU",
+    "Rafee Nalluri",
+    "Rafi Nalluri",
+    "Rafi S/o Raghu",
+    "న. రఫీ",
+    "నల్లూరి రఫీ",
+    "రఫీ నల్లూరి"
+   ],
+   "name_variants_possible": [
+    "N. Rafi",
+    "Nalluri Mohammad Rafi",
+    "Nalluri Rafee",
+    "Nalluri Rafi",
+    "Rafi Nalluri",
+    "నల్లూరి రఫీ"
+   ]
+  },
+  {
+   "person_id": "P0151",
+   "kind": "witness",
+   "canonical_name": "Gudivada Subbarao",
+   "canonical_name_te": "గుడివాడ సుబ్బారావు",
+   "given": "Subbarao",
+   "given_variants": [
+    "Subba Rao",
+    "Subbarayudu",
+    "Subbu"
+   ],
+   "surname": "Gudivada",
+   "father": "Peddi Raju",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1994,
+   "village": "Surampalli",
+   "village_id": "PL042",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "G. SUBBARAO",
+    "G. SUBBU",
+    "G. Subba Rao",
+    "G. Subbarao",
+    "G. Subbarayudu",
+    "G. Subbu",
+    "GUDIVADA SUBBARAO",
+    "GUDIVADA SUBBU, S/O GUDIVADA PEDDI RAJU",
+    "Gudivada Subbarao",
+    "Gudivada Subbarao s/o Peddi Raju",
+    "Gudivada Subbarao, s/o Gudivada Peddi Raju",
+    "Gudivada Subbarayudu",
+    "Gudivada Subbarayudu, s/o Gudivada Peddi Raju",
+    "Gudivada Subbu",
+    "Gudivada Subbu, s/o Gudivada Peddi Raju",
+    "SUBBARAO GUDIVADA",
+    "Subbarao Gudivada",
+    "Subbarao S/o Peddi Raju",
+    "Subbarayudu Gudivada",
+    "Subbarayudu S/o Peddi Raju",
+    "Subbu Gudivada",
+    "Subbu S/o Peddi Raju",
+    "గ. సుబ్బారావు",
+    "గుడివాడ సుబ్బారావు"
+   ],
+   "name_variants_possible": [
+    "G. Subbarao",
+    "Gudivada Subba Rao",
+    "Gudivada Subbarao",
+    "Gudivada Subbarayudu",
+    "Gudivada Subbu",
+    "Subbarao Gudivada",
+    "గుడివాడ సుబ్బారావు"
+   ]
+  },
+  {
+   "person_id": "P0152",
+   "kind": "witness",
+   "canonical_name": "Kondru Subbarao",
+   "canonical_name_te": "కొండ్రు సుబ్బారావు",
+   "given": "Subbarao",
+   "given_variants": [
+    "Subba Rao",
+    "Subbarayudu",
+    "Subbu"
+   ],
+   "surname": "Kondru",
+   "father": "Yesu",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1987,
+   "village": "Manginapudi Beach Road",
+   "village_id": "PL050",
+   "home_station": "MTM",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "K. Subbarao",
+    "K. Subbarayudu",
+    "KONDRU SUBBARAO",
+    "Kondru Subba Rao",
+    "Kondru Subba Rao, s/o Kondru Yesu",
+    "Kondru Subbarao",
+    "Kondru Subbarao s/o Yesu",
+    "Kondru Subbarayudu",
+    "Kondru Subbu",
+    "Kondru Subbu s/o Yesu",
+    "Kondru Subbu, s/o Kondru Yesu",
+    "SUBBARAO KONDRU",
+    "Subba Rao Kondru",
+    "Subbarao Kondru",
+    "Subbarayudu Kondru",
+    "Subbu S/o Yesu",
+    "క. సుబ్బారావు",
+    "కొండ్రు సుబ్బారావు",
+    "సుబ్బారావు కొండ్రు"
+   ],
+   "name_variants_possible": [
+    "K. Subbarao",
+    "Kondru Subba Rao",
+    "Kondru Subbarao",
+    "Kondru Subbarayudu",
+    "Kondru Subbu",
+    "Subbarao Kondru",
+    "కొండ్రు సుబ్బారావు"
+   ]
+  },
+  {
+   "person_id": "P0153",
+   "kind": "witness",
+   "canonical_name": "Palli Ramulamma",
+   "canonical_name_te": "పల్లి రాములమ్మ",
+   "given": "Ramulamma",
+   "given_variants": [
+    "Ramulu Amma"
+   ],
+   "surname": "Palli",
+   "father": "Veeraiah",
+   "alias": null,
+   "gender": "F",
+   "birth_year": 1993,
+   "village": "Chennuru",
+   "village_id": "PL054",
+   "home_station": "PDN",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "P. RAMULU AMMA",
+    "P. Ramulamma",
+    "P. Ramulu Amma",
+    "PALLI RAMULAMMA S/O VEERAIAH",
+    "PALLI RAMULAMMA, S/O PALLI VEERAIAH",
+    "Palli Ramulamma",
+    "Palli Ramulamma s/o Veeraiah",
+    "Palli Ramulu Amma",
+    "Palli Ramulu Amma s/o Veeraiah",
+    "RAMULU AMMA PALLI",
+    "Ramulamma Palli",
+    "Ramulamma S/o Veeraiah",
+    "Ramulu Amma Palli",
+    "Ramulu Amma S/o Veeraiah",
+    "పల్లి రాములమ్మ"
+   ],
+   "name_variants_possible": [
+    "P. Ramulamma",
+    "Palli Ramulamma",
+    "Palli Ramulu Amma",
+    "Ramulamma Palli",
+    "పల్లి రాములమ్మ"
+   ]
+  },
+  {
+   "person_id": "P0154",
+   "kind": "witness",
+   "canonical_name": "Dasari Durga Rao",
+   "canonical_name_te": "దాసరి దుర్గారావు",
+   "given": "Durga Rao",
+   "given_variants": [
+    "Durgarao",
+    "Durga"
+   ],
+   "surname": "Dasari",
+   "father": "Hanumantha Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1976,
+   "village": "Nandigampadu",
+   "village_id": "PL029",
+   "home_station": "STP",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "D. DURGA RAO",
+    "D. Durga",
+    "D. Durga Rao",
+    "D. Durgarao",
+    "DASARI DURGA",
+    "DASARI DURGA RAO S/O HANUMANTHA RAO",
+    "DASARI DURGARAO",
+    "DURGA RAO S/O HANUMANTHA RAO",
+    "DURGA S/O HANUMANTHA RAO",
+    "DURGARAO DASARI",
+    "Dasari Durga",
+    "Dasari Durga Rao",
+    "Dasari Durga Rao s/o Hanumantha Rao",
+    "Dasari Durga Rao, s/o Dasari Hanumantha Rao",
+    "Dasari Durga s/o Hanumantha Rao",
+    "Dasari Durga, s/o Dasari Hanumantha Rao",
+    "Dasari Durgarao",
+    "Dasari Durgarao, s/o Dasari Hanumantha Rao",
+    "Durga Dasari",
+    "Durga Rao Dasari",
+    "Durga Rao S/o Hanumantha Rao",
+    "Durga S/o Hanumantha Rao",
+    "Durgarao Dasari",
+    "Durgarao S/o Hanumantha Rao",
+    "ద. దుర్గారావు",
+    "దాసరి దుర్గారావు",
+    "దుర్గారావు దాసరి"
+   ],
+   "name_variants_possible": [
+    "D. Durga Rao",
+    "Dasari Durga",
+    "Dasari Durga Rao",
+    "Dasari Durgarao",
+    "Durga Rao Dasari",
+    "దాసరి దుర్గారావు"
+   ]
+  },
+  {
+   "person_id": "P0155",
+   "kind": "witness",
+   "canonical_name": "Tummala Raghu",
+   "canonical_name_te": "తుమ్మల రఘు",
+   "given": "Raghu",
+   "given_variants": [
+    "Raghava",
+    "Raghavulu"
+   ],
+   "surname": "Tummala",
+   "father": "Sambasiva Rao",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1972,
+   "village": "NH-16 Keesara Checkpost",
+   "village_id": "PL041",
+   "home_station": "GNV",
+   "home_district": "Krishna",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "RAGHU TUMMALA",
+    "Raghava Tummala",
+    "Raghavulu S/o Sambasiva Rao",
+    "Raghavulu Tummala",
+    "Raghu S/o Sambasiva Rao",
+    "Raghu Tummala",
+    "T. RAGHAVULU",
+    "T. RAGHU",
+    "T. Raghava",
+    "T. Raghavulu",
+    "T. Raghu",
+    "TUMMALA RAGHU",
+    "TUMMALA RAGHU, S/O TUMMALA SAMBASIVA RAO",
+    "Tummala Raghava",
+    "Tummala Raghavulu",
+    "Tummala Raghu",
+    "Tummala Raghu s/o Sambasiva Rao",
+    "Tummala Raghu, s/o Tummala Sambasiva Rao",
+    "రఘు తుమ్మల"
+   ],
+   "name_variants_possible": [
+    "Raghu Tummala",
+    "T. Raghu",
+    "Tummala Raghava",
+    "Tummala Raghavulu",
+    "Tummala Raghu",
+    "తుమ్మల రఘు"
+   ]
+  },
+  {
+   "person_id": "P0156",
+   "kind": "witness",
+   "canonical_name": "Bandaru Adi Narayana",
+   "canonical_name_te": "బండారు ఆదినారాయణ",
+   "given": "Adi Narayana",
+   "given_variants": [
+    "Adinarayana",
+    "Adi"
+   ],
+   "surname": "Bandaru",
+   "father": "Gopi",
+   "alias": null,
+   "gender": "M",
+   "birth_year": 1990,
+   "village": "Chinaravuru",
+   "village_id": "PL018",
+   "home_station": "TNL",
+   "home_district": "Guntur",
+   "phone": null,
+   "repeat_offender": false,
+   "network_group": null,
+   "n_cases_as_accused": 0,
+   "name_variants_used": [
+    "ADI NARAYANA BANDARU",
+    "ADINARAYANA BANDARU",
+    "Adi Bandaru",
+    "Adi Narayana Bandaru",
+    "Adi Narayana S/o Gopi",
+    "Adi S/o Gopi",
+    "Adinarayana Bandaru",
+    "Adinarayana S/o Gopi",
+    "B. ADI",
+    "B. ADINARAYANA",
+    "B. Adi",
+    "B. Adi Narayana",
+    "B. Adinarayana",
+    "BANDARU ADI NARAYANA",
+    "BANDARU ADI NARAYANA S/O GOPI",
+    "BANDARU ADI S/O GOPI",
+    "BANDARU ADINARAYANA",
+    "Bandaru Adi",
+    "Bandaru Adi Narayana",
+    "Bandaru Adi Narayana s/o Gopi",
+    "Bandaru Adi Narayana, s/o Bandaru Gopi",
+    "Bandaru Adi s/o Gopi",
+    "Bandaru Adinarayana",
+    "Bandaru Adinarayana s/o Gopi",
+    "Bandaru Adinarayana, s/o Bandaru Gopi",
+    "ఆదినారాయణ బండారు",
+    "బ. ఆదినారాయణ",
+    "బండారు ఆదినారాయణ"
+   ],
+   "name_variants_possible": [
+    "Adi Narayana Bandaru",
+    "B. Adi Narayana",
+    "Bandaru Adi",
+    "Bandaru Adi Narayana",
+    "Bandaru Adinarayana",
+    "బండారు ఆదినారాయణ"
+   ]
+  }
+ ],
+ "networks": [
+  {
+   "id": "N1",
+   "name": "Kolakaluru Lanka arrack suppliers",
+   "base": "H1",
+   "offences": [
+    "id_arrack",
+    "wash_destruction",
+    "id_arrack",
+    "decoy"
+   ],
+   "size": 6,
+   "n_cases": 8,
+   "members": [
+    "P0098",
+    "P0045",
+    "P0012",
+    "P0028",
+    "P0008",
+    "P0130"
+   ],
+   "vehicles": [
+    "V001",
+    "V002",
+    "V003"
+   ],
+   "phones": [
+    "6201371167",
+    "6128596165"
+   ],
+   "stations": [
+    "PNR",
+    "TNL"
+   ]
+  },
+  {
+   "id": "N2",
+   "name": "NH-16 NDPL transport ring",
+   "base": "H2",
+   "offences": [
+    "ndpl_transport"
+   ],
+   "size": 7,
+   "n_cases": 8,
+   "members": [
+    "P0136",
+    "P0049",
+    "P0099",
+    "P0014",
+    "P0128",
+    "P0096",
+    "P0057"
+   ],
+   "vehicles": [
+    "V004",
+    "V005",
+    "V006"
+   ],
+   "phones": [
+    "6132520520",
+    "6132634035"
+   ],
+   "stations": [
+    "GNV",
+    "MGL",
+    "NZV"
+   ]
+  },
+  {
+   "id": "N3",
+   "name": "Peddapuram–Kakinada ganja transit",
+   "base": "H3",
+   "offences": [
+    "ganja"
+   ],
+   "size": 6,
+   "n_cases": 8,
+   "members": [
+    "P0088",
+    "P0050",
+    "P0051",
+    "P0046",
+    "P0078",
+    "P0052"
+   ],
+   "vehicles": [
+    "V007",
+    "V008"
+   ],
+   "phones": [
+    "9320356990",
+    "7552701271"
+   ],
+   "stations": [
+    "KKD",
+    "PDP",
+    "SMK"
+   ]
+  },
+  {
+   "id": "N4",
+   "name": "Guntur East belt-shop syndicate",
+   "base": "H4",
+   "offences": [
+    "sale_without_licence",
+    "ndpl_transport",
+    "sale_without_licence"
+   ],
+   "size": 5,
+   "n_cases": 7,
+   "members": [
+    "P0054",
+    "P0026",
+    "P0115",
+    "P0110",
+    "P0109"
+   ],
+   "vehicles": [
+    "V009",
+    "V010",
+    "V011"
+   ],
+   "phones": [
+    "7205031836",
+    "8713870621"
+   ],
+   "stations": [
+    "GNT_E",
+    "GNT_W"
+   ]
+  },
+  {
+   "id": "N5",
+   "name": "Amalapuram–Machilipatnam coastal ring",
+   "base": null,
+   "offences": [
+    "ganja",
+    "id_arrack",
+    "ndpl_transport"
+   ],
+   "size": 5,
+   "n_cases": 6,
+   "members": [
+    "P0070",
+    "P0069",
+    "P0095",
+    "P0075",
+    "P0061"
+   ],
+   "vehicles": [
+    "V012",
+    "V013"
+   ],
+   "phones": [
+    "9143658658",
+    "7128233079"
+   ],
+   "stations": [
+    "AMP",
+    "MTM",
+    "RCP"
+   ]
+  }
+ ],
+ "vehicles": [
+  {
+   "vehicle_id": "V001",
+   "registration": "AP29AQ5963",
+   "type": "TVS XL moped",
+   "as_written": []
+  },
+  {
+   "vehicle_id": "V002",
+   "registration": "AP21BN2231",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP21BN2231"
+   ]
+  },
+  {
+   "vehicle_id": "V003",
+   "registration": "AP39BX7256",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 39BX 7256",
+    "AP-39-BX-7256",
+    "AP39BX7256",
+    "ap39bx7256"
+   ]
+  },
+  {
+   "vehicle_id": "V004",
+   "registration": "AP05TA1751",
+   "type": "Mahindra Bolero",
+   "as_written": [
+    "ap05ta1751"
+   ]
+  },
+  {
+   "vehicle_id": "V005",
+   "registration": "AP21CT3884",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP 21 CT-3884",
+    "AP 21CT 3884",
+    "AP-21-CT-3884",
+    "AP21CT3884",
+    "ap21ct3884"
+   ]
+  },
+  {
+   "vehicle_id": "V006",
+   "registration": "AP16DK7947",
+   "type": "Tata Ace mini-lorry",
+   "as_written": []
+  },
+  {
+   "vehicle_id": "V007",
+   "registration": "AP31BX6063",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 31 BX 6063",
+    "AP 31 BX-6063",
+    "AP 31BX 6063",
+    "AP31BX6063",
+    "ap31bx6063"
+   ]
+  },
+  {
+   "vehicle_id": "V008",
+   "registration": "AP09DK1480",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 09 DK 14 80",
+    "AP 09 DK-1480",
+    "AP 09DK 1480",
+    "AP-09-DK-1480",
+    "AP09DK1480",
+    "ap09dk1480"
+   ]
+  },
+  {
+   "vehicle_id": "V009",
+   "registration": "TS09AQ6125",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "TS 09 AQ 61 25",
+    "TS 09 AQ-6125",
+    "TS 09AQ 6125",
+    "TS-09-AQ-6125",
+    "TS09 AQ 6125"
+   ]
+  },
+  {
+   "vehicle_id": "V010",
+   "registration": "AP09CT4201",
+   "type": "Mahindra Bolero",
+   "as_written": [
+    "AP 09 CT 4201",
+    "AP 09 CT-4201",
+    "AP-09-CT-4201"
+   ]
+  },
+  {
+   "vehicle_id": "V011",
+   "registration": "AP39CT8078",
+   "type": "Mahindra tractor with trailer",
+   "as_written": []
+  },
+  {
+   "vehicle_id": "V012",
+   "registration": "AP07BJ3085",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "AP 07 BJ 3085",
+    "AP 07 BJ-3085",
+    "AP-07-BJ-3085",
+    "AP07 BJ 3085",
+    "AP07BJ3085",
+    "ap07bj3085"
+   ]
+  },
+  {
+   "vehicle_id": "V013",
+   "registration": "AP31CT4056",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 31 CT 4056",
+    "ap31ct4056"
+   ]
+  },
+  {
+   "vehicle_id": "V014",
+   "registration": "AP31AZ1330",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 31 AZ 1330",
+    "AP31AZ1330"
+   ]
+  },
+  {
+   "vehicle_id": "V015",
+   "registration": "AP05DA6705",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 05 DA 67 05",
+    "ap05da6705"
+   ]
+  },
+  {
+   "vehicle_id": "V016",
+   "registration": "AP31AQ4255",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "ap31aq4255"
+   ]
+  },
+  {
+   "vehicle_id": "V017",
+   "registration": "AP07TA9955",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "AP 07 TA 99 55",
+    "AP 07 TA-9955",
+    "AP 07TA 9955"
+   ]
+  },
+  {
+   "vehicle_id": "V018",
+   "registration": "AP07AZ9420",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP-07-AZ-9420",
+    "AP07AZ9420",
+    "ap07az9420"
+   ]
+  },
+  {
+   "vehicle_id": "V019",
+   "registration": "AP31BJ2298",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 31 BJ 2298",
+    "AP-31-BJ-2298",
+    "ap31bj2298"
+   ]
+  },
+  {
+   "vehicle_id": "V020",
+   "registration": "AP07AZ2076",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 07 AZ 2076",
+    "AP 07 AZ-2076",
+    "AP07AZ2076"
+   ]
+  },
+  {
+   "vehicle_id": "V021",
+   "registration": "AP29BX8402",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "AP 29 BX-8402",
+    "AP-29-BX-8402",
+    "ap29bx8402"
+   ]
+  },
+  {
+   "vehicle_id": "V022",
+   "registration": "AP29BN2678",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP-29-BN-2678",
+    "ap29bn2678"
+   ]
+  },
+  {
+   "vehicle_id": "V023",
+   "registration": "AP39TA8834",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "AP 39 TA 88 34",
+    "AP 39 TA-8834",
+    "AP-39-TA-8834",
+    "ap39ta8834"
+   ]
+  },
+  {
+   "vehicle_id": "V024",
+   "registration": "AP21CQ8101",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 21 CQ-8101",
+    "AP 21CQ 8101",
+    "AP21CQ8101"
+   ]
+  },
+  {
+   "vehicle_id": "V025",
+   "registration": "AP09CE5138",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP09 CE 5138",
+    "ap09ce5138"
+   ]
+  },
+  {
+   "vehicle_id": "V026",
+   "registration": "AP39CQ9706",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP39 CQ 9706",
+    "AP39CQ9706"
+   ]
+  },
+  {
+   "vehicle_id": "V027",
+   "registration": "TS09DK6968",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "TS 09DK 6968",
+    "TS09 DK 6968",
+    "TS09DK6968"
+   ]
+  },
+  {
+   "vehicle_id": "V028",
+   "registration": "TS09CQ3855",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "TS 09 CQ 38 55",
+    "TS 09 CQ-3855",
+    "ts09cq3855"
+   ]
+  },
+  {
+   "vehicle_id": "V029",
+   "registration": "AP16DA3571",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 16 DA-3571",
+    "AP 16DA 3571",
+    "AP16DA3571",
+    "ap16da3571"
+   ]
+  },
+  {
+   "vehicle_id": "V030",
+   "registration": "AP05TA9286",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 05TA 9286",
+    "ap05ta9286"
+   ]
+  },
+  {
+   "vehicle_id": "V031",
+   "registration": "AP07CE8178",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 07 CE 8178",
+    "AP07 CE 8178"
+   ]
+  },
+  {
+   "vehicle_id": "V032",
+   "registration": "AP21AV2548",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP-21-AV-2548",
+    "AP21 AV 2548",
+    "ap21av2548"
+   ]
+  },
+  {
+   "vehicle_id": "V033",
+   "registration": "AP16DK3677",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP16 DK 3677",
+    "AP16DK3677"
+   ]
+  },
+  {
+   "vehicle_id": "V034",
+   "registration": "AP05AV9465",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP 05AV 9465",
+    "AP05 AV 9465"
+   ]
+  },
+  {
+   "vehicle_id": "V035",
+   "registration": "AP29DK2196",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "AP 29DK 2196",
+    "AP29 DK 2196"
+   ]
+  },
+  {
+   "vehicle_id": "V036",
+   "registration": "AP05CQ9299",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP-05-CQ-9299",
+    "AP05CQ9299",
+    "ap05cq9299"
+   ]
+  },
+  {
+   "vehicle_id": "V037",
+   "registration": "AP21DA7103",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP 21DA 7103",
+    "ap21da7103"
+   ]
+  },
+  {
+   "vehicle_id": "V038",
+   "registration": "TS09DA5385",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "TS 09 DA-5385"
+   ]
+  },
+  {
+   "vehicle_id": "V039",
+   "registration": "AP21AZ5880",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 21 AZ-5880"
+   ]
+  },
+  {
+   "vehicle_id": "V040",
+   "registration": "AP05DK1966",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP 05 DK-1966",
+    "ap05dk1966"
+   ]
+  },
+  {
+   "vehicle_id": "V041",
+   "registration": "AP07CT3813",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP 07 CT-3813"
+   ]
+  },
+  {
+   "vehicle_id": "V042",
+   "registration": "TS09AZ6436",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "TS 09 AZ 6436",
+    "TS09AZ6436"
+   ]
+  },
+  {
+   "vehicle_id": "V043",
+   "registration": "AP09BN4890",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 09BN 4890",
+    "AP09BN4890"
+   ]
+  },
+  {
+   "vehicle_id": "V044",
+   "registration": "AP09TA9072",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP09TA9072"
+   ]
+  },
+  {
+   "vehicle_id": "V045",
+   "registration": "TS09DK1361",
+   "type": "TVS XL moped",
+   "as_written": [
+    "TS09DK1361"
+   ]
+  },
+  {
+   "vehicle_id": "V046",
+   "registration": "AP31CE9853",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "ap31ce9853"
+   ]
+  },
+  {
+   "vehicle_id": "V047",
+   "registration": "AP31BJ9530",
+   "type": "Mahindra Bolero",
+   "as_written": [
+    "AP 31 BJ 9530",
+    "ap31bj9530"
+   ]
+  },
+  {
+   "vehicle_id": "V048",
+   "registration": "AP16AQ5151",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 16 AQ-5151",
+    "AP 16AQ 5151",
+    "AP16 AQ 5151",
+    "ap16aq5151"
+   ]
+  },
+  {
+   "vehicle_id": "V049",
+   "registration": "AP05TA6420",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "ap05ta6420"
+   ]
+  },
+  {
+   "vehicle_id": "V050",
+   "registration": "AP39TA7181",
+   "type": "Mahindra Bolero",
+   "as_written": [
+    "AP39 TA 7181",
+    "ap39ta7181"
+   ]
+  },
+  {
+   "vehicle_id": "V051",
+   "registration": "TS09AV5621",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "TS09 AV 5621",
+    "TS09AV5621",
+    "ts09av5621"
+   ]
+  },
+  {
+   "vehicle_id": "V052",
+   "registration": "AP39AZ9442",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 39 AZ-9442",
+    "AP-39-AZ-9442",
+    "ap39az9442"
+   ]
+  },
+  {
+   "vehicle_id": "V053",
+   "registration": "AP16CE1366",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 16 CE 13 66",
+    "AP 16 CE-1366",
+    "ap16ce1366"
+   ]
+  },
+  {
+   "vehicle_id": "V054",
+   "registration": "AP05CE6244",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP05CE6244",
+    "ap05ce6244"
+   ]
+  },
+  {
+   "vehicle_id": "V055",
+   "registration": "AP05CQ2479",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP-05-CQ-2479",
+    "ap05cq2479"
+   ]
+  },
+  {
+   "vehicle_id": "V056",
+   "registration": "TS09BN4808",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "TS 09BN 4808",
+    "ts09bn4808"
+   ]
+  },
+  {
+   "vehicle_id": "V057",
+   "registration": "AP31BX2761",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 31 BX 2761",
+    "ap31bx2761"
+   ]
+  },
+  {
+   "vehicle_id": "V058",
+   "registration": "AP29TA4767",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "ap29ta4767"
+   ]
+  },
+  {
+   "vehicle_id": "V059",
+   "registration": "AP29BN5575",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP 29 BN 5575",
+    "AP 29 BN-5575"
+   ]
+  },
+  {
+   "vehicle_id": "V060",
+   "registration": "AP31BN1965",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 31 BN-1965",
+    "AP31 BN 1965",
+    "AP31BN1965"
+   ]
+  },
+  {
+   "vehicle_id": "V061",
+   "registration": "AP21BJ4740",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 21 BJ-4740",
+    "AP 21BJ 4740"
+   ]
+  },
+  {
+   "vehicle_id": "V062",
+   "registration": "AP29AV7778",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 29 AV 77 78",
+    "AP 29 AV-7778",
+    "AP29 AV 7778"
+   ]
+  },
+  {
+   "vehicle_id": "V063",
+   "registration": "AP07CQ1786",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 07 CQ 1786",
+    "AP 07 CQ-1786",
+    "AP07CQ1786"
+   ]
+  },
+  {
+   "vehicle_id": "V064",
+   "registration": "AP16CT4966",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 16 CT 49 66",
+    "AP 16 CT-4966"
+   ]
+  },
+  {
+   "vehicle_id": "V065",
+   "registration": "AP16TA7183",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 16 TA-7183"
+   ]
+  },
+  {
+   "vehicle_id": "V066",
+   "registration": "AP31AQ9230",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP 31AQ 9230",
+    "AP-31-AQ-9230",
+    "AP31 AQ 9230"
+   ]
+  },
+  {
+   "vehicle_id": "V067",
+   "registration": "AP16DA8998",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP 16 DA 8998",
+    "AP 16 DA-8998",
+    "AP16DA8998",
+    "ap16da8998"
+   ]
+  },
+  {
+   "vehicle_id": "V068",
+   "registration": "TS09AQ4207",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "TS09AQ4207"
+   ]
+  },
+  {
+   "vehicle_id": "V069",
+   "registration": "AP31AV4456",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 31 AV 4456",
+    "AP 31AV 4456",
+    "AP31AV4456"
+   ]
+  },
+  {
+   "vehicle_id": "V070",
+   "registration": "AP16CQ2944",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 16 CQ 29 44",
+    "AP16CQ2944"
+   ]
+  },
+  {
+   "vehicle_id": "V071",
+   "registration": "AP16TA1486",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 16 TA-1486",
+    "AP16 TA 1486",
+    "ap16ta1486"
+   ]
+  },
+  {
+   "vehicle_id": "V072",
+   "registration": "AP07BN2297",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 07 BN-2297",
+    "AP 07BN 2297",
+    "AP07 BN 2297",
+    "AP07BN2297"
+   ]
+  },
+  {
+   "vehicle_id": "V073",
+   "registration": "AP39DA5178",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP-39-DA-5178",
+    "AP39DA5178"
+   ]
+  },
+  {
+   "vehicle_id": "V074",
+   "registration": "AP21TA2516",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 21 TA 2516",
+    "AP-21-TA-2516",
+    "AP21TA2516"
+   ]
+  },
+  {
+   "vehicle_id": "V075",
+   "registration": "AP31CQ1809",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 31 CQ 1809",
+    "AP31 CQ 1809",
+    "AP31CQ1809"
+   ]
+  },
+  {
+   "vehicle_id": "V076",
+   "registration": "AP16CT8438",
+   "type": "Mahindra Bolero",
+   "as_written": [
+    "AP 16 CT 8438"
+   ]
+  },
+  {
+   "vehicle_id": "V077",
+   "registration": "AP29TA9147",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 29 TA 9147",
+    "AP 29 TA-9147",
+    "AP29 TA 9147",
+    "ap29ta9147"
+   ]
+  },
+  {
+   "vehicle_id": "V078",
+   "registration": "AP31DA6318",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP-31-DA-6318",
+    "ap31da6318"
+   ]
+  },
+  {
+   "vehicle_id": "V079",
+   "registration": "TS09BX6803",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "ts09bx6803"
+   ]
+  },
+  {
+   "vehicle_id": "V080",
+   "registration": "AP31DA3702",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP31 DA 3702",
+    "ap31da3702"
+   ]
+  },
+  {
+   "vehicle_id": "V081",
+   "registration": "TS09DA2946",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "TS 09 DA 29 46"
+   ]
+  },
+  {
+   "vehicle_id": "V082",
+   "registration": "AP05AV9441",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 05 AV 94 41",
+    "AP 05 AV-9441"
+   ]
+  },
+  {
+   "vehicle_id": "V083",
+   "registration": "AP21CT9143",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 21 CT 9143",
+    "AP 21 CT-9143",
+    "AP21 CT 9143"
+   ]
+  },
+  {
+   "vehicle_id": "V084",
+   "registration": "AP29CQ5445",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 29 CQ-5445",
+    "AP29 CQ 5445",
+    "AP29CQ5445"
+   ]
+  },
+  {
+   "vehicle_id": "V085",
+   "registration": "AP21DA5542",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 21 DA 55 42",
+    "AP21 DA 5542",
+    "ap21da5542"
+   ]
+  },
+  {
+   "vehicle_id": "V086",
+   "registration": "AP07BJ3086",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 07 BJ 30 86",
+    "AP 07 BJ 3086",
+    "AP 07BJ 3086"
+   ]
+  },
+  {
+   "vehicle_id": "V087",
+   "registration": "AP09BX1433",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 09 BX 14 33",
+    "AP09BX1433"
+   ]
+  },
+  {
+   "vehicle_id": "V088",
+   "registration": "AP21TA7862",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 21 TA 78 62",
+    "AP-21-TA-7862",
+    "AP21TA7862",
+    "ap21ta7862"
+   ]
+  },
+  {
+   "vehicle_id": "V089",
+   "registration": "AP29DA2642",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 29 DA 2642",
+    "AP-29-DA-2642",
+    "ap29da2642"
+   ]
+  },
+  {
+   "vehicle_id": "V090",
+   "registration": "AP31DA5599",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP 31 DA 55 99",
+    "AP 31 DA-5599",
+    "AP-31-DA-5599",
+    "ap31da5599"
+   ]
+  },
+  {
+   "vehicle_id": "V091",
+   "registration": "AP39AQ3694",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 39 AQ-3694",
+    "AP-39-AQ-3694"
+   ]
+  },
+  {
+   "vehicle_id": "V092",
+   "registration": "TS09AZ7470",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "TS 09 AZ 74 70",
+    "TS 09 AZ 7470",
+    "TS09AZ7470"
+   ]
+  },
+  {
+   "vehicle_id": "V093",
+   "registration": "TS09CQ6703",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "TS 09 CQ-6703",
+    "TS 09CQ 6703"
+   ]
+  },
+  {
+   "vehicle_id": "V094",
+   "registration": "AP39BJ4530",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 39 BJ 4530",
+    "AP 39BJ 4530",
+    "ap39bj4530"
+   ]
+  },
+  {
+   "vehicle_id": "V095",
+   "registration": "AP07CQ4794",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 07 CQ 47 94"
+   ]
+  },
+  {
+   "vehicle_id": "V096",
+   "registration": "AP09AQ3168",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 09 AQ-3168"
+   ]
+  },
+  {
+   "vehicle_id": "V097",
+   "registration": "AP07DK7218",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 07 DK 7218",
+    "ap07dk7218"
+   ]
+  },
+  {
+   "vehicle_id": "V098",
+   "registration": "AP16BN5568",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 16 BN 55 68",
+    "AP 16 BN-5568",
+    "AP 16BN 5568",
+    "AP-16-BN-5568"
+   ]
+  },
+  {
+   "vehicle_id": "V099",
+   "registration": "AP29BX3912",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 29 BX 3912",
+    "ap29bx3912"
+   ]
+  },
+  {
+   "vehicle_id": "V100",
+   "registration": "AP05CT4922",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 05 CT-4922",
+    "AP 05CT 4922"
+   ]
+  },
+  {
+   "vehicle_id": "V101",
+   "registration": "AP09BX6874",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 09 BX 6874",
+    "AP-09-BX-6874",
+    "ap09bx6874"
+   ]
+  },
+  {
+   "vehicle_id": "V102",
+   "registration": "AP29DK1238",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "AP 29 DK 12 38",
+    "AP29DK1238"
+   ]
+  },
+  {
+   "vehicle_id": "V103",
+   "registration": "AP16DK7853",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 16 DK 7853",
+    "AP 16 DK-7853"
+   ]
+  },
+  {
+   "vehicle_id": "V104",
+   "registration": "AP05BX1867",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 05 BX-1867",
+    "AP05 BX 1867"
+   ]
+  },
+  {
+   "vehicle_id": "V105",
+   "registration": "AP07AZ7930",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP 07AZ 7930",
+    "AP-07-AZ-7930",
+    "AP07 AZ 7930"
+   ]
+  },
+  {
+   "vehicle_id": "V106",
+   "registration": "AP31CQ8466",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 31CQ 8466",
+    "AP-31-CQ-8466"
+   ]
+  },
+  {
+   "vehicle_id": "V107",
+   "registration": "AP21DK1555",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 21 DK-1555",
+    "AP 21DK 1555",
+    "AP-21-DK-1555"
+   ]
+  },
+  {
+   "vehicle_id": "V108",
+   "registration": "AP09BJ1158",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP 09 BJ 1158",
+    "ap09bj1158"
+   ]
+  },
+  {
+   "vehicle_id": "V109",
+   "registration": "AP16BJ7120",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 16BJ 7120"
+   ]
+  },
+  {
+   "vehicle_id": "V110",
+   "registration": "AP16CQ6013",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP 16 CQ-6013",
+    "AP16 CQ 6013",
+    "ap16cq6013"
+   ]
+  },
+  {
+   "vehicle_id": "V111",
+   "registration": "AP09AV1244",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 09AV 1244",
+    "AP09AV1244"
+   ]
+  },
+  {
+   "vehicle_id": "V112",
+   "registration": "AP16BX7560",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 16 BX-7560",
+    "AP16 BX 7560",
+    "ap16bx7560"
+   ]
+  },
+  {
+   "vehicle_id": "V113",
+   "registration": "AP09BX6485",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP 09BX 6485",
+    "AP-09-BX-6485",
+    "ap09bx6485"
+   ]
+  },
+  {
+   "vehicle_id": "V114",
+   "registration": "AP05AZ4329",
+   "type": "Maruti Swift car",
+   "as_written": [
+    "AP 05 AZ-4329",
+    "AP-05-AZ-4329",
+    "AP05 AZ 4329",
+    "ap05az4329"
+   ]
+  },
+  {
+   "vehicle_id": "V115",
+   "registration": "AP07BX6241",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP 07 BX-6241",
+    "AP07 BX 6241"
+   ]
+  },
+  {
+   "vehicle_id": "V116",
+   "registration": "AP09TA4228",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 09 TA 42 28",
+    "AP 09 TA-4228",
+    "AP09 TA 4228"
+   ]
+  },
+  {
+   "vehicle_id": "V117",
+   "registration": "AP05BX8025",
+   "type": "Tata Ace mini-lorry",
+   "as_written": [
+    "AP 05BX 8025",
+    "AP-05-BX-8025",
+    "AP05BX8025"
+   ]
+  },
+  {
+   "vehicle_id": "V118",
+   "registration": "AP09AV2294",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 09AV 2294",
+    "ap09av2294"
+   ]
+  },
+  {
+   "vehicle_id": "V119",
+   "registration": "AP29CE7413",
+   "type": "TVS XL moped",
+   "as_written": [
+    "AP 29 CE 7413",
+    "AP29 CE 7413"
+   ]
+  },
+  {
+   "vehicle_id": "V120",
+   "registration": "AP39DK1478",
+   "type": "Mahindra tractor with trailer",
+   "as_written": [
+    "ap39dk1478"
+   ]
+  },
+  {
+   "vehicle_id": "V121",
+   "registration": "AP09AZ3409",
+   "type": "TVS XL moped",
+   "as_written": [
+    "ap09az3409"
+   ]
+  },
+  {
+   "vehicle_id": "V122",
+   "registration": "AP05BJ9058",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 05 BJ 9058",
+    "AP05BJ9058"
+   ]
+  },
+  {
+   "vehicle_id": "V123",
+   "registration": "AP21DA9958",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP 21DA 9958",
+    "AP21 DA 9958",
+    "AP21DA9958"
+   ]
+  },
+  {
+   "vehicle_id": "V124",
+   "registration": "AP31TA4757",
+   "type": "Bajaj Pulsar motorcycle",
+   "as_written": [
+    "AP-31-TA-4757",
+    "AP31 TA 4757"
+   ]
+  },
+  {
+   "vehicle_id": "V125",
+   "registration": "AP07TA8041",
+   "type": "Toyota Innova",
+   "as_written": [
+    "AP 07 TA 80 41",
+    "AP-07-TA-8041"
+   ]
+  },
+  {
+   "vehicle_id": "V126",
+   "registration": "AP21BX3684",
+   "type": "Bajaj auto-rickshaw",
+   "as_written": [
+    "AP-21-BX-3684",
+    "AP21 BX 3684"
+   ]
+  },
+  {
+   "vehicle_id": "V127",
+   "registration": "AP31AQ9600",
+   "type": "Ashok Leyland lorry",
+   "as_written": [
+    "AP 31 AQ-9600",
+    "AP-31-AQ-9600",
+    "AP31 AQ 9600"
+   ]
+  },
+  {
+   "vehicle_id": "V128",
+   "registration": "AP09CT8598",
+   "type": "Hero Splendor motorcycle",
+   "as_written": [
+    "AP-09-CT-8598"
+   ]
+  },
+  {
+   "vehicle_id": "V129",
+   "registration": "TS09BN9998",
+   "type": "Toyota Innova",
+   "as_written": [
+    "ts09bn9998"
+   ]
+  }
+ ]
+}
