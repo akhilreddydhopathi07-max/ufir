@@ -3,13 +3,21 @@
 **u-FIR: AI-Enabled Unified First Information Report — CittaAI submission**
 *Proposal section 04 · also the build blueprint for tasks P5–P8*
 
-This design follows the assumptions and fixed principles in `02-assumptions-and-scope.md` and is measured against the synthetic dataset described in the README (300 cases, 1,017 documents, ground truth for every person, vehicle, place, seizure and section). Three ideas run through every component: the system reads records exactly as officers already write them; every AI output carries the evidence it was derived from; and nothing an AI produces enters a case record until an officer accepts it. The diagram shows the three officer review points (red hexagons) explicitly.
+This design follows the assumptions and fixed principles in `02-assumptions-and-scope.md` and is measured against the synthetic dataset described in the README (300 cases, 1,017 documents, ground truth for every person, vehicle, place, seizure and section). Three ideas run through every component: the system reads records exactly as officers already write them; every AI output carries the evidence it was derived from; and nothing an AI produces enters a case record until an officer accepts it — at the point where it is used, not as a separate review of every fact. The detailed diagram shows the three officer-in-the-loop points (red hexagons) explicitly.
 
 ## 1. End-to-end architecture
 
-![u-FIR architecture](assets/architecture.svg)
+### 1a. Overview (proposal slide)
 
-*(Source: `proposal/assets/architecture.mmd`; PNG at `assets/architecture.png`.)*
+![u-FIR architecture — overview](assets/architecture-simple.svg)
+
+*(PNG for slides: `assets/architecture-simple.png`, 16:9.)*
+
+### 1b. Detailed flow (technical appendix)
+
+![u-FIR architecture — detailed](assets/architecture-detailed.svg)
+
+*(Source: `proposal/assets/architecture-detailed.mmd`; PNG at `assets/architecture-detailed.png`.)*
 
 ```mermaid
 flowchart TD
@@ -69,8 +77,8 @@ flowchart TD
         F6["O5 · Role-based chatbot (src/chat)<br/>access filter BEFORE retrieval"]:::ai
     end
 
-    R2{{"OFFICER REVIEW<br/>accept · edit · reject<br/>every extracted fact"}}:::officer
-    R3{{"OFFICER REVIEW<br/>sections · drafts · summaries<br/>nothing enters the record unreviewed"}}:::officer
+    R2{{"REVIEW QUEUE — backlog digitisation<br/>only facts below confidence threshold<br/>prioritised by how often the record is used"}}:::officer
+    R3{{"OFFICER CONFIRMS AT POINT OF DECISION<br/>a fact is confirmed when used in a section<br/>suggestion · draft · merge · risk flag"}}:::officer
 
     subgraph AUD["7 · Audit  (src/audit)"]
         G1[("Immutable audit log<br/>every AI output + evidence + model version<br/>every officer accept / edit / reject")]:::store
@@ -84,7 +92,8 @@ flowchart TD
     RBAC["Role-based access control<br/>station → circle → district → state<br/>from jurisdictions.json"]:::rule
 
     A5 --> B1
-    B3 --> R2
+    B3 -->|high confidence: auto-accepted<br/>with evidence span| C1
+    B3 -.->|low confidence| R2
     R2 --> C1
     C1 --> D1
     D4 --> E1
@@ -119,7 +128,7 @@ flowchart TD
 
 **Extraction.** An LLM reads each document against a fixed JSON schema (persons with role, alias and father's/husband's name; places; vehicles; phone numbers; seizures with quantity and unit; sections cited; dates). The schema forbids free text outside the fields, and every value must be returned with the span of source text it came from (document id plus character offsets) and a confidence. A deterministic validation layer then checks and normalises: AP registration numbers are matched against the state format and canonicalised; quantities are converted to litres or kilograms (`ten litres`, `10L`, `48 bottles × 180 ml` → `8.64 L`); dates in six written styles are parsed; phone numbers are checked for Indian mobile format; section strings are parsed into act + section. Fields that fail validation are kept but flagged, never silently dropped.
 
-**Officer review of facts.** Extracted facts are shown to the station officer beside the highlighted source text. The officer accepts, edits or rejects each one; only reviewed facts become part of the structured record. In the prototype this review is a single screen per case; the audit log records every decision.
+**Confidence-gated acceptance, not fact-by-fact review.** Reviewing each fact one by one would recreate the paperwork the system is meant to remove, so officer attention is spent in two places only. For the backlog — five years of records digitised in batch — extraction is automatic: facts at or above the confidence threshold are accepted and stored with their evidence spans, and only facts below the threshold enter a review queue, prioritised by how often the record is actually used (a case that is opened, cited in a new case, or part of a network ranks above one nobody has touched). For live use, confirmation happens at the point of decision: when a fact is used in a section suggestion, a draft, an entity merge or a risk flag, the officer sees it beside the highlighted source text and accepts, edits or rejects it there, once. Expected review load is only the share of facts below the confidence threshold — we report this percentage on the synthetic set in P5. Every acceptance, automatic or by an officer, is written to the audit log with the evidence span.
 
 **Entity resolution.** Mentions are grouped into candidate persons in two stages. Blocking uses the phonetic key of the normalised name, so comparisons are only made within a small set. Scoring then combines name similarity (after transliteration), father's or husband's name, village, age band, shared phone and shared vehicle into one match score. A role-aware gate sits in front of merging: a mention in the mediator or panch-witness role is never merged into an accused entity on name similarity alone, because the same village names recur in both roles and a wrong merge would put an innocent witness into a criminal network. High-confidence pairs merge automatically; everything in the uncertain band goes to an officer review queue with the evidence for both sides. Accepted and rejected pairs are stored and reused as constraints.
 
@@ -127,7 +136,7 @@ flowchart TD
 
 **Officer-facing modules.** Each module consumes the structured record, not raw text, and each one shows its evidence: summaries and timelines cite the documents and spans they draw on; legal section suggestions are produced by retrieval over a verified statute index and are returned only with the retrieved statute text as citation, so a section that is not in the index cannot be suggested; drafts of case diaries and chargesheets are generated from structured facts only and mark every sentence with its source fact; hotspots are computed by spatial clustering of offence locations with time decay; the reoffending risk score comes from a supervised model trained on time-cutoff features (prior cases, days since last case, stations and districts spanned, quantities, known co-accused) and is shown with its top contributing factors for that person; the chatbot answers from documents the user's role is permitted to see, with the permission filter applied before retrieval so restricted content can never reach the language model.
 
-**Officer review of outputs.** Sections, drafts, summaries and risk scores are suggestions. The officer accepts, edits or rejects them on screen, and the system keeps the officer's version. Nothing unreviewed is written into a case record or shown to another user as fact.
+**Officer confirmation at the point of decision.** Sections, drafts, summaries, merges and risk flags are suggestions, each shown with the facts and evidence it rests on. The officer accepts, edits or rejects them on screen — confirming the underlying facts in the same action — and the system keeps the officer's version. Nothing unconfirmed is written into a case record or shown to another user as fact.
 
 **Audit and delivery.** The audit log is append-only. It stores every AI output with its inputs, evidence spans, model identity and version, prompt version, and timestamp, and every officer action against it. The same records feed the REST API (so CCTNS or any Department system can pull structured cases, entities and audit trails) and the Streamlit dashboard, which is the officer's working surface in Telugu and English.
 
@@ -135,7 +144,7 @@ flowchart TD
 
 | Requirement (brief) | Delivered by | How it is demonstrated and measured |
 |---|---|---|
-| **C1 / O1** Convert messy case files into structured, searchable data | `src/ingest`, `src/extract`, structured store | Per-field precision/recall against `ground_truth.json` on 300 synthetic cases: persons, vehicles, places, seizures (quantity + unit), sections, dates. Target ≥ 90 % F1 on persons and vehicles in the prototype. |
+| **C1 / O1** Convert messy case files into structured, searchable data | `src/ingest`, `src/extract`, structured store; confidence-gated auto-acceptance with a prioritised review queue for low-confidence facts | Per-field precision/recall against `ground_truth.json` on 300 synthetic cases: persons, vehicles, places, seizures (quantity + unit), sections, dates. Target ≥ 90 % F1 on persons and vehicles in the prototype. Also reported: percentage of facts below the confidence threshold (expected review load) and precision of the auto-accepted facts. |
 | **C2** Summarise cases and build timelines | `src/summarise` | Timeline events checked against the dated events in ground truth (FIR, diaries, chargesheet, seizure); summary faithfulness scored by whether every stated fact has an evidence span. Demo: one case, summary and timeline with click-through to source. |
 | **C3** Suggest legal sections grounded in case facts | `src/legal` (retrieval over verified statute index) | Suggested sections compared with ground-truth sections per offence type after P7 verification; precision/recall and "unverified section rate" (must be 0: the module cannot emit a section absent from the index). Demo shows the cited statute text beside each suggestion. |
 | **C4 / O3** Detect repeat offenders and networks across spelling variations | `src/resolve`, `src/graph` | Entity resolution scored as pairwise precision/recall/F1 against canonical `person_id` in `persons.json` (1,112 written variants, three scripts). Network recovery: fraction of the five planted networks recovered as connected components; zero witness-into-accused merges. Demo: graph view of one network across two districts. |
@@ -144,7 +153,7 @@ flowchart TD
 | **O5** Role-based chatbot | `src/chat` + RBAC | Test suite of questions per role; a Station SI question about another district must return "not in your jurisdiction", never content. Measured as leakage rate (target 0) and answer groundedness (every answer cites a permitted document). |
 | Works on existing records without changing how officers write | `src/ingest` (OCR, language detection, transliteration), schema-driven extraction | Demonstrated by running the pipeline on raw station files in three styles and three language modes with no pre-processing by the officer. |
 | Handles name variations (transliteration, initials, order, aliases, father's name, Telugu script) | `src/ingest` normalisation + `src/resolve` | Resolution F1 reported separately per variant type (Telugu script, initials, alias, transliteration) so weaknesses are visible. |
-| Every AI decision logged and reviewable | `src/audit` + review points R1–R3 | Audit viewer in the dashboard; count of AI outputs without an audit record must be 0; supervisors can replay any decision with its evidence and model version. |
+| Every AI decision logged and reviewable | `src/audit` + officer-in-the-loop points R1–R3 (merge queue, backlog review queue, point-of-decision confirmation) | Audit viewer in the dashboard; count of AI outputs without an audit record must be 0, including auto-accepted facts; supervisors can replay any decision with its evidence, confidence and model version. |
 | Results via API or dashboard | `src/api`, `src/ui` | OpenAPI document; the dashboard consumes only the API. Demo shows the same case through both. |
 | Risk prediction, pilot > 90 % | `src/risk` | Trained and evaluated on `reoffence_labels.csv` with time-based splits; report accuracy together with precision, recall, F1 and ROC-AUC (the positive class is ~17 % of rows, so accuracy alone is not meaningful); per-person explanation shown with the score. |
 
@@ -186,14 +195,14 @@ Personal data is minimised in every secondary artefact. Application and model lo
 ## 6. Innovation highlights
 
 > 1. **Cross-script, role-aware entity resolution.** Names are matched across Telugu script, transliteration variants, initials, aliases and father's/husband's name — and a mediator or panch witness can never be merged into an accused on name similarity alone. Uncertain matches go to officers, not to the graph.
-> 2. **Evidence-linked extraction.** Every structured field carries the document and character span it came from plus a confidence; officers review facts beside the highlighted source text, and the audit log stores the span, not a copy.
+> 2. **Evidence-linked extraction with confidence-gated review.** Every structured field carries the document and character span it came from plus a confidence; high-confidence facts are accepted automatically, low-confidence ones are queued by how often the record is used, and officers confirm a fact beside its highlighted source text only when they act on it.
 > 3. **Stock-witness detection.** The graph flags a mediator who recurs across many unrelated cases — a prosecution-quality signal that no manual review surfaces today.
 > 4. **Verified-citation legal suggestions.** Sections are suggested only by retrieval from a verified statute index with in-force dates and old→new (IPC/CrPC → BNS/BNSS) mapping; an unverified section cannot be emitted, and every suggestion shows its statute text.
 > 5. **Explainable, honestly measured risk.** Reoffending risk is trained on time-cutoff features, shown with per-person contributing factors, and reported with precision, recall, F1 and ROC-AUC alongside accuracy — because the positive class is a minority and accuracy alone would mislead.
 
 ## 7. Build plan
 
-**Must work by 29 Oct (proposal screenshots and video).** The vertical slice that the screening rubric scores: ingestion of the synthetic case folders; LLM extraction with evidence spans and the rule validators, with per-field precision/recall against ground truth printed as a table; the officer fact-review screen; case summary and timeline for one case; entity resolution with the role-aware gate and the review queue, scored against `persons.json`; the knowledge graph with one planted network rendered across two districts and the repeat-offender list; legal section suggestion over the P7 verified index with citations shown; the risk model trained on `reoffence_labels.csv` with accuracy, precision, recall, F1 and ROC-AUC and a per-person explanation; the audit log viewer; the REST API serving all of the above; a Streamlit dashboard good enough to screenshot in English with Telugu labels on the main screens.
+**Must work by 29 Oct (proposal screenshots and video).** The vertical slice that the screening rubric scores: ingestion of the synthetic case folders; LLM extraction with evidence spans and the rule validators, with per-field precision/recall against ground truth printed as a table; the low-confidence review queue and point-of-decision confirmation screen, with the percentage of facts below threshold reported; case summary and timeline for one case; entity resolution with the role-aware gate and the review queue, scored against `persons.json`; the knowledge graph with one planted network rendered across two districts and the repeat-offender list; legal section suggestion over the P7 verified index with citations shown; the risk model trained on `reoffence_labels.csv` with accuracy, precision, recall, F1 and ROC-AUC and a per-person explanation; the audit log viewer; the REST API serving all of the above; a Streamlit dashboard good enough to screenshot in English with Telugu labels on the main screens.
 
 **Completed by the 13 Nov demo.** Draft case diary and chargesheet generation with sentence-to-fact links and officer editing; the role-based chatbot with filter-before-retrieval and leakage tests; hotspot clustering and the district map; full UI polish and complete Telugu UI; OCR path demonstrated on generated scans; rehearsed demo script with the C-01 storyline end to end on one machine, offline.
 

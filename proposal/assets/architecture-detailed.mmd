@@ -55,8 +55,8 @@ flowchart TD
         F6["O5 · Role-based chatbot (src/chat)<br/>access filter BEFORE retrieval"]:::ai
     end
 
-    R2{{"OFFICER REVIEW<br/>accept · edit · reject<br/>every extracted fact"}}:::officer
-    R3{{"OFFICER REVIEW<br/>sections · drafts · summaries<br/>nothing enters the record unreviewed"}}:::officer
+    R2{{"REVIEW QUEUE — backlog digitisation<br/>only facts below confidence threshold<br/>prioritised by how often the record is used"}}:::officer
+    R3{{"OFFICER CONFIRMS AT POINT OF DECISION<br/>a fact is confirmed when used in a section<br/>suggestion · draft · merge · risk flag"}}:::officer
 
     subgraph AUD["7 · Audit  (src/audit)"]
         G1[("Immutable audit log<br/>every AI output + evidence + model version<br/>every officer accept / edit / reject")]:::store
@@ -70,7 +70,8 @@ flowchart TD
     RBAC["Role-based access control<br/>station → circle → district → state<br/>from jurisdictions.json"]:::rule
 
     A5 --> B1
-    B3 --> R2
+    B3 -->|high confidence: auto-accepted<br/>with evidence span| C1
+    B3 -.->|low confidence| R2
     R2 --> C1
     C1 --> D1
     D4 --> E1
