@@ -431,7 +431,8 @@ def render_name(p, mode: str, lang: str) -> str:
         elif mode == "alias" and p["alias"]:
             out = rng.choice([f"{sur} {given} @ {p['alias']}", f"{given} alias {p['alias']}", f"{sur} {given} alias {p['alias']}", f"{given} @ {p['alias']}"])
         elif mode == "father":
-            out = rng.choice([f"{sur} {given} s/o {p['father']}", f"{given} S/o {p['father']}", f"{sur} {given}, s/o {sur} {p['father']}"])
+            rel = "w/o" if p["gender"] == "F" else "s/o"
+            out = rng.choice([f"{sur} {given} {rel} {p['father']}", f"{given} {rel.upper()[0]}/o {p['father']}", f"{sur} {given}, {rel} {sur} {p['father']}"])
         elif mode == "given_only":
             out = given
         else:
@@ -735,14 +736,16 @@ def person_block(pid, lang, role, c):
     nm = render_name(p, mode, "te" if lang == "te" else "en")
     age = c["date"].year - p["birth_year"]
     vill = p["village"]
+    rel = "w/o" if p["gender"] == "F" else "s/o"
+    rel_te = "భర్త" if p["gender"] == "F" else "తండ్రి"
     if lang == "te":
-        extra = rng.choice([f" ({age} సం., తండ్రి {p['father_te']}, నివాసం {vill})", f", వయస్సు {age}, {vill} గ్రామం", ""])
+        extra = rng.choice([f" ({age} సం., {rel_te} {p['father_te']}, నివాసం {vill})", f", వయస్సు {age}, {vill} గ్రామం", ""])
     elif lang == "mixed":
-        extra = rng.choice([f", aged {age} yrs, s/o {p['father']}, r/o {vill} grama", f" ({age} yrs), {vill} vaasi", f", {vill} grama", ""])
+        extra = rng.choice([f", aged {age} yrs, {rel} {p['father']}, r/o {vill} grama", f" ({age} yrs), {vill} vaasi", f", {vill} grama", ""])
     else:
-        extra = rng.choice([f", aged about {age} years, s/o {p['father']}, r/o {vill}", f" ({age}), resident of {vill}", f", r/o {vill} village", ""])
-    if "s/o" in nm.lower() and "s/o" in extra.lower():
-        extra = extra.replace(f", s/o {p['father']}", "").replace(f"s/o {p['father']}, ", "")
+        extra = rng.choice([f", aged about {age} years, {rel} {p['father']}, r/o {vill}", f" ({age}), resident of {vill}", f", r/o {vill} village", ""])
+    if "/o" in nm.lower() and "/o" in extra.lower():
+        extra = extra.replace(f", {rel} {p['father']}", "")
     c["_mentions"][pid].add(nm)
     return nm + extra
 
@@ -993,7 +996,7 @@ def gen_chargesheet(c, d):
             ph = f", cell {fmt_phone(p['phone'], rng.randint(0, 4))}"
             c["_phone_mentions"].add(p["phone"])
         status = rng.choice(["arrested, released on bail", "in judicial custody", "absconding — NBW obtained"])
-        so = "" if "s/o" in nm.lower() else f", s/o {p['father']}"
+        so = "" if "/o" in nm.lower() else (f", w/o {p['father']}" if p["gender"] == "F" else f", s/o {p['father']}")
         acc_blocks.append(f"A{i+1}. {nm}, aged {age}{so}, r/o {p['village']}, {stations[p['home_station']]['name']} mandal{ph} — {status}")
     w_blocks = [person_block(w, lang, "witness", c) for w in c["witnesses"]]
     seiz = seizure_phrase(c, lang, rng.randint(0, 5))

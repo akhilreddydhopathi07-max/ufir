@@ -686,7 +686,7 @@
      "role": "witness",
      "name_as_written": [
       "Madala Venkamma",
-      "Venkatamma S/o Suresh",
+      "Venkatamma W/o Suresh",
       "మాదల వెంకటమ్మ"
      ]
     },
@@ -700,18 +700,18 @@
      ]
     },
     {
-     "person_id": "P0069",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Ramudu Ganta"
-     ]
-    },
-    {
      "person_id": "P0075",
      "role": "disclosed_associate",
      "name_as_written": [
       "K. Raju",
       "Kondru Rajesh Kumar"
+     ]
+    },
+    {
+     "person_id": "P0069",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Ramudu Ganta"
      ]
     }
    ],
@@ -1262,7 +1262,7 @@
      "person_id": "P0149",
      "role": "witness",
      "name_as_written": [
-      "Dasari Naga Mani s/o Koteswara Rao",
+      "Dasari Naga Mani w/o Koteswara Rao",
       "Dasari Nagamani",
       "NAGAMANI DASARI"
      ]
@@ -1803,7 +1803,7 @@
      "person_id": "P0139",
      "role": "witness",
      "name_as_written": [
-      "Bandaru Padmavathi s/o Gopi"
+      "Bandaru Padmavathi w/o Gopi"
      ]
     }
    ],
@@ -3515,17 +3515,17 @@
      ]
     },
     {
-     "person_id": "P0109",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Gorantla Khaza"
-     ]
-    },
-    {
      "person_id": "P0075",
      "role": "disclosed_associate",
      "name_as_written": [
       "K. Rajesh Kumar"
+     ]
+    },
+    {
+     "person_id": "P0109",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Gorantla Khaza"
      ]
     }
    ],
@@ -3965,7 +3965,7 @@
      "person_id": "P0149",
      "role": "witness",
      "name_as_written": [
-      "Dasari Naga Mani s/o Koteswara Rao",
+      "Dasari Naga Mani w/o Koteswara Rao",
       "Dasari Nagamani"
      ]
     },
@@ -4383,7 +4383,7 @@
      "person_id": "P0149",
      "role": "witness",
      "name_as_written": [
-      "Dasari Naga Mani s/o Koteswara Rao",
+      "Dasari Naga Mani w/o Koteswara Rao",
       "Dasari Nagamani",
       "Nagamani Dasari"
      ]
@@ -6814,7 +6814,7 @@
      "role": "witness",
      "name_as_written": [
       "M. Venkatamma",
-      "Madala Venkatamma s/o Suresh"
+      "Madala Venkatamma w/o Suresh"
      ]
     },
     {
@@ -7048,7 +7048,7 @@
      "role": "witness",
      "name_as_written": [
       "B. Padmavathi",
-      "Bandaru Padma s/o Gopi"
+      "Bandaru Padma w/o Gopi"
      ]
     }
    ],
@@ -7754,7 +7754,7 @@
      "role": "witness",
      "name_as_written": [
       "Madala Venkamma",
-      "Venkamma S/o Suresh"
+      "Venkamma W/o Suresh"
      ]
     }
    ],
@@ -8698,7 +8698,7 @@
      "name_as_written": [
       "Palli Ramulamma",
       "Ramulamma Palli",
-      "Ramulu Amma S/o Veeraiah"
+      "Ramulu Amma W/o Veeraiah"
      ]
     },
     {
@@ -8707,7 +8707,7 @@
      "name_as_written": [
       "Bandaru Padma",
       "Bandaru Padmavathi",
-      "PADMA S/O GOPI"
+      "PADMA W/O GOPI"
      ]
     }
    ],
@@ -8842,7 +8842,7 @@
      "person_id": "P0149",
      "role": "witness",
      "name_as_written": [
-      "Dasari Nagamani s/o Koteswara Rao",
+      "Dasari Nagamani w/o Koteswara Rao",
       "Naga Mani Dasari"
      ]
     },
@@ -9397,7 +9397,7 @@
      "person_id": "P0139",
      "role": "witness",
      "name_as_written": [
-      "Bandaru Padmavathi, s/o Bandaru Gopi",
+      "Bandaru Padmavathi, w/o Bandaru Gopi",
       "Padmavathi Bandaru"
      ]
     },
@@ -10409,17 +10409,17 @@
      ]
     },
     {
-     "person_id": "P0078",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "GOVIND NALLURI"
-     ]
-    },
-    {
      "person_id": "P0025",
      "role": "disclosed_associate",
      "name_as_written": [
       "NARESH BABU KONDRU"
+     ]
+    },
+    {
+     "person_id": "P0078",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "GOVIND NALLURI"
      ]
     }
    ],
@@ -10547,8 +10547,8 @@
      "person_id": "P0145",
      "role": "witness",
      "name_as_written": [
-      "Madala Venkamma s/o Suresh",
-      "Venkamma S/o Suresh"
+      "Madala Venkamma w/o Suresh",
+      "Venkamma W/o Suresh"
      ]
     },
     {
@@ -10556,7 +10556,7 @@
      "role": "witness",
      "name_as_written": [
       "P. Ramulu Amma",
-      "Palli Ramulu Amma s/o Veeraiah"
+      "Palli Ramulu Amma w/o Veeraiah"
      ]
     }
    ],
@@ -10674,7 +10674,7 @@
      "name_as_written": [
       "NAGA MANI DASARI",
       "Naga Mani Dasari",
-      "Naga Mani S/o Koteswara Rao"
+      "Naga Mani W/o Koteswara Rao"
      ]
     },
     {
@@ -11523,7 +11523,7 @@
      "role": "witness",
      "name_as_written": [
       "DASARI NAGAMANI",
-      "Naga Mani S/o Koteswara Rao",
+      "Naga Mani W/o Koteswara Rao",
       "Nagamani Dasari"
      ]
     },
@@ -11657,7 +11657,7 @@
      "person_id": "P0145",
      "role": "witness",
      "name_as_written": [
-      "Madala Venkamma, s/o Madala Suresh",
+      "Madala Venkamma, w/o Madala Suresh",
       "Madala Venkatamma"
      ]
     },
@@ -11813,17 +11813,17 @@
      ]
     },
     {
-     "person_id": "P0098",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Maddala Peddi Raju alias Babji"
-     ]
-    },
-    {
      "person_id": "P0028",
      "role": "disclosed_associate",
      "name_as_written": [
       "గంట గణేష్"
+     ]
+    },
+    {
+     "person_id": "P0098",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Maddala Peddi Raju alias Babji"
      ]
     }
    ],
@@ -12901,15 +12901,8 @@
      "person_id": "P0149",
      "role": "witness",
      "name_as_written": [
-      "NAGA MANI S/O KOTESWARA RAO",
+      "NAGA MANI W/O KOTESWARA RAO",
       "నాగమణి దాసరి"
-     ]
-    },
-    {
-     "person_id": "P0099",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "దాసరి వీరయ్య"
      ]
     },
     {
@@ -12917,6 +12910,13 @@
      "role": "disclosed_associate",
      "name_as_written": [
       "G. Hanmanth"
+     ]
+    },
+    {
+     "person_id": "P0099",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "దాసరి వీరయ్య"
      ]
     }
    ],
@@ -13309,7 +13309,7 @@
      "person_id": "P0145",
      "role": "witness",
      "name_as_written": [
-      "Madala Venkatamma s/o Suresh"
+      "Madala Venkatamma w/o Suresh"
      ]
     },
     {
@@ -14934,8 +14934,8 @@
      "person_id": "P0145",
      "role": "witness",
      "name_as_written": [
-      "Madala Venkamma s/o Suresh",
-      "VENKATAMMA S/O SURESH",
+      "Madala Venkamma w/o Suresh",
+      "VENKATAMMA W/O SURESH",
       "Venkatamma Madala"
      ]
     }
@@ -15666,17 +15666,17 @@
      ]
     },
     {
-     "person_id": "P0046",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "రవి బత్తుల"
-     ]
-    },
-    {
      "person_id": "P0088",
      "role": "disclosed_associate",
      "name_as_written": [
       "పోతుల వెంకటేష్"
+     ]
+    },
+    {
+     "person_id": "P0046",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "రవి బత్తుల"
      ]
     }
    ],
@@ -15956,7 +15956,7 @@
      "role": "witness",
      "name_as_written": [
       "B. Padmavathi",
-      "Padmavathi S/o Gopi"
+      "Padmavathi W/o Gopi"
      ]
     }
    ],
@@ -16262,7 +16262,7 @@
      "person_id": "P0149",
      "role": "witness",
      "name_as_written": [
-      "Dasari Naga Mani, s/o Dasari Koteswara Rao",
+      "Dasari Naga Mani, w/o Dasari Koteswara Rao",
       "Dasari Nagamani",
       "దాసరి నాగమణి"
      ]
@@ -16977,7 +16977,7 @@
      "person_id": "P0153",
      "role": "witness",
      "name_as_written": [
-      "PALLI RAMULAMMA S/O VEERAIAH",
+      "PALLI RAMULAMMA W/O VEERAIAH",
       "Ramulu Amma Palli"
      ]
     },
@@ -17427,17 +17427,17 @@
      ]
     },
     {
-     "person_id": "P0095",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Siva alias Bujji"
-     ]
-    },
-    {
      "person_id": "P0075",
      "role": "disclosed_associate",
      "name_as_written": [
       "K. Rajesh"
+     ]
+    },
+    {
+     "person_id": "P0095",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Siva alias Bujji"
      ]
     }
    ],
@@ -17602,7 +17602,7 @@
      "role": "witness",
      "name_as_written": [
       "VENKAMMA MADALA",
-      "VENKATAMMA S/O SURESH",
+      "VENKATAMMA W/O SURESH",
       "Venkamma Madala"
      ]
     }
@@ -19912,17 +19912,17 @@
      ]
     },
     {
-     "person_id": "P0070",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "C. BHASKAR"
-     ]
-    },
-    {
      "person_id": "P0088",
      "role": "disclosed_associate",
      "name_as_written": [
       "P. Venkatesh"
+     ]
+    },
+    {
+     "person_id": "P0070",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "C. BHASKAR"
      ]
     }
    ],
@@ -20186,10 +20186,10 @@
      "person_id": "P0125",
      "role": "accused",
      "name_as_written": [
-      "DADI RAMULAMMA S/O RAMU",
+      "DADI RAMULAMMA W/O RAMU",
       "Dadi Ramulamma",
-      "Dadi Ramulamma, s/o Dadi Ramu",
-      "Ramulamma S/o Ramu"
+      "Dadi Ramulamma, w/o Dadi Ramu",
+      "Ramulamma W/o Ramu"
      ]
     },
     {
@@ -20353,7 +20353,7 @@
      "role": "witness",
      "name_as_written": [
       "DASARI NAGA MANI",
-      "Dasari Nagamani, s/o Dasari Koteswara Rao"
+      "Dasari Nagamani, w/o Dasari Koteswara Rao"
      ]
     },
     {
@@ -21540,7 +21540,7 @@
      "name_as_written": [
       "M. VENKAMMA",
       "Madala Venkamma",
-      "Venkatamma S/o Suresh"
+      "Venkatamma W/o Suresh"
      ]
     },
     {
@@ -21549,7 +21549,7 @@
      "name_as_written": [
       "B. Padma",
       "Bandaru Padmavathi",
-      "Padma S/o Gopi"
+      "Padma W/o Gopi"
      ]
     }
    ],
@@ -21920,7 +21920,7 @@
      "role": "witness",
      "name_as_written": [
       "Padma Bandaru",
-      "Padma S/o Gopi"
+      "Padma W/o Gopi"
      ]
     },
     {
@@ -22551,7 +22551,7 @@
      "role": "witness",
      "name_as_written": [
       "D. Nagamani",
-      "Dasari Naga Mani s/o Koteswara Rao",
+      "Dasari Naga Mani w/o Koteswara Rao",
       "Nagamani Dasari"
      ]
     },
@@ -23623,7 +23623,7 @@
      "name_as_written": [
       "M. Venkamma",
       "M. Venkatamma",
-      "Madala Venkatamma s/o Suresh"
+      "Madala Venkatamma w/o Suresh"
      ]
     },
     {
@@ -23922,8 +23922,8 @@
      "person_id": "P0145",
      "role": "witness",
      "name_as_written": [
-      "Madala Venkamma s/o Suresh",
-      "Madala Venkatamma s/o Suresh"
+      "Madala Venkamma w/o Suresh",
+      "Madala Venkatamma w/o Suresh"
      ]
     },
     {
@@ -24115,17 +24115,17 @@
      ]
     },
     {
-     "person_id": "P0128",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Mohan Rao Mulpuri"
-     ]
-    },
-    {
      "person_id": "P0075",
      "role": "disclosed_associate",
      "name_as_written": [
       "K. RAJESH KUMAR"
+     ]
+    },
+    {
+     "person_id": "P0128",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Mohan Rao Mulpuri"
      ]
     }
    ],
@@ -24377,7 +24377,7 @@
      "name_as_written": [
       "B. PADMAVATHI",
       "B. Padma",
-      "Bandaru Padmavathi s/o Gopi"
+      "Bandaru Padmavathi w/o Gopi"
      ]
     },
     {
@@ -24559,6 +24559,13 @@
      ]
     },
     {
+     "person_id": "P0028",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Ganta Ganesha"
+     ]
+    },
+    {
      "person_id": "P0008",
      "role": "disclosed_associate",
      "name_as_written": [
@@ -24570,13 +24577,6 @@
      "role": "disclosed_associate",
      "name_as_written": [
       "Vemula Gopi"
-     ]
-    },
-    {
-     "person_id": "P0028",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Ganta Ganesha"
      ]
     }
    ],
@@ -25762,17 +25762,17 @@
      ]
     },
     {
-     "person_id": "P0109",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Khaja Gorantla"
-     ]
-    },
-    {
      "person_id": "P0026",
      "role": "disclosed_associate",
      "name_as_written": [
       "GUDIVADA HANUMANTHA RAO"
+     ]
+    },
+    {
+     "person_id": "P0109",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Khaja Gorantla"
      ]
     }
    ],
@@ -26042,7 +26042,7 @@
      "person_id": "P0145",
      "role": "witness",
      "name_as_written": [
-      "Madala Venkamma s/o Suresh",
+      "Madala Venkamma w/o Suresh",
       "Madala Venkatamma"
      ]
     },
@@ -27385,17 +27385,17 @@
      ]
     },
     {
-     "person_id": "P0095",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "కాకర్ల శివ @ బుజ్జి"
-     ]
-    },
-    {
      "person_id": "P0028",
      "role": "disclosed_associate",
      "name_as_written": [
       "G. Ganesha"
+     ]
+    },
+    {
+     "person_id": "P0095",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "కాకర్ల శివ @ బుజ్జి"
      ]
     }
    ],
@@ -27575,17 +27575,17 @@
      ]
     },
     {
-     "person_id": "P0046",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "రవి బత్తుల"
-     ]
-    },
-    {
      "person_id": "P0052",
      "role": "disclosed_associate",
      "name_as_written": [
       "చింతల దుర్గారావు"
+     ]
+    },
+    {
+     "person_id": "P0046",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "రవి బత్తుల"
      ]
     }
    ],
@@ -28025,7 +28025,7 @@
      "person_id": "P0153",
      "role": "witness",
      "name_as_written": [
-      "PALLI RAMULAMMA, S/O PALLI VEERAIAH",
+      "PALLI RAMULAMMA, W/O PALLI VEERAIAH",
       "Ramulamma Palli"
      ]
     },
@@ -28191,7 +28191,7 @@
      "role": "witness",
      "name_as_written": [
       "D. Naga Mani",
-      "NAGA MANI S/O KOTESWARA RAO",
+      "NAGA MANI W/O KOTESWARA RAO",
       "Nagamani Dasari",
       "దాసరి నాగమణి"
      ]
@@ -29070,7 +29070,7 @@
      "role": "witness",
      "name_as_written": [
       "D. Naga Mani",
-      "Dasari Nagamani, s/o Dasari Koteswara Rao",
+      "Dasari Nagamani, w/o Dasari Koteswara Rao",
       "దాసరి నాగమణి"
      ]
     },
@@ -30677,7 +30677,7 @@
      "person_id": "P0139",
      "role": "witness",
      "name_as_written": [
-      "Bandaru Padmavathi s/o Gopi"
+      "Bandaru Padmavathi w/o Gopi"
      ]
     }
    ],
@@ -31078,7 +31078,7 @@
      "person_id": "P0139",
      "role": "witness",
      "name_as_written": [
-      "Bandaru Padmavathi s/o Gopi",
+      "Bandaru Padmavathi w/o Gopi",
       "Padmavathi Bandaru"
      ]
     },
@@ -31359,7 +31359,7 @@
      "person_id": "P0153",
      "role": "witness",
      "name_as_written": [
-      "Palli Ramulamma s/o Veeraiah",
+      "Palli Ramulamma w/o Veeraiah",
       "Ramulamma Palli"
      ]
     },
@@ -32043,7 +32043,7 @@
      "role": "witness",
      "name_as_written": [
       "D. Naga Mani",
-      "Dasari Naga Mani, s/o Dasari Koteswara Rao"
+      "Dasari Naga Mani, w/o Dasari Koteswara Rao"
      ]
     }
    ],
@@ -32606,7 +32606,7 @@
      "role": "witness",
      "name_as_written": [
       "D. Nagamani",
-      "Dasari Nagamani s/o Koteswara Rao"
+      "Dasari Nagamani w/o Koteswara Rao"
      ]
     }
    ],
@@ -33248,7 +33248,7 @@
      "name_as_written": [
       "D. Nagamani",
       "Dasari Naga Mani",
-      "Dasari Nagamani s/o Koteswara Rao"
+      "Dasari Nagamani w/o Koteswara Rao"
      ]
     },
     {
@@ -33436,10 +33436,10 @@
      "person_id": "P0145",
      "role": "witness",
      "name_as_written": [
-      "Madala Venkamma s/o Suresh",
+      "Madala Venkamma w/o Suresh",
       "VENKATAMMA MADALA",
       "Venkamma Madala",
-      "Venkatamma S/o Suresh"
+      "Venkatamma W/o Suresh"
      ]
     },
     {
@@ -33848,8 +33848,8 @@
      "role": "witness",
      "name_as_written": [
       "M. Venkatamma",
-      "Madala Venkatamma, s/o Madala Suresh",
-      "Venkatamma S/o Suresh"
+      "Madala Venkatamma, w/o Madala Suresh",
+      "Venkatamma W/o Suresh"
      ]
     },
     {
@@ -34303,8 +34303,8 @@
      "person_id": "P0149",
      "role": "witness",
      "name_as_written": [
-      "Dasari Nagamani, s/o Dasari Koteswara Rao",
-      "Nagamani S/o Koteswara Rao",
+      "Dasari Nagamani, w/o Dasari Koteswara Rao",
+      "Nagamani W/o Koteswara Rao",
       "ద. నాగమణి"
      ]
     }
@@ -35388,7 +35388,7 @@
      "role": "witness",
      "name_as_written": [
       "Bandaru Padma",
-      "Padmavathi S/o Gopi"
+      "Padmavathi W/o Gopi"
      ]
     },
     {
@@ -36094,7 +36094,7 @@
      "role": "witness",
      "name_as_written": [
       "P. RAMULU AMMA",
-      "Ramulamma S/o Veeraiah"
+      "Ramulamma W/o Veeraiah"
      ]
     }
    ],
@@ -36527,7 +36527,7 @@
      "name_as_written": [
       "B. Padma",
       "Bandaru Padma",
-      "Bandaru Padma, s/o Bandaru Gopi",
+      "Bandaru Padma, w/o Bandaru Gopi",
       "Padmavathi Bandaru"
      ]
     },
@@ -38248,8 +38248,8 @@
      "role": "witness",
      "name_as_written": [
       "P. Ramulu Amma",
-      "Palli Ramulu Amma s/o Veeraiah",
-      "Ramulu Amma S/o Veeraiah"
+      "Palli Ramulu Amma w/o Veeraiah",
+      "Ramulu Amma W/o Veeraiah"
      ]
     },
     {
@@ -38390,7 +38390,7 @@
      "person_id": "P0139",
      "role": "witness",
      "name_as_written": [
-      "Bandaru Padma s/o Gopi",
+      "Bandaru Padma w/o Gopi",
       "Padma Bandaru"
      ]
     }
@@ -38669,7 +38669,7 @@
      "role": "witness",
      "name_as_written": [
       "B. Padma",
-      "Bandaru Padma s/o Gopi"
+      "Bandaru Padma w/o Gopi"
      ]
     },
     {
@@ -40241,7 +40241,7 @@
      "name_as_written": [
       "Dasari Nagamani",
       "Nagamani Dasari",
-      "Nagamani S/o Koteswara Rao"
+      "Nagamani W/o Koteswara Rao"
      ]
     },
     {
@@ -40528,17 +40528,17 @@
      ]
     },
     {
-     "person_id": "P0088",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "P. Venkatesh"
-     ]
-    },
-    {
      "person_id": "P0050",
      "role": "disclosed_associate",
      "name_as_written": [
       "Khaja Bhai Kotha"
+     ]
+    },
+    {
+     "person_id": "P0088",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "P. Venkatesh"
      ]
     }
    ],
@@ -40842,7 +40842,7 @@
      "role": "witness",
      "name_as_written": [
       "P. Ramulamma",
-      "PALLI RAMULAMMA S/O VEERAIAH",
+      "PALLI RAMULAMMA W/O VEERAIAH",
       "Palli Ramulamma"
      ]
     },
@@ -41157,7 +41157,7 @@
      "role": "witness",
      "name_as_written": [
       "NAGA MANI DASARI",
-      "NAGAMANI S/O KOTESWARA RAO"
+      "NAGAMANI W/O KOTESWARA RAO"
      ]
     }
    ],
@@ -41498,17 +41498,17 @@
      ]
     },
     {
-     "person_id": "P0046",
-     "role": "disclosed_associate",
-     "name_as_written": [
-      "Bathula Ravi"
-     ]
-    },
-    {
      "person_id": "P0088",
      "role": "disclosed_associate",
      "name_as_written": [
       "ప. వెంకటేష్"
+     ]
+    },
+    {
+     "person_id": "P0046",
+     "role": "disclosed_associate",
+     "name_as_written": [
+      "Bathula Ravi"
      ]
     }
    ],
