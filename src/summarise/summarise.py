@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from ..extract.store import DB_PATH, connect, load_case_facts, load_case_meta
 from ..extract.validators import normalize_name_for_match as norm
 from ..ingest.translit import skeleton_key, has_telugu
+from ..ingest.jurisdiction import lookup_case
 
 TE_MONTHS = ["జనవరి", "ఫిబ్రవరి", "మార్చి", "ఏప్రిల్", "మే", "జూన్", "జూలై", "ఆగస్టు", "సెప్టెంబర్", "అక్టోబర్", "నవంబర్", "డిసెంబర్"]
 EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -44,7 +45,8 @@ class TimelineEvent:
 
 # ----------------------------------------------------------------------------------------------
 def _same_person_in_case(a: dict, b: dict) -> bool:
-    """Provisional within-case grouping (cross-case resolution is P6): two mentions of the same role are grouped when
+    """PROVISIONAL within-case grouping. Decision (P5b): P6 owns cross-mention person grouping; this stays only until the
+    summariser consumes resolved entities from src/resolve. Two mentions of the same role are grouped when
     their name skeletons share a token (initials ignored) and their stated ages do not conflict."""
     ka = set(skeleton_key(a["value"]["name_as_written"]).split())
     kb = set(skeleton_key(b["value"]["name_as_written"]).split())
@@ -171,7 +173,11 @@ def build_summary(case_id: str, con: sqlite3.Connection | None = None, lang: str
     en = lang == "en"
 
     # 1. registration
-    st = _first_script(facts, "station", "name", lang); cr = _first(facts, "cr_no"); di = _first_script(facts, "district", "name", lang)
+    # station / district: authoritative from the case folder + jurisdictions.json (header facts are evidence only)
+    j = lookup_case(case_id)
+    cr = _first(facts, "cr_no")
+    st = {"value": {"name": (j["station_te"] if lang == "te" and j.get("station_te") else j["station"])}, "fact_id": "jurisdictions.json"} if j else _first_script(facts, "station", "name", lang)
+    di = {"value": {"name": (j["district_te"] if lang == "te" and j.get("district_te") else j["district"])}, "fact_id": "jurisdictions.json"} if j else _first_script(facts, "district", "name", lang)
     fir_date = _first(fir_facts, "date", event_type="fir") or _first(facts, "date", event_type="fir")
     secs = []
     seen_sec = set()
@@ -181,7 +187,7 @@ def build_summary(case_id: str, con: sqlite3.Connection | None = None, lang: str
             if k not in seen_sec:
                 seen_sec.add(k); secs.append(f)
     sec_txt = ", ".join(f"Sec. {f['normalized']['section']} {f['normalized']['act']}" for f in secs) if secs else ("sections not parsed" if en else "సెక్షన్లు గుర్తించబడలేదు")
-    ids = [x["fact_id"] for x in (cr, st, di, fir_date) if x] + [f["fact_id"] for f in secs]
+    ids = list(dict.fromkeys([x["fact_id"] for x in (cr, st, di, fir_date) if x] + [f["fact_id"] for f in secs]))
     if en:
         sents.append(Sentence(f"Case Cr. No. {cr['value']['cr_no'] if cr else '?'} of {st['value']['name'] if st else '?'} Excise Station"
                               f"{(', ' + di['value']['name'] + ' district') if di else ''} was registered on {fmt_iso(fir_date['normalized']['iso'] if fir_date else None)} under {sec_txt}.", ids))

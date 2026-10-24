@@ -89,7 +89,25 @@ def test_time_parsing(text, hhmm):
     ("Section 193 BNSS, 2023", "BNSS, 2023", "193", "procedural"),
 ])
 def test_section_parsing(text, act, section, kind):
-    assert V.parse_section(text) == ({"act": act, "section": section, "kind": kind}, True)
+    parsed, ok = V.parse_section(text)
+    assert ok and parsed["act"] == act and parsed["section"] == section and parsed["kind"] == kind
+    assert parsed["loose"] is False
+
+
+@pytest.mark.parametrize("text,act,section", [
+    ("Sec 34e AP Excise Act 1968", "A.P. Excise Act, 1968", "34(e)"),           # P5b: missing parentheses
+    ("u s 34 a AP Excise Act", "A.P. Excise Act, 1968", "34(a)"),               # P5b: "u s" and spaced sub-clause
+    ("section 20 b ii b ndps act 1985", "NDPS Act, 1985", "20(b)(ii)(B)"),      # P5b: lower-case, NDPS convention restored
+    ("7 1 a ap prohibition act", "A.P. Prohibition Act, 1995", "7(1)(a)"),
+])
+def test_section_parsing_tolerates_missing_punctuation(text, act, section):
+    parsed, ok = V.parse_section(text)
+    assert ok and parsed["act"] == act and parsed["section"] == section
+    assert parsed["loose"] is True        # the extractor lowers confidence for loose syntax
+
+
+def test_date_parsing_without_comma():
+    assert V.parse_date("March 12 2023") == ("2023-03-12", True)
 
 
 def test_section_list_splitting():

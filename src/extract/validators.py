@@ -55,7 +55,7 @@ KG_G_RE = re.compile(_NUM + r"\s*kgs?\s*" + _NUM + r"\s*(?:gms?|grams?)", re.IGN
 # "ten (10) ltrs" / "ten litres" / "10 ltrs" / "10L" / "48 Nos. bottles"
 QTY_RE = re.compile(r"(?<![A-Za-z\d/\-.])(?:" + _WORDNUM + r"\s*(?:\(\s*\d+\s*\)\s*)?|" + _NUM + r"\s*)" + _UNIT + r"\b\.?", re.IGNORECASE)
 ML_RE = re.compile(r"(\d{2,4})\s*ml\b", re.IGNORECASE)
-ABOUT_L_RE = re.compile(r"\(\s*(?:about|సుమారు)\s*" + _NUM + r"\s*(?:litres?|liters?|ltrs?|లీటర్లు)\s*\)", re.IGNORECASE)
+ABOUT_L_RE = re.compile(r"\(?\s*(?:about|సుమారు)\s*" + _NUM + r"\s*(?:litres?|liters?|ltrs?|లీటర్లు)\s*\)?", re.IGNORECASE)
 CURRENCY_RE = re.compile(r"Rs\.?\s*(\d+)\s*/-", re.IGNORECASE)
 
 
@@ -90,7 +90,7 @@ _MON = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y
 DATE_PATTERNS = [
     ("dmy_slash", re.compile(r"\b(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}|\d{2})\b")),            # 12/03/2023 12-3-23 12.03.2023
     ("ordinal", re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+" + _MON + r"\s+(\d{4})\b", re.IGNORECASE)),  # 12th March 2023
-    ("mdy", re.compile(r"\b" + _MON + r"\s+(\d{1,2}),\s*(\d{4})\b", re.IGNORECASE)),             # March 12, 2023
+    ("mdy", re.compile(r"\b" + _MON + r"\s+(\d{1,2}),?\s*(\d{4})\b", re.IGNORECASE)),            # March 12, 2023
     ("iso", re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")),                                          # 2023-03-12
 ]
 DATE_ANY_RE = re.compile("|".join(f"(?:{p.pattern})" for _, p in DATE_PATTERNS), re.IGNORECASE)
@@ -144,13 +144,17 @@ ACT_ALIASES = [
     (re.compile(r"cr\.?\s*p\.?\s*c\.?|criminal\s*procedure", re.I), "CrPC, 1973"),
 ]
 PROCEDURAL = {("CrPC, 1973", "161"), ("CrPC, 1973", "173"), ("CrPC, 1973", "41"), ("BNSS, 2023", "180"), ("BNSS, 2023", "193"), ("BNSS, 2023", "35")}
-SECTION_NO_RE = re.compile(r"(\d{1,3}(?:\([a-z0-9]{1,3}\))*(?:\([ivx]+\))?(?:\([A-Za-z0-9]{1,3}\))?)", re.IGNORECASE)
-# one section reference: "Sec. 34(a) of A.P. Excise Act, 1968" | "u/s 34(a) AP Excise Act" | "34(a) AP Excise Act" |
-# "Section 20(b)(ii)(B) NDPS Act, 1985" | "273 IPC"
+# section number with optional sub-clauses; parentheses optional so "34e", "34 a", "20 b ii B", "7(1)(a)" all parse.
+# Sub-clause tokens are restricted (a–e, roman numerals, A–C, 1–2 digits) and must not be an act keyword.
+_SUB = r"(?!(?:ap|of|act|ipc|bns|bnss|bsa|ndps|cr|crpc|the|and|r/w|rw|excise|prohibition)\b)(?:[a-e]|[ivx]{1,3}|[A-C]|\d{1,2})"
+SECTION_NO_RE = re.compile(r"(\d{1,3}(?:\s*\(?\s*" + _SUB + r"\s*\)?){0,3})", re.IGNORECASE)
+# one section reference: "Sec. 34(a) of A.P. Excise Act, 1968" | "u/s 34(e) AP Excise Act" | "34(a) AP Excise Act" |
+# "Section 20(b)(ii)(B) NDPS Act, 1985" | "273 IPC" | "Sec 34e AP Excise Act 1968" | "u s 34 a AP Excise Act"
 SECTION_REF_RE = re.compile(
-    r"(?:sec(?:tion)?s?\.?|u/s|under\s+section|సెక్షన్)?\s*" + SECTION_NO_RE.pattern +
+    r"(?:sec(?:tion)?s?\.?|u\s?/?\s?s|under\s+section|సెక్షన్)?\s*" + SECTION_NO_RE.pattern +
     r"\s*(?:of\s+)?((?:the\s+)?(?:A\.?\s*P\.?\s*|AP\s+|Andhra\s+Pradesh\s+)?(?:Excise|Prohibition|NDPS|BNSS|BNS|BSA|IPC|Cr\.?\s*P\.?\s*C\.?)(?:\s*Act)?(?:,?\s*\d{4})?)",
     re.IGNORECASE)
+_SUB_SPLIT = re.compile(r"\(?\s*(" + _SUB + r")\s*\)?", re.IGNORECASE)
 
 
 def normalize_act(text: str):
@@ -160,18 +164,40 @@ def normalize_act(text: str):
     return None
 
 
+def canonical_section_number(raw: str) -> tuple[str, bool]:
+    """'34e' -> ('34(a)'-style canonical '34(e)', loose=True); '20(b)(ii)(B)' -> same, loose=False.
+    Sub-clause case is normalised: single letters lower-case, except a letter that follows a roman numeral (NDPS
+    20(b)(ii)(B) convention) which is upper-cased."""
+    m = re.match(r"\s*(\d{1,3})(.*)$", raw)
+    if not m:
+        return raw, False
+    num, rest = m.group(1), m.group(2)
+    loose = bool(rest.strip()) and ("(" not in rest or ")" not in rest)
+    subs = [x for x in _SUB_SPLIT.findall(rest)]
+    out, prev_roman = num, False
+    for sub in subs:
+        if re.fullmatch(r"[ivx]{1,3}", sub, re.IGNORECASE):
+            sub = sub.lower(); prev_roman = True
+        elif sub.isalpha():
+            sub = sub.upper() if prev_roman else sub.lower(); prev_roman = False
+        else:
+            prev_roman = False
+        out += f"({sub})"
+    return out, loose
+
+
 def parse_section(text: str):
-    """'Sec. 34(a) of A.P. Excise Act, 1968' -> ({'act': 'A.P. Excise Act, 1968', 'section': '34(a)', 'kind': 'offence'}, True)"""
+    """'Sec. 34(a) of A.P. Excise Act, 1968' -> ({'act': 'A.P. Excise Act, 1968', 'section': '34(a)', 'kind': 'offence', 'loose': False}, True)"""
     m = SECTION_REF_RE.search(text)
     if not m:
         return None, False
-    sec, act_text = m.group(1), m.group(2)
+    sec_raw, act_text = m.group(1), m.group(2)
     act = normalize_act(act_text)
     if not act:
         return None, False
-    sec = re.sub(r"\s+", "", sec)
+    sec, loose = canonical_section_number(sec_raw)
     kind = "procedural" if (act, sec) in PROCEDURAL or act in ("CrPC, 1973", "BNSS, 2023") else "offence"
-    return {"act": act, "section": sec, "kind": kind}, True
+    return {"act": act, "section": sec, "kind": kind, "loose": loose}, True
 
 
 def split_section_list(text: str) -> list[str]:
@@ -194,3 +220,7 @@ def normalize_name_for_match(s: str) -> str:
     s = re.sub(r"[.,;:()\-]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
+
+
+# a full stop that ends a sentence (not the dot of an initial such as "K." or "చ.")
+SENT_END = r"(?<!\s[A-Za-zఀ-౿])\.\s"
