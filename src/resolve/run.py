@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -19,8 +20,11 @@ from src.extract.store import connect  # noqa: E402
 from src.graph.build import build_graph, detect_networks, person_projection, repeat_offender_table, save_graph, stock_witnesses  # noqa: E402
 from src.graph.evaluate import cluster_majority_labels, evaluate_networks, evaluate_stock_witnesses  # noqa: E402
 from src.graph.visualise import network_subgraph, to_png, to_pyvis  # noqa: E402
+from src.graph.hero import build_hero, draw_hero  # noqa: E402
 from src.resolve.evaluate import evaluate, render_markdown  # noqa: E402
 from src.resolve.resolver import load_mentions, resolve, save_resolution  # noqa: E402
+from src.resolve.triage import apply_pooled_merges, save_triage, triage  # noqa: E402
+from src.graph.build import strong_projection  # noqa: E402
 
 STOCK_MIN_CASES = 5
 
@@ -33,9 +37,27 @@ def main():
     pid_of_fact = {m.fact_id: pid_of_root[res.mention_cluster[i]] for i, m in enumerate(mentions)}
     print("resolution:", json.dumps(res.stats))
 
-    G = build_graph(con)
-    P = person_projection(G)
-    nets = detect_networks(P)
+    def graph_pass():
+        G = build_graph(con)
+        P = person_projection(G)
+        return G, P, detect_networks(P)
+
+    G, P, nets = graph_pass()
+    # ---- P6b triage: network membership per cluster, tiers, pooled-evidence reconsideration, cards
+    root_of_pid = {pid: root for root, pid in pid_of_root.items()}
+    network_of = {root_of_pid[m.replace("person:", "")]: n["network_id"] for n in nets for m in n["members"] if m.replace("person:", "") in root_of_pid}
+    tri = triage(res, network_of, pid_of_root)
+    if tri["merges"]:
+        merged = {(a, b) for a, b, _ in tri["merges"]}
+        res.review_queue = [q for q in res.review_queue if (q["cluster_a"], q["cluster_b"]) not in merged]
+        res = apply_pooled_merges(res, tri["merges"])
+        pid_of_root = save_resolution(con, res)
+        pid_of_fact = {m.fact_id: pid_of_root[res.mention_cluster[i]] for i, m in enumerate(mentions)}
+        G, P, nets = graph_pass()
+    # cluster roots in tri refer to the pre-merge roots; map through mention_cluster to current roots → person ids
+    pid_now = {root: pid_of_root[res.mention_cluster[root]] for root in list(res.mention_cluster)}
+    save_triage(con, tri, pid_now)
+    print("triage:", json.dumps(tri["stats"]))
     stock = stock_witnesses(G, con, STOCK_MIN_CASES)
     save_graph(con, G, nets, stock)
     print(f"graph: {G.number_of_nodes()} nodes, {G.number_of_edges()} edges; projection {P.number_of_nodes()} persons, {P.number_of_edges()} edges; "
@@ -48,8 +70,8 @@ def main():
     stock_ev = evaluate_stock_witnesses(stock, maj, STOCK_MIN_CASES)
     rep = ROOT / "reports"
     rep.mkdir(exist_ok=True)
-    (rep / "resolution_eval.json").write_text(json.dumps({"resolution": ev, "networks": net_ev, "stock_witnesses": stock_ev}, indent=1, ensure_ascii=False), encoding="utf-8")
-    md = render_markdown(ev, net_ev, stock_ev)
+    (rep / "resolution_eval.json").write_text(json.dumps({"resolution": ev, "networks": net_ev, "stock_witnesses": stock_ev, "triage": tri["stats"]}, indent=1, ensure_ascii=False), encoding="utf-8")
+    md = render_markdown(ev, net_ev, stock_ev, tri)
     (rep / "resolution_eval.md").write_text(md, encoding="utf-8")
     print(md)
 
@@ -68,8 +90,18 @@ def main():
     to_pyvis(H, rep / "network_N5.html", title)
     assets = ROOT / "proposal" / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    to_png(H, assets / "network_N5.png", title)
-    print("visuals: reports/network_N5.html, proposal/assets/network_N5.png")
+    to_png(H, rep / "network_N5_detailed.png", title)
+    # P6b hero visual: collapsed, review-aware, legend outside
+    HH, hinfo = build_hero(con, G, P, comp["members"], res, pid_of_root)
+    hero_title = "One coastal network, three districts, 20+ spellings — connected automatically"
+    draw_hero(HH, assets / "network_N5.png", hero_title)
+    te_font = os.environ.get("UFIR_TELUGU_FONT")      # e.g. "Nirmala UI" on Windows, "Noto Sans Telugu" where installed
+    if te_font:
+        draw_hero(HH, assets / "network_N5_telugu.png", hero_title, telugu=True, font_family=te_font)
+    else:
+        print("telugu variant skipped: set UFIR_TELUGU_FONT to a Telugu-capable font family to render proposal/assets/network_N5_telugu.png")
+    print("hero:", json.dumps(hinfo))
+    print("visuals: reports/network_N5.html, reports/network_N5_detailed.png, proposal/assets/network_N5.png")
 
 
 if __name__ == "__main__":

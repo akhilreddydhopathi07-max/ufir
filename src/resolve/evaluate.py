@@ -141,14 +141,36 @@ def repeat_offenders(res: Resolution, labels: dict[int, str], persons_path: Path
             "found_cross_district": sum(1 for p in pred if p["correct"] and len(p["districts"]) >= 2), "rows": pred}
 
 
-def evaluate(res: Resolution) -> dict:
-    labels = gt_labels(res.mentions)
-    out = {"stats": res.stats, "pairwise": pairwise(res, labels), "by_variant": by_variant(res, labels),
-           "roles": role_merge_audit(res, labels), "repeat_offenders": repeat_offenders(res, labels)}
+def band_precision(res: Resolution, labels: dict[int, str]) -> dict:
+    """Precision of review-band pairs (0.80 <= score < auto) against ground truth, dev vs test slice — evaluation only."""
+    idx = {m.fact_id: i for i, m in enumerate(res.mentions)}
+    out = {}
+    for name, keep in (("score_in_review_band", lambda q: q["reason"] == "score_in_review_band"),
+                       ("role_gated", lambda q: q["reason"].startswith("role_gate")),
+                       ("context_strong_but_name_weak", lambda q: q["reason"] == "context_strong_but_name_weak")):
+        dev = [0, 0]; test = [0, 0]
+        for q in res.review_queue:
+            if not keep(q):
+                continue
+            i, j = idx.get(q["mention_a"]), idx.get(q["mention_b"])
+            if i is None or j is None or i not in labels or j not in labels:
+                continue
+            same = labels[i] == labels[j]
+            tgt = test if (res.mentions[i].year in TEST_YEARS or res.mentions[j].year in TEST_YEARS) else dev
+            tgt[0] += int(same); tgt[1] += 1
+        out[name] = {"dev_pairs": dev[1], "dev_precision": round(dev[0] / dev[1], 3) if dev[1] else None,
+                     "test_pairs": test[1], "test_precision": round(test[0] / test[1], 3) if test[1] else None}
     return out
 
 
-def render_markdown(ev: dict, net: dict | None = None, stock: dict | None = None) -> str:
+def evaluate(res: Resolution) -> dict:
+    labels = gt_labels(res.mentions)
+    out = {"stats": res.stats, "pairwise": pairwise(res, labels), "by_variant": by_variant(res, labels),
+           "roles": role_merge_audit(res, labels), "repeat_offenders": repeat_offenders(res, labels), "band_precision": band_precision(res, labels)}
+    return out
+
+
+def render_markdown(ev: dict, net: dict | None = None, stock: dict | None = None, tri: dict | None = None) -> str:
     pw, st = ev["pairwise"], ev["stats"]
     L = ["# Entity-resolution evaluation (rules resolver, no LLM)", "",
          f"Mentions: {st['mentions']} (labelled {pw['labelled_mentions']}) · candidate pairs {st['candidate_pairs']} · cannot-link pairs {st['cannot_link_pairs']} · "
@@ -165,6 +187,20 @@ def render_markdown(ev: dict, net: dict | None = None, stock: dict | None = None
     L += ["", "## Role-aware gate", "", f"- Wrong witness→accused auto-merges (different ground-truth persons in one cluster): **{r['wrong_witness_accused_merges']}**",
           f"- Clusters that mix a witness/officer mention with an accused mention: {r['clusters_mixing_witness_and_accused']} (only possible when the same canonical person genuinely appears in both roles)",
           f"- Identity review queue: **{r['review_queue_total']} cluster pairs**, of which {r['review_queue_role_gated']} are role-gated (witness/officer vs accused) and the rest fall in the review score band"]
+    if tri:
+        st_ = tri["stats"]
+        L += ["", "## Identity review queue — triage (P6b)", "",
+              "A pair is ACTIVE only when the decision changes something: repeat-offender status, network membership, or a recent (2026) case. "
+              "Everything else is DEFERRED and reconsidered automatically when pooled evidence (phones, vehicles, relation names across the two clusters) "
+              "crosses the auto-merge threshold.", "",
+              f"- Queue pairs: {st_['queue_pairs']} → **active {st_['active_pairs']}**, deferred {st_['deferred_pairs']}, auto-merged by pooled evidence {st_['auto_merged_by_pooled_evidence']}",
+              f"- Active pairs grouped into **{st_['cards']} review cards** (\"are these N spellings one person?\"): cards by number of persons {st_['cards_by_size']}",
+              f"- Why active: {st_['active_reasons']}"]
+        bp = ev["band_precision"]
+        L += ["", "| Queue reason | Dev pairs | Dev precision | Test pairs | Test precision |", "|---|---|---|---|---|"]
+        for k, v in bp.items():
+            L.append(f"| {k} | {v['dev_pairs']} | {v['dev_precision']} | {v['test_pairs']} | {v['test_precision']} |")
+        L += ["", "Band precision is reported for calibration only; thresholds are set on dev data."]
     ro = ev["repeat_offenders"]
     L += ["", "## Repeat offenders (≥ 2 cases as accused)", "",
           f"- Ground truth: {ro['gt_repeat_offenders']} · predicted: {ro['predicted']} · correct: {ro['correct']} · **precision {ro['precision']:.3f} · recall {ro['recall']:.3f}**",

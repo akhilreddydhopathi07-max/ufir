@@ -4,41 +4,41 @@
    "mentions": 4344,
    "candidate_pairs": 577965,
    "cannot_link_pairs": 36072,
-   "scored_pairs": 240875,
+   "scored_pairs": 149142,
    "auto_merge_pairs": 124663,
-   "role_gated_pairs": 29302,
+   "role_gated_pairs": 8225,
    "closure_blocked": 991,
-   "clusters": 299,
+   "clusters": 286,
    "clusters_multi": 227,
-   "review_queue": 1567,
+   "review_queue": 349,
    "t_auto": 0.95,
-   "t_review": 0.8
+   "t_review": 0.9
   },
   "pairwise": {
    "overall": {
-    "tp": 69840,
-    "predicted_pairs": 70261,
+    "tp": 69876,
+    "predicted_pairs": 70297,
     "true_pairs": 70618,
     "precision": 0.994,
-    "recall": 0.989,
-    "f1": 0.9915
+    "recall": 0.9895,
+    "f1": 0.9917
    },
    "test_slice": {
-    "tp": 51358,
-    "predicted_pairs": 51701,
+    "tp": 51378,
+    "predicted_pairs": 51721,
     "true_pairs": 51993,
     "precision": 0.9934,
-    "recall": 0.9878,
-    "f1": 0.9906
+    "recall": 0.9882,
+    "f1": 0.9908
    },
    "labelled_mentions": 2265
   },
   "by_variant": {
    "alias": {
     "true_pairs": 72,
-    "recall": 0.8889,
+    "recall": 0.9028,
     "test_true_pairs": 52,
-    "test_recall": 0.9423
+    "test_recall": 0.9615
    },
    "exact": {
     "true_pairs": 5691,
@@ -48,9 +48,9 @@
    },
    "initials": {
     "true_pairs": 23373,
-    "recall": 0.9859,
+    "recall": 0.986,
     "test_true_pairs": 17364,
-    "test_recall": 0.9837
+    "test_recall": 0.9838
    },
    "name_order": {
     "true_pairs": 6667,
@@ -60,15 +60,15 @@
    },
    "partial_name": {
     "true_pairs": 9672,
-    "recall": 0.9841,
+    "recall": 0.987,
     "test_true_pairs": 6973,
-    "test_recall": 0.9845
+    "test_recall": 0.9868
    },
    "telugu_script": {
     "true_pairs": 16620,
-    "recall": 0.9946,
+    "recall": 0.9949,
     "test_true_pairs": 12481,
-    "test_recall": 0.9941
+    "test_recall": 0.9942
    },
    "transliteration_spelling": {
     "true_pairs": 8523,
@@ -80,16 +80,16 @@
   "roles": {
    "clusters_mixing_witness_and_accused": 0,
    "wrong_witness_accused_merges": 0,
-   "review_queue_total": 1567,
-   "review_queue_role_gated": 404
+   "review_queue_total": 349,
+   "review_queue_role_gated": 143
   },
   "repeat_offenders": {
    "gt_repeat_offenders": 34,
-   "predicted": 39,
-   "correct": 36,
-   "precision": 0.9231,
+   "predicted": 38,
+   "correct": 35,
+   "precision": 0.9211,
    "recall": 1.0,
-   "found_cross_station": 28,
+   "found_cross_station": 27,
    "found_cross_district": 12,
    "rows": [
     {
@@ -596,19 +596,6 @@
      "correct": false
     },
     {
-     "cluster": 4160,
-     "majority_gt": "P0006",
-     "n_cases_as_accused": 2,
-     "stations": [
-      "VJA_N",
-      "VJA_S"
-     ],
-     "districts": [
-      "Krishna"
-     ],
-     "correct": true
-    },
-    {
      "cluster": 4168,
      "majority_gt": "P0006",
      "n_cases_as_accused": 2,
@@ -622,6 +609,26 @@
      "correct": true
     }
    ]
+  },
+  "band_precision": {
+   "score_in_review_band": {
+    "dev_pairs": 10,
+    "dev_precision": 0.1,
+    "test_pairs": 41,
+    "test_precision": 0.0
+   },
+   "role_gated": {
+    "dev_pairs": 10,
+    "dev_precision": 0.0,
+    "test_pairs": 25,
+    "test_precision": 0.0
+   },
+   "context_strong_but_name_weak": {
+    "dev_pairs": 18,
+    "dev_precision": 0.056,
+    "test_pairs": 42,
+    "test_precision": 0.071
+   }
   }
  },
  "networks": {
@@ -681,7 +688,7 @@
     "name": "Amalapuram–Machilipatnam coastal ring",
     "gt_members": 5,
     "component": "NET003",
-    "component_size": 10,
+    "component_size": 9,
     "component_distinct_persons": 7,
     "overlap": 5,
     "jaccard": 0.714,
@@ -692,14 +699,14 @@
     ]
    }
   },
-  "components_ge3": 9,
+  "components_ge3": 8,
   "spurious_ge3": 0,
-  "under_merged_ge3": 4,
-  "edges": 335,
+  "under_merged_ge3": 3,
+  "edges": 301,
   "edge_types": {
-   "co_accused": 105,
-   "shared_phone": 79,
-   "shared_vehicle": 95,
+   "co_accused": 89,
+   "shared_phone": 69,
+   "shared_vehicle": 87,
    "disclosed_associate": 56
   }
  },
@@ -1869,5 +1876,33 @@
   "flagged_in_gt": 3,
   "precision": 1.0,
   "recall": 0.167
+ },
+ "triage": {
+  "queue_pairs": 363,
+  "active_pairs": 336,
+  "deferred_pairs": 14,
+  "auto_merged_by_pooled_evidence": 13,
+  "cards": 114,
+  "cards_by_size": {
+   "2": 47,
+   "3": 26,
+   "4": 9,
+   "5": 10,
+   "6": 5,
+   "7": 5,
+   "8": 3,
+   "9": 1,
+   "10": 1,
+   "11": 3,
+   "12": 2,
+   "13": 1,
+   "14": 1
+  },
+  "active_reasons": {
+   "adds cases to a repeat offender": 62,
+   "changes network membership": 172,
+   "changes repeat-offender status": 170,
+   "recent case (2026)": 268
+  }
  }
 }

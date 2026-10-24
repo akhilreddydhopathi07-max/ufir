@@ -38,7 +38,7 @@ WEIGHTS = {
     "weak_name": -0.25,     # single short token with no supporting attribute
 }
 T_AUTO = 0.95
-T_REVIEW = 0.80
+T_REVIEW = 0.90          # P6b: raised from 0.80 on DEV evidence — precision of dev pairs scored 0.80–0.90 was 0.22, 0.90–0.95 was 0.81
 NAME_MIN_AUTO = 0.72    # context (village, vehicle, phone, age) can confirm a name match, never replace it
 
 
