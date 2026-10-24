@@ -1,0 +1,1648 @@
+{
+ "dev": {
+  "years": [
+   2021,
+   2022,
+   2023
+  ],
+  "cases": 153,
+  "documents": 512,
+  "threshold": 0.8,
+  "perturbation": null,
+  "language_detection_accuracy": 0.998,
+  "by_language": {
+   "english": {
+    "persons": {
+     "tp": 651,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "roles": {
+     "tp": 651,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "vehicles": {
+     "tp": 91,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 49,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 132,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.985,
+     "f1": 0.992
+    },
+    "seizure_quantities": {
+     "tp": 121,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "sections": {
+     "tp": 341,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "dates": {
+     "tp": 323,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "mixed": {
+    "persons": {
+     "tp": 341,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "roles": {
+     "tp": 341,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "vehicles": {
+     "tp": 52,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 17,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 87,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.978,
+     "f1": 0.989
+    },
+    "seizure_quantities": {
+     "tp": 69,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "sections": {
+     "tp": 204,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "dates": {
+     "tp": 171,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "telugu": {
+    "persons": {
+     "tp": 130,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "roles": {
+     "tp": 130,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "vehicles": {
+     "tp": 21,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "sections": {
+     "tp": 45,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "dates": {
+     "tp": 63,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   }
+  },
+  "overall": {
+   "persons": {
+    "tp": 1122,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "roles": {
+    "tp": 1122,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "vehicles": {
+    "tp": 164,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "phones": {
+    "tp": 78,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "places": {
+    "tp": 239,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.984,
+    "f1": 0.992
+   },
+   "seizure_quantities": {
+    "tp": 204,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "sections": {
+    "tp": 590,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "dates": {
+    "tp": 557,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "review_load": {
+   "scored_facts": 2954,
+   "auto_accepted": 2946,
+   "needs_review": 8,
+   "pct_below_threshold": 0.3,
+   "precision_auto_accepted": 1.0,
+   "precision_needs_review": 1.0,
+   "by_field": {
+    "person": {
+     "auto": 1114,
+     "auto_precision": 1.0,
+     "review": 8,
+     "review_precision": 1.0
+    },
+    "seizure_quantities": {
+     "auto": 204,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "sections": {
+     "auto": 590,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "dates": {
+     "auto": 557,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "places": {
+     "auto": 239,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "phones": {
+     "auto": 78,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "vehicles": {
+     "auto": 164,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    }
+   }
+  }
+ },
+ "test": {
+  "years": [
+   2024,
+   2025,
+   2026
+  ],
+  "cases": 147,
+  "documents": 505,
+  "threshold": 0.8,
+  "perturbation": null,
+  "language_detection_accuracy": 0.998,
+  "by_language": {
+   "english": {
+    "persons": {
+     "tp": 642,
+     "fp": 0,
+     "fn": 5,
+     "precision": 1.0,
+     "recall": 0.992,
+     "f1": 0.996
+    },
+    "roles": {
+     "tp": 641,
+     "fp": 1,
+     "fn": 5,
+     "precision": 0.998,
+     "recall": 0.992,
+     "f1": 0.995
+    },
+    "vehicles": {
+     "tp": 118,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 43,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 113,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.991,
+     "f1": 0.996
+    },
+    "seizure_quantities": {
+     "tp": 110,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "sections": {
+     "tp": 323,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "dates": {
+     "tp": 315,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "mixed": {
+    "persons": {
+     "tp": 401,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.99,
+     "f1": 0.995
+    },
+    "roles": {
+     "tp": 401,
+     "fp": 0,
+     "fn": 4,
+     "precision": 1.0,
+     "recall": 0.99,
+     "f1": 0.995
+    },
+    "vehicles": {
+     "tp": 66,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 24,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 99,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.99,
+     "f1": 0.995
+    },
+    "seizure_quantities": {
+     "tp": 72,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "sections": {
+     "tp": 227,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "dates": {
+     "tp": 184,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "telugu": {
+    "persons": {
+     "tp": 149,
+     "fp": 0,
+     "fn": 5,
+     "precision": 1.0,
+     "recall": 0.968,
+     "f1": 0.983
+    },
+    "roles": {
+     "tp": 149,
+     "fp": 0,
+     "fn": 5,
+     "precision": 1.0,
+     "recall": 0.968,
+     "f1": 0.983
+    },
+    "vehicles": {
+     "tp": 24,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 33,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 20,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "sections": {
+     "tp": 59,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "dates": {
+     "tp": 61,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   }
+  },
+  "overall": {
+   "persons": {
+    "tp": 1192,
+    "fp": 0,
+    "fn": 14,
+    "precision": 1.0,
+    "recall": 0.988,
+    "f1": 0.994
+   },
+   "roles": {
+    "tp": 1191,
+    "fp": 1,
+    "fn": 14,
+    "precision": 0.999,
+    "recall": 0.988,
+    "f1": 0.994
+   },
+   "vehicles": {
+    "tp": 208,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "phones": {
+    "tp": 79,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "places": {
+    "tp": 245,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.992,
+    "f1": 0.996
+   },
+   "seizure_quantities": {
+    "tp": 202,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "sections": {
+    "tp": 609,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "dates": {
+    "tp": 560,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   }
+  },
+  "review_load": {
+   "scored_facts": 3095,
+   "auto_accepted": 3079,
+   "needs_review": 16,
+   "pct_below_threshold": 0.5,
+   "precision_auto_accepted": 1.0,
+   "precision_needs_review": 1.0,
+   "by_field": {
+    "person": {
+     "auto": 1176,
+     "auto_precision": 1.0,
+     "review": 16,
+     "review_precision": 1.0
+    },
+    "vehicles": {
+     "auto": 208,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "seizure_quantities": {
+     "auto": 202,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "sections": {
+     "auto": 609,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "dates": {
+     "auto": 560,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "phones": {
+     "auto": 79,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    },
+    "places": {
+     "auto": 245,
+     "auto_precision": 1.0,
+     "review": 0,
+     "review_precision": null
+    }
+   }
+  }
+ },
+ "robustness": {
+  "lowercase": {
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "cases": 147,
+   "documents": 505,
+   "threshold": 0.8,
+   "perturbation": "lowercase",
+   "language_detection_accuracy": 0.998,
+   "by_language": {
+    "english": {
+     "persons": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 646,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "roles": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 646,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "vehicles": {
+      "tp": 118,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "phones": {
+      "tp": 43,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 114,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "seizure_quantities": {
+      "tp": 110,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "sections": {
+      "tp": 306,
+      "fp": 17,
+      "fn": 17,
+      "precision": 0.947,
+      "recall": 0.947,
+      "f1": 0.947
+     },
+     "dates": {
+      "tp": 315,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "mixed": {
+     "persons": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 405,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "roles": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 405,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "vehicles": {
+      "tp": 66,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "phones": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 100,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "seizure_quantities": {
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "sections": {
+      "tp": 218,
+      "fp": 9,
+      "fn": 9,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1": 0.96
+     },
+     "dates": {
+      "tp": 184,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "telugu": {
+     "persons": {
+      "tp": 142,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.922,
+      "f1": 0.959
+     },
+     "roles": {
+      "tp": 142,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.922,
+      "f1": 0.959
+     },
+     "vehicles": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "phones": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 33,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "seizure_quantities": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "sections": {
+      "tp": 54,
+      "fp": 5,
+      "fn": 5,
+      "precision": 0.915,
+      "recall": 0.915,
+      "f1": 0.915
+     },
+     "dates": {
+      "tp": 61,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    }
+   },
+   "overall": {
+    "persons": {
+     "tp": 142,
+     "fp": 0,
+     "fn": 1063,
+     "precision": 1.0,
+     "recall": 0.118,
+     "f1": 0.211
+    },
+    "roles": {
+     "tp": 142,
+     "fp": 0,
+     "fn": 1063,
+     "precision": 1.0,
+     "recall": 0.118,
+     "f1": 0.211
+    },
+    "vehicles": {
+     "tp": 208,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 79,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 247,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "seizure_quantities": {
+     "tp": 202,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "sections": {
+     "tp": 578,
+     "fp": 31,
+     "fn": 31,
+     "precision": 0.949,
+     "recall": 0.949,
+     "f1": 0.949
+    },
+    "dates": {
+     "tp": 560,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "review_load": {
+    "scored_facts": 1800,
+    "auto_accepted": 1784,
+    "needs_review": 16,
+    "pct_below_threshold": 0.9,
+    "precision_auto_accepted": 0.983,
+    "precision_needs_review": 1.0,
+    "by_field": {
+     "vehicles": {
+      "auto": 208,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "seizure_quantities": {
+      "auto": 202,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "sections": {
+      "auto": 609,
+      "auto_precision": 0.949,
+      "review": 0,
+      "review_precision": null
+     },
+     "dates": {
+      "auto": 560,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "phones": {
+      "auto": 79,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "person": {
+      "auto": 126,
+      "auto_precision": 1.0,
+      "review": 16,
+      "review_precision": 1.0
+     }
+    }
+   }
+  },
+  "no_punctuation": {
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "cases": 147,
+   "documents": 505,
+   "threshold": 0.8,
+   "perturbation": "no_punctuation",
+   "language_detection_accuracy": 0.998,
+   "by_language": {
+    "english": {
+     "persons": {
+      "tp": 581,
+      "fp": 5,
+      "fn": 66,
+      "precision": 0.991,
+      "recall": 0.898,
+      "f1": 0.942
+     },
+     "roles": {
+      "tp": 580,
+      "fp": 1,
+      "fn": 66,
+      "precision": 0.998,
+      "recall": 0.898,
+      "f1": 0.945
+     },
+     "vehicles": {
+      "tp": 118,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "phones": {
+      "tp": 43,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 106,
+      "fp": 34,
+      "fn": 8,
+      "precision": 0.757,
+      "recall": 0.93,
+      "f1": 0.835
+     },
+     "seizure_quantities": {
+      "tp": 110,
+      "fp": 29,
+      "fn": 0,
+      "precision": 0.791,
+      "recall": 1.0,
+      "f1": 0.884
+     },
+     "sections": {
+      "tp": 81,
+      "fp": 23,
+      "fn": 242,
+      "precision": 0.779,
+      "recall": 0.251,
+      "f1": 0.379
+     },
+     "dates": {
+      "tp": 258,
+      "fp": 0,
+      "fn": 57,
+      "precision": 1.0,
+      "recall": 0.819,
+      "f1": 0.901
+     }
+    },
+    "mixed": {
+     "persons": {
+      "tp": 309,
+      "fp": 61,
+      "fn": 96,
+      "precision": 0.835,
+      "recall": 0.763,
+      "f1": 0.797
+     },
+     "roles": {
+      "tp": 309,
+      "fp": 0,
+      "fn": 96,
+      "precision": 1.0,
+      "recall": 0.763,
+      "f1": 0.866
+     },
+     "vehicles": {
+      "tp": 66,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "phones": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 90,
+      "fp": 35,
+      "fn": 10,
+      "precision": 0.72,
+      "recall": 0.9,
+      "f1": 0.8
+     },
+     "seizure_quantities": {
+      "tp": 72,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.837,
+      "recall": 1.0,
+      "f1": 0.911
+     },
+     "sections": {
+      "tp": 52,
+      "fp": 16,
+      "fn": 175,
+      "precision": 0.765,
+      "recall": 0.229,
+      "f1": 0.353
+     },
+     "dates": {
+      "tp": 151,
+      "fp": 0,
+      "fn": 33,
+      "precision": 1.0,
+      "recall": 0.821,
+      "f1": 0.901
+     }
+    },
+    "telugu": {
+     "persons": {
+      "tp": 76,
+      "fp": 1,
+      "fn": 78,
+      "precision": 0.987,
+      "recall": 0.494,
+      "f1": 0.658
+     },
+     "roles": {
+      "tp": 76,
+      "fp": 0,
+      "fn": 78,
+      "precision": 1.0,
+      "recall": 0.494,
+      "f1": 0.661
+     },
+     "vehicles": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "phones": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 24,
+      "fp": 12,
+      "fn": 9,
+      "precision": 0.667,
+      "recall": 0.727,
+      "f1": 0.696
+     },
+     "seizure_quantities": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "sections": {
+      "tp": 19,
+      "fp": 2,
+      "fn": 40,
+      "precision": 0.905,
+      "recall": 0.322,
+      "f1": 0.475
+     },
+     "dates": {
+      "tp": 54,
+      "fp": 0,
+      "fn": 7,
+      "precision": 1.0,
+      "recall": 0.885,
+      "f1": 0.939
+     }
+    }
+   },
+   "overall": {
+    "persons": {
+     "tp": 966,
+     "fp": 67,
+     "fn": 240,
+     "precision": 0.935,
+     "recall": 0.801,
+     "f1": 0.863
+    },
+    "roles": {
+     "tp": 965,
+     "fp": 1,
+     "fn": 240,
+     "precision": 0.999,
+     "recall": 0.801,
+     "f1": 0.889
+    },
+    "vehicles": {
+     "tp": 208,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "phones": {
+     "tp": 79,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 220,
+     "fp": 81,
+     "fn": 27,
+     "precision": 0.731,
+     "recall": 0.891,
+     "f1": 0.803
+    },
+    "seizure_quantities": {
+     "tp": 202,
+     "fp": 43,
+     "fn": 0,
+     "precision": 0.824,
+     "recall": 1.0,
+     "f1": 0.904
+    },
+    "sections": {
+     "tp": 152,
+     "fp": 41,
+     "fn": 457,
+     "precision": 0.788,
+     "recall": 0.25,
+     "f1": 0.379
+    },
+    "dates": {
+     "tp": 463,
+     "fp": 0,
+     "fn": 97,
+     "precision": 1.0,
+     "recall": 0.827,
+     "f1": 0.905
+    }
+   },
+   "review_load": {
+    "scored_facts": 2522,
+    "auto_accepted": 2505,
+    "needs_review": 17,
+    "pct_below_threshold": 0.7,
+    "precision_auto_accepted": 0.912,
+    "precision_needs_review": 0.353,
+    "by_field": {
+     "person": {
+      "auto": 1027,
+      "auto_precision": 0.935,
+      "review": 6,
+      "review_precision": 1.0
+     },
+     "vehicles": {
+      "auto": 208,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "seizure_quantities": {
+      "auto": 234,
+      "auto_precision": 0.863,
+      "review": 11,
+      "review_precision": 0.0
+     },
+     "sections": {
+      "auto": 193,
+      "auto_precision": 0.788,
+      "review": 0,
+      "review_precision": null
+     },
+     "dates": {
+      "auto": 463,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "phones": {
+      "auto": 79,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "places": {
+      "auto": 301,
+      "auto_precision": 0.731,
+      "review": 0,
+      "review_precision": null
+     }
+    }
+   }
+  },
+  "typos_3pct": {
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "cases": 147,
+   "documents": 505,
+   "threshold": 0.8,
+   "perturbation": "typos_3pct",
+   "language_detection_accuracy": 0.998,
+   "by_language": {
+    "english": {
+     "persons": {
+      "tp": 465,
+      "fp": 27,
+      "fn": 182,
+      "precision": 0.945,
+      "recall": 0.719,
+      "f1": 0.817
+     },
+     "roles": {
+      "tp": 464,
+      "fp": 1,
+      "fn": 182,
+      "precision": 0.998,
+      "recall": 0.718,
+      "f1": 0.835
+     },
+     "vehicles": {
+      "tp": 111,
+      "fp": 3,
+      "fn": 7,
+      "precision": 0.974,
+      "recall": 0.941,
+      "f1": 0.957
+     },
+     "phones": {
+      "tp": 43,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 86,
+      "fp": 53,
+      "fn": 28,
+      "precision": 0.619,
+      "recall": 0.754,
+      "f1": 0.68
+     },
+     "seizure_quantities": {
+      "tp": 106,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.972,
+      "recall": 0.964,
+      "f1": 0.968
+     },
+     "sections": {
+      "tp": 213,
+      "fp": 0,
+      "fn": 110,
+      "precision": 1.0,
+      "recall": 0.659,
+      "f1": 0.795
+     },
+     "dates": {
+      "tp": 257,
+      "fp": 0,
+      "fn": 58,
+      "precision": 1.0,
+      "recall": 0.816,
+      "f1": 0.899
+     }
+    },
+    "mixed": {
+     "persons": {
+      "tp": 259,
+      "fp": 18,
+      "fn": 146,
+      "precision": 0.935,
+      "recall": 0.64,
+      "f1": 0.76
+     },
+     "roles": {
+      "tp": 259,
+      "fp": 0,
+      "fn": 146,
+      "precision": 1.0,
+      "recall": 0.64,
+      "f1": 0.78
+     },
+     "vehicles": {
+      "tp": 61,
+      "fp": 3,
+      "fn": 5,
+      "precision": 0.953,
+      "recall": 0.924,
+      "f1": 0.938
+     },
+     "phones": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 82,
+      "fp": 56,
+      "fn": 18,
+      "precision": 0.594,
+      "recall": 0.82,
+      "f1": 0.689
+     },
+     "seizure_quantities": {
+      "tp": 56,
+      "fp": 1,
+      "fn": 16,
+      "precision": 0.982,
+      "recall": 0.778,
+      "f1": 0.868
+     },
+     "sections": {
+      "tp": 145,
+      "fp": 1,
+      "fn": 82,
+      "precision": 0.993,
+      "recall": 0.639,
+      "f1": 0.777
+     },
+     "dates": {
+      "tp": 147,
+      "fp": 0,
+      "fn": 37,
+      "precision": 1.0,
+      "recall": 0.799,
+      "f1": 0.888
+     }
+    },
+    "telugu": {
+     "persons": {
+      "tp": 130,
+      "fp": 4,
+      "fn": 24,
+      "precision": 0.97,
+      "recall": 0.844,
+      "f1": 0.903
+     },
+     "roles": {
+      "tp": 130,
+      "fp": 0,
+      "fn": 24,
+      "precision": 1.0,
+      "recall": 0.844,
+      "f1": 0.915
+     },
+     "vehicles": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.957,
+      "recall": 0.917,
+      "f1": 0.936
+     },
+     "phones": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "places": {
+      "tp": 27,
+      "fp": 16,
+      "fn": 6,
+      "precision": 0.628,
+      "recall": 0.818,
+      "f1": 0.711
+     },
+     "seizure_quantities": {
+      "tp": 17,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.895,
+      "recall": 0.85,
+      "f1": 0.872
+     },
+     "sections": {
+      "tp": 41,
+      "fp": 1,
+      "fn": 18,
+      "precision": 0.976,
+      "recall": 0.695,
+      "f1": 0.812
+     },
+     "dates": {
+      "tp": 60,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.984,
+      "f1": 0.992
+     }
+    }
+   },
+   "overall": {
+    "persons": {
+     "tp": 854,
+     "fp": 49,
+     "fn": 352,
+     "precision": 0.946,
+     "recall": 0.708,
+     "f1": 0.81
+    },
+    "roles": {
+     "tp": 853,
+     "fp": 1,
+     "fn": 352,
+     "precision": 0.999,
+     "recall": 0.708,
+     "f1": 0.829
+    },
+    "vehicles": {
+     "tp": 194,
+     "fp": 7,
+     "fn": 14,
+     "precision": 0.965,
+     "recall": 0.933,
+     "f1": 0.949
+    },
+    "phones": {
+     "tp": 79,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "places": {
+     "tp": 195,
+     "fp": 125,
+     "fn": 52,
+     "precision": 0.609,
+     "recall": 0.789,
+     "f1": 0.688
+    },
+    "seizure_quantities": {
+     "tp": 179,
+     "fp": 6,
+     "fn": 23,
+     "precision": 0.968,
+     "recall": 0.886,
+     "f1": 0.925
+    },
+    "sections": {
+     "tp": 399,
+     "fp": 2,
+     "fn": 210,
+     "precision": 0.995,
+     "recall": 0.655,
+     "f1": 0.79
+    },
+    "dates": {
+     "tp": 464,
+     "fp": 0,
+     "fn": 96,
+     "precision": 1.0,
+     "recall": 0.829,
+     "f1": 0.906
+    }
+   },
+   "review_load": {
+    "scored_facts": 2553,
+    "auto_accepted": 2528,
+    "needs_review": 25,
+    "pct_below_threshold": 1.0,
+    "precision_auto_accepted": 0.926,
+    "precision_needs_review": 0.96,
+    "by_field": {
+     "person": {
+      "auto": 891,
+      "auto_precision": 0.945,
+      "review": 12,
+      "review_precision": 1.0
+     },
+     "vehicles": {
+      "auto": 201,
+      "auto_precision": 0.965,
+      "review": 0,
+      "review_precision": null
+     },
+     "seizure_quantities": {
+      "auto": 172,
+      "auto_precision": 0.971,
+      "review": 13,
+      "review_precision": 0.923
+     },
+     "sections": {
+      "auto": 401,
+      "auto_precision": 0.995,
+      "review": 0,
+      "review_precision": null
+     },
+     "dates": {
+      "auto": 464,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "phones": {
+      "auto": 79,
+      "auto_precision": 1.0,
+      "review": 0,
+      "review_precision": null
+     },
+     "places": {
+      "auto": 320,
+      "auto_precision": 0.609,
+      "review": 0,
+      "review_precision": null
+     }
+    }
+   }
+  }
+ }
+}

@@ -37,3 +37,32 @@ What is deliberately messy, because real records are: case files are written in 
 Planted structure to detect: 34 repeat offenders (2–6 cases each, 25 of them across more than one station, 10 across districts); five networks that share vehicles, phones, co-accused and supplier disclosures in case diaries (`N1` Kolakaluru Lanka arrack, `N2` NH-16 NDPL transport, `N3` Peddapuram–Kakinada ganja, `N4` Guntur East belt shops, `N5` Amalapuram–Machilipatnam coastal ring); and four hotspots (`H1`–`H4`) with 17–19 cases each.
 
 **Legal sections are placeholders.** Every section in `ground_truth.json` carries `"verified": false`. They are plausible references for the offence type, not authoritative citations; task P7 verifies them against statute text and the system never presents an unverified section as fact.
+
+## Extraction and summary pipeline (P5)
+
+Runs entirely without a language model. `src/llm.py` is the provider interface: `rules` (default; every module works with it), `ollama` (a local open-weight model, auto-detected at `http://localhost:11434`, no key), and placeholders for `anthropic` / `openai` / `gemini` that only activate when a key is added to `.env` (copy `.env.example`). The rules path is the floor; a model provider plugs in behind the same schema and is scored by the same evaluator.
+
+```
+pip install -r requirements.txt
+python3 -m src.extract.run                       # raw_documents → data/ufir.db (facts + evidence spans)
+python3 -m src.extract.evaluate                  # reports/extraction_eval.md + .json (dev vs test, by language, robustness)
+python3 -m src.summarise.run GNV_2021_004 MTM_2021_002   # reports/sample_summaries.md
+python3 -m pytest -q tests
+```
+
+| Module | What it does |
+|---|---|
+| `src/ingest/` | loads `data/raw_documents/<case>/*.txt`; rule-based language-mode detection (english / mixed / telugu); Telugu→Latin transliteration and a phonetic key for Indian names (`indic-transliteration`); OCR stub |
+| `src/extract/schema.py` | pydantic schema: persons (role, alias, relation s/o·w/o·d/o, age, village), places, vehicles, phones, seizures, sections, dates — every fact with an evidence span (doc id + character offsets) and a confidence |
+| `src/extract/validators.py` | AP vehicle → `AP07BX4521`; quantities (`ten litres`, `10L`, `2 kg 500 gms`, `48 btls × 180 ml`) → litres / kg; six date styles → ISO; Indian mobile numbers; section strings → {act, section, offence/procedural} |
+| `src/extract/rules.py` | cue-word and pattern extraction in English, transliterated Telugu and Telugu script (`A1/A2`, `accused`, `nindithudu`/`నిందితుడు`, `s/o`, `r/o`, `@ alias`, `mediators`/`మధ్యవర్తులు`, `works for`, …); confidence from rule strength + validator pass; threshold 0.8 → `auto_accepted` / `needs_review` |
+| `src/extract/store.py` | SQLite `data/ufir.db`: `cases`, `documents`, `mentions`, `evidence_spans`, `facts` |
+| `src/extract/evaluate.py` | the only module that reads `ground_truth.json`; per-field P/R/F1 by language, dev vs test, review load, auto-accept precision, robustness probe |
+| `src/summarise/` | template summaries (English + Telugu) and timelines built only from stored facts; every sentence carries the fact ids it came from |
+
+### Honesty rules for accuracy numbers
+
+1. The extractor never reads `ground_truth.json`, `persons.json` or the generator's name/place lists. There is no gazetteer of names or places; the only word lists are document vocabulary (role cue words, units, act names, months).
+2. Rules were written and tuned only on cases dated **2021–2023 (dev set, 153 cases)**. Final numbers are reported only on cases dated **2024–2026 (test set, 147 cases)**, which were not inspected while writing rules. Both are shown side by side in `reports/extraction_eval.md`.
+3. **The dataset and the rules have the same author.** The synthetic documents come from a finite set of station templates, so clean-text scores on the test set measure template coverage, not real-world robustness. `reports/extraction_eval.md` therefore also reports a robustness probe (lowercased text, punctuation removed, 3 % character typos) and the confidence scheme's behaviour under it. On real records, expect the rules path to sit well below the clean numbers; that gap is what the model-provider path and the pilot are for.
+4. Legal sections are extracted as written; they are still placeholders marked `verified: false` until P7.

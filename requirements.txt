@@ -1,0 +1,6 @@
+# Prototype runtime (provider = "rules" needs only these; no API key, no network)
+pydantic>=2.0
+indic-transliteration>=2.3
+rapidfuzz>=3.0
+pytest>=7.0
+# Later tasks (P6–P9): networkx, pyvis, scikit-learn, lightgbm, shap, folium, fastapi, uvicorn, streamlit
