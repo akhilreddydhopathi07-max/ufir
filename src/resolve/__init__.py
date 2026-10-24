@@ -1,0 +1,1 @@
+"""Entity resolution: phonetic blocking, weighted pairwise scoring (name, father/husband name, village, age, phone, vehicle), role-aware gate (witnesses never merged into accused) and the officer review queue for uncertain matches."""

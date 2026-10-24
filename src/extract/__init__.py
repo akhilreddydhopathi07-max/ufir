@@ -1,0 +1,1 @@
+"""LLM extraction into a fixed JSON schema where every field carries an evidence span (doc id + char offsets) and confidence, followed by rule-based validation and normalisation (vehicles, quantities, dates, phones, sections)."""

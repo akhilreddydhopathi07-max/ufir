@@ -1,0 +1,99 @@
+flowchart TD
+    classDef store fill:#eef3f8,stroke:#4a6a8a,stroke-width:1px,color:#111
+    classDef ai fill:#fff4e0,stroke:#c77d00,stroke-width:1px,color:#111
+    classDef rule fill:#eaf6ea,stroke:#2e7d32,stroke-width:1px,color:#111
+    classDef officer fill:#fde8e8,stroke:#b71c1c,stroke-width:2px,color:#111
+    classDef out fill:#ede7f6,stroke:#4527a0,stroke-width:1px,color:#111
+
+    subgraph ING["1 · Ingestion  (src/ingest)"]
+        A1["Existing case files<br/>FIR · case diaries · progress reports<br/>chargesheets · court documents"]
+        A2["Typed text<br/>(.txt / .docx / CCTNS export)"]
+        A3["Scanned PDFs → Indic OCR<br/>(Telugu + English)"]
+        A4["Script & language detection<br/>en / te / mixed-transliterated"]
+        A5["Transliteration normalisation<br/>Telugu script ↔ Latin, phonetic keys"]
+        A1 --> A2 --> A4
+        A1 --> A3 --> A4 --> A5
+    end
+
+    subgraph EXT["2 · Extraction  (src/extract)"]
+        B1["LLM extraction → fixed JSON schema<br/>persons · roles · aliases · father/husband name<br/>places · vehicles · phones · seizures · sections · dates"]:::ai
+        B2["Every field carries<br/>evidence span (doc id + char offsets)<br/>+ confidence"]:::ai
+        B3["Rule-based validation & normalisation<br/>AP vehicle regex · qty → litres/kg<br/>date parsing · phone format · section syntax"]:::rule
+        B1 --> B2 --> B3
+    end
+
+    subgraph STORE["3 · Structured store  (SQLite → PostgreSQL)"]
+        C1[("cases · documents · mentions<br/>evidence_spans · normalised_facts")]:::store
+    end
+
+    subgraph RES["4 · Entity resolution  (src/resolve)"]
+        D1["Blocking on phonetic key<br/>of normalised name"]:::rule
+        D2["Pairwise scoring<br/>name similarity + father/husband name<br/>+ village + age + phone + vehicle"]:::rule
+        D3{"Role-aware gate<br/>witness / mediator never<br/>merged into accused"}:::rule
+        D4["Auto-merge<br/>(score ≥ high threshold)"]:::rule
+        R1{{"OFFICER REVIEW QUEUE<br/>uncertain matches<br/>accept · reject · split"}}:::officer
+        D1 --> D2 --> D3 --> D4
+        D3 --> R1
+    end
+
+    subgraph KG["5 · Knowledge graph  (src/graph)"]
+        E1[("Persons · Vehicles · Places<br/>Phones · Cases · Officers")]:::store
+        E2["Network detection<br/>connected components · shared assets<br/>co-accused · supplier disclosures"]:::rule
+        E3["Repeat-offender view<br/>cross-station / cross-district"]:::rule
+        E4["Stock-witness flag<br/>same mediator across many<br/>unrelated cases"]:::rule
+        E1 --> E2
+        E1 --> E3
+        E1 --> E4
+    end
+
+    subgraph MOD["6 · Officer-facing modules"]
+        F1["C2 · Case summary & timeline<br/>(src/summarise)"]:::ai
+        F2["C3 · Legal section suggestion<br/>retrieval over VERIFIED statute index<br/>with citations (src/legal)"]:::ai
+        F3["C5/O2 · Draft case diary & chargesheet<br/>from structured facts only (src/draft)"]:::ai
+        F4["O4 · Hotspot detection<br/>spatial clustering (src/hotspots)"]:::rule
+        F5["Reoffending risk model<br/>+ per-person explanation (src/risk)<br/>pilot target > 90 %"]:::ai
+        F6["O5 · Role-based chatbot (src/chat)<br/>access filter BEFORE retrieval"]:::ai
+    end
+
+    R2{{"OFFICER REVIEW<br/>accept · edit · reject<br/>every extracted fact"}}:::officer
+    R3{{"OFFICER REVIEW<br/>sections · drafts · summaries<br/>nothing enters the record unreviewed"}}:::officer
+
+    subgraph AUD["7 · Audit  (src/audit)"]
+        G1[("Immutable audit log<br/>every AI output + evidence + model version<br/>every officer accept / edit / reject")]:::store
+    end
+
+    subgraph API["8 · Delivery"]
+        H1["FastAPI REST API<br/>(src/api) — CCTNS-ready"]:::out
+        H2["Streamlit dashboard<br/>Telugu + English (src/ui)"]:::out
+    end
+
+    RBAC["Role-based access control<br/>station → circle → district → state<br/>from jurisdictions.json"]:::rule
+
+    A5 --> B1
+    B3 --> R2
+    R2 --> C1
+    C1 --> D1
+    D4 --> E1
+    R1 --> E1
+    C1 --> F1
+    C1 --> F2
+    C1 --> F3
+    C1 --> F4
+    E1 --> F5
+    E3 --> F5
+    E2 --> F6
+    C1 --> F6
+    F1 --> R3
+    F2 --> R3
+    F3 --> R3
+    F5 --> R3
+    R3 --> G1
+    R2 --> G1
+    R1 --> G1
+    F6 --> G1
+    F4 --> H1
+    R3 --> H1
+    H1 --> H2
+    RBAC --> F6
+    RBAC --> H1
+    RBAC --> H2

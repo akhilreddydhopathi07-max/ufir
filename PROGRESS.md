@@ -10,7 +10,7 @@ Update this table at the end of every task (status, date, files created/changed,
 | A1 | Entity details (name, type, incorporation date, website) | To do | — | — | Must be ready before 30 Oct |
 | P2 | Assumptions & Scope | Done | 2026-10-24 | proposal/02-assumptions-and-scope.md | Added minority-class accuracy note |
 | P3 | Synthetic dataset with ground truth | Done | 2026-10-24 | src/generate_data.py, data/jurisdictions.json, data/raw_documents/ (300 cases, 1,017 docs), data/ground_truth.json, data/persons.json, data/reoffence_labels.csv, data/summary_stats.json, README.md (Dataset section) | Seeded; 156 persons, 34 repeaters, 5 networks, 4 hotspots; reoffence positive rate 17.5 %; all sections verified:false |
-| P4 | Architecture diagram + proposal section | To do | — | | |
+| P4 | Architecture diagram + proposal section | Done | 2026-10-24 | proposal/04-architecture.md, proposal/assets/architecture.{mmd,svg,png}, src/<13 modules>/__init__.py | Mermaid rendered via mmdc; traceability + component tables; build plan split 29 Oct / 13 Nov |
 | P5 | Extraction + summary pipeline | To do | — | | |
 | P6 | Entity resolution + network graph | To do | — | | |
 | P7 | Legal section suggestion with citations | To do | — | | |
