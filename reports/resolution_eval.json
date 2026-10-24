@@ -1,0 +1,1873 @@
+{
+ "resolution": {
+  "stats": {
+   "mentions": 4344,
+   "candidate_pairs": 577965,
+   "cannot_link_pairs": 36072,
+   "scored_pairs": 240875,
+   "auto_merge_pairs": 124663,
+   "role_gated_pairs": 29302,
+   "closure_blocked": 991,
+   "clusters": 299,
+   "clusters_multi": 227,
+   "review_queue": 1567,
+   "t_auto": 0.95,
+   "t_review": 0.8
+  },
+  "pairwise": {
+   "overall": {
+    "tp": 69840,
+    "predicted_pairs": 70261,
+    "true_pairs": 70618,
+    "precision": 0.994,
+    "recall": 0.989,
+    "f1": 0.9915
+   },
+   "test_slice": {
+    "tp": 51358,
+    "predicted_pairs": 51701,
+    "true_pairs": 51993,
+    "precision": 0.9934,
+    "recall": 0.9878,
+    "f1": 0.9906
+   },
+   "labelled_mentions": 2265
+  },
+  "by_variant": {
+   "alias": {
+    "true_pairs": 72,
+    "recall": 0.8889,
+    "test_true_pairs": 52,
+    "test_recall": 0.9423
+   },
+   "exact": {
+    "true_pairs": 5691,
+    "recall": 0.9924,
+    "test_true_pairs": 4018,
+    "test_recall": 0.991
+   },
+   "initials": {
+    "true_pairs": 23373,
+    "recall": 0.9859,
+    "test_true_pairs": 17364,
+    "test_recall": 0.9837
+   },
+   "name_order": {
+    "true_pairs": 6667,
+    "recall": 0.9958,
+    "test_true_pairs": 4725,
+    "test_recall": 0.9947
+   },
+   "partial_name": {
+    "true_pairs": 9672,
+    "recall": 0.9841,
+    "test_true_pairs": 6973,
+    "test_recall": 0.9845
+   },
+   "telugu_script": {
+    "true_pairs": 16620,
+    "recall": 0.9946,
+    "test_true_pairs": 12481,
+    "test_recall": 0.9941
+   },
+   "transliteration_spelling": {
+    "true_pairs": 8523,
+    "recall": 0.9851,
+    "test_true_pairs": 6380,
+    "test_recall": 0.9834
+   }
+  },
+  "roles": {
+   "clusters_mixing_witness_and_accused": 0,
+   "wrong_witness_accused_merges": 0,
+   "review_queue_total": 1567,
+   "review_queue_role_gated": 404
+  },
+  "repeat_offenders": {
+   "gt_repeat_offenders": 34,
+   "predicted": 39,
+   "correct": 36,
+   "precision": 0.9231,
+   "recall": 1.0,
+   "found_cross_station": 28,
+   "found_cross_district": 12,
+   "rows": [
+    {
+     "cluster": 52,
+     "majority_gt": "P0069",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "AMP",
+      "RCP"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 398,
+     "majority_gt": "P0115",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "GNT_E",
+      "GNT_W"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 452,
+     "majority_gt": "P0110",
+     "n_cases_as_accused": 5,
+     "stations": [
+      "GNT_E",
+      "GNT_W",
+      "NRT"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 471,
+     "majority_gt": "P0109",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "GNT_E"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 472,
+     "majority_gt": "P0054",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "GNT_E",
+      "GNT_W"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 643,
+     "majority_gt": "P0025",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "GNT_E",
+      "PNR"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 775,
+     "majority_gt": "P0068",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "GNT_W",
+      "SMK"
+     ],
+     "districts": [
+      "East Godavari",
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 805,
+     "majority_gt": "P0026",
+     "n_cases_as_accused": 6,
+     "stations": [
+      "GNT_W",
+      "GNV",
+      "RJY",
+      "STP"
+     ],
+     "districts": [
+      "East Godavari",
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 822,
+     "majority_gt": "P0095",
+     "n_cases_as_accused": 5,
+     "stations": [
+      "GNT_W",
+      "GNV",
+      "RCP",
+      "STP"
+     ],
+     "districts": [
+      "East Godavari",
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 963,
+     "majority_gt": "P0049",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "GNV",
+      "NZV"
+     ],
+     "districts": [
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 977,
+     "majority_gt": "P0014",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "GNV",
+      "KVR",
+      "NZV"
+     ],
+     "districts": [
+      "East Godavari",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1039,
+     "majority_gt": "P0096",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "GNV",
+      "TNL"
+     ],
+     "districts": [
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1047,
+     "majority_gt": "P0136",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "GNV"
+     ],
+     "districts": [
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1156,
+     "majority_gt": "P0128",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "GNV"
+     ],
+     "districts": [
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1157,
+     "majority_gt": "P0099",
+     "n_cases_as_accused": 5,
+     "stations": [
+      "GNV",
+      "MGL"
+     ],
+     "districts": [
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1294,
+     "majority_gt": "P0035",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "GNV"
+     ],
+     "districts": [
+      "Krishna"
+     ],
+     "correct": false
+    },
+    {
+     "cluster": 1527,
+     "majority_gt": "P0046",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "KKD",
+      "PDP",
+      "SMK"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1709,
+     "majority_gt": "P0075",
+     "n_cases_as_accused": 5,
+     "stations": [
+      "MGL",
+      "MTM",
+      "RCP",
+      "STP"
+     ],
+     "districts": [
+      "East Godavari",
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1742,
+     "majority_gt": "P0062",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "MGL",
+      "PNR"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1862,
+     "majority_gt": "P0061",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "MTM",
+      "RCP"
+     ],
+     "districts": [
+      "East Godavari",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1866,
+     "majority_gt": "P0070",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "AMP",
+      "MTM",
+      "RCP"
+     ],
+     "districts": [
+      "East Godavari",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1882,
+     "majority_gt": "P0067",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "MGL",
+      "MTM",
+      "PNR",
+      "SMK"
+     ],
+     "districts": [
+      "East Godavari",
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 1986,
+     "majority_gt": "P0008",
+     "n_cases_as_accused": 5,
+     "stations": [
+      "NRT",
+      "PNR",
+      "VJA_N"
+     ],
+     "districts": [
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2269,
+     "majority_gt": "P0023",
+     "n_cases_as_accused": 5,
+     "stations": [
+      "PDN",
+      "STP"
+     ],
+     "districts": [
+      "Guntur",
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2527,
+     "majority_gt": "P0078",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "PDP"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2609,
+     "majority_gt": "P0088",
+     "n_cases_as_accused": 5,
+     "stations": [
+      "KKD",
+      "PDP",
+      "RCP"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2640,
+     "majority_gt": "P0050",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "PDP"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2687,
+     "majority_gt": "P0051",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "PDP",
+      "SMK"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2688,
+     "majority_gt": "P0052",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "PDP"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2760,
+     "majority_gt": "P0052",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "PDP"
+     ],
+     "districts": [
+      "East Godavari"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2797,
+     "majority_gt": "P0098",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "PNR",
+      "TNL"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 2915,
+     "majority_gt": "P0130",
+     "n_cases_as_accused": 4,
+     "stations": [
+      "PNR",
+      "TNL"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 3259,
+     "majority_gt": "P0119",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "NRT",
+      "SMK"
+     ],
+     "districts": [
+      "East Godavari",
+      "Guntur"
+     ],
+     "correct": false
+    },
+    {
+     "cluster": 3656,
+     "majority_gt": "P0012",
+     "n_cases_as_accused": 6,
+     "stations": [
+      "PNR",
+      "TNL"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 3657,
+     "majority_gt": "P0045",
+     "n_cases_as_accused": 3,
+     "stations": [
+      "TNL"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 3714,
+     "majority_gt": "P0028",
+     "n_cases_as_accused": 6,
+     "stations": [
+      "STP",
+      "TNL"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 3954,
+     "majority_gt": "P0135",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "MGL",
+      "TNL"
+     ],
+     "districts": [
+      "Guntur"
+     ],
+     "correct": false
+    },
+    {
+     "cluster": 4160,
+     "majority_gt": "P0006",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "VJA_N",
+      "VJA_S"
+     ],
+     "districts": [
+      "Krishna"
+     ],
+     "correct": true
+    },
+    {
+     "cluster": 4168,
+     "majority_gt": "P0006",
+     "n_cases_as_accused": 2,
+     "stations": [
+      "VJA_N",
+      "VJA_S"
+     ],
+     "districts": [
+      "Krishna"
+     ],
+     "correct": true
+    }
+   ]
+  }
+ },
+ "networks": {
+  "networks": {
+   "N1": {
+    "name": "Kolakaluru Lanka arrack suppliers",
+    "gt_members": 6,
+    "component": "NET001",
+    "component_size": 10,
+    "component_distinct_persons": 9,
+    "overlap": 6,
+    "jaccard": 0.667,
+    "districts": [
+     "East Godavari",
+     "Guntur"
+    ]
+   },
+   "N2": {
+    "name": "NH-16 NDPL transport ring",
+    "gt_members": 7,
+    "component": "NET004",
+    "component_size": 8,
+    "component_distinct_persons": 8,
+    "overlap": 6,
+    "jaccard": 0.667,
+    "districts": [
+     "Guntur",
+     "Krishna"
+    ]
+   },
+   "N3": {
+    "name": "Peddapuram–Kakinada ganja transit",
+    "gt_members": 6,
+    "component": "NET002",
+    "component_size": 10,
+    "component_distinct_persons": 6,
+    "overlap": 6,
+    "jaccard": 1.0,
+    "districts": [
+     "East Godavari",
+     "Guntur"
+    ]
+   },
+   "N4": {
+    "name": "Guntur East belt-shop syndicate",
+    "gt_members": 5,
+    "component": "NET005",
+    "component_size": 6,
+    "component_distinct_persons": 6,
+    "overlap": 5,
+    "jaccard": 0.833,
+    "districts": [
+     "Guntur"
+    ]
+   },
+   "N5": {
+    "name": "Amalapuram–Machilipatnam coastal ring",
+    "gt_members": 5,
+    "component": "NET003",
+    "component_size": 10,
+    "component_distinct_persons": 7,
+    "overlap": 5,
+    "jaccard": 0.714,
+    "districts": [
+     "East Godavari",
+     "Guntur",
+     "Krishna"
+    ]
+   }
+  },
+  "components_ge3": 9,
+  "spurious_ge3": 0,
+  "under_merged_ge3": 4,
+  "edges": 335,
+  "edge_types": {
+   "co_accused": 105,
+   "shared_phone": 79,
+   "shared_vehicle": 95,
+   "disclosed_associate": 56
+  }
+ },
+ "stock_witnesses": {
+  "min_cases": 5,
+  "flagged": [
+   {
+    "person_id": "RP0028",
+    "name": "Tummala Raghu",
+    "n_cases": 18,
+    "cases": [
+     "GDV_2022_010",
+     "GNV_2023_008",
+     "GNV_2024_005",
+     "GNV_2025_002",
+     "GNV_2025_006",
+     "GNV_2025_008",
+     "GNV_2025_012",
+     "GNV_2025_015",
+     "GNV_2026_017",
+     "NZV_2024_001",
+     "NZV_2024_005",
+     "NZV_2024_007",
+     "NZV_2025_004",
+     "PDN_2022_005",
+     "PDN_2025_004",
+     "VJA_N_2026_002",
+     "VJA_N_2026_006",
+     "VJA_S_2022_001"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0022",
+    "name": "Gorantla Ramu",
+    "n_cases": 17,
+    "cases": [
+     "GDV_2023_001",
+     "GNV_2021_004",
+     "GNV_2022_002",
+     "GNV_2023_005",
+     "GNV_2023_010",
+     "GNV_2023_013",
+     "GNV_2025_019",
+     "GNV_2025_027",
+     "GNV_2026_006",
+     "GNV_2026_016",
+     "MTM_2022_004",
+     "NZV_2022_001",
+     "NZV_2023_007",
+     "PDN_2024_009",
+     "PDN_2025_001",
+     "VJA_N_2025_005",
+     "VJA_S_2021_003"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0047",
+    "name": "Gudivada Subbarao",
+    "n_cases": 14,
+    "cases": [
+     "GDV_2021_002",
+     "GDV_2022_010",
+     "GNV_2023_010",
+     "GNV_2025_012",
+     "GNV_2025_022",
+     "GNV_2025_026",
+     "GNV_2025_031",
+     "MTM_2021_003",
+     "NZV_2021_007",
+     "PDN_2021_001",
+     "VJA_N_2025_005",
+     "VJA_N_2026_002",
+     "VJA_N_2026_010",
+     "VJA_S_2021_003"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0054",
+    "name": "Gudivada Subbarao",
+    "n_cases": 13,
+    "cases": [
+     "GNV_2023_010",
+     "GNV_2025_012",
+     "GNV_2025_022",
+     "GNV_2025_026",
+     "GNV_2025_031",
+     "NZV_2021_007",
+     "NZV_2023_007",
+     "NZV_2024_007",
+     "NZV_2025_004",
+     "PDN_2021_001",
+     "VJA_N_2026_002",
+     "VJA_N_2026_010",
+     "VJA_S_2021_003"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   }
+  ],
+  "recurring": [
+   {
+    "person_id": "RP0028",
+    "name": "Tummala Raghu",
+    "n_cases": 18,
+    "cases": [
+     "GDV_2022_010",
+     "GNV_2023_008",
+     "GNV_2024_005",
+     "GNV_2025_002",
+     "GNV_2025_006",
+     "GNV_2025_008",
+     "GNV_2025_012",
+     "GNV_2025_015",
+     "GNV_2026_017",
+     "NZV_2024_001",
+     "NZV_2024_005",
+     "NZV_2024_007",
+     "NZV_2025_004",
+     "PDN_2022_005",
+     "PDN_2025_004",
+     "VJA_N_2026_002",
+     "VJA_N_2026_006",
+     "VJA_S_2022_001"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0022",
+    "name": "Gorantla Ramu",
+    "n_cases": 17,
+    "cases": [
+     "GDV_2023_001",
+     "GNV_2021_004",
+     "GNV_2022_002",
+     "GNV_2023_005",
+     "GNV_2023_010",
+     "GNV_2023_013",
+     "GNV_2025_019",
+     "GNV_2025_027",
+     "GNV_2026_006",
+     "GNV_2026_016",
+     "MTM_2022_004",
+     "NZV_2022_001",
+     "NZV_2023_007",
+     "PDN_2024_009",
+     "PDN_2025_001",
+     "VJA_N_2025_005",
+     "VJA_S_2021_003"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0047",
+    "name": "Gudivada Subbarao",
+    "n_cases": 14,
+    "cases": [
+     "GDV_2021_002",
+     "GDV_2022_010",
+     "GNV_2023_010",
+     "GNV_2025_012",
+     "GNV_2025_022",
+     "GNV_2025_026",
+     "GNV_2025_031",
+     "MTM_2021_003",
+     "NZV_2021_007",
+     "PDN_2021_001",
+     "VJA_N_2025_005",
+     "VJA_N_2026_002",
+     "VJA_N_2026_010",
+     "VJA_S_2021_003"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0054",
+    "name": "Gudivada Subbarao",
+    "n_cases": 13,
+    "cases": [
+     "GNV_2023_010",
+     "GNV_2025_012",
+     "GNV_2025_022",
+     "GNV_2025_026",
+     "GNV_2025_031",
+     "NZV_2021_007",
+     "NZV_2023_007",
+     "NZV_2024_007",
+     "NZV_2025_004",
+     "PDN_2021_001",
+     "VJA_N_2026_002",
+     "VJA_N_2026_010",
+     "VJA_S_2021_003"
+    ],
+    "case_pairs_sharing_accused": 0,
+    "flag": "stock_witness",
+    "stations": [
+     "Gannavaram",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0003",
+    "name": "Bathula Durga Rao",
+    "n_cases": 64,
+    "cases": [
+     "AMP_2021_002",
+     "AMP_2021_003",
+     "AMP_2021_007",
+     "AMP_2021_011",
+     "AMP_2022_001",
+     "AMP_2022_003",
+     "AMP_2022_004",
+     "AMP_2023_002",
+     "AMP_2023_003",
+     "AMP_2024_001",
+     "AMP_2024_004",
+     "AMP_2024_007",
+     "AMP_2026_001",
+     "KKD_2023_002",
+     "KKD_2023_006",
+     "KKD_2024_001",
+     "KKD_2025_003",
+     "KKD_2025_005",
+     "KKD_2025_008",
+     "KKD_2026_003",
+     "KVR_2022_002",
+     "KVR_2023_003",
+     "KVR_2024_002",
+     "PDP_2021_004",
+     "PDP_2021_005",
+     "PDP_2021_006",
+     "PDP_2021_007",
+     "PDP_2021_011",
+     "PDP_2022_003",
+     "PDP_2023_005",
+     "PDP_2023_008",
+     "PDP_2023_011",
+     "PDP_2023_013",
+     "PDP_2023_017",
+     "PDP_2023_020",
+     "PDP_2024_001",
+     "PDP_2024_004",
+     "PDP_2024_006",
+     "PDP_2025_004",
+     "PDP_2025_007",
+     "PDP_2025_011",
+     "PDP_2025_012",
+     "PDP_2026_003",
+     "PDP_2026_007",
+     "PDP_2026_009",
+     "RCP_2023_004",
+     "RCP_2023_011",
+     "RCP_2024_004",
+     "RCP_2025_003",
+     "RCP_2025_007",
+     "RCP_2026_003",
+     "RJY_2022_003",
+     "RJY_2024_003",
+     "RJY_2024_007",
+     "RJY_2026_003",
+     "RJY_2026_007",
+     "SMK_2021_004",
+     "SMK_2021_008",
+     "SMK_2023_005",
+     "SMK_2023_008",
+     "SMK_2024_004",
+     "SMK_2024_009",
+     "SMK_2025_002",
+     "SMK_2026_001"
+    ],
+    "case_pairs_sharing_accused": 18,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Amalapuram",
+     "Kakinada",
+     "Kovvur",
+     "Peddapuram",
+     "Rajamahendravaram",
+     "Ramachandrapuram",
+     "Samalkot"
+    ],
+    "districts": [
+     "East Godavari"
+    ]
+   },
+   {
+    "person_id": "RP0007",
+    "name": "Chintala Ganesh",
+    "n_cases": 55,
+    "cases": [
+     "CLP_2022_004",
+     "GNT_E_2021_003",
+     "GNT_E_2022_002",
+     "GNT_E_2022_006",
+     "GNT_E_2023_004",
+     "GNT_E_2024_007",
+     "GNT_E_2024_008",
+     "GNT_E_2025_004",
+     "GNT_E_2025_006",
+     "GNT_E_2026_009",
+     "GNT_W_2022_007",
+     "GNT_W_2023_006",
+     "GNT_W_2023_010",
+     "GNT_W_2024_007",
+     "GNT_W_2026_003",
+     "GNT_W_2026_006",
+     "MGL_2021_004",
+     "MGL_2023_001",
+     "MGL_2023_011",
+     "MGL_2024_002",
+     "MGL_2024_008",
+     "MGL_2025_004",
+     "NRT_2021_002",
+     "NRT_2021_004",
+     "NRT_2022_002",
+     "NRT_2024_004",
+     "NRT_2025_004",
+     "PNR_2021_002",
+     "PNR_2022_003",
+     "PNR_2023_004",
+     "PNR_2024_008",
+     "PNR_2025_002",
+     "PNR_2025_004",
+     "STP_2021_016",
+     "STP_2021_021",
+     "STP_2022_003",
+     "STP_2023_003",
+     "STP_2025_003",
+     "STP_2025_005",
+     "STP_2026_004",
+     "TNL_2021_006",
+     "TNL_2021_007",
+     "TNL_2021_009",
+     "TNL_2022_006",
+     "TNL_2022_009",
+     "TNL_2022_012",
+     "TNL_2022_018",
+     "TNL_2022_019",
+     "TNL_2023_009",
+     "TNL_2024_004",
+     "TNL_2025_004",
+     "TNL_2025_012",
+     "TNL_2025_021",
+     "TNL_2026_004",
+     "TNL_2026_005"
+    ],
+    "case_pairs_sharing_accused": 18,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Chilakaluripet",
+     "Guntur East",
+     "Guntur West",
+     "Mangalagiri",
+     "Narasaraopet",
+     "Ponnur",
+     "Sattenapalli",
+     "Tenali"
+    ],
+    "districts": [
+     "Guntur"
+    ]
+   },
+   {
+    "person_id": "RP0009",
+    "name": "Ganta Peddi Raju",
+    "n_cases": 49,
+    "cases": [
+     "CLP_2021_003",
+     "CLP_2021_004",
+     "GNT_E_2021_003",
+     "GNT_E_2021_005",
+     "GNT_E_2021_014",
+     "GNT_E_2021_018",
+     "GNT_E_2022_001",
+     "GNT_E_2023_004",
+     "GNT_E_2023_008",
+     "GNT_E_2024_003",
+     "GNT_E_2024_008",
+     "GNT_E_2024_011",
+     "GNT_E_2024_013",
+     "GNT_E_2025_002",
+     "GNT_E_2026_006",
+     "GNT_E_2026_009",
+     "GNT_W_2022_004",
+     "GNT_W_2023_004",
+     "GNT_W_2023_011",
+     "GNT_W_2024_007",
+     "GNT_W_2024_008",
+     "GNT_W_2025_003",
+     "GNT_W_2025_006",
+     "MGL_2021_002",
+     "MGL_2022_001",
+     "MGL_2023_001",
+     "MGL_2023_008",
+     "MGL_2023_014",
+     "MGL_2025_003",
+     "NRT_2021_002",
+     "NRT_2022_006",
+     "NRT_2025_007",
+     "NRT_2026_003",
+     "PNR_2023_004",
+     "PNR_2025_007",
+     "PNR_2026_002",
+     "STP_2021_011",
+     "STP_2021_014",
+     "STP_2021_017",
+     "STP_2023_006",
+     "STP_2024_001",
+     "TNL_2021_009",
+     "TNL_2022_008",
+     "TNL_2022_018",
+     "TNL_2023_004",
+     "TNL_2023_008",
+     "TNL_2024_010",
+     "TNL_2025_011",
+     "TNL_2026_003"
+    ],
+    "case_pairs_sharing_accused": 13,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Chilakaluripet",
+     "Guntur East",
+     "Guntur West",
+     "Mangalagiri",
+     "Narasaraopet",
+     "Ponnur",
+     "Sattenapalli",
+     "Tenali"
+    ],
+    "districts": [
+     "Guntur"
+    ]
+   },
+   {
+    "person_id": "RP0001",
+    "name": "Bandaru Adi Narayana",
+    "n_cases": 45,
+    "cases": [
+     "CLP_2021_004",
+     "CLP_2024_004",
+     "GNT_E_2021_008",
+     "GNT_E_2023_012",
+     "GNT_E_2024_011",
+     "GNT_E_2024_013",
+     "GNT_E_2024_016",
+     "GNT_W_2024_003",
+     "MGL_2021_004",
+     "MGL_2022_001",
+     "MGL_2023_008",
+     "MGL_2024_002",
+     "MGL_2024_005",
+     "MGL_2024_009",
+     "NRT_2021_004",
+     "NRT_2022_001",
+     "NRT_2022_006",
+     "NRT_2025_007",
+     "NRT_2026_002",
+     "NRT_2026_003",
+     "PNR_2022_001",
+     "PNR_2022_007",
+     "PNR_2024_004",
+     "PNR_2024_007",
+     "PNR_2025_004",
+     "STP_2021_004",
+     "STP_2021_014",
+     "STP_2022_003",
+     "STP_2025_002",
+     "STP_2026_004",
+     "STP_2026_006",
+     "TNL_2021_013",
+     "TNL_2022_004",
+     "TNL_2022_006",
+     "TNL_2022_012",
+     "TNL_2022_015",
+     "TNL_2022_019",
+     "TNL_2023_009",
+     "TNL_2024_004",
+     "TNL_2024_006",
+     "TNL_2024_013",
+     "TNL_2025_004",
+     "TNL_2025_012",
+     "TNL_2025_013",
+     "TNL_2025_017"
+    ],
+    "case_pairs_sharing_accused": 12,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Chilakaluripet",
+     "Guntur East",
+     "Guntur West",
+     "Mangalagiri",
+     "Narasaraopet",
+     "Ponnur",
+     "Sattenapalli",
+     "Tenali"
+    ],
+    "districts": [
+     "Guntur"
+    ]
+   },
+   {
+    "person_id": "RP0004",
+    "name": "Palli Durga Rao",
+    "n_cases": 44,
+    "cases": [
+     "AMP_2021_007",
+     "AMP_2021_011",
+     "AMP_2022_001",
+     "AMP_2022_003",
+     "AMP_2023_003",
+     "AMP_2024_004",
+     "AMP_2024_007",
+     "KKD_2022_002",
+     "KKD_2023_002",
+     "KKD_2023_006",
+     "KKD_2024_001",
+     "KKD_2025_005",
+     "KKD_2026_003",
+     "KVR_2022_002",
+     "PDP_2021_015",
+     "PDP_2023_004",
+     "PDP_2023_008",
+     "PDP_2023_011",
+     "PDP_2023_017",
+     "PDP_2023_020",
+     "PDP_2024_001",
+     "PDP_2024_006",
+     "PDP_2025_002",
+     "PDP_2025_007",
+     "PDP_2025_011",
+     "PDP_2026_003",
+     "RCP_2022_002",
+     "RCP_2022_004",
+     "RCP_2023_007",
+     "RCP_2023_013",
+     "RCP_2025_003",
+     "RCP_2025_007",
+     "RCP_2026_003",
+     "RJY_2022_003",
+     "RJY_2026_003",
+     "RJY_2026_007",
+     "SMK_2021_004",
+     "SMK_2021_008",
+     "SMK_2022_004",
+     "SMK_2023_003",
+     "SMK_2023_008",
+     "SMK_2024_004",
+     "SMK_2024_005",
+     "SMK_2025_002"
+    ],
+    "case_pairs_sharing_accused": 9,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Amalapuram",
+     "Kakinada",
+     "Kovvur",
+     "Peddapuram",
+     "Rajamahendravaram",
+     "Ramachandrapuram",
+     "Samalkot"
+    ],
+    "districts": [
+     "East Godavari"
+    ]
+   },
+   {
+    "person_id": "RP0012",
+    "name": "Dasari Durga Rao",
+    "n_cases": 43,
+    "cases": [
+     "CLP_2021_003",
+     "CLP_2022_007",
+     "CLP_2024_004",
+     "GNT_E_2021_005",
+     "GNT_E_2021_012",
+     "GNT_E_2021_018",
+     "GNT_E_2021_021",
+     "GNT_E_2022_001",
+     "GNT_E_2022_006",
+     "GNT_E_2024_004",
+     "GNT_E_2025_004",
+     "GNT_E_2026_003",
+     "GNT_W_2023_011",
+     "GNT_W_2024_008",
+     "GNT_W_2025_001",
+     "GNT_W_2026_001",
+     "GNT_W_2026_003",
+     "GNT_W_2026_006",
+     "MGL_2021_002",
+     "MGL_2023_004",
+     "MGL_2024_005",
+     "MGL_2024_008",
+     "MGL_2026_002",
+     "NRT_2026_002",
+     "PNR_2022_007",
+     "PNR_2023_005",
+     "PNR_2024_007",
+     "PNR_2025_002",
+     "STP_2021_004",
+     "STP_2021_011",
+     "STP_2021_017",
+     "STP_2022_006",
+     "STP_2023_006",
+     "STP_2023_010",
+     "STP_2024_001",
+     "STP_2025_005",
+     "TNL_2021_004",
+     "TNL_2021_006",
+     "TNL_2023_004",
+     "TNL_2024_006",
+     "TNL_2025_008",
+     "TNL_2025_009",
+     "TNL_2025_017"
+    ],
+    "case_pairs_sharing_accused": 8,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Chilakaluripet",
+     "Guntur East",
+     "Guntur West",
+     "Mangalagiri",
+     "Narasaraopet",
+     "Ponnur",
+     "Sattenapalli",
+     "Tenali"
+    ],
+    "districts": [
+     "Guntur"
+    ]
+   },
+   {
+    "person_id": "RP0010",
+    "name": "Chekka Koteswara Rao",
+    "n_cases": 43,
+    "cases": [
+     "CLP_2022_004",
+     "CLP_2022_007",
+     "CLP_2024_005",
+     "GNT_E_2021_012",
+     "GNT_E_2023_008",
+     "GNT_E_2024_003",
+     "GNT_E_2024_007",
+     "GNT_E_2025_006",
+     "GNT_W_2023_004",
+     "GNT_W_2023_010",
+     "GNT_W_2024_003",
+     "GNT_W_2025_001",
+     "GNT_W_2025_003",
+     "GNT_W_2025_006",
+     "GNT_W_2026_001",
+     "MGL_2023_004",
+     "MGL_2023_011",
+     "MGL_2025_003",
+     "MGL_2026_002",
+     "NRT_2022_001",
+     "NRT_2022_002",
+     "NRT_2024_004",
+     "NRT_2025_001",
+     "NRT_2025_003",
+     "PNR_2021_002",
+     "PNR_2022_001",
+     "PNR_2022_003",
+     "PNR_2023_005",
+     "PNR_2024_004",
+     "PNR_2025_007",
+     "PNR_2026_004",
+     "STP_2021_007",
+     "STP_2021_021",
+     "STP_2026_006",
+     "TNL_2021_007",
+     "TNL_2022_004",
+     "TNL_2022_008",
+     "TNL_2022_009",
+     "TNL_2024_010",
+     "TNL_2025_008",
+     "TNL_2025_011",
+     "TNL_2025_021",
+     "TNL_2026_003"
+    ],
+    "case_pairs_sharing_accused": 8,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Chilakaluripet",
+     "Guntur East",
+     "Guntur West",
+     "Mangalagiri",
+     "Narasaraopet",
+     "Ponnur",
+     "Sattenapalli",
+     "Tenali"
+    ],
+    "districts": [
+     "Guntur"
+    ]
+   },
+   {
+    "person_id": "RP0008",
+    "name": "Nalluri Mohammad Rafi",
+    "n_cases": 42,
+    "cases": [
+     "AMP_2021_002",
+     "AMP_2021_003",
+     "AMP_2022_004",
+     "AMP_2023_002",
+     "AMP_2024_001",
+     "AMP_2026_001",
+     "KKD_2022_002",
+     "KKD_2025_003",
+     "KKD_2025_008",
+     "KVR_2023_003",
+     "KVR_2024_002",
+     "PDP_2021_004",
+     "PDP_2021_005",
+     "PDP_2021_006",
+     "PDP_2021_007",
+     "PDP_2021_011",
+     "PDP_2021_015",
+     "PDP_2022_003",
+     "PDP_2023_004",
+     "PDP_2023_005",
+     "PDP_2023_013",
+     "PDP_2024_004",
+     "PDP_2025_002",
+     "PDP_2025_004",
+     "PDP_2025_012",
+     "PDP_2026_007",
+     "PDP_2026_009",
+     "RCP_2022_002",
+     "RCP_2022_004",
+     "RCP_2023_004",
+     "RCP_2023_007",
+     "RCP_2023_011",
+     "RCP_2023_013",
+     "RCP_2024_004",
+     "RJY_2024_003",
+     "RJY_2024_007",
+     "SMK_2022_004",
+     "SMK_2023_003",
+     "SMK_2023_005",
+     "SMK_2024_005",
+     "SMK_2024_009",
+     "SMK_2026_001"
+    ],
+    "case_pairs_sharing_accused": 7,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Amalapuram",
+     "Kakinada",
+     "Kovvur",
+     "Peddapuram",
+     "Rajamahendravaram",
+     "Ramachandrapuram",
+     "Samalkot"
+    ],
+    "districts": [
+     "East Godavari"
+    ]
+   },
+   {
+    "person_id": "RP0013",
+    "name": "Dasari Naga Mani",
+    "n_cases": 39,
+    "cases": [
+     "CLP_2024_005",
+     "GNT_E_2021_008",
+     "GNT_E_2021_014",
+     "GNT_E_2021_021",
+     "GNT_E_2022_002",
+     "GNT_E_2023_012",
+     "GNT_E_2024_004",
+     "GNT_E_2024_016",
+     "GNT_E_2025_002",
+     "GNT_E_2026_003",
+     "GNT_E_2026_006",
+     "GNT_W_2022_004",
+     "GNT_W_2022_007",
+     "GNT_W_2023_006",
+     "MGL_2023_014",
+     "MGL_2024_009",
+     "MGL_2025_004",
+     "NRT_2025_001",
+     "NRT_2025_003",
+     "NRT_2025_004",
+     "PNR_2024_008",
+     "PNR_2026_002",
+     "PNR_2026_004",
+     "STP_2021_007",
+     "STP_2021_016",
+     "STP_2022_006",
+     "STP_2023_003",
+     "STP_2023_010",
+     "STP_2025_002",
+     "STP_2025_003",
+     "TNL_2021_004",
+     "TNL_2021_013",
+     "TNL_2022_015",
+     "TNL_2023_008",
+     "TNL_2024_013",
+     "TNL_2025_009",
+     "TNL_2025_013",
+     "TNL_2026_004",
+     "TNL_2026_005"
+    ],
+    "case_pairs_sharing_accused": 1,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Chilakaluripet",
+     "Guntur East",
+     "Guntur West",
+     "Mangalagiri",
+     "Narasaraopet",
+     "Ponnur",
+     "Sattenapalli",
+     "Tenali"
+    ],
+    "districts": [
+     "Guntur"
+    ]
+   },
+   {
+    "person_id": "RP0018",
+    "name": "Bandaru Padmavathi",
+    "n_cases": 25,
+    "cases": [
+     "GDV_2022_003",
+     "GDV_2022_013",
+     "GDV_2022_014",
+     "GDV_2024_003",
+     "GNV_2021_004",
+     "GNV_2021_007",
+     "GNV_2022_002",
+     "GNV_2022_006",
+     "GNV_2023_002",
+     "GNV_2023_014",
+     "GNV_2024_001",
+     "GNV_2025_002",
+     "GNV_2025_025",
+     "GNV_2025_031",
+     "GNV_2026_003",
+     "GNV_2026_007",
+     "GNV_2026_009",
+     "MTM_2022_008",
+     "NZV_2023_003",
+     "NZV_2024_001",
+     "PDN_2022_005",
+     "PDN_2023_002",
+     "VJA_N_2024_006",
+     "VJA_N_2025_001",
+     "VJA_S_2022_004"
+    ],
+    "case_pairs_sharing_accused": 2,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0023",
+    "name": "Tummala Mastan Basha",
+    "n_cases": 23,
+    "cases": [
+     "GDV_2022_017",
+     "GNV_2023_005",
+     "GNV_2023_013",
+     "GNV_2025_006",
+     "GNV_2025_019",
+     "GNV_2025_022",
+     "GNV_2025_025",
+     "GNV_2026_003",
+     "GNV_2026_013",
+     "GNV_2026_016",
+     "GNV_2026_017",
+     "MTM_2021_003",
+     "MTM_2023_004",
+     "MTM_2024_004",
+     "MTM_2026_003",
+     "NZV_2021_005",
+     "NZV_2024_005",
+     "PDN_2024_005",
+     "PDN_2025_004",
+     "VJA_N_2021_004",
+     "VJA_N_2024_004",
+     "VJA_N_2026_003",
+     "VJA_S_2022_005"
+    ],
+    "case_pairs_sharing_accused": 1,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0025",
+    "name": "Kakarla Siva",
+    "n_cases": 22,
+    "cases": [
+     "GDV_2021_002",
+     "GDV_2022_003",
+     "GDV_2022_006",
+     "GDV_2024_004",
+     "GNV_2021_001",
+     "GNV_2024_002",
+     "GNV_2025_026",
+     "GNV_2026_006",
+     "GNV_2026_007",
+     "GNV_2026_009",
+     "MTM_2022_008",
+     "NZV_2021_001",
+     "NZV_2021_005",
+     "NZV_2021_007",
+     "NZV_2023_003",
+     "PDN_2021_001",
+     "PDN_2023_002",
+     "PDN_2024_005",
+     "VJA_N_2023_002",
+     "VJA_S_2022_001",
+     "VJA_S_2024_003",
+     "VJA_S_2026_003"
+    ],
+    "case_pairs_sharing_accused": 1,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0019",
+    "name": "Madala Venkatesh arranged",
+    "n_cases": 21,
+    "cases": [
+     "GDV_2022_006",
+     "GDV_2022_017",
+     "GDV_2023_001",
+     "GDV_2023_004",
+     "GDV_2024_003",
+     "GDV_2024_004",
+     "GNV_2021_007",
+     "GNV_2024_001",
+     "GNV_2024_002",
+     "GNV_2025_015",
+     "GNV_2025_027",
+     "MTM_2021_002",
+     "MTM_2022_004",
+     "MTM_2026_003",
+     "NZV_2026_001",
+     "PDN_2023_005",
+     "PDN_2024_003",
+     "PDN_2025_001",
+     "VJA_N_2026_003",
+     "VJA_S_2022_005",
+     "VJA_S_2025_001"
+    ],
+    "case_pairs_sharing_accused": 2,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0031",
+    "name": "Chekka Sivaiah",
+    "n_cases": 18,
+    "cases": [
+     "GDV_2023_004",
+     "GNV_2021_001",
+     "GNV_2023_002",
+     "GNV_2023_014",
+     "MTM_2024_004",
+     "NZV_2021_001",
+     "NZV_2022_001",
+     "NZV_2026_001",
+     "PDN_2022_004",
+     "PDN_2023_005",
+     "PDN_2024_009",
+     "VJA_N_2023_002",
+     "VJA_N_2024_004",
+     "VJA_N_2025_001",
+     "VJA_S_2022_004",
+     "VJA_S_2024_003",
+     "VJA_S_2025_001",
+     "VJA_S_2026_003"
+    ],
+    "case_pairs_sharing_accused": 1,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Nuzvid",
+     "Pedana",
+     "Vijayawada North",
+     "Vijayawada South"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   },
+   {
+    "person_id": "RP0002",
+    "name": "Karri Subbarao",
+    "n_cases": 15,
+    "cases": [
+     "GDV_2022_013",
+     "GDV_2022_014",
+     "GNV_2022_006",
+     "GNV_2023_008",
+     "GNV_2024_005",
+     "GNV_2025_008",
+     "GNV_2026_013",
+     "MTM_2021_002",
+     "MTM_2023_004",
+     "PDN_2022_004",
+     "PDN_2024_003",
+     "VJA_N_2021_004",
+     "VJA_N_2024_006",
+     "VJA_N_2026_006",
+     "VJA_N_2026_010"
+    ],
+    "case_pairs_sharing_accused": 2,
+    "flag": "recurring_mediator",
+    "stations": [
+     "Gannavaram",
+     "Gudivada",
+     "Machilipatnam",
+     "Pedana",
+     "Vijayawada North"
+    ],
+    "districts": [
+     "Krishna"
+    ]
+   }
+  ],
+  "gt_reused_witnesses": 18,
+  "recurring_found": 18,
+  "recurring_precision": 1.0,
+  "recurring_recall": 1.0,
+  "flagged_in_gt": 3,
+  "precision": 1.0,
+  "recall": 0.167
+ }
+}

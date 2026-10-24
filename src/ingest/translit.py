@@ -18,11 +18,11 @@ _TELUGU = re.compile(r"[ఀ-౿]")
 
 # ITRANS artefacts → plain Latin as officers would type it
 _ITRANS_FIX = [
-    (r"\.n", "n"), (r"\.N", "n"), (r"~N", "n"), (r"~n", "n"), (r"M(?=[kgcjtdnsv])", "n"), (r"M", "m"),
+    (r"\.n", "n"), (r"\.N", "n"), (r"~N", "n"), (r"~n", "n"), (r"M(?=[kgcjtdnsvKGCJTDNSV])", "n"), (r"M", "m"),
     (r"\.t", "t"), (r"\.T", "t"), (r"\.d", "d"), (r"\.D", "d"), (r"\.h", "h"), (r"\.a", "a"), (r"\.l", "l"),
     (r"RRi", "ri"), (r"R\^i", "ri"), (r"LLi", "li"), (r"shh", "sh"), (r"Sh", "sh"), (r"S", "s"),
     (r"chh", "ch"), (r"aa", "a"), (r"ii", "i"), (r"uu", "u"), (r"\^", ""), (r"\.", ""), (r"'", ""),
-    (r"\bvè", "ve"), (r"è", "e"), (r"ò", "o"), (r"ā", "a"), (r"ī", "i"), (r"ū", "u"), (r"ṁ", "m"), (r"ṃ", "m"), (r"ñ", "n"),
+    (r"ravu\b", "rao"), (r"\bvè", "ve"), (r"è", "e"), (r"ò", "o"), (r"ā", "a"), (r"ī", "i"), (r"ū", "u"), (r"ṁ", "m"), (r"ṃ", "m"), (r"ñ", "n"),
 ]
 
 
@@ -42,6 +42,7 @@ def telugu_to_latin(text: str) -> str:
         out = re.sub(pat, rep, out)
     # ITRANS writes a trailing virama-less consonant as e.g. 'Sh' -> handled; collapse case
     out = re.sub(r"[^A-Za-z .@]", "", out).lower()
+    out = re.sub(r"ravu\b", "rao", out)                 # -రావు is written "Rao" in Latin
     return re.sub(r"\s+", " ", out).strip()
 
 

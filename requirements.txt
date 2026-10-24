@@ -3,4 +3,8 @@ pydantic>=2.0
 indic-transliteration>=2.3
 rapidfuzz>=3.0
 pytest>=7.0
-# Later tasks (P6–P9): networkx, pyvis, scikit-learn, lightgbm, shap, folium, fastapi, uvicorn, streamlit
+# P6 graph + visuals
+networkx>=3.0
+pyvis>=0.3
+matplotlib>=3.7
+# Later tasks (P7–P9): scikit-learn, lightgbm, shap, folium, fastapi, uvicorn, streamlit

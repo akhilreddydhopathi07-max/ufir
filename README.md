@@ -74,3 +74,21 @@ Name, place and role extraction no longer depends on capitalisation: spans are a
 Leakage control: tuning used only corrupted copies of the 2021–2023 dev set with a different typo seed (`seed_salt`) from the test-set evaluation; the 2024–2026 test set was run exactly once, after tuning. Result (`reports/extraction_eval.md`, before/after table): auto-accept precision under lowercase and no-punctuation rose from 0.98 / 0.91 to 1.00 / 1.00; under 3 % typos from 0.93 to **0.97 — short of the 0.98 target by 0.01**, and left there rather than re-tuned on the test set. The price is review load: 14.5 % of facts on clean text (was 0.5 %), 25 % under typos, 42 % under lowercasing, because the penalties cannot distinguish a legitimate spelling variant from a typo without officer feedback. Calibrating that threshold on officer-reviewed facts is pilot work.
 
 Two decisions adopted in P5b: cross-mention person grouping belongs to P6 (`src/resolve`); the summariser's within-case grouping is marked provisional and will be replaced by resolved entities. Station, circle and district come from the case folder name + `data/jurisdictions.json` (authoritative); the station/district header facts in documents are kept as evidence only. The only use of `jurisdictions.json` inside the extractor is to strip the `<station> mandal` suffix from chargesheet addresses.
+
+## Entity resolution, knowledge graph and networks (P6)
+
+```
+python3 -m src.extract.run        # (re)build data/ufir.db facts
+python3 -m src.resolve.run        # resolve → graph → networks → stock witnesses → reports/resolution_eval.{md,json},
+                                  # reports/repeat_offenders.csv, reports/network_N5.html, proposal/assets/network_N5.png
+```
+
+| Module | What it does |
+|---|---|
+| `src/resolve/normalise.py` | Telugu→Latin, honorific stripping, suffix merging (`Subba Rao`→`subbarao`, `Ravi Kumar`→`ravi`), initials (`K.`, `చ.`), alias split; phonetic key tuned for Telugu names (aspirates, v/w, ee/i, oo/u, double letters, -u/-a/-am/-ayya/-ulu endings, Rao handling) |
+| `src/resolve/resolver.py` | blocking on every full-token phonetic key + concatenation key + shared phone + shared vehicle; pairwise features (name similarity with initial compatibility, relation-name similarity, village, age consistency adjusted for years between cases ±3, shared phone/vehicle across cases, district, alias); weighted score → auto-merge ≥ 0.95 / review ≥ 0.80 / reject; cannot-link (gender marker conflict, impossible age, conflicting relation name, two different accused in one document, an accused vs the associate he named); **role-aware gate** (witness/mediator/complainant/officer never auto-merged with an accused — review only); name floor (context can confirm a name, never replace it); constrained transitive closure; stores `resolved_persons`, `mention_links`, `identity_review_queue` |
+| `src/resolve/evaluate.py` | pairwise P/R/F1 vs `persons.json` ids (overall + test slice), recall by variant type, witness→accused merge audit, repeat-offender P/R |
+| `src/graph/build.py` | networkx graph (persons, cases, vehicles, phones, places; accused_in, witness_in, co_accused, used_vehicle, phone_of, found_at, disclosed_associate); person projection on co-accused / shared vehicle / shared phone / **corroborated** disclosed-associate links (a single uncorroborated statement is a lead, not a link; shared place is never a link); network components; recurring-mediator and strict stock-witness flags; `graph_edges`, `networks`, `stock_witness_flags` tables |
+| `src/graph/evaluate.py`, `src/graph/visualise.py` | planted-network recovery (best component, Jaccard, spurious vs under-merge residues), stock-witness check; pyvis HTML and matplotlib PNG |
+
+Honesty rules for P6: resolution and graph building read only `data/ufir.db` (extracted mentions); `persons.json` and `ground_truth.json` are opened only by the two `evaluate.py` modules. Weights, thresholds and the name floor were tuned only on mentions from 2021–2023 cases; the test slice (every pair with at least one 2024–2026 mention) is reported alongside. The near-duplicate-spelling penalties were removed from extraction in P6 (identity is the resolver's question), which lowered extraction auto-accept precision under 3 % typos from 0.97 to 0.93 — reported, not re-tuned.

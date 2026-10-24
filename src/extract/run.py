@@ -36,7 +36,6 @@ def main(argv=None):
     con = connect(Path(args.db))
     by_field, by_status, n_cases, n_docs = Counter(), Counter(), 0, 0
     years = set(args.years) if args.years else None
-    ex.fit_corpus(d for _, docs in iter_cases(RAW_DIR, years) for d in docs)      # unsupervised spelling statistics
     for case_id, docs in iter_cases(RAW_DIR, years):
         ce = ex.extract_case(case_id, docs)
         save_case(con, ce, docs, provider="rules")

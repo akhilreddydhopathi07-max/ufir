@@ -5,8 +5,9 @@ P5b hardening: name, place and role extraction are anchored on cue words and doc
 "village/grama/గ్రామం") and on explicit terminator words, never on capitalisation. Section parsing tolerates missing
 punctuation ("Sec 34e AP Excise Act 1968", "u s 34 a"). Confidence is penalised when the evidence looks degraded
 (no capitalisation in a Latin span, cue-only name with no relation/village/age, cue matched with a typo, unusual
-length, a singleton spelling that nearly duplicates another mention in the case) so that under corruption errors go
-to the review queue rather than being auto-accepted.
+length) so that under corruption errors go to the review queue rather than being auto-accepted. Near-duplicate
+spelling signals were removed in P6: whether two spellings are the same person is an identity question answered by
+src/resolve, not an extraction error.
 
 Honesty rules (see README): this module never reads ground_truth.json, persons.json or the generator; it contains
 no gazetteer of names or places. Patterns were written on 2021–2023 documents and hardened on corrupted copies of
@@ -25,7 +26,6 @@ except Exception:  # pragma: no cover
     fuzz = None
 
 from ..ingest.loader import Document
-from ..ingest.translit import skeleton_key
 from . import validators as V
 from .schema import CaseExtraction, EvidenceSpan, Fact
 
@@ -49,7 +49,7 @@ instructions belongs works owner arrested absconding escaped fled produced reman
 noted acted are charged absconded abscond arrest chesi oka gurthu teliyani vyakti that he his him they their used also then
 further later now not nil person persons unknown unidentified identified denied confessed said told paaripoyadu paaripoyaru
 being brought regd case registered under above sections against efforts nindithudu nindithulu gramam ku teesukocchamu
-identify them నేను మేము""".split()
+identify them went there then నేను మేము""".split()
 _TERM_ALT = "|".join(sorted((re.escape(t) for t in TERMINATORS), key=len, reverse=True))
 TERM = rf"(?:{_TERM_ALT})(?![A-Za-z{TE}'\-])"
 LB = rf"(?<![A-Za-z{TE}'\-])"                      # left boundary: a token must start a word
@@ -158,50 +158,6 @@ class RuleExtractor:
 
     def __init__(self, threshold: float = 0.8):
         self.threshold = threshold
-        self.corpus: dict | None = None      # unsupervised spelling statistics over the documents being processed
-
-    # ---- corpus statistics (unsupervised; built from the input documents only, never from ground truth)
-    def fit_corpus(self, docs) -> dict:
-        """First pass over the documents: count person-name tokens and place spellings. A spelling that occurs once in the
-        whole corpus while a near-duplicate occurs often is probably a typo/OCR error; the second pass lowers its
-        confidence. This is the 'self-consistency' signal real records provide for free."""
-        name_tok, place = {}, {}
-        for d in docs:
-            for f in self.extract_document(d, use_corpus=False):
-                if f.field == "person":
-                    for t in f.value["name_as_written"].lower().replace(".", "").split():
-                        if len(t) >= 4:
-                            name_tok[t] = name_tok.get(t, 0) + 1
-                elif f.field == "place":
-                    k = f.value["name"].lower()
-                    place[k] = place.get(k, 0) + 1
-        self.corpus = {"name_tok": name_tok, "place": place,
-                       "name_common": [t for t, c in name_tok.items() if c >= 3],
-                       "place_common": [k for k, c in place.items() if c >= 3]}
-        return self.corpus
-
-    def _corpus_penalty(self, facts: list[Fact]):
-        if not self.corpus or not fuzz:
-            return
-        c = self.corpus
-        for f in facts:
-            pen = dict(f.value.get("confidence_penalties") or {})
-            hit = False
-            if f.field == "person" and "corpus_rare_spelling" not in pen:
-                for t in f.value["name_as_written"].lower().replace(".", "").split():
-                    if len(t) >= 4 and c["name_tok"].get(t, 0) <= 1 and any(80 <= fuzz.ratio(t, x) < 100 for x in c["name_common"]):
-                        hit = True
-                        break
-            elif f.field == "place" and "corpus_rare_spelling" not in pen:
-                k = f.value["name"].lower()
-                n = c["place"].get(k, 0)
-                hit = n <= 2 and any(82 <= fuzz.ratio(k, x) < 100 and c["place"][x] >= max(3, 3 * n) for x in c["place_common"])
-            if hit:
-                pen["corpus_rare_spelling"] = 0.16
-                f.value["confidence_penalties"] = pen
-                f.confidence = round(max(0.05, f.confidence - 0.16), 2)
-                f.status = "auto_accepted" if f.confidence >= self.threshold else "needs_review"
-
     # ---- helpers
     def _fact(self, ctx: Ctx, field: str, value: dict, start: int, end: int, conf: float, rule: str,
               normalized: dict | None = None, validator_ok: bool | None = None, penalties: dict | None = None) -> Fact:
@@ -249,15 +205,18 @@ class RuleExtractor:
             toks.pop()
         return " ".join(toks)
 
-    def _penalties(self, ctx: Ctx, name: str, raw_cue: str | None, canonical_cue: str | None, attrs: dict, rule: str) -> dict:
+    def _penalties(self, ctx: Ctx, name: str, raw_cue: str | None, canonical_cue, attrs: dict, rule: str, role: str = "") -> dict:
         """Evidence-quality penalties. Each key is explained to the officer in the review queue."""
         p = {}
         toks = name.split()
         if self._is_latin(name) and not re.search(r"[A-Z]", name):
             p["no_capitalisation"] = 0.15
-        if raw_cue and canonical_cue and raw_cue.lower() != canonical_cue.lower():
-            p["fuzzy_cue"] = 0.15
-        if rule not in self.STRUCTURED_RULES and not any(attrs.get(k) for k in ("relation_name", "village", "age", "alias")):
+        if raw_cue and canonical_cue:
+            canon = canonical_cue if isinstance(canonical_cue, (list, tuple)) else [canonical_cue]
+            if raw_cue.lower() not in [c.lower() for c in canon]:
+                p["fuzzy_cue"] = 0.15                           # the cue word itself carried a typo
+        if rule not in self.STRUCTURED_RULES and role not in ("officer", "complainant") \
+                and not any(attrs.get(k) for k in ("relation_name", "village", "age", "alias")):
             p["cue_only_no_attributes"] = 0.08
         if len(toks) >= 5 or (len(toks) == 1 and len(toks[0]) <= 4):
             p["unusual_length"] = 0.1
@@ -345,7 +304,7 @@ class RuleExtractor:
             village = (mv.group(1) or mv.group(2)).strip()
             village, vpen = self._clean_place(village, followed_by_mandal=bool(re.match(r"\s*mandal\b", tail[mv.end():], FLAGS)))
         attrs = {"alias": alias, "relation_name": rel_name, "relation_type": rel_type, "age": age, "village": village}
-        pen = self._penalties(ctx, base, raw_cue, canonical_cue, attrs, rule)
+        pen = self._penalties(ctx, base, raw_cue, canonical_cue, attrs, rule, role)
         value = {"name_as_written": base, "role": role, **attrs, "accused_index": idx, "raw_span": name}
         f = self._fact(ctx, "person", value, start, end, conf - sum(pen.values()), rule, penalties=pen or None)
         ctx.used.append((start, end))
@@ -496,7 +455,7 @@ class RuleExtractor:
         list(self._run_person_rules(ctx, [(rf"{A_IDX}\s*{N}{NAME_TAIL}", 0.95, "accused_A_index", None)], "accused"))
         # 2. officers / complainant (claimed first so narrative rules cannot re-label them)
         list(self._run_person_rules(ctx, [
-            (rf"{cue('complainant', 'compl')}\s*:?\s*{N}{NAME_TAIL}", 0.95, "complainant_header", "complainant"),
+            (rf"{cue('complainant', 'compl')}\s*:?\s*{N}{NAME_TAIL}", 0.95, "complainant_header", ["complainant", "compl"]),
             (rf"(?P<cue>ఫిర్యాదుదారు)\s*:?\s*{N}", 0.95, "te_complainant_header", "ఫిర్యాదుదారు"),
             (rf"\bI,?\s*{N},?\s*sub-?\s?inspector", 0.95, "complainant_narrative", None),
             (rf"^lw\s?1\s+{N}", 0.9, "lw1_complainant", None),
@@ -516,7 +475,7 @@ class RuleExtractor:
         for m in re.finditer(rf"{cue('mediators', 'madhyavarthulu')}\s*:?\s*{NAME}", t, FLAGS):
             is_teleg = t[max(0, m.start() - 1):m.start()] in ("", "\n")
             rule = "mediators_telegraphic" if is_teleg else "mediators_list"
-            self._person(ctx, m.start(2), m.group(2), "witness", 0.95, rule, raw_cue=m.group("cue"), canonical_cue="mediators")
+            self._person(ctx, m.start(2), m.group(2), "witness", 0.95, rule, raw_cue=m.group("cue"), canonical_cue=["mediators", "madhyavarthulu"])
             seg = t[m.end():m.end() + 240]
             stop = re.search(rf"{V.SENT_END}|\n|సమక్షంలో|and the\b|and recorded", seg, FLAGS)
             if stop:
@@ -534,13 +493,13 @@ class RuleExtractor:
             if m2:
                 self._person(ctx, m.end() + m2.start(1), m2.group(1), "witness", 0.9, "te_mediators_second")
         list(self._run_person_rules(ctx, [
-            (rf"(?:examined\s+)?{cue('mediator', 'saakshi', 'witness')}\s+{N}{NAME_TAIL}", 0.9, "diary_witness", "mediator"),
+            (rf"(?:examined\s+)?{cue('mediator', 'saakshi', 'witness')}\s+{N}{NAME_TAIL}", 0.9, "diary_witness", ["mediator", "saakshi", "witness"]),
             (rf"(?P<cue>సాక్షి)\s+{N}", 0.9, "te_diary_witness", "సాక్షి"),
             (rf"^lw\s?[23]\s+{N}", 0.9, "lw_witness", None),
         ], "witness", re.M))
         # 4. disclosed associates
         list(self._run_person_rules(ctx, [
-            (rf"{cue('supplied', 'instructions', 'belongs', 'works', 'owner', 'disclosed', 'admitted', 'revealed', 'supplier')}\s+(?:by|of|to|for|that|that the vehicle belongs to|of the stock is)?\s*{N}{NAME_TAIL}", 0.85, "disclosure", None),
+            (rf"{cue('supplied', 'instructions', 'belongs', 'works', 'owner', 'disclosed', 'admitted', 'revealed', 'supplier')}\s+(?:by|of|to|for|that|that the vehicle belongs to|of the stock is)?\s*{N}{NAME_TAIL}", 0.85, "disclosure", ["supplied", "instructions", "belongs", "works", "owner", "disclosed", "admitted", "revealed", "supplier"]),
             (rf"(?P<cue>సరుకును)\s+{N}\s*\([^)]*\)\s*నుండి", 0.85, "te_disclosure_supplier", "సరుకును"),
             (rf"(?P<cue>తాను)\s+{N}\s+కోసం", 0.85, "te_disclosure_employer", "తాను"),
             (rf"(?P<cue>వాహనం)\s+{N}\s+కు చెందినదని", 0.85, "te_disclosure_vehicle", "వాహనం"),
@@ -549,9 +508,9 @@ class RuleExtractor:
         for m in self._run_person_rules(ctx, [
             (rf"^{cue('acc')}\s*:?\s*{N}{NAME_TAIL}", 0.95, "accused_telegraphic", "acc"),
             (rf"(?:there we found|we found|on the spot|sadaru vyakti|found)\s+{N}\s*(?:,|\(|\d|in\b|was\b|{REL}|aged|r\s?/\s?o|and\b|వయస్సు)", 0.9, "accused_found", None),
-            (rf"{cue('apprehended', 'caught')}\s+{N}{NAME_TAIL}", 0.9, "accused_apprehended", None),
+            (rf"{cue('apprehended', 'caught')}\s+{N}{NAME_TAIL}", 0.9, "accused_apprehended", ["apprehended", "caught"]),
             (rf"from\s+{N},?\s*who was", 0.9, "accused_decoy_from", None),
-            (rf"(?:examined the\s+)?{cue('accused', 'nindithudu')}\s+{N}{NAME_TAIL}", 0.9, "accused_diary", "accused"),
+            (rf"(?:examined the\s+)?{cue('accused', 'nindithudu')}\s+{N}{NAME_TAIL}", 0.9, "accused_diary", ["accused", "nindithudu"]),
             (rf"(?P<cue>నిందితుడు)\s+{N}\s*(?:ను|సుమారు|మరియు|,|\()", 0.85, "te_accused", "నిందితుడు"),
             (rf"(?P<cue>అక్కడ)\s+{N}\s*(?:,|\(|\d|మరియు)", 0.8, "te_accused_found", "అక్కడ"),
         ], "accused", re.M):
@@ -561,71 +520,6 @@ class RuleExtractor:
                 seg = seg[:stop.start()]
             for m2 in re.finditer(rf"(?:\band\b|మరియు|;\s*\(?a\d\)?|;|,(?=\s+{NAME_NC}\s*\(?\d))\s+{NAME}", seg, FLAGS):
                 self._person(ctx, m.end("name") + m2.start(1), m2.group(1), "accused", 0.85, "accused_coaccused")
-
-    def _singleton_penalty(self, facts: list[Fact]):
-        """A spelling that occurs once in the case while a near-duplicate spelling occurs two or more times is
-        suspicious (typo or OCR error): lower its confidence so it goes to review."""
-        persons = [f for f in facts if f.field == "person" and f.value["role"] in ("accused", "witness", "disclosed_associate")]
-        if not fuzz:
-            return
-        counts: dict[str, int] = {}
-        for f in persons:
-            k = V.normalize_name_for_match(f.value["name_as_written"])
-            counts[k] = counts.get(k, 0) + 1
-        keys = {id(f): skeleton_key(f.value["name_as_written"]) for f in persons}
-        tok_count: dict[str, int] = {}
-        for f in persons:
-            for t in f.value["name_as_written"].lower().replace(".", "").split():
-                tok_count[t] = tok_count.get(t, 0) + 1
-        common = [t for t, c in tok_count.items() if c >= 2 and len(t) >= 4]
-        for f in persons:
-            if "rare_token_near_duplicate" in (f.value.get("confidence_penalties") or {}):
-                continue
-            for t in f.value["name_as_written"].lower().replace(".", "").split():
-                if len(t) >= 4 and tok_count[t] == 1 and any(80 <= fuzz.ratio(t, c) < 100 for c in common):
-                    pen = dict(f.value.get("confidence_penalties") or {})
-                    pen["rare_token_near_duplicate"] = 0.12
-                    f.value["confidence_penalties"] = pen
-                    f.confidence = round(max(0.05, f.confidence - 0.12), 2)
-                    f.status = "auto_accepted" if f.confidence >= self.threshold else "needs_review"
-                    break
-        for f in persons:
-            k = V.normalize_name_for_match(f.value["name_as_written"])
-            if counts[k] != 1 or "singleton_near_duplicate" in (f.value.get("confidence_penalties") or {}):
-                continue
-            for g in persons:
-                gk = V.normalize_name_for_match(g.value["name_as_written"])
-                if g is f or gk == k or counts[gk] < 2:
-                    continue
-                if keys[id(f)] != keys[id(g)] and fuzz.ratio(keys[id(f)], keys[id(g)]) >= 80:
-                    pen = dict(f.value.get("confidence_penalties") or {})
-                    pen["singleton_near_duplicate"] = 0.12
-                    f.value["confidence_penalties"] = pen
-                    f.confidence = round(max(0.05, f.confidence - 0.12), 2)
-                    f.status = "auto_accepted" if f.confidence >= self.threshold else "needs_review"
-                    break
-
-    def _rare_place_penalty(self, facts: list[Fact]):
-        """A place spelling seen once in the case that nearly duplicates a spelling seen twice or more (ratio >= 85)
-        is probably a typo: lower its confidence."""
-        places = [f for f in facts if f.field == "place"]
-        if not fuzz or len(places) < 2:
-            return
-        counts: dict[str, int] = {}
-        for f in places:
-            k = f.value["name"].lower()
-            counts[k] = counts.get(k, 0) + 1
-        common = [k for k, c in counts.items() if c >= 2]
-        for f in places:
-            k = f.value["name"].lower()
-            if counts[k] == 1 and any(85 <= fuzz.ratio(k, c) < 100 for c in common):
-                pen = dict(f.value.get("confidence_penalties") or {})
-                if "rare_spelling_near_duplicate" in pen:
-                    continue
-                pen["rare_spelling_near_duplicate"] = 0.12
-                f.value["confidence_penalties"] = pen
-                f.confidence = round(max(0.05, f.confidence - 0.12), 2)
-                f.status = "auto_accepted" if f.confidence >= self.threshold else "needs_review"
 
     # ---- places
     def _places(self, ctx: Ctx):
@@ -665,7 +559,7 @@ class RuleExtractor:
                 self._fact(ctx, "district", {"name": name}, m.start(), m.end(), 0.85, "district_header")
 
     # ---- entry points
-    def extract_document(self, doc: Document, use_corpus: bool = True) -> list[Fact]:
+    def extract_document(self, doc: Document) -> list[Fact]:
         ctx = Ctx(doc=doc, facts=[], used=[], seq=[])
         self._header(ctx)
         self._sections(ctx)
@@ -676,9 +570,6 @@ class RuleExtractor:
         self._persons(ctx)
         self._places(ctx)
         self._events(ctx)
-        self._singleton_penalty(ctx.facts)
-        if use_corpus:
-            self._corpus_penalty(ctx.facts)
         return ctx.facts
 
     def extract_case(self, case_id: str, docs: list[Document]) -> CaseExtraction:
@@ -690,8 +581,6 @@ class RuleExtractor:
                 n += 1
                 f.fact_id = f"{case_id}:F{n:03d}"
                 ce.facts.append(f)
-        self._singleton_penalty(ce.facts)
-        self._rare_place_penalty(ce.facts)
         j = lookup_case(case_id)
         cr = next((f for f in ce.facts if f.field == "cr_no"), None)
         ce.station = j["station"] if j else next((f.value["name"] for f in ce.facts if f.field == "station"), None)

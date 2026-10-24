@@ -99,8 +99,6 @@ def evaluate_split(years: set[int], threshold: float = 0.8, gt_path: Path = ROOT
         d2.text = PERTURBATIONS[perturb](d.text, random.Random(zlib.crc32(d.doc_id.encode("utf-8")) ^ seed_salt))
         return d2
 
-    # unsupervised first pass over the same (possibly corrupted) documents — no ground truth involved
-    ex.fit_corpus(_perturbed(d) for _, docs in iter_cases(RAW_DIR, years) for d in docs)
     counts = defaultdict(lambda: defaultdict(lambda: [0, 0, 0]))   # lang -> field -> [tp, fp, fn]
     conf_stats = {"total": 0, "auto": 0, "auto_correct": 0, "auto_scored": 0, "review": 0, "review_correct": 0, "review_scored": 0}
     per_field_conf = defaultdict(lambda: [0, 0, 0, 0])   # field -> [auto, auto_correct, review, review_correct]
@@ -283,9 +281,11 @@ def render_markdown(dev: dict, test: dict, robust: dict | None = None, baseline:
         L += ["", "## P5 → P5b hardening: before / after (test set, 2024–2026)", "",
               "P5 anchored names and places on capitalisation and sections on punctuation; P5b anchors on cue words, structure and "
               "terminator words, tolerates missing punctuation in section references, and lowers confidence on degraded evidence "
-              "(no capitalisation, typo'd cue word, cue-only name without relation/village/age, fragment or repeated-letter tokens, a "
-              "spelling that is rare in the corpus but nearly duplicates a common one). Tuned only on corrupted copies of the 2021–2023 "
-              "dev set with a different typo seed; the test set was run once, after tuning.", "",
+              "(no capitalisation, typo'd cue word, cue-only name without relation/village/age, fragment or repeated-letter tokens). "
+              "P6 then removed the near-duplicate-spelling penalties from extraction (identity is resolved in src/resolve, not penalised "
+              "at extraction) and fixed two misapplied penalties (officer names never carry attributes; 'madhyavarthulu' is a legitimate "
+              "cue, not a typo of 'mediators'). Tuned only on corrupted copies of the 2021–2023 dev set with a different typo seed; the "
+              "test set is run once per task, after tuning — the P6 re-run is a re-measurement, not a re-tune.", "",
               "| Field | Clean P5 → P5b | lowercase P5 → P5b | no punctuation P5 → P5b | 3 % typos P5 → P5b |", "|---|---|---|---|---|"]
         for fld in FIELDS:
             cells = [f"{b_test['overall'][fld]['f1']:.3f} → {test['overall'][fld]['f1']:.3f}"]

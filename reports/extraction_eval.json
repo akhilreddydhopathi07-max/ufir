@@ -279,16 +279,16 @@
   },
   "review_load": {
    "scored_facts": 2954,
-   "auto_accepted": 2520,
-   "needs_review": 434,
-   "pct_below_threshold": 14.7,
+   "auto_accepted": 2709,
+   "needs_review": 245,
+   "pct_below_threshold": 8.3,
    "precision_auto_accepted": 1.0,
    "precision_needs_review": 1.0,
    "by_field": {
     "person": {
-     "auto": 688,
+     "auto": 877,
      "auto_precision": 1.0,
-     "review": 434,
+     "review": 245,
      "review_precision": 1.0
     },
     "seizure_quantities": {
@@ -610,16 +610,16 @@
   },
   "review_load": {
    "scored_facts": 3094,
-   "auto_accepted": 2645,
-   "needs_review": 449,
-   "pct_below_threshold": 14.5,
+   "auto_accepted": 2854,
+   "needs_review": 240,
+   "pct_below_threshold": 7.8,
    "precision_auto_accepted": 1.0,
    "precision_needs_review": 1.0,
    "by_field": {
     "person": {
-     "auto": 744,
+     "auto": 952,
      "auto_precision": 1.0,
-     "review": 447,
+     "review": 239,
      "review_precision": 1.0
     },
     "vehicles": {
@@ -653,9 +653,9 @@
      "review_precision": null
     },
     "places": {
-     "auto": 243,
+     "auto": 244,
      "auto_precision": 1.0,
-     "review": 2,
+     "review": 1,
      "review_precision": 1.0
     }
    }
@@ -942,16 +942,16 @@
    },
    "review_load": {
     "scored_facts": 3094,
-    "auto_accepted": 1780,
-    "needs_review": 1314,
-    "pct_below_threshold": 42.5,
+    "auto_accepted": 1781,
+    "needs_review": 1313,
+    "pct_below_threshold": 42.4,
     "precision_auto_accepted": 1.0,
     "precision_needs_review": 1.0,
     "by_field": {
      "person": {
-      "auto": 122,
+      "auto": 123,
       "auto_precision": 1.0,
-      "review": 1069,
+      "review": 1068,
       "review_precision": 1.0
      },
      "vehicles": {
@@ -1273,17 +1273,17 @@
    },
    "review_load": {
     "scored_facts": 3012,
-    "auto_accepted": 2563,
-    "needs_review": 449,
-    "pct_below_threshold": 14.9,
-    "precision_auto_accepted": 1.0,
-    "precision_needs_review": 0.955,
+    "auto_accepted": 2764,
+    "needs_review": 248,
+    "pct_below_threshold": 8.2,
+    "precision_auto_accepted": 0.998,
+    "precision_needs_review": 0.94,
     "by_field": {
      "person": {
-      "auto": 686,
-      "auto_precision": 0.999,
-      "review": 447,
-      "review_precision": 0.955
+      "auto": 886,
+      "auto_precision": 0.993,
+      "review": 247,
+      "review_precision": 0.939
      },
      "vehicles": {
       "auto": 208,
@@ -1316,9 +1316,9 @@
       "review_precision": null
      },
      "places": {
-      "auto": 243,
+      "auto": 244,
       "auto_precision": 1.0,
-      "review": 2,
+      "review": 1,
       "review_precision": 1.0
      }
     }
@@ -1604,17 +1604,17 @@
    },
    "review_load": {
     "scored_facts": 2853,
-    "auto_accepted": 2132,
-    "needs_review": 721,
-    "pct_below_threshold": 25.3,
-    "precision_auto_accepted": 0.97,
-    "precision_needs_review": 0.706,
+    "auto_accepted": 2459,
+    "needs_review": 394,
+    "pct_below_threshold": 13.8,
+    "precision_auto_accepted": 0.93,
+    "precision_needs_review": 0.736,
     "by_field": {
      "person": {
-      "auto": 542,
-      "auto_precision": 0.969,
-      "review": 612,
-      "review_precision": 0.809
+      "auto": 782,
+      "auto_precision": 0.951,
+      "review": 372,
+      "review_precision": 0.742
      },
      "vehicles": {
       "auto": 201,
@@ -1647,10 +1647,10 @@
       "review_precision": null
      },
      "places": {
-      "auto": 224,
-      "auto_precision": 0.875,
-      "review": 96,
-      "review_precision": 0.021
+      "auto": 311,
+      "auto_precision": 0.63,
+      "review": 9,
+      "review_precision": 0.222
      }
     }
    }

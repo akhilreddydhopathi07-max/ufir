@@ -58,9 +58,25 @@ def _same_person_in_case(a: dict, b: dict) -> bool:
     return True
 
 
-def _group_persons(facts: list[dict]) -> dict[str, list[dict]]:
-    """Group person facts by role; mentions are merged within the case by exact normalised name, then by
-    _same_person_in_case (so 'చ. భాస్కర్', 'Chintala Bhaskar', 'CHINTALA BHASKAR', 'Bhaskara Rao Chintala' read as one)."""
+def _resolved_links(con: sqlite3.Connection, case_id: str) -> dict[str, str]:
+    """fact_id -> resolved person_id from src/resolve (P6). Empty if resolution has not been run."""
+    try:
+        return {r[0]: r[1] for r in con.execute("SELECT fact_id, person_id FROM mention_links WHERE case_id=?", (case_id,))}
+    except sqlite3.OperationalError:
+        return {}
+
+
+def _group_persons(facts: list[dict], links: dict[str, str] | None = None) -> dict[str, list[dict]]:
+    """Group person facts by role. With P6 resolution available, mentions are grouped by resolved person id
+    (authoritative); otherwise the provisional within-case grouping below is used."""
+    if links:
+        by_role: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+        for f in facts:
+            if f["field"] != "person":
+                continue
+            role = "witness" if f["value"]["role"] == "mediator" else f["value"]["role"]
+            by_role[role][links.get(f["fact_id"], f["fact_id"])].append(f)
+        return {role: list(groups.values()) for role, groups in by_role.items()}
     by_role: dict[str, list[list[dict]]] = defaultdict(list)
     for f in facts:
         if f["field"] != "person":
@@ -212,7 +228,8 @@ def build_summary(case_id: str, con: sqlite3.Connection | None = None, lang: str
         tl.append(TimelineEvent(raid["normalized"]["iso"], "raid", (f"Raid at {where}" + (f", {raid['value'].get('time_hhmm')} hrs" if raid["value"].get("time_hhmm") else "")) if en else f"{where} వద్ద దాడి", ids))
 
     # 3. accused + seizure
-    groups = _group_persons(facts)
+    links = _resolved_links(con, case_id)
+    groups = _group_persons(facts, links)
     accused = groups.get("accused", [])
     seiz = _dedupe_seizures(fir_facts) or _dedupe_seizures(facts)
     ids = [g["fact_id"] for grp in accused for g in grp] + [f["fact_id"] for f in seiz]
@@ -295,7 +312,8 @@ def build_summary(case_id: str, con: sqlite3.Connection | None = None, lang: str
 
     tl.sort(key=lambda e: (e.date or "9999", ["fir", "raid", "seizure", "arrest", "case_diary", "chargesheet"].index(e.event)))
     review = [f for f in facts if f["status"] == "needs_review"]
-    info = {"facts_total": len(facts), "needs_review": len(review), "documents": len(meta["documents"]), "station": meta["station"], "cr_no": meta["cr_no"]}
+    info = {"facts_total": len(facts), "needs_review": len(review), "documents": len(meta["documents"]), "station": meta["station"], "cr_no": meta["cr_no"],
+            "person_grouping": "resolved (src/resolve)" if links else "provisional within-case"}
     return sents, tl, info
 
 
@@ -303,7 +321,7 @@ def render_markdown(case_id: str, con: sqlite3.Connection | None = None) -> str:
     con = con or connect(DB_PATH)
     en_s, tl, info = build_summary(case_id, con, "en")
     te_s, _, _ = build_summary(case_id, con, "te")
-    L = [f"## {case_id}", "", f"*{info['documents']} documents · {info['facts_total']} facts · {info['needs_review']} flagged for review · every sentence lists the fact ids it is built from*", "",
+    L = [f"## {case_id}", "", f"*{info['documents']} documents · {info['facts_total']} facts · {info['needs_review']} flagged for review · persons grouped by {info['person_grouping']} · every sentence lists the fact ids it is built from*", "",
          "### Summary (English)", ""]
     L += [f"{i + 1}. {s.md()}" for i, s in enumerate(en_s)]
     L += ["", "### సారాంశం (తెలుగు)", ""]

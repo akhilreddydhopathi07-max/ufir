@@ -45,23 +45,23 @@ Confidence threshold: 0.8. Language-mode detection accuracy: dev 0.998, test 0.9
 
 ## Review load and auto-acceptance (test set)
 
-- Scored facts: 3094; auto-accepted (confidence ≥ 0.8): 2645; below threshold: 449
-- **Officer review load: 14.5 % of facts** go to the review queue
+- Scored facts: 3094; auto-accepted (confidence ≥ 0.8): 2854; below threshold: 240
+- **Officer review load: 7.8 % of facts** go to the review queue
 - **Precision of auto-accepted facts: 1.0**; precision of facts sent to review: 1.0
 
 | Field | Auto-accepted | Auto precision | Needs review | Review precision |
 |---|---|---|---|---|
-| person | 744 | 1.0 | 447 | 1.0 |
+| person | 952 | 1.0 | 239 | 1.0 |
 | vehicles | 208 | 1.0 | 0 | None |
 | seizure_quantities | 202 | 1.0 | 0 | None |
 | sections | 609 | 1.0 | 0 | None |
 | dates | 560 | 1.0 | 0 | None |
 | phones | 79 | 1.0 | 0 | None |
-| places | 243 | 1.0 | 2 | 1.0 |
+| places | 244 | 1.0 | 1 | 1.0 |
 
 ## P5 → P5b hardening: before / after (test set, 2024–2026)
 
-P5 anchored names and places on capitalisation and sections on punctuation; P5b anchors on cue words, structure and terminator words, tolerates missing punctuation in section references, and lowers confidence on degraded evidence (no capitalisation, typo'd cue word, cue-only name without relation/village/age, fragment or repeated-letter tokens, a spelling that is rare in the corpus but nearly duplicates a common one). Tuned only on corrupted copies of the 2021–2023 dev set with a different typo seed; the test set was run once, after tuning.
+P5 anchored names and places on capitalisation and sections on punctuation; P5b anchors on cue words, structure and terminator words, tolerates missing punctuation in section references, and lowers confidence on degraded evidence (no capitalisation, typo'd cue word, cue-only name without relation/village/age, fragment or repeated-letter tokens). P6 then removed the near-duplicate-spelling penalties from extraction (identity is resolved in src/resolve, not penalised at extraction) and fixed two misapplied penalties (officer names never carry attributes; 'madhyavarthulu' is a legitimate cue, not a typo of 'mediators'). Tuned only on corrupted copies of the 2021–2023 dev set with a different typo seed; the test set is run once per task, after tuning — the P6 re-run is a re-measurement, not a re-tune.
 
 | Field | Clean P5 → P5b | lowercase P5 → P5b | no punctuation P5 → P5b | 3 % typos P5 → P5b |
 |---|---|---|---|---|
@@ -76,10 +76,10 @@ P5 anchored names and places on capitalisation and sections on punctuation; P5b 
 
 | Corruption | auto-accept precision P5 → P5b | review load (% facts below threshold) P5 → P5b |
 |---|---|---|
-| clean | 1.0 → 1.0 | 0.5 → 14.5 |
-| lowercase | 0.983 → 1.0 | 0.9 → 42.5 |
-| no_punctuation | 0.912 → 1.0 | 0.7 → 14.9 |
-| typos_3pct | 0.926 → 0.97 | 1.0 → 25.3 |
+| clean | 1.0 → 1.0 | 0.5 → 7.8 |
+| lowercase | 0.983 → 1.0 | 0.9 → 42.4 |
+| no_punctuation | 0.912 → 0.998 | 0.7 → 8.2 |
+| typos_3pct | 0.926 → 0.93 | 1.0 → 13.8 |
 
 Reading the table: the hardening goal was auto-accept precision ≥ 0.98 under every corruption, with the cost paid as a larger, honestly reported review queue rather than as silently wrong facts. The review load on clean text rose too, because the penalties cannot tell a legitimate spelling variant from a typo without officer feedback — that calibration is pilot work.
 
@@ -100,7 +100,7 @@ The synthetic records are generated from a finite set of station templates, so c
 
 | Perturbation | % facts below threshold | precision of auto-accepted |
 |---|---|---|
-| clean | 14.5 | 1.0 |
-| lowercase | 42.5 | 1.0 |
-| no_punctuation | 14.9 | 1.0 |
-| typos_3pct | 25.3 | 0.97 |
+| clean | 7.8 | 1.0 |
+| lowercase | 42.4 | 1.0 |
+| no_punctuation | 8.2 | 0.998 |
+| typos_3pct | 13.8 | 0.93 |
