@@ -122,7 +122,8 @@ def build_case_facts(con: sqlite3.Connection, case_id: str, offence_map: dict | 
         if not cls:
             continue
         q, unit = n.get("quantity", v.get("quantity")), n.get("unit", v.get("unit"))
-        summ = f"{v.get('item')}: {v.get('quantity_as_written') or q} {unit or ''}".strip()
+        qtxt = v.get("quantity_as_written") or (q if q is not None else "quantity not stated")
+        summ = f"{v.get('item')}: {qtxt} {unit if q is not None and unit else ''}".strip()
         cf.seizures.append({"cls": cls, "item": v.get("item"), "quantity": q, "unit": unit, "grams": _grams(q, unit),
                             "litres": n.get("litres", v.get("litres")), "trigger": _trigger(f, summ)})
 

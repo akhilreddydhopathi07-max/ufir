@@ -227,9 +227,11 @@ def render_markdown(ev: dict, engine: LegalEngine) -> str:
           "mixed-language case-diary template always writes “u/s 161 CrPC” even for cases dated on/after 1 July 2024, and the English "
           "template picks “u/s 180 BNSS” by the diary date, so a June-2024 offence with a July-2024 diary cites BNSS 180 (a real-world "
           "subtlety too: BNSS s.531(2)(a) saves pending investigations under the CrPC).", "",
-          "Known extraction gap surfaced here (not fixed in P7 — no re-tuning on the test set): in narrative decoy FIRs the seized "
-          "arrack and the marked currency are not on a “Seized:” line and P5 extracts no seizure fact, so the engine emits nothing for "
-          "those cases (no fact → no section). This is the whole of the decoy recall shortfall above and is logged for P5c.", "",
+          "Decoy cases (history): in P7 the engine emitted no charging section for 20 of 29 decoy cases because narrative decoy FIRs "
+          "never write the quantity bought by the decoy and the P5 seizure rule is quantity-anchored, so no seizure fact was stored "
+          "(no fact → no section). P5c (in P8) added a narrative rule — written on 2021–2023 decoy documents only — that records the "
+          "seizure with quantity *not stated*; decoy recall on the 2024–2026 test cases went from 0.333 to 1.000 (see "
+          "reports/extraction_eval.md, P5c section).", "",
           "### Three example cases", ""]
     for ex in ev["consistency"]["examples"]:
         L.append(f"**{ex['case_id']}** (era: {ex['era']})")

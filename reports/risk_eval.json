@@ -1,0 +1,597 @@
+{
+ "built": "2026-10-25",
+ "model_version": "risk-lr-27f2bdab27",
+ "data_end": "2026-09-28",
+ "cutoffs": {
+  "train": [
+   "2022-01-01",
+   "2022-07-01",
+   "2023-01-01",
+   "2023-07-01"
+  ],
+  "test": [
+   "2024-01-01",
+   "2024-07-01",
+   "2025-01-01"
+  ]
+ },
+ "snapshots": {
+  "2022-01-01": {
+   "split": "train",
+   "cases": 50,
+   "documents": 160,
+   "persons": 30,
+   "networks_ge3": 2
+  },
+  "2022-07-01": {
+   "split": "train",
+   "cases": 77,
+   "documents": 252,
+   "persons": 42,
+   "networks_ge3": 4
+  },
+  "2023-01-01": {
+   "split": "train",
+   "cases": 100,
+   "documents": 323,
+   "persons": 54,
+   "networks_ge3": 4
+  },
+  "2023-07-01": {
+   "split": "train",
+   "cases": 129,
+   "documents": 423,
+   "persons": 68,
+   "networks_ge3": 4
+  },
+  "2024-01-01": {
+   "split": "test",
+   "cases": 153,
+   "documents": 504,
+   "persons": 79,
+   "networks_ge3": 6
+  },
+  "2024-07-01": {
+   "split": "test",
+   "cases": 185,
+   "documents": 608,
+   "persons": 98,
+   "networks_ge3": 7
+  },
+  "2025-01-01": {
+   "split": "test",
+   "cases": 207,
+   "documents": 695,
+   "persons": 110,
+   "networks_ge3": 7
+  }
+ },
+ "n_train_rows": 194,
+ "n_train_positives": 41,
+ "n_test_rows": 287,
+ "n_test_persons": 108,
+ "features": [
+  "n_prior_cases",
+  "days_since_last_case",
+  "n_stations",
+  "n_districts",
+  "n_arrack_cases",
+  "n_liquor_cases",
+  "n_ganja_cases",
+  "n_wash_cases",
+  "n_decoy_sale_cases",
+  "liquor_litres",
+  "wash_litres",
+  "ganja_kg",
+  "max_ndps_band",
+  "n_coaccused",
+  "in_network",
+  "network_size",
+  "n_leads",
+  "n_vehicle_cases"
+ ],
+ "model_features": [
+  "n_prior_cases",
+  "days_since_last_case",
+  "n_districts",
+  "in_network",
+  "n_leads",
+  "n_vehicle_cases",
+  "max_ndps_band",
+  "liquor_litres"
+ ],
+ "systems": {
+  "model": {
+   "test": {
+    "n": 287,
+    "positives": 65,
+    "accuracy": 0.7666,
+    "precision": 0.4906,
+    "recall": 0.8,
+    "f1": 0.6082,
+    "roc_auc": 0.8205,
+    "fpr": 0.2432,
+    "confusion": {
+     "tp": 52,
+     "fp": 54,
+     "fn": 13,
+     "tn": 168
+    }
+   },
+   "ci": {
+    "accuracy": [
+     0.698,
+     0.832
+    ],
+    "precision": [
+     0.369,
+     0.602
+    ],
+    "recall": [
+     0.679,
+     0.932
+    ],
+    "f1": [
+     0.5,
+     0.7
+    ],
+    "roc_auc": [
+     0.753,
+     0.889
+    ]
+   },
+   "threshold": 0.2181,
+   "config": "compact features, L2 C = 0.03",
+   "coefficients": {
+    "n_prior_cases": 0.0017,
+    "days_since_last_case": -0.0623,
+    "n_districts": 0.08,
+    "in_network": 0.2439,
+    "n_leads": 0.1863,
+    "n_vehicle_cases": 0.0832,
+    "max_ndps_band": 0.1681,
+    "liquor_litres": 0.144
+   },
+   "intercept": -1.3863
+  },
+  "rule": {
+   "test": {
+    "n": 287,
+    "positives": 65,
+    "accuracy": 0.77,
+    "precision": 0.4932,
+    "recall": 0.5538,
+    "f1": 0.5217,
+    "roc_auc": 0.6936,
+    "fpr": 0.1667,
+    "confusion": {
+     "tp": 36,
+     "fp": 37,
+     "fn": 29,
+     "tn": 185
+    }
+   },
+   "ci": {
+    "accuracy": [
+     0.7,
+     0.835
+    ],
+    "precision": [
+     0.353,
+     0.628
+    ],
+    "recall": [
+     0.394,
+     0.724
+    ],
+    "f1": [
+     0.391,
+     0.643
+    ],
+    "roc_auc": [
+     0.614,
+     0.781
+    ]
+   },
+   "threshold": 2,
+   "config": "n_prior_cases ≥ 2"
+  },
+  "none": {
+   "test": {
+    "n": 287,
+    "positives": 65,
+    "accuracy": 0.7735,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "fpr": 0.0,
+    "confusion": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 65,
+     "tn": 222
+    }
+   },
+   "ci": {
+    "accuracy": [
+     0.693,
+     0.842
+    ],
+    "precision": null,
+    "recall": [
+     0.0,
+     0.0
+    ],
+    "f1": [
+     0.0,
+     0.0
+    ],
+    "roc_auc": [
+     0.5,
+     0.5
+    ]
+   },
+   "threshold": null,
+   "config": "everyone predicted 0"
+  },
+  "forest": {
+   "test": {
+    "n": 287,
+    "positives": 65,
+    "accuracy": 0.3728,
+    "precision": 0.2653,
+    "recall": 1.0,
+    "f1": 0.4194,
+    "roc_auc": 0.7957,
+    "fpr": 0.8108,
+    "confusion": {
+     "tp": 65,
+     "fp": 180,
+     "fn": 0,
+     "tn": 42
+    }
+   },
+   "ci": {
+    "accuracy": [
+     0.29,
+     0.455
+    ],
+    "precision": [
+     0.187,
+     0.354
+    ],
+    "recall": [
+     1.0,
+     1.0
+    ],
+    "f1": [
+     0.315,
+     0.522
+    ],
+    "roc_auc": [
+     0.732,
+     0.859
+    ]
+   },
+   "threshold": 0.0319,
+   "config": "500 trees, min leaf 3, full features"
+  }
+ },
+ "delta_vs_rule": {
+  "roc_auc": [
+   0.1269,
+   0.066,
+   0.186
+  ],
+  "f1": [
+   0.0864,
+   -0.009,
+   0.182
+  ]
+ },
+ "per_district": {
+  "model": {
+   "East Godavari": {
+    "n": 90,
+    "positives": 20,
+    "accuracy": 0.8,
+    "precision": 0.5333,
+    "recall": 0.8,
+    "f1": 0.64,
+    "roc_auc": 0.8386,
+    "fpr": 0.2,
+    "confusion": {
+     "tp": 16,
+     "fp": 14,
+     "fn": 4,
+     "tn": 56
+    }
+   },
+   "Guntur": {
+    "n": 117,
+    "positives": 28,
+    "accuracy": 0.735,
+    "precision": 0.4706,
+    "recall": 0.8571,
+    "f1": 0.6076,
+    "roc_auc": 0.8192,
+    "fpr": 0.3034,
+    "confusion": {
+     "tp": 24,
+     "fp": 27,
+     "fn": 4,
+     "tn": 62
+    }
+   },
+   "Krishna": {
+    "n": 80,
+    "positives": 17,
+    "accuracy": 0.775,
+    "precision": 0.48,
+    "recall": 0.7059,
+    "f1": 0.5714,
+    "roc_auc": 0.8067,
+    "fpr": 0.2063,
+    "confusion": {
+     "tp": 12,
+     "fp": 13,
+     "fn": 5,
+     "tn": 50
+    }
+   }
+  },
+  "rule": {
+   "East Godavari": {
+    "n": 90,
+    "positives": 20,
+    "accuracy": 0.7889,
+    "precision": 0.5294,
+    "recall": 0.45,
+    "f1": 0.4865,
+    "roc_auc": 0.6618,
+    "fpr": 0.1143,
+    "confusion": {
+     "tp": 9,
+     "fp": 8,
+     "fn": 11,
+     "tn": 62
+    }
+   },
+   "Guntur": {
+    "n": 117,
+    "positives": 28,
+    "accuracy": 0.735,
+    "precision": 0.4595,
+    "recall": 0.6071,
+    "f1": 0.5231,
+    "roc_auc": 0.6964,
+    "fpr": 0.2247,
+    "confusion": {
+     "tp": 17,
+     "fp": 20,
+     "fn": 11,
+     "tn": 69
+    }
+   },
+   "Krishna": {
+    "n": 80,
+    "positives": 17,
+    "accuracy": 0.8,
+    "precision": 0.5263,
+    "recall": 0.5882,
+    "f1": 0.5556,
+    "roc_auc": 0.7232,
+    "fpr": 0.1429,
+    "confusion": {
+     "tp": 10,
+     "fp": 9,
+     "fn": 7,
+     "tn": 54
+    }
+   }
+  }
+ },
+ "fairness_note": "False-positive rate ranges 0.20–0.30 and recall 0.71–0.86 across districts (gaps of 0.10 and 0.15). With only 17–28 reoffenders per district, differences of this size cannot be separated from sampling noise on this test set; the pilot should monitor the same two rates per district and station, with a pre-agreed tolerance, before any wider use.",
+ "strict_check": {
+  "train_cutoffs": [
+   "2022-01-01",
+   "2022-07-01",
+   "2023-01-01"
+  ],
+  "config": {
+   "model": "logistic_regression",
+   "feature_set": "compact",
+   "C": 1.0,
+   "cv_auc": 0.6684,
+   "threshold": 0.153,
+   "cv_f1": 0.4583
+  },
+  "test": {
+   "n": 287,
+   "positives": 65,
+   "accuracy": 0.6202,
+   "precision": 0.3493,
+   "recall": 0.7846,
+   "f1": 0.4834,
+   "roc_auc": 0.7628,
+   "fpr": 0.4279,
+   "confusion": {
+    "tp": 51,
+    "fp": 95,
+    "fn": 14,
+    "tn": 127
+   }
+  }
+ },
+ "strict_note": "Labels of the late-2023 training cutoffs look 12 months ahead into 2024, which overlaps the test period. A system deployed on 2024-01-01 could only have trained on cutoffs up to 2023-01-01 (126 rows). Re-running the same training-only selection on those rows (compact features, C = 1.0, threshold 0.153) gives on the same test cutoffs: ROC-AUC 0.763, F1 0.483, precision 0.349, recall 0.785 — compare with the headline model above.",
+ "label_agreement": {
+  "train": {
+   "reference_rows": 181,
+   "pipeline_rows": 194,
+   "matched": 180,
+   "reference_rows_not_found": 1,
+   "pipeline_rows_without_reference": 0,
+   "extra_rows_from_split_persons": 14,
+   "agreement": 0.9167,
+   "cohen_kappa": 0.7429,
+   "confusion_ref_vs_pipeline": {
+    "ref1_pipe1": 29,
+    "ref0_pipe0": 136,
+    "ref0_pipe1": 11,
+    "ref1_pipe0": 4
+   }
+  },
+  "test": {
+   "reference_rows": 263,
+   "pipeline_rows": 287,
+   "matched": 259,
+   "reference_rows_not_found": 4,
+   "pipeline_rows_without_reference": 2,
+   "extra_rows_from_split_persons": 26,
+   "agreement": 0.9537,
+   "cohen_kappa": 0.8671,
+   "confusion_ref_vs_pipeline": {
+    "ref1_pipe1": 52,
+    "ref0_pipe0": 195,
+    "ref0_pipe1": 12,
+    "ref1_pipe0": 0
+   }
+  },
+  "all": {
+   "reference_rows": 444,
+   "pipeline_rows": 481,
+   "matched": 439,
+   "reference_rows_not_found": 5,
+   "pipeline_rows_without_reference": 2,
+   "extra_rows_from_split_persons": 40,
+   "agreement": 0.9385,
+   "cohen_kappa": 0.8185,
+   "confusion_ref_vs_pipeline": {
+    "ref1_pipe1": 81,
+    "ref0_pipe0": 331,
+    "ref0_pipe1": 23,
+    "ref1_pipe0": 4
+   }
+  }
+ },
+ "agreement_note": "Agreement 0.939 (κ 0.82) over 439 matched person-cutoffs. The disagreements are inherited from identity resolution, not from the label rule: a resolved person that wrongly absorbs a namesake picks up that person's later case (reference 0, pipeline 1: 23), and a later case resolved to a different person is missed (reference 1, pipeline 0: 4). The model was trained and tested on pipeline labels — the labels a deployed system would actually have.",
+ "cv_table": [
+  {
+   "model": "logistic_regression",
+   "feature_set": "full",
+   "C": 0.03,
+   "cv_auc": 0.5751,
+   "threshold": 0.1761,
+   "cv_f1": 0.3922
+  },
+  {
+   "model": "logistic_regression",
+   "feature_set": "full",
+   "C": 0.1,
+   "cv_auc": 0.5641,
+   "threshold": 0.1101,
+   "cv_f1": 0.3958
+  },
+  {
+   "model": "logistic_regression",
+   "feature_set": "full",
+   "C": 0.3,
+   "cv_auc": 0.5475,
+   "threshold": 0.0861,
+   "cv_f1": 0.3711
+  },
+  {
+   "model": "logistic_regression",
+   "feature_set": "full",
+   "C": 1.0,
+   "cv_auc": 0.5376,
+   "threshold": 0.0674,
+   "cv_f1": 0.3598
+  },
+  {
+   "model": "logistic_regression",
+   "feature_set": "compact",
+   "C": 0.03,
+   "cv_auc": 0.6495,
+   "threshold": 0.2181,
+   "cv_f1": 0.4211
+  },
+  {
+   "model": "logistic_regression",
+   "feature_set": "compact",
+   "C": 0.1,
+   "cv_auc": 0.6353,
+   "threshold": 0.1599,
+   "cv_f1": 0.4189
+  },
+  {
+   "model": "logistic_regression",
+   "feature_set": "compact",
+   "C": 0.3,
+   "cv_auc": 0.6298,
+   "threshold": 0.2231,
+   "cv_f1": 0.4375
+  },
+  {
+   "model": "logistic_regression",
+   "feature_set": "compact",
+   "C": 1.0,
+   "cv_auc": 0.6301,
+   "threshold": 0.2361,
+   "cv_f1": 0.4348
+  },
+  {
+   "model": "random_forest",
+   "feature_set": "full",
+   "min_samples_leaf": 3,
+   "cv_auc": 0.5896,
+   "threshold": 0.0319,
+   "cv_f1": 0.3981
+  },
+  {
+   "model": "random_forest",
+   "feature_set": "full",
+   "min_samples_leaf": 5,
+   "cv_auc": 0.5789,
+   "threshold": 0.2011,
+   "cv_f1": 0.4082
+  },
+  {
+   "model": "random_forest",
+   "feature_set": "full",
+   "min_samples_leaf": 10,
+   "cv_auc": 0.5623,
+   "threshold": 0.085,
+   "cv_f1": 0.402
+  },
+  {
+   "model": "random_forest",
+   "feature_set": "full",
+   "min_samples_leaf": 20,
+   "cv_auc": 0.5555,
+   "threshold": 0.1962,
+   "cv_f1": 0.3841
+  }
+ ],
+ "bands": {
+  "high_at_or_above": 0.2181,
+  "medium_at_or_above": 0.1505,
+  "definition": "high = flagged at the F1-optimal training threshold; medium = within the score range that catches 90 % of training reoffenders (out-of-fold); low = below"
+ },
+ "current_scoring": {
+  "date": "2026-10-25",
+  "persons": 153,
+  "bands": {
+   "high": 44,
+   "medium": 53,
+   "low": 56
+  }
+ },
+ "guardrails": [
+  "The score helps officers **prioritise review and follow-up** (which files to re-read, whom to check on, which leads to corroborate). It is **never a basis for arrest, detention, bail opposition or any adverse action on its own**.",
+  "Officers see **every factor** behind a score, in English and Telugu, and can **contest** any of them (a wrong merge, a stale lead, a case later closed); a contested factor is removed and the score recomputed.",
+  "Every score is **logged in the audit trail** (data/ufir.db `risk_scores`: person, cutoff, score, band, factors, model version, time) together with every officer action taken on it.",
+  "The model does **not** use village or residence, father's / husband's name, age, gender, caste, religion, community or any proxy for them (including name tokens), phone numbers, or the identity of the home district."
+ ]
+}

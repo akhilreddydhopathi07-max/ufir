@@ -45,8 +45,8 @@ Confidence threshold: 0.8. Language-mode detection accuracy: dev 0.998, test 0.9
 
 ## Review load and auto-acceptance (test set)
 
-- Scored facts: 3094; auto-accepted (confidence ≥ 0.8): 2854; below threshold: 240
-- **Officer review load: 7.8 % of facts** go to the review queue
+- Scored facts: 3149; auto-accepted (confidence ≥ 0.8): 2909; below threshold: 240
+- **Officer review load: 7.6 % of facts** go to the review queue
 - **Precision of auto-accepted facts: 1.0**; precision of facts sent to review: 1.0
 
 | Field | Auto-accepted | Auto precision | Needs review | Review precision |
@@ -58,6 +58,7 @@ Confidence threshold: 0.8. Language-mode detection accuracy: dev 0.998, test 0.9
 | dates | 560 | 1.0 | 0 | None |
 | phones | 79 | 1.0 | 0 | None |
 | places | 244 | 1.0 | 1 | 1.0 |
+| seizure_items | 55 | 1.0 | 0 | None |
 
 ## P5 → P5b hardening: before / after (test set, 2024–2026)
 
@@ -76,10 +77,10 @@ P5 anchored names and places on capitalisation and sections on punctuation; P5b 
 
 | Corruption | auto-accept precision P5 → P5b | review load (% facts below threshold) P5 → P5b |
 |---|---|---|
-| clean | 1.0 → 1.0 | 0.5 → 7.8 |
-| lowercase | 0.983 → 1.0 | 0.9 → 42.4 |
-| no_punctuation | 0.912 → 0.998 | 0.7 → 8.2 |
-| typos_3pct | 0.926 → 0.93 | 1.0 → 13.8 |
+| clean | 1.0 → 1.0 | 0.5 → 7.6 |
+| lowercase | 0.983 → 1.0 | 0.9 → 41.7 |
+| no_punctuation | 0.912 → 0.998 | 0.7 → 8.1 |
+| typos_3pct | 0.926 → 0.931 | 1.0 → 13.9 |
 
 Reading the table: the hardening goal was auto-accept precision ≥ 0.98 under every corruption, with the cost paid as a larger, honestly reported review queue rather than as silently wrong facts. The review load on clean text rose too, because the penalties cannot tell a legitimate spelling variant from a typo without officer feedback — that calibration is pilot work.
 
@@ -100,7 +101,43 @@ The synthetic records are generated from a finite set of station templates, so c
 
 | Perturbation | % facts below threshold | precision of auto-accepted |
 |---|---|---|
-| clean | 7.8 | 1.0 |
-| lowercase | 42.4 | 1.0 |
-| no_punctuation | 8.2 | 0.998 |
-| typos_3pct | 13.8 | 0.93 |
+| clean | 7.6 | 1.0 |
+| lowercase | 41.7 | 1.0 |
+| no_punctuation | 8.1 | 0.998 |
+| typos_3pct | 13.9 | 0.931 |
+
+## Seizures by offence type — P5c narrative decoy rule, before → after
+
+Narrative decoy FIRs say that the decoy bought liquor with marked notes but never how much; the P5 seizure rule is quantity-anchored, so those cases had no seizure fact at all. P5c records such seizures with quantity *not stated* (never a guessed number), corroborated by the diaries' "sample of X sold to the decoy". Rules written on the 2021–2023 decoy documents only; the 2024–2026 test set below was run once, after the rules were frozen. `seizure items` is case-level (seized item classes vs ground truth) — the only way to score a seizure whose quantity is not written; `quantities` is the document-level quantity metric (unchanged by P5c: the quantities are simply not in these documents).
+
+### Test 2024–2026
+
+| Offence type | cases | cases with a seizure fact | item precision | item recall | quantity F1 | auto-accepted item precision |
+|---|---|---|---|---|---|---|
+| ALL | 147 | 137 → 147 | 1.000 → 1.000 | 0.884 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| decoy | 15 | 5 → 15 | 1.000 → 1.000 | 0.333 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| ganja | 24 | 24 → 24 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| id_arrack | 29 | 29 → 29 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| ndpl_transport | 38 | 38 → 38 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| sale_without_licence | 23 | 23 → 23 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| wash_destruction | 18 | 18 → 18 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+
+### Dev 2021–2023
+
+| Offence type | cases | cases with a seizure fact | item precision | item recall | quantity F1 | auto-accepted item precision |
+|---|---|---|---|---|---|---|
+| ALL | 153 | 143 → 153 | 1.000 → 1.000 | 0.890 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| decoy | 14 | 4 → 14 | 1.000 → 1.000 | 0.286 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| ganja | 27 | 27 → 27 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| id_arrack | 32 | 32 → 32 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| ndpl_transport | 34 | 34 → 34 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| sale_without_licence | 18 | 18 → 18 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+| wash_destruction | 28 | 28 → 28 | 1.000 → 1.000 | 1.000 → 1.000 | 1.000 → 1.000 | 1.0 → 1.0 |
+
+### Test set under corruption (decoy / all cases, item recall and auto-accepted item precision)
+
+| Corruption | decoy item recall | decoy auto precision | all-case item recall | all-case auto precision |
+|---|---|---|---|---|
+| lowercase | 0.333 → 1.0 | 1.0 → 1.0 | 0.884 → 1.0 | 1.0 → 1.0 |
+| no_punctuation | 0.333 → 1.0 | 1.0 → 1.0 | 0.884 → 1.0 | 1.0 → 1.0 |
+| typos_3pct | 0.267 → 0.867 | 0.889 → 0.977 | 0.779 → 0.884 | 0.983 → 0.986 |

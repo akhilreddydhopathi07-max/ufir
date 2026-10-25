@@ -142,6 +142,24 @@ def cue(*words: str) -> str:
 _VOCAB = sorted({w for w in TERMINATORS + list(STOP_FIRST) if re.fullmatch(r"[a-z'\-]{4,}", w)} |
                 {"before", "court", "hon'ble", "mobile", "examined", "produced", "statement", "recorded", "remanded", "number", "noted"})
 
+# ---- P5c: narrative decoy seizures. Written on the 2021–2023 decoy documents only (test cases untouched).
+# Narrative decoy FIRs state THAT the decoy bought liquor with marked notes but never HOW MUCH, so the quantity-anchored
+# rule finds nothing. These rules record the seizure with quantity "not stated" (never a guessed number); the case diaries'
+# "sample of X sold to (the) decoy" sentences corroborate it. Cue words accept one-typo variants (P5b convention); a typo'd
+# cue lowers confidence below the auto-accept threshold.
+_W = lambda w: fuzzy_word(w)   # noqa: E731
+DECOY_PURCHASE_RES = [
+    (re.compile(r"\b(?P<cue>" + _W("decoy") + r")\b(?:\s+(?:vyakti|party|customer|person|witness))?\s+(?P<verb>" + _W("purchased") + r"|bought)\s+"
+                r"(?P<item>[^.\n]{0,40}?)\s+(?:with|using)\s+(?:the\s+)?(?P<marked>" + _W("marked") + r")\s+(?:" + _W("currency") + r"(?:\s+" + _W("notes") + r")?|" + _W("notes") + r")", FLAGS),
+     "narrative_decoy_purchase"),
+    (re.compile(r"(?P<cue>డికాయ్)[^.\n]{0,40}?గుర్తు\s*పెట్టిన\s+కరెన్సీ\s+నోట్లు[^.\n]{0,60}?కొనుగోలు"), "narrative_decoy_purchase_te"),
+]
+SOLD_TO_DECOY_RES = [
+    (re.compile(r"(?P<item>[^.\n,;:]{0,40}?)\s+sold\s+to\s+(?:the\s+)?(?P<cue>" + _W("decoy") + r")\b", FLAGS), "narrative_sold_to_decoy"),
+    (re.compile(r"(?P<cue>డికాయ్)\S*\s+విక్రయించిన\s+(?P<item>\S+)"), "narrative_sold_to_decoy_te"),
+]
+_ARRACK_CUE = next(p for label, p in ITEM_CUES if label == "ID arrack")
+
 
 @dataclass
 class Ctx:
@@ -437,6 +455,55 @@ class RuleExtractor:
             self._fact(ctx, "seizure", {"item": "marked currency notes", "quantity_as_written": m.group(0), "quantity": float(m.group(1)), "unit": "INR"},
                        m.start(), m.end(), 0.85, "currency_regex", normalized={"quantity": float(m.group(1)), "unit": "INR"}, validator_ok=True)
 
+    # ---- P5c narrative decoy seizures (quantity not stated)
+    @staticmethod
+    def _resolve_item(span_item: str, context: str) -> tuple[str | None, float]:
+        """(item label, confidence). The item named in the sentence wins (0.85) unless it is only the generic 'liquor'; then an
+        arrack cue in the surrounding sentences decides (0.8 — decoy FIRs say 'purchased liquor' after 'ID arrack was being
+        sold'). Generic 'liquor' with no arrack cue nearby is ambiguous (IMFL or ID liquor) and goes to review (0.7)."""
+        named = next((label for label, pat in ITEM_CUES if pat.search(span_item or "")), None)
+        if named and named != "liquor bottles":
+            return named, 0.85
+        if _ARRACK_CUE.search(context):
+            return "ID arrack", 0.8
+        return ("liquor bottles", 0.7) if named else (None, 0.0)
+
+    def _narrative_seizures(self, ctx: Ctx, existing: list[Fact]):
+        t = ctx.doc.text
+        have = {(f.value.get("item"), f.normalized.get("unit")) for f in existing if f.field == "seizure"}
+        have_items = {i for i, _ in have}
+        have_currency = any(u == "INR" for _, u in have)
+        done_items: set[str] = set()
+
+        def emit_item(item, m, conf, rule):
+            if item is None or item in have_items or item in done_items:
+                return
+            done_items.add(item)
+            self._fact(ctx, "seizure", {"item": f"{item} (sold to decoy)", "quantity_as_written": None, "quantity": None, "unit": None,
+                                        "quantity_status": "not stated in document", "destroyed_on_spot": False},
+                       m.start(), m.end(), conf, rule, normalized={"quantity": None, "unit": None, "litres": None})
+
+        for pat, rule in DECOY_PURCHASE_RES:
+            for m in pat.finditer(t):
+                gd = m.groupdict()
+                exact = all(gd.get(k) is None or gd[k].lower() in ("decoy", "purchased", "bought", "marked") for k in ("cue", "verb", "marked")) \
+                    or rule.endswith("_te")
+                ctx_win = t[max(0, m.start() - 300):m.end() + 150]
+                item, conf = self._resolve_item(gd.get("item") or "", ctx_win)
+                emit_item(item, m, conf if exact else min(conf, 0.7), rule)
+                if not have_currency and "currency" not in done_items:
+                    done_items.add("currency")
+                    self._fact(ctx, "seizure", {"item": "marked currency notes", "quantity_as_written": None, "quantity": None, "unit": "INR",
+                                                "quantity_status": "not stated in document"},
+                               m.start(), m.end(), 0.85 if exact else 0.7, rule.replace("purchase", "currency"),
+                               normalized={"quantity": None, "unit": "INR"})
+        for pat, rule in SOLD_TO_DECOY_RES:
+            for m in pat.finditer(t):
+                gd = m.groupdict()
+                exact = rule.endswith("_te") or gd["cue"].lower() == "decoy"
+                item, conf = self._resolve_item(gd.get("item") or "", t[max(0, m.start() - 200):m.end() + 100])
+                emit_item(item, m, conf if exact else min(conf, 0.7), rule)
+
     # ---- persons
     def _run_person_rules(self, ctx: Ctx, rules, role, extra_flags=0):
         t = ctx.doc.text
@@ -559,7 +626,9 @@ class RuleExtractor:
                 self._fact(ctx, "district", {"name": name}, m.start(), m.end(), 0.85, "district_header")
 
     # ---- entry points
-    def extract_document(self, doc: Document) -> list[Fact]:
+    def extract_document_parts(self, doc: Document) -> tuple[list[Fact], list[Fact]]:
+        """(base facts, P5c narrative facts). Kept apart so extract_case can number narrative facts AFTER all base facts:
+        fact ids that existed before P5c stay stable (they are referenced by resolution links, cards and the audit trail)."""
         ctx = Ctx(doc=doc, facts=[], used=[], seq=[])
         self._header(ctx)
         self._sections(ctx)
@@ -570,17 +639,30 @@ class RuleExtractor:
         self._persons(ctx)
         self._places(ctx)
         self._events(ctx)
-        return ctx.facts
+        base = list(ctx.facts)
+        self._narrative_seizures(ctx, base)
+        return base, ctx.facts[len(base):]
+
+    def extract_document(self, doc: Document) -> list[Fact]:
+        base, narrative = self.extract_document_parts(doc)
+        return base + narrative
 
     def extract_case(self, case_id: str, docs: list[Document]) -> CaseExtraction:
         from ..ingest.jurisdiction import lookup_case   # authoritative station / circle / district
         ce = CaseExtraction(case_id=case_id)
         n = 0
+        later = []
         for d in docs:
-            for f in self.extract_document(d):
+            base, narrative = self.extract_document_parts(d)
+            later.extend(narrative)
+            for f in base:
                 n += 1
                 f.fact_id = f"{case_id}:F{n:03d}"
                 ce.facts.append(f)
+        for f in later:
+            n += 1
+            f.fact_id = f"{case_id}:F{n:03d}"
+            ce.facts.append(f)
         j = lookup_case(case_id)
         cr = next((f for f in ce.facts if f.field == "cr_no"), None)
         ce.station = j["station"] if j else next((f.value["name"] for f in ce.facts if f.field == "station"), None)

@@ -9,4 +9,6 @@ pyvis>=0.3
 matplotlib>=3.7
 # P7 statute index BUILD only (python3 -m src.legal.build_index); the engine itself needs nothing beyond the stdlib
 pdfplumber>=0.10
-# Later tasks (P8–P9): scikit-learn, lightgbm, shap, folium, fastapi, uvicorn, streamlit
+# P8 risk model (needs scipy; on an offline VM install the scipy wheel from a local file first)
+scikit-learn>=1.5
+# Later tasks (P9): folium, fastapi, uvicorn, streamlit

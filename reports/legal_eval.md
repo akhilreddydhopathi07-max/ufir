@@ -6,7 +6,7 @@ Built 2026-10-25 on 300 cases; statute index built 2026-10-24 (82 verified entri
 
 ## 1. Hard rule — only verified sections are emitted
 
-* Suggestions emitted across all cases: **4095**
+* Suggestions emitted across all cases: **4393**
 * Suggestions whose section is not in the verified index: **0** (rate 0.0000; must be 0)
 * Map entries refused at run time by the hard rule: 0
 
@@ -18,14 +18,14 @@ Expected = the offence map applied to each case's ground-truth facts (offence ty
 
 | Set | TP | FP | FN | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|
-| core | 674 | 0 | 60 | 1.000 | 0.918 | 0.957 |
-| core + conditional | 928 | 34 | 76 | 0.965 | 0.924 | 0.944 |
+| core | 734 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| core + conditional | 1004 | 34 | 0 | 0.967 | 1.000 | 0.983 |
 
-Cases with the exact core set: 0.932; era (IPC/CrPC vs BNS/BNSS) agrees with ground truth: 1.000.
+Cases with the exact core set: 1.000; era (IPC/CrPC vs BNS/BNSS) agrees with ground truth: 1.000.
 
 | Offence type | n | P | R | F1 |
 |---|---|---|---|---|
-| decoy | 15 | 1.000 | 0.333 | 0.500 |
+| decoy | 15 | 1.000 | 1.000 | 1.000 |
 | ganja | 24 | 1.000 | 1.000 | 1.000 |
 | id_arrack | 29 | 1.000 | 1.000 | 1.000 |
 | ndpl_transport | 38 | 1.000 | 1.000 | 1.000 |
@@ -34,22 +34,22 @@ Cases with the exact core set: 0.932; era (IPC/CrPC vs BNS/BNSS) agrees with gro
 
 | Act | P | R | F1 |
 |---|---|---|---|
-| A.P. Excise Act, 1968 | 1.000 | 0.896 | 0.945 |
-| A.P. Prohibition Act, 1995 | 1.000 | 0.920 | 0.958 |
+| A.P. Excise Act, 1968 | 1.000 | 1.000 | 1.000 |
+| A.P. Prohibition Act, 1995 | 1.000 | 1.000 | 1.000 |
 | NDPS Act, 1985 | 1.000 | 1.000 | 1.000 |
 
 ### Dev cases 2021–2023 (n = 153)
 
 | Set | TP | FP | FN | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|
-| core | 707 | 0 | 60 | 1.000 | 0.922 | 0.959 |
-| core + conditional | 964 | 29 | 77 | 0.971 | 0.926 | 0.948 |
+| core | 767 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| core + conditional | 1041 | 32 | 0 | 0.970 | 1.000 | 0.985 |
 
-Cases with the exact core set: 0.935; era (IPC/CrPC vs BNS/BNSS) agrees with ground truth: 1.000.
+Cases with the exact core set: 1.000; era (IPC/CrPC vs BNS/BNSS) agrees with ground truth: 1.000.
 
 | Offence type | n | P | R | F1 |
 |---|---|---|---|---|
-| decoy | 14 | 1.000 | 0.286 | 0.444 |
+| decoy | 14 | 1.000 | 1.000 | 1.000 |
 | ganja | 27 | 1.000 | 1.000 | 1.000 |
 | id_arrack | 32 | 1.000 | 1.000 | 1.000 |
 | ndpl_transport | 34 | 1.000 | 1.000 | 1.000 |
@@ -58,8 +58,8 @@ Cases with the exact core set: 0.935; era (IPC/CrPC vs BNS/BNSS) agrees with gro
 
 | Act | P | R | F1 |
 |---|---|---|---|
-| A.P. Excise Act, 1968 | 1.000 | 0.903 | 0.949 |
-| A.P. Prohibition Act, 1995 | 1.000 | 0.921 | 0.959 |
+| A.P. Excise Act, 1968 | 1.000 | 1.000 | 1.000 |
+| A.P. Prohibition Act, 1995 | 1.000 | 1.000 | 1.000 |
 | NDPS Act, 1985 | 1.000 | 1.000 | 1.000 |
 
 NDPS quantity band (small / intermediate / commercial) from extracted quantity agrees with ground truth in 51 of 51 ganja cases.
@@ -70,15 +70,15 @@ NDPS quantity band (small / intermediate / commercial) from extracted quantity a
 
 | Flag type | flags | cases | most frequent sections |
 |---|---|---|---|
-| supported_but_not_cited | 585 | 229 | A.P. Prohibition Act, 1995 s.7 (113), A.P. Prohibition Act, 1995 s.8(b) (113), A.P. Prohibition Act, 1995 s.7A (94), A.P. Prohibition Act, 1995 s.8(e) (94), A.P. Excise Act, 1968 s.13(1)(f) (46), A.P. Excise Act, 1968 s.34(e) (46) |
+| supported_but_not_cited | 645 | 249 | A.P. Prohibition Act, 1995 s.7A (114), A.P. Prohibition Act, 1995 s.8(e) (114), A.P. Prohibition Act, 1995 s.7 (113), A.P. Prohibition Act, 1995 s.8(b) (113), A.P. Excise Act, 1968 s.13(1)(f) (46), A.P. Excise Act, 1968 s.34(e) (46) |
 | cited_not_in_verified_index | 341 | 222 | CrPC, 1973 s.161 (178), A.P. Prohibition Act, 1995 s.7(1)(a) (61), CrPC, 1973 s.173 (56), A.P. Prohibition Act, 1995 s.7(1)(b) (46) |
-| cited_but_unsupported | 312 | 225 | A.P. Excise Act, 1968 s.34(e) (72), A.P. Prohibition Act, 1995 s.8(b) (61), A.P. Excise Act, 1968 s.34(a) (42), A.P. Excise Act, 1968 s.37 (41), IPC, 1860 s.273 (38), A.P. Prohibition Act, 1995 s.8(a) (29) |
+| cited_but_unsupported | 286 | 225 | A.P. Excise Act, 1968 s.34(e) (72), A.P. Prohibition Act, 1995 s.8(b) (61), A.P. Excise Act, 1968 s.37 (41), IPC, 1860 s.273 (38), A.P. Prohibition Act, 1995 s.8(a) (29), BNS, 2023 s.275 (23) |
 | cited_needs_supporting_fact | 170 | 159 | IPC, 1860 s.420 (42), NDPS Act, 1985 s.25 (41), IPC, 1860 s.290 (30), BNS, 2023 s.318(4) (30), BNS, 2023 s.292 (16), NDPS Act, 1985 s.29 (11) |
 | era_mismatch | 64 | 64 | CrPC, 1973 s.161 (59), BNSS, 2023 s.180 (5) |
 
 What the flags mean on this synthetic corpus: `cited_not_in_verified_index` is dominated by CrPC 1973 (not in the index — manual check) and by generator placeholders such as A.P. Prohibition Act s.7(1)(a) (s.7 has no sub-clauses); `cited_but_unsupported` are placeholder citations whose elements the stored facts do not show (e.g. s.34(e) materials-for-manufacture on a liquor transport case, s.37 licensed-vendor adulteration on a belt-shop case); `supported_but_not_cited` are the Prohibition Act provisions the map pairs with the Excise Act penalty; `era_mismatch` comes from two generator habits the check caught — the mixed-language case-diary template always writes “u/s 161 CrPC” even for cases dated on/after 1 July 2024, and the English template picks “u/s 180 BNSS” by the diary date, so a June-2024 offence with a July-2024 diary cites BNSS 180 (a real-world subtlety too: BNSS s.531(2)(a) saves pending investigations under the CrPC).
 
-Known extraction gap surfaced here (not fixed in P7 — no re-tuning on the test set): in narrative decoy FIRs the seized arrack and the marked currency are not on a “Seized:” line and P5 extracts no seizure fact, so the engine emits nothing for those cases (no fact → no section). This is the whole of the decoy recall shortfall above and is logged for P5c.
+Decoy cases (history): in P7 the engine emitted no charging section for 20 of 29 decoy cases because narrative decoy FIRs never write the quantity bought by the decoy and the P5 seizure rule is quantity-anchored, so no seizure fact was stored (no fact → no section). P5c (in P8) added a narrative rule — written on 2021–2023 decoy documents only — that records the seizure with quantity *not stated*; decoy recall on the 2024–2026 test cases went from 0.333 to 1.000 (see reports/extraction_eval.md, P5c section).
 
 ### Three example cases
 

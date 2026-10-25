@@ -171,9 +171,15 @@ def evaluate_split(years: set[int], threshold: float = 0.8, gt_path: Path = ROOT
                 case_lang = lang
             # ---- seizure quantities (GT quantities whose written form occurs in this document)
             gt_s_doc = {(float(s["quantity"]), s["unit"]) for s in g["seizures"] if s["unit"] != "INR" and any(w in text for w in s.get("as_written", []))}
-            ext_s = [f for f in facts if f.field == "seizure" and f.normalized.get("unit") != "INR"]
+            ext_s = [f for f in facts if f.field == "seizure" and f.normalized.get("unit") != "INR" and f.normalized.get("quantity") is not None]
             _set_score(counts, lang, "seizure_quantities", {(f.normalized["quantity"], f.normalized["unit"]) for f in ext_s}, gt_s_doc,
                        ext_s, lambda f: (f.normalized["quantity"], f.normalized["unit"]), conf_stats, per_field_conf)
+            # P5c: quantity-not-stated seizure facts are scored on their item class (case ground truth) so that they still count
+            # in the review-load / auto-accept precision figures; their recall is reported by seizure_breakdown().
+            gt_classes = {item_class(s["item"]) for s in g["seizures"]}
+            for f in facts:
+                if f.field == "seizure" and f.normalized.get("quantity") is None:
+                    _conf(conf_stats, per_field_conf, "seizure_items", f, item_class(f.value.get("item")) in gt_classes)
             # ---- sections (header line present in FIR and chargesheet only)
             if d.doc_type in ("fir", "chargesheet"):
                 ext_sec = [f for f in facts if f.field == "section" and f.normalized.get("kind") == "offence"]
@@ -215,6 +221,73 @@ def evaluate_split(years: set[int], threshold: float = 0.8, gt_path: Path = ROOT
         "by_field": {k: {"auto": v[0], "auto_precision": round(v[1] / v[0], 3) if v[0] else None, "review": v[2],
                          "review_precision": round(v[3] / v[2], 3) if v[2] else None} for k, v in per_field_conf.items()},
     }
+    return out
+
+
+def item_class(item: str | None) -> str | None:
+    """Seizure item → class used for case-level scoring (same classes as the legal engine's substance classes)."""
+    s = (item or "").lower()
+    if "currency" in s:
+        return "marked_currency"
+    if "wash" in s:
+        return "wash"
+    if "ganja" in s:
+        return "ganja"
+    if "arrack" in s or "saara" in s or re.search(r"\bsara\b", s):
+        return "arrack"
+    if any(k in s for k in ("imfl", "liquor", "beer", "ndpl")):
+        return "liquor"
+    return None
+
+
+def seizure_breakdown(years: set[int], threshold: float = 0.8, gt_path: Path = ROOT / "data" / "ground_truth.json",
+                      perturb: str | None = None, seed_salt: int = 0) -> dict:
+    """P5c: case-level seizure evaluation per offence type (offence type is read from ground truth for EVALUATION grouping only).
+
+    seizure_items      case level: set of seized item classes {arrack, liquor, ganja, wash, marked_currency} — extracted
+                       from all documents of the case vs ground truth. This scores seizures whose quantity is NOT written
+                       (narrative decoy FIRs), which the quantity metric cannot see.
+    seizure_quantities document level, as in evaluate_split (only quantities whose written form occurs in the document).
+    cases_with_seizure share of cases with at least one seizure fact."""
+    gt = {c["case_id"]: c for c in json.loads(gt_path.read_text(encoding="utf-8"))["cases"]}
+    ex = RuleExtractor(threshold=threshold)
+    agg = defaultdict(lambda: {"cases": 0, "cases_with_seizure": 0, "items": [0, 0, 0], "qty": [0, 0, 0], "auto": 0, "auto_correct": 0})
+    for case_id, docs in iter_cases(RAW_DIR, years):
+        g = gt.get(case_id)
+        if not g:
+            continue
+        off = g["offence_type"]
+        ext_items, n_seiz = set(), 0
+        for d in docs:
+            if perturb:
+                import copy
+                d = copy.copy(d)
+                d.text = PERTURBATIONS[perturb](d.text, random.Random(zlib.crc32(d.doc_id.encode("utf-8")) ^ seed_salt))
+            facts = [f for f in ex.extract_document(d) if f.field == "seizure"]
+            n_seiz += len(facts)
+            gt_items = {item_class(s["item"]) for s in g["seizures"]}
+            for f in facts:
+                c = item_class(f.value.get("item"))
+                if c:
+                    ext_items.add(c)
+                if f.status == "auto_accepted":
+                    for a in (agg[off], agg["ALL"]):
+                        a["auto"] += 1; a["auto_correct"] += int(c in gt_items)
+            gt_q = {(float(s["quantity"]), s["unit"]) for s in g["seizures"] if s["unit"] != "INR" and any(w in d.text for w in s.get("as_written", []))}
+            ex_q = {(f.normalized.get("quantity"), f.normalized.get("unit")) for f in facts if f.normalized.get("unit") not in ("INR", None) and f.normalized.get("quantity") is not None}
+            for a in (agg[off], agg["ALL"]):
+                a["qty"][0] += len(ex_q & gt_q); a["qty"][1] += len(ex_q - gt_q); a["qty"][2] += len(gt_q - ex_q)
+        gt_items = {item_class(s["item"]) for s in g["seizures"]} - {None}
+        for a in (agg[off], agg["ALL"]):
+            a["cases"] += 1
+            a["cases_with_seizure"] += int(n_seiz > 0)
+            a["items"][0] += len(ext_items & gt_items); a["items"][1] += len(ext_items - gt_items); a["items"][2] += len(gt_items - ext_items)
+    out = {"years": sorted(years), "perturbation": perturb, "by_offence_type": {}}
+    for k, a in sorted(agg.items()):
+        out["by_offence_type"][k] = {"cases": a["cases"], "cases_with_seizure_fact": a["cases_with_seizure"],
+                                     "seizure_items": _prf(*a["items"]), "seizure_quantities": _prf(*a["qty"]),
+                                     "auto_accepted_seizure_facts": a["auto"],
+                                     "auto_item_precision": round(a["auto_correct"] / a["auto"], 3) if a["auto"] else None}
     return out
 
 
@@ -316,15 +389,53 @@ def render_markdown(dev: dict, test: dict, robust: dict | None = None, baseline:
     return "\n".join(L) + "\n"
 
 
+def render_seizures(after: dict, before: dict | None) -> str:
+    """P5c section: case-level seizure items and quantities per offence type, before / after the narrative decoy rule."""
+    L = ["", "## Seizures by offence type — P5c narrative decoy rule, before → after", "",
+         "Narrative decoy FIRs say that the decoy bought liquor with marked notes but never how much; the P5 seizure rule is "
+         "quantity-anchored, so those cases had no seizure fact at all. P5c records such seizures with quantity *not stated* "
+         "(never a guessed number), corroborated by the diaries' \"sample of X sold to the decoy\". Rules written on the 2021–2023 "
+         "decoy documents only; the 2024–2026 test set below was run once, after the rules were frozen. `seizure items` is "
+         "case-level (seized item classes vs ground truth) — the only way to score a seizure whose quantity is not written; "
+         "`quantities` is the document-level quantity metric (unchanged by P5c: the quantities are simply not in these documents).", ""]
+    def row(name, a, b):
+        def f(x, k, m):
+            return f"{x[k][m]:.3f}" if x else "—"
+        return (f"| {name} | {(b or a)['cases']} | {b['cases_with_seizure_fact'] if b else '—'} → {a['cases_with_seizure_fact']} | "
+                f"{f(b, 'seizure_items', 'precision')} → {a['seizure_items']['precision']:.3f} | {f(b, 'seizure_items', 'recall')} → {a['seizure_items']['recall']:.3f} | "
+                f"{f(b, 'seizure_quantities', 'f1')} → {a['seizure_quantities']['f1']:.3f} | {(b or {}).get('auto_item_precision', '—')} → {a['auto_item_precision']} |")
+    for split in ("test", "dev"):
+        L += [f"### {'Test 2024–2026' if split == 'test' else 'Dev 2021–2023'}", "",
+              "| Offence type | cases | cases with a seizure fact | item precision | item recall | quantity F1 | auto-accepted item precision |",
+              "|---|---|---|---|---|---|---|"]
+        for k, a in after[split]["by_offence_type"].items():
+            b = (before or {}).get(split, {}).get("by_offence_type", {}).get(k)
+            L.append(row(k, a, b))
+        L.append("")
+    L += ["### Test set under corruption (decoy / all cases, item recall and auto-accepted item precision)", "",
+          "| Corruption | decoy item recall | decoy auto precision | all-case item recall | all-case auto precision |", "|---|---|---|---|---|"]
+    for k, r in after["test_robustness"].items():
+        a, al = r["by_offence_type"]["decoy"], r["by_offence_type"]["ALL"]
+        b = (before or {}).get("test_robustness", {}).get(k, {}).get("by_offence_type", {})
+        bd, ba = b.get("decoy"), b.get("ALL")
+        L.append(f"| {k} | {bd['seizure_items']['recall'] if bd else '—'} → {a['seizure_items']['recall']} | {bd['auto_item_precision'] if bd else '—'} → {a['auto_item_precision']} | "
+                 f"{ba['seizure_items']['recall'] if ba else '—'} → {al['seizure_items']['recall']} | {ba['auto_item_precision'] if ba else '—'} → {al['auto_item_precision']} |")
+    return "\n".join(L) + "\n"
+
+
 if __name__ == "__main__":
     dev = evaluate_split(DEV_YEARS)
     test = evaluate_split(TEST_YEARS)
     robust = {k: evaluate_split(TEST_YEARS, perturb=k) for k in PERTURBATIONS}
+    seiz = {"dev": seizure_breakdown(DEV_YEARS), "test": seizure_breakdown(TEST_YEARS),
+            "test_robustness": {k: seizure_breakdown(TEST_YEARS, perturb=k) for k in PERTURBATIONS}}
     rep = ROOT / "reports"
     rep.mkdir(exist_ok=True)
     base_path = rep / "extraction_eval_p5_baseline.json"
     baseline = json.loads(base_path.read_text(encoding="utf-8")) if base_path.exists() else None
-    (rep / "extraction_eval.json").write_text(json.dumps({"dev": dev, "test": test, "robustness": robust}, indent=1), encoding="utf-8")
-    md = render_markdown(dev, test, robust, baseline)
+    p5c_before_path = rep / "extraction_eval_p5c_before.json"
+    p5c_before = json.loads(p5c_before_path.read_text(encoding="utf-8")) if p5c_before_path.exists() else None
+    (rep / "extraction_eval.json").write_text(json.dumps({"dev": dev, "test": test, "robustness": robust, "seizures_p5c": seiz}, indent=1), encoding="utf-8")
+    md = render_markdown(dev, test, robust, baseline) + render_seizures(seiz, p5c_before)
     (rep / "extraction_eval.md").write_text(md, encoding="utf-8")
     print(md)

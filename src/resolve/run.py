@@ -29,13 +29,15 @@ from src.graph.build import strong_projection  # noqa: E402
 STOCK_MIN_CASES = 5
 
 
-def main():
-    con = connect()
+def resolve_pipeline(con) -> dict:
+    """Resolution → graph → networks → P6b triage with pooled-evidence merges, written to `con` (P6 tables).
+
+    Shared by main() and by src/risk/snapshot.py, which runs the SAME pipeline on an as-of-cutoff copy of the store so that
+    risk features never see a case, document or merge that did not exist at the cutoff."""
     mentions = load_mentions(con)
     res = resolve(mentions)
     pid_of_root = save_resolution(con, res)
-    pid_of_fact = {m.fact_id: pid_of_root[res.mention_cluster[i]] for i, m in enumerate(mentions)}
-    print("resolution:", json.dumps(res.stats))
+    resolution_stats = dict(res.stats)
 
     def graph_pass():
         G = build_graph(con)
@@ -52,11 +54,21 @@ def main():
         res.review_queue = [q for q in res.review_queue if (q["cluster_a"], q["cluster_b"]) not in merged]
         res = apply_pooled_merges(res, tri["merges"])
         pid_of_root = save_resolution(con, res)
-        pid_of_fact = {m.fact_id: pid_of_root[res.mention_cluster[i]] for i, m in enumerate(mentions)}
         G, P, nets = graph_pass()
     # cluster roots in tri refer to the pre-merge roots; map through mention_cluster to current roots → person ids
     pid_now = {root: pid_of_root[res.mention_cluster[root]] for root in list(res.mention_cluster)}
     save_triage(con, tri, pid_now)
+    pid_of_fact = {m.fact_id: pid_of_root[res.mention_cluster[i]] for i, m in enumerate(mentions)}
+    return {"mentions": mentions, "res": res, "pid_of_root": pid_of_root, "pid_of_fact": pid_of_fact, "G": G, "P": P, "nets": nets,
+            "tri": tri, "resolution_stats": resolution_stats}
+
+
+def main():
+    con = connect()
+    st = resolve_pipeline(con)
+    mentions, res, pid_of_root, pid_of_fact = st["mentions"], st["res"], st["pid_of_root"], st["pid_of_fact"]
+    G, P, nets, tri = st["G"], st["P"], st["nets"], st["tri"]
+    print("resolution:", json.dumps(st["resolution_stats"]))
     print("triage:", json.dumps(tri["stats"]))
     stock = stock_witnesses(G, con, STOCK_MIN_CASES)
     save_graph(con, G, nets, stock)

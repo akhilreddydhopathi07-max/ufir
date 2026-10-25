@@ -1,0 +1,824 @@
+{
+ "dev": {
+  "years": [
+   2021,
+   2022,
+   2023
+  ],
+  "perturbation": null,
+  "by_offence_type": {
+   "ALL": {
+    "cases": 153,
+    "cases_with_seizure_fact": 143,
+    "seizure_items": {
+     "tp": 161,
+     "fp": 0,
+     "fn": 20,
+     "precision": 1.0,
+     "recall": 0.89,
+     "f1": 0.942
+    },
+    "seizure_quantities": {
+     "tp": 204,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 208,
+    "auto_item_precision": 1.0
+   },
+   "decoy": {
+    "cases": 14,
+    "cases_with_seizure_fact": 4,
+    "seizure_items": {
+     "tp": 8,
+     "fp": 0,
+     "fn": 20,
+     "precision": 1.0,
+     "recall": 0.286,
+     "f1": 0.444
+    },
+    "seizure_quantities": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 8,
+    "auto_item_precision": 1.0
+   },
+   "ganja": {
+    "cases": 27,
+    "cases_with_seizure_fact": 27,
+    "seizure_items": {
+     "tp": 27,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 34,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 34,
+    "auto_item_precision": 1.0
+   },
+   "id_arrack": {
+    "cases": 32,
+    "cases_with_seizure_fact": 32,
+    "seizure_items": {
+     "tp": 32,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 41,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 41,
+    "auto_item_precision": 1.0
+   },
+   "ndpl_transport": {
+    "cases": 34,
+    "cases_with_seizure_fact": 34,
+    "seizure_items": {
+     "tp": 34,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 48,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 48,
+    "auto_item_precision": 1.0
+   },
+   "sale_without_licence": {
+    "cases": 18,
+    "cases_with_seizure_fact": 18,
+    "seizure_items": {
+     "tp": 18,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 28,
+    "auto_item_precision": 1.0
+   },
+   "wash_destruction": {
+    "cases": 28,
+    "cases_with_seizure_fact": 28,
+    "seizure_items": {
+     "tp": 42,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 49,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 49,
+    "auto_item_precision": 1.0
+   }
+  }
+ },
+ "test": {
+  "years": [
+   2024,
+   2025,
+   2026
+  ],
+  "perturbation": null,
+  "by_offence_type": {
+   "ALL": {
+    "cases": 147,
+    "cases_with_seizure_fact": 137,
+    "seizure_items": {
+     "tp": 152,
+     "fp": 0,
+     "fn": 20,
+     "precision": 1.0,
+     "recall": 0.884,
+     "f1": 0.938
+    },
+    "seizure_quantities": {
+     "tp": 202,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 207,
+    "auto_item_precision": 1.0
+   },
+   "decoy": {
+    "cases": 15,
+    "cases_with_seizure_fact": 5,
+    "seizure_items": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 20,
+     "precision": 1.0,
+     "recall": 0.333,
+     "f1": 0.5
+    },
+    "seizure_quantities": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 10,
+    "auto_item_precision": 1.0
+   },
+   "ganja": {
+    "cases": 24,
+    "cases_with_seizure_fact": 24,
+    "seizure_items": {
+     "tp": 24,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 31,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 31,
+    "auto_item_precision": 1.0
+   },
+   "id_arrack": {
+    "cases": 29,
+    "cases_with_seizure_fact": 29,
+    "seizure_items": {
+     "tp": 29,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 46,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 46,
+    "auto_item_precision": 1.0
+   },
+   "ndpl_transport": {
+    "cases": 38,
+    "cases_with_seizure_fact": 38,
+    "seizure_items": {
+     "tp": 38,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 51,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 51,
+    "auto_item_precision": 1.0
+   },
+   "sale_without_licence": {
+    "cases": 23,
+    "cases_with_seizure_fact": 23,
+    "seizure_items": {
+     "tp": 23,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 36,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 36,
+    "auto_item_precision": 1.0
+   },
+   "wash_destruction": {
+    "cases": 18,
+    "cases_with_seizure_fact": 18,
+    "seizure_items": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "seizure_quantities": {
+     "tp": 33,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "auto_accepted_seizure_facts": 33,
+    "auto_item_precision": 1.0
+   }
+  }
+ },
+ "test_robustness": {
+  "lowercase": {
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "perturbation": "lowercase",
+   "by_offence_type": {
+    "ALL": {
+     "cases": 147,
+     "cases_with_seizure_fact": 137,
+     "seizure_items": {
+      "tp": 152,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.884,
+      "f1": 0.938
+     },
+     "seizure_quantities": {
+      "tp": 147,
+      "fp": 55,
+      "fn": 0,
+      "precision": 0.728,
+      "recall": 1.0,
+      "f1": 0.842
+     },
+     "auto_accepted_seizure_facts": 207,
+     "auto_item_precision": 1.0
+    },
+    "decoy": {
+     "cases": 15,
+     "cases_with_seizure_fact": 5,
+     "seizure_items": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5
+     },
+     "seizure_quantities": {
+      "tp": 2,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.571
+     },
+     "auto_accepted_seizure_facts": 10,
+     "auto_item_precision": 1.0
+    },
+    "ganja": {
+     "cases": 24,
+     "cases_with_seizure_fact": 24,
+     "seizure_items": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 29,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.935,
+      "recall": 1.0,
+      "f1": 0.967
+     },
+     "auto_accepted_seizure_facts": 31,
+     "auto_item_precision": 1.0
+    },
+    "id_arrack": {
+     "cases": 29,
+     "cases_with_seizure_fact": 29,
+     "seizure_items": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 27,
+      "fp": 19,
+      "fn": 0,
+      "precision": 0.587,
+      "recall": 1.0,
+      "f1": 0.74
+     },
+     "auto_accepted_seizure_facts": 46,
+     "auto_item_precision": 1.0
+    },
+    "ndpl_transport": {
+     "cases": 38,
+     "cases_with_seizure_fact": 38,
+     "seizure_items": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 42,
+      "fp": 9,
+      "fn": 0,
+      "precision": 0.824,
+      "recall": 1.0,
+      "f1": 0.903
+     },
+     "auto_accepted_seizure_facts": 51,
+     "auto_item_precision": 1.0
+    },
+    "sale_without_licence": {
+     "cases": 23,
+     "cases_with_seizure_fact": 23,
+     "seizure_items": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 28,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.778,
+      "recall": 1.0,
+      "f1": 0.875
+     },
+     "auto_accepted_seizure_facts": 36,
+     "auto_item_precision": 1.0
+    },
+    "wash_destruction": {
+     "cases": 18,
+     "cases_with_seizure_fact": 18,
+     "seizure_items": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 19,
+      "fp": 14,
+      "fn": 0,
+      "precision": 0.576,
+      "recall": 1.0,
+      "f1": 0.731
+     },
+     "auto_accepted_seizure_facts": 33,
+     "auto_item_precision": 1.0
+    }
+   }
+  },
+  "no_punctuation": {
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "perturbation": "no_punctuation",
+   "by_offence_type": {
+    "ALL": {
+     "cases": 147,
+     "cases_with_seizure_fact": 137,
+     "seizure_items": {
+      "tp": 152,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.884,
+      "f1": 0.938
+     },
+     "seizure_quantities": {
+      "tp": 202,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 207,
+     "auto_item_precision": 1.0
+    },
+    "decoy": {
+     "cases": 15,
+     "cases_with_seizure_fact": 5,
+     "seizure_items": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 20,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5
+     },
+     "seizure_quantities": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 10,
+     "auto_item_precision": 1.0
+    },
+    "ganja": {
+     "cases": 24,
+     "cases_with_seizure_fact": 24,
+     "seizure_items": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 31,
+     "auto_item_precision": 1.0
+    },
+    "id_arrack": {
+     "cases": 29,
+     "cases_with_seizure_fact": 29,
+     "seizure_items": {
+      "tp": 29,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 46,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 46,
+     "auto_item_precision": 1.0
+    },
+    "ndpl_transport": {
+     "cases": 38,
+     "cases_with_seizure_fact": 38,
+     "seizure_items": {
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 51,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 51,
+     "auto_item_precision": 1.0
+    },
+    "sale_without_licence": {
+     "cases": 23,
+     "cases_with_seizure_fact": 23,
+     "seizure_items": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 36,
+     "auto_item_precision": 1.0
+    },
+    "wash_destruction": {
+     "cases": 18,
+     "cases_with_seizure_fact": 18,
+     "seizure_items": {
+      "tp": 28,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 33,
+     "auto_item_precision": 1.0
+    }
+   }
+  },
+  "typos_3pct": {
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "perturbation": "typos_3pct",
+   "by_offence_type": {
+    "ALL": {
+     "cases": 147,
+     "cases_with_seizure_fact": 129,
+     "seizure_items": {
+      "tp": 134,
+      "fp": 3,
+      "fn": 38,
+      "precision": 0.978,
+      "recall": 0.779,
+      "f1": 0.867
+     },
+     "seizure_quantities": {
+      "tp": 174,
+      "fp": 11,
+      "fn": 4,
+      "precision": 0.941,
+      "recall": 0.978,
+      "f1": 0.959
+     },
+     "auto_accepted_seizure_facts": 177,
+     "auto_item_precision": 0.983
+    },
+    "decoy": {
+     "cases": 15,
+     "cases_with_seizure_fact": 5,
+     "seizure_items": {
+      "tp": 8,
+      "fp": 1,
+      "fn": 22,
+      "precision": 0.889,
+      "recall": 0.267,
+      "f1": 0.41
+     },
+     "seizure_quantities": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.889
+     },
+     "auto_accepted_seizure_facts": 9,
+     "auto_item_precision": 0.889
+    },
+    "ganja": {
+     "cases": 24,
+     "cases_with_seizure_fact": 23,
+     "seizure_items": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.917,
+      "f1": 0.957
+     },
+     "seizure_quantities": {
+      "tp": 28,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.933,
+      "recall": 1.0,
+      "f1": 0.966
+     },
+     "auto_accepted_seizure_facts": 27,
+     "auto_item_precision": 1.0
+    },
+    "id_arrack": {
+     "cases": 29,
+     "cases_with_seizure_fact": 28,
+     "seizure_items": {
+      "tp": 25,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.962,
+      "recall": 0.862,
+      "f1": 0.909
+     },
+     "seizure_quantities": {
+      "tp": 41,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.953,
+      "f1": 0.976
+     },
+     "auto_accepted_seizure_facts": 37,
+     "auto_item_precision": 0.973
+    },
+    "ndpl_transport": {
+     "cases": 38,
+     "cases_with_seizure_fact": 33,
+     "seizure_items": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.868,
+      "f1": 0.93
+     },
+     "seizure_quantities": {
+      "tp": 39,
+      "fp": 7,
+      "fn": 1,
+      "precision": 0.848,
+      "recall": 0.975,
+      "f1": 0.907
+     },
+     "auto_accepted_seizure_facts": 43,
+     "auto_item_precision": 1.0
+    },
+    "sale_without_licence": {
+     "cases": 23,
+     "cases_with_seizure_fact": 23,
+     "seizure_items": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "seizure_quantities": {
+      "tp": 31,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.939,
+      "recall": 1.0,
+      "f1": 0.969
+     },
+     "auto_accepted_seizure_facts": 30,
+     "auto_item_precision": 1.0
+    },
+    "wash_destruction": {
+     "cases": 18,
+     "cases_with_seizure_fact": 17,
+     "seizure_items": {
+      "tp": 23,
+      "fp": 1,
+      "fn": 5,
+      "precision": 0.958,
+      "recall": 0.821,
+      "f1": 0.885
+     },
+     "seizure_quantities": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "auto_accepted_seizure_facts": 31,
+     "auto_item_precision": 0.968
+    }
+   }
+  }
+ }
+}

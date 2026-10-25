@@ -129,15 +129,18 @@ def _describe_person(name, others, attrs, lang):
 def _seizure_text(f, lang):
     v = f["value"]
     q, u = v.get("quantity"), v.get("unit")
-    qty = f"{q:g} {'L' if u == 'L' else u}" if q is not None else v.get("quantity_as_written", "")
+    qty = f"{q:g} {'L' if u == 'L' else u}" if q is not None else (v.get("quantity_as_written") or "")
     if u == "bottles" and v.get("litres"):
         qty += f" (≈ {v['litres']} L)"
-    if u == "INR":
+    if u == "INR" and q is not None:
         qty = f"Rs. {q:g}"
     item = v.get("item", "")
     item_te = {"ID arrack": "నాటుసారా", "fermented jaggery wash": "బెల్లం ఊట", "dry ganja": "ఎండు గంజాయి", "liquor bottles": "మద్యం బాటిళ్లు",
-               "marked currency notes": "గుర్తు పెట్టిన కరెన్సీ నోట్లు"}.get(item, item)
-    s = f"{qty} {item if lang == 'en' else item_te}"
+               "marked currency notes": "గుర్తు పెట్టిన కరెన్సీ నోట్లు", "ID arrack (sold to decoy)": "డికాయ్‌కు విక్రయించిన నాటుసారా",
+               "liquor bottles (sold to decoy)": "డికాయ్‌కు విక్రయించిన మద్యం"}.get(item, item)
+    s = f"{qty} {item if lang == 'en' else item_te}".strip()
+    if q is None:   # P5c: narrative seizure, quantity not written in the document — say so, never guess
+        s += " (quantity not stated)" if lang == "en" else " (పరిమాణం పేర్కొనలేదు)"
     if v.get("destroyed_on_spot"):
         s += " (destroyed on the spot)" if lang == "en" else " (అక్కడికక్కడే ధ్వంసం)"
     return s

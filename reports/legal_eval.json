@@ -3,7 +3,7 @@
  "index_built": "2026-10-24",
  "n_cases": 300,
  "unverified_emission": {
-  "suggestions_emitted": 4095,
+  "suggestions_emitted": 4393,
   "not_in_verified_index": 0,
   "rate": 0.0,
   "map_entries_refused_by_hard_rule": 0
@@ -17,31 +17,31 @@
    ],
    "n_cases": 153,
    "core": {
-    "tp": 707,
+    "tp": 767,
     "fp": 0,
-    "fn": 60,
+    "fn": 0,
     "precision": 1.0,
-    "recall": 0.9218,
-    "f1": 0.9593
+    "recall": 1.0,
+    "f1": 1.0
    },
    "core_plus_conditional": {
-    "tp": 964,
-    "fp": 29,
-    "fn": 77,
-    "precision": 0.9708,
-    "recall": 0.926,
-    "f1": 0.9479
+    "tp": 1041,
+    "fp": 32,
+    "fn": 0,
+    "precision": 0.9702,
+    "recall": 1.0,
+    "f1": 0.9849
    },
-   "exact_core_match_rate": 0.9346,
+   "exact_core_match_rate": 1.0,
    "era_match_rate": 1.0,
    "by_offence_type": {
     "decoy": {
-     "tp": 24,
+     "tp": 84,
      "fp": 0,
-     "fn": 60,
+     "fn": 0,
      "precision": 1.0,
-     "recall": 0.2857,
-     "f1": 0.4444,
+     "recall": 1.0,
+     "f1": 1.0,
      "n": 14
     },
     "ganja": {
@@ -92,20 +92,20 @@
    },
    "by_act": {
     "A.P. Excise Act, 1968": {
-     "tp": 278,
+     "tp": 308,
      "fp": 0,
-     "fn": 30,
+     "fn": 0,
      "precision": 1.0,
-     "recall": 0.9026,
-     "f1": 0.9488
+     "recall": 1.0,
+     "f1": 1.0
     },
     "A.P. Prohibition Act, 1995": {
-     "tp": 348,
+     "tp": 378,
      "fp": 0,
-     "fn": 30,
+     "fn": 0,
      "precision": 1.0,
-     "recall": 0.9206,
-     "f1": 0.9587
+     "recall": 1.0,
+     "f1": 1.0
     },
     "NDPS Act, 1985": {
      "tp": 81,
@@ -125,31 +125,31 @@
    ],
    "n_cases": 147,
    "core": {
-    "tp": 674,
+    "tp": 734,
     "fp": 0,
-    "fn": 60,
+    "fn": 0,
     "precision": 1.0,
-    "recall": 0.9183,
-    "f1": 0.9574
+    "recall": 1.0,
+    "f1": 1.0
    },
    "core_plus_conditional": {
-    "tp": 928,
+    "tp": 1004,
     "fp": 34,
-    "fn": 76,
-    "precision": 0.9647,
-    "recall": 0.9243,
-    "f1": 0.944
+    "fn": 0,
+    "precision": 0.9672,
+    "recall": 1.0,
+    "f1": 0.9833
    },
-   "exact_core_match_rate": 0.932,
+   "exact_core_match_rate": 1.0,
    "era_match_rate": 1.0,
    "by_offence_type": {
     "decoy": {
-     "tp": 30,
+     "tp": 90,
      "fp": 0,
-     "fn": 60,
+     "fn": 0,
      "precision": 1.0,
-     "recall": 0.3333,
-     "f1": 0.5,
+     "recall": 1.0,
+     "f1": 1.0,
      "n": 15
     },
     "ganja": {
@@ -200,20 +200,20 @@
    },
    "by_act": {
     "A.P. Excise Act, 1968": {
-     "tp": 259,
+     "tp": 289,
      "fp": 0,
-     "fn": 30,
+     "fn": 0,
      "precision": 1.0,
-     "recall": 0.8962,
-     "f1": 0.9453
+     "recall": 1.0,
+     "f1": 1.0
     },
     "A.P. Prohibition Act, 1995": {
-     "tp": 343,
+     "tp": 373,
      "fp": 0,
-     "fn": 30,
+     "fn": 0,
      "precision": 1.0,
-     "recall": 0.9196,
-     "f1": 0.9581
+     "recall": 1.0,
+     "f1": 1.0
     },
     "NDPS Act, 1985": {
      "tp": 72,
@@ -1230,8 +1230,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -1257,11 +1256,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "CLP_2024_004": {
@@ -1700,8 +1701,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -1727,11 +1727,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "GDV_2022_017": {
@@ -2437,8 +2439,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -2464,11 +2465,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "GNT_E_2022_001": {
@@ -4134,8 +4137,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -4161,11 +4163,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 20,
    "flags": {
-    "cited_but_unsupported": 3,
-    "era_mismatch": 1
+    "cited_but_unsupported": 1,
+    "era_mismatch": 1,
+    "supported_but_not_cited": 3
    }
   },
   "GNT_W_2025_003": {
@@ -4298,8 +4302,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -4325,11 +4328,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 18,
    "flags": {
-    "cited_but_unsupported": 2,
-    "era_mismatch": 1
+    "cited_but_unsupported": 1,
+    "era_mismatch": 1,
+    "supported_but_not_cited": 3
    }
   },
   "GNT_W_2026_003": {
@@ -6572,8 +6577,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -6599,10 +6603,12 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 18,
    "flags": {
-    "cited_but_unsupported": 3
+    "cited_but_unsupported": 1,
+    "supported_but_not_cited": 3
    }
   },
   "KKD_2025_008": {
@@ -6694,8 +6700,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -6721,11 +6726,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 18,
    "flags": {
-    "cited_but_unsupported": 3,
-    "era_mismatch": 1
+    "cited_but_unsupported": 1,
+    "era_mismatch": 1,
+    "supported_but_not_cited": 3
    }
   },
   "KVR_2022_002": {
@@ -6868,8 +6875,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -6895,11 +6901,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "MGL_2021_002": {
@@ -7290,8 +7298,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -7317,11 +7324,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "MGL_2024_002": {
@@ -8074,8 +8083,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -8101,11 +8109,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 18,
    "flags": {
-    "cited_but_unsupported": 3,
-    "era_mismatch": 1
+    "cited_but_unsupported": 1,
+    "era_mismatch": 1,
+    "supported_but_not_cited": 3
    }
   },
   "NRT_2021_002": {
@@ -9184,8 +9194,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -9211,11 +9220,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "NZV_2024_001": {
@@ -11352,8 +11363,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -11379,11 +11389,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 17,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "PNR_2022_003": {
@@ -11417,8 +11429,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -11444,11 +11455,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "PNR_2022_007": {
@@ -11572,8 +11585,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -11599,11 +11611,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 17,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "PNR_2023_005": {
@@ -12905,8 +12919,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -12932,11 +12945,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "RJY_2024_007": {
@@ -12970,8 +12985,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -12997,11 +13011,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 20,
    "flags": {
-    "cited_but_unsupported": 3,
-    "era_mismatch": 1
+    "cited_but_unsupported": 1,
+    "era_mismatch": 1,
+    "supported_but_not_cited": 3
    }
   },
   "RJY_2026_003": {
@@ -13492,8 +13508,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -13519,11 +13534,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "SMK_2024_005": {
@@ -13832,8 +13849,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -13859,11 +13875,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "STP_2021_011": {
@@ -14894,8 +14912,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -14921,11 +14938,13 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 12,
    "flags": {
-    "cited_but_unsupported": 2,
-    "cited_not_in_verified_index": 1
+    "cited_but_unsupported": 1,
+    "cited_not_in_verified_index": 1,
+    "supported_but_not_cited": 3
    }
   },
   "TNL_2021_009": {
@@ -16157,8 +16176,7 @@
      "8(e)"
     ]
    ],
-   "predicted_core": [],
-   "missing": [
+   "predicted_core": [
     [
      "A.P. Excise Act, 1968",
      "15"
@@ -16184,10 +16202,12 @@
      "8(e)"
     ]
    ],
+   "missing": [],
    "extra": [],
-   "n_suggestions": 0,
+   "n_suggestions": 20,
    "flags": {
-    "cited_but_unsupported": 3
+    "cited_but_unsupported": 1,
+    "supported_but_not_cited": 3
    }
   },
   "TNL_2025_011": {
@@ -17643,15 +17663,15 @@
   "cases_with_any_flag": 300,
   "flags_by_type": {
    "cited_not_in_verified_index": 341,
-   "cited_but_unsupported": 312,
-   "supported_but_not_cited": 585,
+   "cited_but_unsupported": 286,
+   "supported_but_not_cited": 645,
    "cited_needs_supporting_fact": 170,
    "era_mismatch": 64
   },
   "cases_by_type": {
    "cited_not_in_verified_index": 222,
    "cited_but_unsupported": 225,
-   "supported_but_not_cited": 229,
+   "supported_but_not_cited": 249,
    "cited_needs_supporting_fact": 159,
    "era_mismatch": 64
   },
@@ -17665,16 +17685,16 @@
    "cited_but_unsupported": {
     "A.P. Excise Act, 1968 s.34(e)": 72,
     "A.P. Prohibition Act, 1995 s.8(b)": 61,
-    "A.P. Excise Act, 1968 s.34(a)": 42,
     "A.P. Excise Act, 1968 s.37": 41,
     "IPC, 1860 s.273": 38,
-    "A.P. Prohibition Act, 1995 s.8(a)": 29
+    "A.P. Prohibition Act, 1995 s.8(a)": 29,
+    "BNS, 2023 s.275": 23
    },
    "supported_but_not_cited": {
+    "A.P. Prohibition Act, 1995 s.7A": 114,
+    "A.P. Prohibition Act, 1995 s.8(e)": 114,
     "A.P. Prohibition Act, 1995 s.7": 113,
     "A.P. Prohibition Act, 1995 s.8(b)": 113,
-    "A.P. Prohibition Act, 1995 s.7A": 94,
-    "A.P. Prohibition Act, 1995 s.8(e)": 94,
     "A.P. Excise Act, 1968 s.13(1)(f)": 46,
     "A.P. Excise Act, 1968 s.34(e)": 46
    },
