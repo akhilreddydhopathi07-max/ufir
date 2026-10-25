@@ -38,6 +38,19 @@ Precision is undefined for the no-reoffence baseline (it flags nobody); its ROC-
 | **actually reoffended** | 52 | 13 |
 | **did not** | 54 | 168 |
 
+### Review budget fixed at 20 % (P9a)
+
+The budget was fixed at 20 % **before** this figure was computed, on the same stored test predictions (no re-tuning): at each test cutoff officers review the 20 % of scored persons with the highest scores (rounded up; ties at the boundary shared in expectation). Recall @ top 20 % = share of all reoffenders inside the reviewed lists; precision = share of reviewed persons who reoffended.
+
+| System | Reviewed | Reoffenders caught | Recall @ top 20 % | Precision within the 20 % |
+|---|---|---|---|---|
+| **Logistic regression (model)** | 58 | 29.5 of 65 | 0.454 [0.35–0.67] | 0.509 [0.39–0.69] |
+| Rule baseline: prior-case count | 58 | 29.0 of 65 | 0.446 [0.34–0.59] | 0.500 [0.35–0.63] |
+| Baseline: no score (random order) | 58 | 13.2 of 65 | 0.202 [0.20–0.21] | 0.227 [0.15–0.30] |
+| Random forest (comparison) | 58 | 30.0 of 65 | 0.462 [0.35–0.59] | 0.517 [0.34–0.67] |
+
+At the same review effort the model finds 45% of reoffenders and the prior-case count 45%. Note that the headline recall (0.80 vs 0.55) compares different review loads: at its threshold the model flags 37% of persons, the ≥ 2-priors rule 25%; the 20 % budget is the like-for-like comparison.
+
 Model minus rule baseline (paired person-clustered bootstrap): ROC-AUC +0.127 [+0.07, +0.19], F1 +0.086 [-0.01, +0.18].
 
 ### Reading the numbers
@@ -101,6 +114,10 @@ Agreement 0.939 (κ 0.82) over 439 matched person-cutoffs. The disagreements are
 
 Each score lists its top three risk-raising factors, computed from the model itself: coefficient × standardised value, relative to the average training person, with related features merged into one sentence (prior cases + districts + stations; network membership + size). See reports/sample_risk_cards.md.
 
+## Risk bands (P9a: rank-based)
+
+Bands are ranks, not probabilities: within the district of the person's most recent case, **High = top 10 % of scored persons, Medium = next 20 %, Low = the rest**. A card reads e.g. "High — top 4 % in Krishna" next to the score. Ranking within the district keeps each district's review list proportionate to its own caseload. On the test cutoffs (banded per cutoff and district): High 21 of 33 reoffended (64%); Medium 25 of 57 reoffended (44%); Low 19 of 197 reoffended (10%).
+
 ## Current scores
 
-As of 2026-10-25: 153 accused persons scored with model risk-lr-27f2bdab27 — 44 high, 53 medium, 56 low (high ≥ 0.218; medium ≥ 0.150, the range that catches 90 % of training reoffenders). Stored with their factors in data/ufir.db `risk_scores` (purpose = 'current'); the 287 test-cutoff scores are stored with purpose = 'test_evaluation'.
+As of 2026-10-25: 153 accused persons scored with model risk-lr-27f2bdab27 — 17 high, 31 medium, 105 low (rank-based, per district). Stored with their factors, district rank and band in data/ufir.db `risk_scores` (purpose = 'current'); the 287 test-cutoff scores are stored with purpose = 'test_evaluation'.

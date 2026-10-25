@@ -20,13 +20,14 @@ sys.path.insert(0, str(ROOT))
 
 from src.extract.store import DB_PATH  # noqa: E402
 from src.risk.dataset import TEST_CUTOFFS, TRAIN_CUTOFFS, build, matrix  # noqa: E402
-from src.risk.evaluate import (B_BOOT, GUARDRAILS, METRICS, bootstrap_ci, chart, label_agreement, metrics, per_district,  # noqa: E402
-                               render)
+from src.risk.evaluate import (B_BOOT, GUARDRAILS, METRICS, REVIEW_BUDGET, at_budget, at_budget_ci, bootstrap_ci, chart,  # noqa: E402
+                               label_agreement, metrics, per_district, rank_bands, render)
 from src.risk.features import FEATURE_NAMES, compute_features, transform  # noqa: E402
 from src.risk.labels import LabelSource  # noqa: E402
 from src.risk.model import FEATURE_SETS, RULE_MIN_PRIORS, coefficients, fit_config, select_config, top_factors  # noqa: E402
 from src.risk.snapshot import make_snapshot  # noqa: E402
 
+DISTRICT_TE = {d["district"]: d.get("district_te", d["district"]) for d in json.loads((ROOT / "data" / "jurisdictions.json").read_text(encoding="utf-8"))["districts"]}
 SCORING_DATE = "2026-10-25"           # "today" for the current risk cards (documents dated later are not yet in the record)
 CARD_PERSONS = ["Kakarla Siva", "Chintala Bhaskar", "Gopi Madala"]   # top members of the detected N5 network (P6 hero)
 GUARDRAIL_LINE = ("For prioritising review and follow-up only — never a basis for arrest, bail or any adverse action on its own. "
@@ -34,22 +35,13 @@ GUARDRAIL_LINE = ("For prioritising review and follow-up only — never a basis 
 GUARDRAIL_LINE_TE = ("సమీక్ష, ఫాలో-అప్ ప్రాధాన్యత కోసం మాత్రమే — అరెస్టు, బెయిల్ లేదా ఏ ప్రతికూల చర్యకూ ఇది ఒక్కటే ఆధారం కాదు. "
                      "ప్రతి అంశాన్ని సవాలు చేయవచ్చు; ఈ స్కోరు, దానిపై ప్రతి చర్య ఆడిట్ ట్రయిల్‌లో నమోదవుతాయి.")
 RISK_SCHEMA = """
-CREATE TABLE IF NOT EXISTS risk_scores (
+DROP TABLE IF EXISTS risk_scores;
+CREATE TABLE risk_scores (
   score_id INTEGER PRIMARY KEY AUTOINCREMENT, person_id TEXT, snapshot_person_id TEXT, cutoff TEXT, purpose TEXT,
-  model TEXT, model_version TEXT, score REAL, band TEXT, threshold REAL, factors_json TEXT, features_json TEXT,
-  label INTEGER, guardrail TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+  model TEXT, model_version TEXT, score REAL, band TEXT, district TEXT, district_rank INTEGER, district_n INTEGER, top_pct INTEGER,
+  threshold REAL, factors_json TEXT, features_json TEXT, label INTEGER, guardrail TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_risk_person ON risk_scores(person_id, cutoff);
 """
-
-
-def recall_threshold(oof: np.ndarray, y: np.ndarray, target: float = 0.9) -> float:
-    pos = np.sort(oof[y == 1])[::-1]
-    k = max(1, math.ceil(target * len(pos)))
-    return float(pos[k - 1])
-
-
-def band_of(p: float, t_high: float, t_med: float) -> str:
-    return "high" if p >= t_high else ("medium" if p >= t_med else "low")
 
 
 def paired_delta(y, s_a, p_a, s_b, p_b, groups, B=B_BOOT, seed=20261026) -> dict:
@@ -93,7 +85,6 @@ def main():
     lr, idx_lr = fit_config(lr_cfg, Xtr, ytr)
     rf, idx_rf = fit_config(rf_cfg, Xtr, ytr)
     t_lr, t_rf = lr_cfg["threshold"], rf_cfg["threshold"]
-    t_med = min(recall_threshold(lr_cfg["_oof"], ytr, 0.9), t_lr)
     feats_lr = FEATURE_SETS[lr_cfg["feature_set"]]
     coefs = coefficients(lr, feats_lr)
     version_src = json.dumps({"cfg": {k: v for k, v in lr_cfg.items() if not k.startswith("_")}, "coef": coefs,
@@ -107,12 +98,18 @@ def main():
     s_rf = rf.predict_proba(Xte[:, idx_rf])[:, 1]; p_rf = (s_rf >= t_rf).astype(int)
     prior = np.array([r.values["n_prior_cases"] for r in te]); p_rule = (prior >= RULE_MIN_PRIORS).astype(int)
     p_none = np.zeros(len(yte), dtype=int); s_none = np.zeros(len(yte))
+    cut_te = np.array([r.cutoff for r in te])
     systems = {}
     for key, pred, score, extra in (("model", p_lr, s_lr, {"threshold": t_lr, "config": f"{lr_cfg['feature_set']} features, L2 C = {lr_cfg['C']}"}),
                                     ("rule", p_rule, prior.astype(float), {"threshold": RULE_MIN_PRIORS, "config": "n_prior_cases ≥ 2"}),
                                     ("none", p_none, s_none, {"threshold": None, "config": "everyone predicted 0"}),
                                     ("forest", p_rf, s_rf, {"threshold": t_rf, "config": f"500 trees, min leaf {rf_cfg['min_samples_leaf']}, full features"})):
         systems[key] = {"test": r3(metrics(yte, pred, score)), "ci": bootstrap_ci(yte, pred, score, gte), **extra}
+        b = at_budget(yte, score, cut_te, REVIEW_BUDGET)
+        systems[key]["budget"] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in b.items()}
+        systems[key]["test"]["recall_at_budget"] = round(b["recall"], 4)
+        systems[key]["test"]["precision_at_budget"] = round(b["precision"], 4)
+        systems[key]["ci"].update(at_budget_ci(yte, score, cut_te, gte))
     systems["model"]["coefficients"] = coefs
     systems["model"]["intercept"] = round(float(lr.named_steps["logisticregression"].intercept_[0]), 4)
     delta = paired_delta(yte, s_lr, p_lr, prior.astype(float), p_rule, gte)
@@ -167,22 +164,27 @@ def main():
         gp = ls.global_person(pf.mention_fact_ids)
         facs = top_factors(lr, x, pf.values, feats_lr)
         current.append({"person_id": gp, "snapshot_person_id": pf.snapshot_person_id, "name": names.get(gp), "score": round(p, 4),
-                        "band": band_of(p, t_lr, t_med), "factors": facs, "values": pf.values, "prior_cases": pf.prior_cases,
+                        "district": pf.district, "factors": facs, "values": pf.values, "prior_cases": pf.prior_cases,
                         "n_mentions": len(pf.mention_fact_ids)})
-    test_rows = []
+    rank_bands(current)               # P9a: High = top 10 % in the district, Medium = next 20 %, Low = rest
+    test_items = []
     for r, p, y in zip(te, s_lr, yte):
         x = np.array([transform(f, r.values[f]) for f in FEATURE_NAMES])[idx_lr]
-        test_rows.append((r.person_id, r.snapshot_person_id, r.cutoff, "test_evaluation", "logistic_regression", model_version, round(float(p), 4),
-                          band_of(float(p), t_lr, t_med), t_lr, json.dumps(top_factors(lr, x, r.values, feats_lr), ensure_ascii=False),
-                          json.dumps(r.values), int(y), GUARDRAIL_LINE))
-    con.executemany("INSERT INTO risk_scores(person_id, snapshot_person_id, cutoff, purpose, model, model_version, score, band, threshold, factors_json, "
-                    "features_json, label, guardrail) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", test_rows)
+        test_items.append({"person_id": r.person_id, "snapshot_person_id": r.snapshot_person_id, "cutoff": r.cutoff, "score": round(float(p), 4),
+                           "district": r.district, "group": f"{r.cutoff}|{r.district}", "factors": top_factors(lr, x, r.values, feats_lr),
+                           "values": r.values, "label": int(y)})
+    rank_bands(test_items, group_key="group")
+    ins = ("INSERT INTO risk_scores(person_id, snapshot_person_id, cutoff, purpose, model, model_version, score, band, district, district_rank, district_n, "
+           "top_pct, threshold, factors_json, features_json, label, guardrail) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    test_rows = [(t["person_id"], t["snapshot_person_id"], t["cutoff"], "test_evaluation", "logistic_regression", model_version, t["score"], t["band"],
+                  t["district"], t["rank"], t["group_n"], t["top_pct"], t_lr, json.dumps(t["factors"], ensure_ascii=False), json.dumps(t["values"]),
+                  t["label"], GUARDRAIL_LINE) for t in test_items]
+    con.executemany(ins, test_rows)
     score_id = {}
     for c in current:
-        cur_ = con.execute("INSERT INTO risk_scores(person_id, snapshot_person_id, cutoff, purpose, model, model_version, score, band, threshold, factors_json, "
-                           "features_json, label, guardrail) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                           (c["person_id"], c["snapshot_person_id"], SCORING_DATE, "current", "logistic_regression", model_version, c["score"], c["band"], t_lr,
-                            json.dumps(c["factors"], ensure_ascii=False), json.dumps(c["values"]), None, GUARDRAIL_LINE))
+        cur_ = con.execute(ins, (c["person_id"], c["snapshot_person_id"], SCORING_DATE, "current", "logistic_regression", model_version, c["score"], c["band"],
+                                 c["district"], c["rank"], c["group_n"], c["top_pct"], t_lr, json.dumps(c["factors"], ensure_ascii=False),
+                                 json.dumps(c["values"]), None, GUARDRAIL_LINE))
         score_id[(c["person_id"], c["snapshot_person_id"])] = cur_.lastrowid
     con.commit()
     bands_count = {b: sum(1 for c in current if c["band"] == b) for b in ("high", "medium", "low")}
@@ -197,21 +199,35 @@ def main():
           "per_district": pdist, "fairness_note": fairness_note, "strict_check": {"train_cutoffs": strict_cut, "config": {k: v for k, v in cfg_s.items() if not k.startswith("_")}, "test": ms},
           "strict_note": strict_note, "label_agreement": agree, "agreement_note": agreement_note,
           "cv_table": [{k: v for k, v in r.items() if not k.startswith("_")} for r in sel["table"]],
-          "bands": {"high_at_or_above": round(t_lr, 4), "medium_at_or_above": round(t_med, 4), "definition": "high = flagged at the F1-optimal training threshold; medium = within the score range that catches 90 % of training reoffenders (out-of-fold); low = below"},
+          "bands": {"definition": "rank-based within the district of the person's most recent case: High = top 10 % of scored persons, Medium = next 20 %, Low = rest",
+                    "classification_threshold": round(t_lr, 4)},
+          "review_budget": REVIEW_BUDGET,
+          "test_band_outcomes": {b: {"n": sum(1 for t in test_items if t["band"] == b), "reoffended": sum(t["label"] for t in test_items if t["band"] == b)}
+                                 for b in ("high", "medium", "low")},
           "current_scoring": {"date": SCORING_DATE, "persons": len(current), "bands": bands_count}, "guardrails": GUARDRAILS}
     (rep / "risk_eval.json").write_text(json.dumps(ev, indent=1, ensure_ascii=False), encoding="utf-8")
     md = render(ev)
-    md += (f"\n## Current scores\n\nAs of {SCORING_DATE}: {len(current)} accused persons scored with model {model_version} — "
-           f"{bands_count['high']} high, {bands_count['medium']} medium, {bands_count['low']} low (high ≥ {t_lr:.3f}; medium ≥ {t_med:.3f}, the range that "
-           "catches 90 % of training reoffenders). Stored with their factors in data/ufir.db `risk_scores` (purpose = 'current'); the "
+    tbo = ev["test_band_outcomes"]
+    md += ("\n## Risk bands (P9a: rank-based)\n\nBands are ranks, not probabilities: within the district of the person's most recent case, "
+           "**High = top 10 % of scored persons, Medium = next 20 %, Low = the rest**. A card reads e.g. \"High — top 4 % in Krishna\" next to the "
+           "score. Ranking within the district keeps each district's review list proportionate to its own caseload. On the test cutoffs (banded per "
+           "cutoff and district): " + "; ".join(f"{b.title()} {tbo[b]['reoffended']} of {tbo[b]['n']} reoffended ({tbo[b]['reoffended'] / tbo[b]['n']:.0%})"
+                                                  for b in ("high", "medium", "low") if tbo[b]["n"]) + ".\n"
+           f"\n## Current scores\n\nAs of {SCORING_DATE}: {len(current)} accused persons scored with model {model_version} — "
+           f"{bands_count['high']} high, {bands_count['medium']} medium, {bands_count['low']} low (rank-based, per district). Stored with their factors, district "
+           "rank and band in data/ufir.db `risk_scores` (purpose = 'current'); the "
            f"{len(test_rows)} test-cutoff scores are stored with purpose = 'test_evaluation'.\n")
     (rep / "risk_eval.md").write_text(md, encoding="utf-8")
     chart(systems, assets / "risk_metrics.png")
+    # alternative title for the deck: the like-for-like (same review budget) reading of the same numbers
+    chart(systems, assets / "risk_metrics_alt_title.png",
+          title=f"Ranks reoffenders better (ROC-AUC {systems['model']['test']['roc_auc']:.2f} vs {systems['rule']['test']['roc_auc']:.2f}); "
+                f"at a 20 % review budget both find {systems['model']['budget']['recall']:.0%}")
 
     cards = ["# P8 — Sample risk cards (N5 network)", "",
              f"Scored as of {SCORING_DATE} with model `{model_version}` (logistic regression chosen on 2022–2023 training cutoffs; held-out test ROC-AUC "
              f"{systems['model']['test']['roc_auc']:.2f} [{systems['model']['ci']['roc_auc'][0]:.2f}–{systems['model']['ci']['roc_auc'][1]:.2f}], "
-             f"on synthetic data). Band: high ≥ {t_lr:.2f}; medium ≥ {t_med:.2f}; low below.", ""]
+             f"on synthetic data). Bands are ranks within the person's district: High = top 10 % of scored persons, Medium = next 20 %, Low = rest.", ""]
     for nm in CARD_PERSONS:
         cs = sorted([c for c in current if c["name"] == nm], key=lambda c: -c["n_mentions"])
         if not cs:
@@ -220,7 +236,9 @@ def main():
         c = cs[0]
         v = c["values"]
         cards += [f"## {nm} — {c['person_id']}", "",
-                  f"**Risk score {c['score']:.2f} · band: {c['band'].upper()}** (as of {SCORING_DATE}; audit log `risk_scores.score_id = {score_id[(c['person_id'], c['snapshot_person_id'])]}`)", "",
+                  f"**{c['band'].title()} — top {c['top_pct']} % in {c['district']}** · score {c['score']:.2f} (rank {c['rank']} of {c['group_n']} scored persons in "
+                  f"{c['district']}; as of {SCORING_DATE}; audit log `risk_scores.score_id = {score_id[(c['person_id'], c['snapshot_person_id'])]}`)", "",
+                  f"*{ {'high': 'అధిక', 'medium': 'మధ్యస్థ', 'low': 'తక్కువ'}[c['band']] } — {DISTRICT_TE.get(c['district'], c['district'])} జిల్లాలో టాప్ {c['top_pct']} %*", "",
                   "**Top factors**", ""]
         for i, f in enumerate(c["factors"], 1):
             cards.append(f"{i}. {f['text_en']} — *{f['text_te']}*  (adds {f['contribution_logodds']:+.2f} to the log-odds)")

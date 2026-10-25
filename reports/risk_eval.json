@@ -116,7 +116,9 @@
      "fp": 54,
      "fn": 13,
      "tn": 168
-    }
+    },
+    "recall_at_budget": 0.4538,
+    "precision_at_budget": 0.5086
    },
    "ci": {
     "accuracy": [
@@ -138,10 +140,24 @@
     "roc_auc": [
      0.753,
      0.889
+    ],
+    "recall_at_budget": [
+     0.351,
+     0.667
+    ],
+    "precision_at_budget": [
+     0.386,
+     0.689
     ]
    },
    "threshold": 0.2181,
    "config": "compact features, L2 C = 0.03",
+   "budget": {
+    "recall": 0.4538,
+    "precision": 0.5086,
+    "reviewed": 58,
+    "caught": 29.5
+   },
    "coefficients": {
     "n_prior_cases": 0.0017,
     "days_since_last_case": -0.0623,
@@ -169,7 +185,9 @@
      "fp": 37,
      "fn": 29,
      "tn": 185
-    }
+    },
+    "recall_at_budget": 0.4458,
+    "precision_at_budget": 0.4996
    },
    "ci": {
     "accuracy": [
@@ -191,10 +209,24 @@
     "roc_auc": [
      0.614,
      0.781
+    ],
+    "recall_at_budget": [
+     0.335,
+     0.591
+    ],
+    "precision_at_budget": [
+     0.349,
+     0.633
     ]
    },
    "threshold": 2,
-   "config": "n_prior_cases ≥ 2"
+   "config": "n_prior_cases ≥ 2",
+   "budget": {
+    "recall": 0.4458,
+    "precision": 0.4996,
+    "reviewed": 58,
+    "caught": 28.98
+   }
   },
   "none": {
    "test": {
@@ -211,7 +243,9 @@
      "fp": 0,
      "fn": 65,
      "tn": 222
-    }
+    },
+    "recall_at_budget": 0.2023,
+    "precision_at_budget": 0.2267
    },
    "ci": {
     "accuracy": [
@@ -230,10 +264,24 @@
     "roc_auc": [
      0.5,
      0.5
+    ],
+    "recall_at_budget": [
+     0.201,
+     0.208
+    ],
+    "precision_at_budget": [
+     0.151,
+     0.303
     ]
    },
    "threshold": null,
-   "config": "everyone predicted 0"
+   "config": "everyone predicted 0",
+   "budget": {
+    "recall": 0.2023,
+    "precision": 0.2267,
+    "reviewed": 58,
+    "caught": 13.15
+   }
   },
   "forest": {
    "test": {
@@ -250,7 +298,9 @@
      "fp": 180,
      "fn": 0,
      "tn": 42
-    }
+    },
+    "recall_at_budget": 0.4615,
+    "precision_at_budget": 0.5172
    },
    "ci": {
     "accuracy": [
@@ -272,10 +322,24 @@
     "roc_auc": [
      0.732,
      0.859
+    ],
+    "recall_at_budget": [
+     0.351,
+     0.593
+    ],
+    "precision_at_budget": [
+     0.34,
+     0.667
     ]
    },
    "threshold": 0.0319,
-   "config": "500 trees, min leaf 3, full features"
+   "config": "500 trees, min leaf 3, full features",
+   "budget": {
+    "recall": 0.4615,
+    "precision": 0.5172,
+    "reviewed": 58,
+    "caught": 30.0
+   }
   }
  },
  "delta_vs_rule": {
@@ -575,17 +639,31 @@
   }
  ],
  "bands": {
-  "high_at_or_above": 0.2181,
-  "medium_at_or_above": 0.1505,
-  "definition": "high = flagged at the F1-optimal training threshold; medium = within the score range that catches 90 % of training reoffenders (out-of-fold); low = below"
+  "definition": "rank-based within the district of the person's most recent case: High = top 10 % of scored persons, Medium = next 20 %, Low = rest",
+  "classification_threshold": 0.2181
+ },
+ "review_budget": 0.2,
+ "test_band_outcomes": {
+  "high": {
+   "n": 33,
+   "reoffended": 21
+  },
+  "medium": {
+   "n": 57,
+   "reoffended": 25
+  },
+  "low": {
+   "n": 197,
+   "reoffended": 19
+  }
  },
  "current_scoring": {
   "date": "2026-10-25",
   "persons": 153,
   "bands": {
-   "high": 44,
-   "medium": 53,
-   "low": 56
+   "high": 17,
+   "medium": 31,
+   "low": 105
   }
  },
  "guardrails": [

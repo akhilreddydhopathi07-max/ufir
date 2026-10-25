@@ -11,4 +11,10 @@ matplotlib>=3.7
 pdfplumber>=0.10
 # P8 risk model (needs scipy; on an offline VM install the scipy wheel from a local file first)
 scikit-learn>=1.5
-# Later tasks (P9): folium, fastapi, uvicorn, streamlit
+# P9a audit / API / dashboard / hotspots
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27            # FastAPI TestClient (tests only)
+folium>=0.17
+streamlit>=1.40
+pandas>=2.0

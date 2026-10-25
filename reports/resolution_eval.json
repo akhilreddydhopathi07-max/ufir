@@ -704,10 +704,10 @@
   "under_merged_ge3": 3,
   "edges": 301,
   "edge_types": {
+   "disclosed_associate": 56,
    "co_accused": 89,
    "shared_phone": 69,
-   "shared_vehicle": 87,
-   "disclosed_associate": 56
+   "shared_vehicle": 87
   }
  },
  "stock_witnesses": {
@@ -1903,6 +1903,7 @@
    "changes network membership": 172,
    "changes repeat-offender status": 170,
    "recent case (2026)": 268
-  }
+  },
+  "cards_stored": 114
  }
 }

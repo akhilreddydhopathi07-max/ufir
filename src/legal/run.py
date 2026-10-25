@@ -82,6 +82,12 @@ def main(argv=None):
     rep = ROOT / "reports"
     rep.mkdir(exist_ok=True)
     ev = evaluate(con, engine)
+    # P9a: store every case's suggestions and flags (read by src/service.py, the API, the UI and the audit backfill)
+    from src.legal.store import save_case_legal
+    for (cid,) in con.execute("SELECT case_id FROM cases ORDER BY case_id").fetchall():
+        cf, res = suggest_for_case(con, cid, engine)
+        save_case_legal(con, cid, res, check_case(cf, res, engine.index), facts_to_json(cf))
+    con.commit()
     (rep / "legal_eval.json").write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
     md = render_markdown(ev, engine)
     (rep / "legal_eval.md").write_text(md, encoding="utf-8")

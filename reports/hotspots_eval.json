@@ -1,0 +1,1282 @@
+{
+ "eps_km": 1.0,
+ "min_cases": 5,
+ "match_km": 2.0,
+ "geocoding": {
+  "village_register_station": 300,
+  "village_register_district": 0,
+  "approximate": 0
+ },
+ "n_cases": 300,
+ "planted": {
+  "H1": {
+   "label": "Kolakaluru Lanka (Tenali) — ID arrack distillation belt",
+   "places": [
+    {
+     "name": "Kolakaluru Lanka",
+     "lat": 16.283,
+     "lon": 80.67,
+     "station": "TNL"
+    }
+   ]
+  },
+  "H2": {
+   "label": "NH-16 Keesara Checkpost (Gannavaram) — NDPL transport interceptions",
+   "places": [
+    {
+     "name": "NH-16 Keesara Checkpost",
+     "lat": 16.553,
+     "lon": 80.82,
+     "station": "GNV"
+    }
+   ]
+  },
+  "H3": {
+   "label": "Kandrakota (Peddapuram) — ganja transit from Agency area",
+   "places": [
+    {
+     "name": "Kandrakota",
+     "lat": 17.092,
+     "lon": 82.126,
+     "station": "PDP"
+    }
+   ]
+  },
+  "H4": {
+   "label": "Sangadigunta (Guntur East) — belt shops / sale without licence",
+   "places": [
+    {
+     "name": "Sangadigunta",
+     "lat": 16.31,
+     "lon": 80.461,
+     "station": "GNT_E"
+    }
+   ]
+  }
+ },
+ "windows": {
+  "all years": {
+   "clusters_by_type": {
+    "all": 19,
+    "arrack": 1,
+    "wash": 1,
+    "liquor": 2,
+    "ganja": 1,
+    "decoy_sale": 0
+   },
+   "recovered_by_type_clustering": {
+    "H1": [
+     "ARRACK-1",
+     "WASH-1"
+    ],
+    "H2": [
+     "LIQUOR-1"
+    ],
+    "H3": [
+     "GANJA-1"
+    ],
+    "H4": [
+     "LIQUOR-2"
+    ]
+   },
+   "recall_type": 1.0,
+   "false_clusters_type": [],
+   "recovered_all_offences": {
+    "H1": [
+     "ALL-4"
+    ],
+    "H2": [
+     "ALL-2"
+    ],
+    "H3": [
+     "ALL-3"
+    ],
+    "H4": [
+     "ALL-1"
+    ]
+   },
+   "recall_all": 1.0,
+   "false_clusters_all": [
+    "ALL-5",
+    "ALL-6",
+    "ALL-7",
+    "ALL-8",
+    "ALL-9",
+    "ALL-10",
+    "ALL-11",
+    "ALL-12",
+    "ALL-13",
+    "ALL-14",
+    "ALL-15",
+    "ALL-16",
+    "ALL-17",
+    "ALL-18",
+    "ALL-19"
+   ],
+   "clusters": {
+    "all": [
+     {
+      "cluster_id": "ALL-1",
+      "n_cases": 19,
+      "lat": 16.31,
+      "lon": 80.461,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Sangadigunta",
+        19
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-04-26",
+      "last": "2026-03-10",
+      "offence_mix": {
+       "liquor": 17,
+       "decoy_sale": 1,
+       "arrack": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-2",
+      "n_cases": 19,
+      "lat": 16.553,
+      "lon": 80.82,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "NH-16 Keesara Checkpost",
+        19
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2021-03-26",
+      "last": "2026-09-05",
+      "offence_mix": {
+       "liquor": 19
+      }
+     },
+     {
+      "cluster_id": "ALL-3",
+      "n_cases": 19,
+      "lat": 17.092,
+      "lon": 82.126,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kandrakota",
+        19
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2021-01-10",
+      "last": "2026-08-26",
+      "offence_mix": {
+       "ganja": 18,
+       "liquor": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-4",
+      "n_cases": 19,
+      "lat": 16.283,
+      "lon": 80.67,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kolakaluru Lanka",
+        19
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-03-05",
+      "last": "2026-08-07",
+      "offence_mix": {
+       "wash": 9,
+       "arrack": 9,
+       "decoy_sale": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-5",
+      "n_cases": 8,
+      "lat": 16.375,
+      "lon": 80.12,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Panidem",
+        8
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-01-22",
+      "last": "2026-05-21",
+      "offence_mix": {
+       "wash": 2,
+       "ganja": 2,
+       "arrack": 2,
+       "decoy_sale": 1,
+       "liquor": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-6",
+      "n_cases": 7,
+      "lat": 16.521,
+      "lon": 80.772,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Surampalli",
+        7
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2021-01-11",
+      "last": "2026-03-05",
+      "offence_mix": {
+       "arrack": 2,
+       "liquor": 4,
+       "ganja": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-7",
+      "n_cases": 7,
+      "lat": 16.4,
+      "lon": 80.532,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Nidamarru",
+        7
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-05-17",
+      "last": "2024-07-04",
+      "offence_mix": {
+       "liquor": 2,
+       "ganja": 3,
+       "arrack": 1,
+       "decoy_sale": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-8",
+      "n_cases": 7,
+      "lat": 16.223,
+      "lon": 80.65,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Pedaravuru",
+        7
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-09-01",
+      "last": "2025-08-03",
+      "offence_mix": {
+       "decoy_sale": 2,
+       "liquor": 2,
+       "ganja": 1,
+       "arrack": 1,
+       "wash": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-9",
+      "n_cases": 6,
+      "lat": 16.608,
+      "lon": 82.016,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Muktheswaram",
+        6
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2021-04-08",
+      "last": "2026-03-02",
+      "offence_mix": {
+       "arrack": 3,
+       "decoy_sale": 1,
+       "liquor": 2
+      }
+     },
+     {
+      "cluster_id": "ALL-10",
+      "n_cases": 6,
+      "lat": 16.28,
+      "lon": 80.38,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Ankireddypalem",
+        6
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2024-06-29",
+      "last": "2026-09-28",
+      "offence_mix": {
+       "ganja": 2,
+       "liquor": 2,
+       "arrack": 1,
+       "wash": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-11",
+      "n_cases": 6,
+      "lat": 17.073,
+      "lon": 82.141,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Undur",
+        6
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2022-05-12",
+      "last": "2024-06-17",
+      "offence_mix": {
+       "liquor": 3,
+       "arrack": 1,
+       "decoy_sale": 2
+      }
+     },
+     {
+      "cluster_id": "ALL-12",
+      "n_cases": 5,
+      "lat": 16.35,
+      "lon": 80.37,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Perecherla",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2022-01-13",
+      "last": "2023-05-12",
+      "offence_mix": {
+       "liquor": 2,
+       "arrack": 1,
+       "wash": 1,
+       "ganja": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-13",
+      "n_cases": 5,
+      "lat": 16.798,
+      "lon": 80.806,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kokilampadu",
+        5
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2021-05-28",
+      "last": "2026-01-16",
+      "offence_mix": {
+       "liquor": 2,
+       "ganja": 1,
+       "arrack": 2
+      }
+     },
+     {
+      "cluster_id": "ALL-14",
+      "n_cases": 5,
+      "lat": 16.248,
+      "lon": 81.174,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Chennuru",
+        5
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2021-03-22",
+      "last": "2024-10-03",
+      "offence_mix": {
+       "liquor": 2,
+       "arrack": 2,
+       "ganja": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-15",
+      "n_cases": 5,
+      "lat": 16.086,
+      "lon": 80.559,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Nidubrolu",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-06-19",
+      "last": "2026-06-30",
+      "offence_mix": {
+       "arrack": 2,
+       "wash": 1,
+       "liquor": 1,
+       "ganja": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-16",
+      "n_cases": 5,
+      "lat": 16.031,
+      "lon": 80.539,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kasukarru",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2022-10-20",
+      "last": "2026-03-05",
+      "offence_mix": {
+       "decoy_sale": 2,
+       "wash": 1,
+       "arrack": 1,
+       "liquor": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-17",
+      "n_cases": 5,
+      "lat": 16.858,
+      "lon": 82.048,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Draksharama",
+        5
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2023-01-06",
+      "last": "2025-12-16",
+      "offence_mix": {
+       "liquor": 1,
+       "wash": 3,
+       "ganja": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-18",
+      "n_cases": 5,
+      "lat": 16.425,
+      "lon": 80.17,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Dhulipalla",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-02-02",
+      "last": "2026-05-13",
+      "offence_mix": {
+       "decoy_sale": 1,
+       "ganja": 2,
+       "wash": 1,
+       "arrack": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-19",
+      "n_cases": 5,
+      "lat": 16.405,
+      "lon": 80.19,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Nandigampadu",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-02-14",
+      "last": "2025-10-16",
+      "offence_mix": {
+       "wash": 1,
+       "liquor": 4
+      }
+     }
+    ],
+    "arrack": [
+     {
+      "cluster_id": "ARRACK-1",
+      "n_cases": 9,
+      "lat": 16.283,
+      "lon": 80.67,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kolakaluru Lanka",
+        9
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2022-02-22",
+      "last": "2026-08-07",
+      "offence_mix": {
+       "arrack": 9
+      }
+     }
+    ],
+    "wash": [
+     {
+      "cluster_id": "WASH-1",
+      "n_cases": 9,
+      "lat": 16.283,
+      "lon": 80.67,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kolakaluru Lanka",
+        9
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-03-05",
+      "last": "2026-02-06",
+      "offence_mix": {
+       "wash": 9
+      }
+     }
+    ],
+    "liquor": [
+     {
+      "cluster_id": "LIQUOR-1",
+      "n_cases": 19,
+      "lat": 16.553,
+      "lon": 80.82,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "NH-16 Keesara Checkpost",
+        19
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2021-03-26",
+      "last": "2026-09-05",
+      "offence_mix": {
+       "liquor": 19
+      }
+     },
+     {
+      "cluster_id": "LIQUOR-2",
+      "n_cases": 17,
+      "lat": 16.31,
+      "lon": 80.461,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Sangadigunta",
+        17
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-04-26",
+      "last": "2026-03-10",
+      "offence_mix": {
+       "liquor": 17
+      }
+     }
+    ],
+    "ganja": [
+     {
+      "cluster_id": "GANJA-1",
+      "n_cases": 18,
+      "lat": 17.092,
+      "lon": 82.126,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kandrakota",
+        18
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2021-01-10",
+      "last": "2026-08-26",
+      "offence_mix": {
+       "ganja": 18
+      }
+     }
+    ],
+    "decoy_sale": []
+   }
+  },
+  "2021–2023": {
+   "clusters_by_type": {
+    "all": 7,
+    "arrack": 0,
+    "wash": 1,
+    "liquor": 2,
+    "ganja": 1,
+    "decoy_sale": 0
+   },
+   "recovered_by_type_clustering": {
+    "H1": [
+     "WASH-1"
+    ],
+    "H2": [
+     "LIQUOR-2"
+    ],
+    "H3": [
+     "GANJA-1"
+    ],
+    "H4": [
+     "LIQUOR-1"
+    ]
+   },
+   "recall_type": 1.0,
+   "false_clusters_type": [],
+   "recovered_all_offences": {
+    "H1": [
+     "ALL-3"
+    ],
+    "H2": [
+     "ALL-4"
+    ],
+    "H3": [
+     "ALL-1"
+    ],
+    "H4": [
+     "ALL-2"
+    ]
+   },
+   "recall_all": 1.0,
+   "false_clusters_all": [
+    "ALL-5",
+    "ALL-6",
+    "ALL-7"
+   ],
+   "clusters": {
+    "all": [
+     {
+      "cluster_id": "ALL-1",
+      "n_cases": 12,
+      "lat": 17.092,
+      "lon": 82.126,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kandrakota",
+        12
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2021-01-10",
+      "last": "2023-12-29",
+      "offence_mix": {
+       "ganja": 11,
+       "liquor": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-2",
+      "n_cases": 11,
+      "lat": 16.31,
+      "lon": 80.461,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Sangadigunta",
+        11
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-04-26",
+      "last": "2023-08-17",
+      "offence_mix": {
+       "liquor": 10,
+       "decoy_sale": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-3",
+      "n_cases": 9,
+      "lat": 16.283,
+      "lon": 80.67,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kolakaluru Lanka",
+        9
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-03-05",
+      "last": "2023-12-11",
+      "offence_mix": {
+       "wash": 5,
+       "arrack": 4
+      }
+     },
+     {
+      "cluster_id": "ALL-4",
+      "n_cases": 8,
+      "lat": 16.553,
+      "lon": 80.82,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "NH-16 Keesara Checkpost",
+        8
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2021-03-26",
+      "last": "2023-08-12",
+      "offence_mix": {
+       "liquor": 8
+      }
+     },
+     {
+      "cluster_id": "ALL-5",
+      "n_cases": 6,
+      "lat": 16.4,
+      "lon": 80.532,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Nidamarru",
+        6
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-05-17",
+      "last": "2023-07-02",
+      "offence_mix": {
+       "liquor": 1,
+       "ganja": 3,
+       "arrack": 1,
+       "decoy_sale": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-6",
+      "n_cases": 6,
+      "lat": 16.375,
+      "lon": 80.12,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Panidem",
+        6
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-01-22",
+      "last": "2023-11-19",
+      "offence_mix": {
+       "wash": 2,
+       "ganja": 1,
+       "arrack": 1,
+       "decoy_sale": 1,
+       "liquor": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-7",
+      "n_cases": 5,
+      "lat": 16.35,
+      "lon": 80.37,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Perecherla",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2022-01-13",
+      "last": "2023-05-12",
+      "offence_mix": {
+       "liquor": 2,
+       "arrack": 1,
+       "wash": 1,
+       "ganja": 1
+      }
+     }
+    ],
+    "arrack": [],
+    "wash": [
+     {
+      "cluster_id": "WASH-1",
+      "n_cases": 5,
+      "lat": 16.283,
+      "lon": 80.67,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kolakaluru Lanka",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-03-05",
+      "last": "2023-12-11",
+      "offence_mix": {
+       "wash": 5
+      }
+     }
+    ],
+    "liquor": [
+     {
+      "cluster_id": "LIQUOR-1",
+      "n_cases": 10,
+      "lat": 16.31,
+      "lon": 80.461,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Sangadigunta",
+        10
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2021-04-26",
+      "last": "2023-08-17",
+      "offence_mix": {
+       "liquor": 10
+      }
+     },
+     {
+      "cluster_id": "LIQUOR-2",
+      "n_cases": 8,
+      "lat": 16.553,
+      "lon": 80.82,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "NH-16 Keesara Checkpost",
+        8
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2021-03-26",
+      "last": "2023-08-12",
+      "offence_mix": {
+       "liquor": 8
+      }
+     }
+    ],
+    "ganja": [
+     {
+      "cluster_id": "GANJA-1",
+      "n_cases": 11,
+      "lat": 17.092,
+      "lon": 82.126,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kandrakota",
+        11
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2021-01-10",
+      "last": "2023-12-29",
+      "offence_mix": {
+       "ganja": 11
+      }
+     }
+    ],
+    "decoy_sale": []
+   }
+  },
+  "2024–2026": {
+   "clusters_by_type": {
+    "all": 6,
+    "arrack": 1,
+    "wash": 0,
+    "liquor": 2,
+    "ganja": 1,
+    "decoy_sale": 0
+   },
+   "recovered_by_type_clustering": {
+    "H1": [
+     "ARRACK-1"
+    ],
+    "H2": [
+     "LIQUOR-1"
+    ],
+    "H3": [
+     "GANJA-1"
+    ],
+    "H4": [
+     "LIQUOR-2"
+    ]
+   },
+   "recall_type": 1.0,
+   "false_clusters_type": [],
+   "recovered_all_offences": {
+    "H1": [
+     "ALL-2"
+    ],
+    "H2": [
+     "ALL-1"
+    ],
+    "H3": [
+     "ALL-4"
+    ],
+    "H4": [
+     "ALL-3"
+    ]
+   },
+   "recall_all": 1.0,
+   "false_clusters_all": [
+    "ALL-5",
+    "ALL-6"
+   ],
+   "clusters": {
+    "all": [
+     {
+      "cluster_id": "ALL-1",
+      "n_cases": 11,
+      "lat": 16.553,
+      "lon": 80.82,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "NH-16 Keesara Checkpost",
+        11
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2024-02-03",
+      "last": "2026-09-05",
+      "offence_mix": {
+       "liquor": 11
+      }
+     },
+     {
+      "cluster_id": "ALL-2",
+      "n_cases": 10,
+      "lat": 16.283,
+      "lon": 80.67,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kolakaluru Lanka",
+        10
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2024-09-05",
+      "last": "2026-08-07",
+      "offence_mix": {
+       "arrack": 5,
+       "wash": 4,
+       "decoy_sale": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-3",
+      "n_cases": 8,
+      "lat": 16.31,
+      "lon": 80.461,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Sangadigunta",
+        8
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2024-01-20",
+      "last": "2026-03-10",
+      "offence_mix": {
+       "liquor": 7,
+       "arrack": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-4",
+      "n_cases": 7,
+      "lat": 17.092,
+      "lon": 82.126,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kandrakota",
+        7
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2024-07-22",
+      "last": "2026-08-26",
+      "offence_mix": {
+       "ganja": 7
+      }
+     },
+     {
+      "cluster_id": "ALL-5",
+      "n_cases": 6,
+      "lat": 16.28,
+      "lon": 80.38,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Ankireddypalem",
+        6
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2024-06-29",
+      "last": "2026-09-28",
+      "offence_mix": {
+       "ganja": 2,
+       "liquor": 2,
+       "arrack": 1,
+       "wash": 1
+      }
+     },
+     {
+      "cluster_id": "ALL-6",
+      "n_cases": 5,
+      "lat": 16.521,
+      "lon": 80.772,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Surampalli",
+        5
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2024-04-21",
+      "last": "2026-03-05",
+      "offence_mix": {
+       "liquor": 4,
+       "ganja": 1
+      }
+     }
+    ],
+    "arrack": [
+     {
+      "cluster_id": "ARRACK-1",
+      "n_cases": 5,
+      "lat": 16.283,
+      "lon": 80.67,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kolakaluru Lanka",
+        5
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2024-09-05",
+      "last": "2026-08-07",
+      "offence_mix": {
+       "arrack": 5
+      }
+     }
+    ],
+    "wash": [],
+    "liquor": [
+     {
+      "cluster_id": "LIQUOR-1",
+      "n_cases": 11,
+      "lat": 16.553,
+      "lon": 80.82,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "NH-16 Keesara Checkpost",
+        11
+       ]
+      ],
+      "districts": [
+       "Krishna"
+      ],
+      "first": "2024-02-03",
+      "last": "2026-09-05",
+      "offence_mix": {
+       "liquor": 11
+      }
+     },
+     {
+      "cluster_id": "LIQUOR-2",
+      "n_cases": 7,
+      "lat": 16.31,
+      "lon": 80.461,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Sangadigunta",
+        7
+       ]
+      ],
+      "districts": [
+       "Guntur"
+      ],
+      "first": "2024-01-20",
+      "last": "2026-03-10",
+      "offence_mix": {
+       "liquor": 7
+      }
+     }
+    ],
+    "ganja": [
+     {
+      "cluster_id": "GANJA-1",
+      "n_cases": 7,
+      "lat": 17.092,
+      "lon": 82.126,
+      "radius_km": 0.0,
+      "places": [
+       [
+        "Kandrakota",
+        7
+       ]
+      ],
+      "districts": [
+       "East Godavari"
+      ],
+      "first": "2024-07-22",
+      "last": "2026-08-26",
+      "offence_mix": {
+       "ganja": 7
+      }
+     }
+    ],
+    "decoy_sale": []
+   }
+  }
+ },
+ "sensitivity_min_cases": {
+  "3": {
+   "recall": 1.0,
+   "clusters": 12,
+   "false": 7
+  },
+  "4": {
+   "recall": 1.0,
+   "clusters": 7,
+   "false": 2
+  },
+  "5": {
+   "recall": 1.0,
+   "clusters": 5,
+   "false": 0
+  },
+  "6": {
+   "recall": 1.0,
+   "clusters": 5,
+   "false": 0
+  },
+  "8": {
+   "recall": 1.0,
+   "clusters": 5,
+   "false": 0
+  }
+ }
+}

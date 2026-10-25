@@ -1,1 +1,1 @@
-"""Crime hotspot detection by spatial clustering of offence locations with time decay, per offence type, and the district map (O4)."""
+"""Crime hotspots (O4): DBSCAN on geocoded offence locations. See hotspots.py; evaluation in evaluate.py."""

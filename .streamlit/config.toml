@@ -1,0 +1,11 @@
+# u-FIR dashboard look (read when `streamlit run src/ui/app.py` is started from the repository root)
+[theme]
+base = "light"
+primaryColor = "#12355b"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f4f7"
+textColor = "#1f2937"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

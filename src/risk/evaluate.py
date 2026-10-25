@@ -62,6 +62,62 @@ def per_district(districts, y, pred, score) -> dict:
     return out
 
 
+# ------------------------------------------------------------------------------------------------ review budget (P9a)
+REVIEW_BUDGET = 0.20   # fixed by the project lead BEFORE computing (P9a): officers review the top 20 % of scores at each cutoff
+
+
+def at_budget(y: np.ndarray, score: np.ndarray, cutoffs: np.ndarray, budget: float = REVIEW_BUDGET) -> dict:
+    """Recall / precision when officers review the top `budget` share of persons scored at each cutoff date (ceil), ranked by
+    score. Ties at the boundary are shared in expectation (as if broken at random), so a coarse score such as a prior-case
+    count gets no lucky tie-break."""
+    caught, reviewed = 0.0, 0
+    for c in sorted(set(cutoffs.tolist())):
+        m = cutoffs == c
+        yc, sc = y[m], score[m]
+        k = int(np.ceil(budget * len(yc)))
+        order = np.argsort(-sc, kind="stable")
+        thr = sc[order[k - 1]] if k else np.inf
+        above = sc > thr
+        tie = sc == thr
+        slots = k - int(above.sum())
+        caught += float(yc[above].sum()) + (float(yc[tie].sum()) * slots / int(tie.sum()) if tie.any() else 0.0)
+        reviewed += k
+    pos = float(y.sum())
+    return {"recall": caught / pos if pos else None, "precision": caught / reviewed if reviewed else None, "reviewed": reviewed, "caught": round(caught, 2)}
+
+
+def at_budget_ci(y, score, cutoffs, groups, B: int = B_BOOT, seed: int = 20261027) -> dict:
+    rng = np.random.default_rng(seed)
+    uniq = np.array(sorted(set(groups)))
+    idx_of = defaultdict(list)
+    for i, g in enumerate(groups):
+        idx_of[g].append(i)
+    rec, prec = [], []
+    for _ in range(B):
+        idx = np.concatenate([idx_of[g] for g in rng.choice(uniq, size=len(uniq), replace=True)])
+        r = at_budget(y[idx], score[idx], cutoffs[idx])
+        if r["recall"] is not None:
+            rec.append(r["recall"]); prec.append(r["precision"])
+    return {"recall_at_budget": [round(float(np.percentile(rec, 2.5)), 3), round(float(np.percentile(rec, 97.5)), 3)],
+            "precision_at_budget": [round(float(np.percentile(prec, 2.5)), 3), round(float(np.percentile(prec, 97.5)), 3)]}
+
+
+def rank_bands(items: list[dict], group_key: str = "district", score_key: str = "score", high: float = 0.10, medium: float = 0.20) -> None:
+    """Rank-based bands within each group (district): High = top 10 % of scored persons, Medium = next 20 %, Low = rest.
+    Adds 'rank', 'group_n', 'top_pct' and 'band' to every item in place."""
+    groups = defaultdict(list)
+    for it in items:
+        groups[it.get(group_key) or "unknown"].append(it)
+    for g, its in groups.items():
+        its.sort(key=lambda it: (-it[score_key], str(it.get("person_id"))))
+        n = len(its)
+        n_high, n_med = int(np.ceil(high * n)), int(np.ceil((high + medium) * n))
+        for i, it in enumerate(its, 1):
+            it["rank"], it["group_n"] = i, n
+            it["top_pct"] = max(1, int(np.ceil(100 * i / n)))
+            it["band"] = "high" if i <= n_high else ("medium" if i <= n_med else "low")
+
+
 # ------------------------------------------------------------------------------------------------ label agreement (eval only)
 def canonical_ids(rows, db_path: Path = ROOT / "data" / "ufir.db", gt_path: Path = ROOT / "data" / "ground_truth.json") -> list[str | None]:
     """Snapshot person → ground-truth person id by majority of its mentions (same name matching as P6 evaluation)."""
@@ -125,51 +181,54 @@ def label_agreement(rows, ref_path: Path = ROOT / "data" / "reoffence_labels.csv
 
 # ------------------------------------------------------------------------------------------------ chart
 SERIES = [("model", "Logistic regression (model)", "#2a78d6"), ("rule", "Rule: 2+ prior cases", "#eb6834"),
-          ("none", "Baseline: predict no reoffence", "#1baf7a")]
+          ("none", "No score: flag no one (random order for the top 20 %)", "#1baf7a")]
+CHART_METRICS = [("roc_auc", "ROC-AUC"), ("recall", "Recall"), ("recall_at_budget", "Recall @ top 20 %"), ("f1", "F1"), ("precision", "Precision"),
+                 ("accuracy", "Accuracy")]
 
 
-def chart(results: dict, path: Path) -> None:
-    """Grouped bars, one group per metric, three systems; 95% CI whiskers; value at each bar tip (relief rule: the aqua
-    slot is below 3:1 on the light surface, so every bar carries a visible label)."""
+def chart(results: dict, path: Path, title: str | None = None) -> None:
+    """Grouped bars, one group per metric (most decision-relevant first, accuracy last), three systems; 95 % CI whiskers; value
+    at each bar tip (relief rule: the aqua slot is below 3:1 on the light surface, so every bar carries a visible label)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     surface, ink, ink2, grid = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
-    labels = ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC"]
-    fig, ax = plt.subplots(figsize=(12, 6.2), dpi=160)
+    fig, ax = plt.subplots(figsize=(12.5, 6.4), dpi=160)
     fig.patch.set_facecolor(surface); ax.set_facecolor(surface)
-    x = np.arange(len(METRICS))
+    x = np.arange(len(CHART_METRICS))
     w = 0.24
     for i, (key, name, color) in enumerate(SERIES):
-        vals, lo, hi = [], [], []
-        for m in METRICS:
-            v = results[key]["test"][m]
+        vals, lo, hi, raws = [], [], [], []
+        for m, _ in CHART_METRICS:
+            v = results[key]["test"].get(m)
             ci = results[key]["ci"].get(m)
+            raws.append(v)
             vals.append(v if v is not None else 0.0)
             lo.append((v - ci[0]) if (ci and v is not None) else 0.0); hi.append((ci[1] - v) if (ci and v is not None) else 0.0)
         pos = x + (i - 1) * (w + 0.02)
         ax.bar(pos, vals, width=w, color=color, label=name, zorder=3, edgecolor=surface, linewidth=2)
         ax.errorbar(pos, vals, yerr=[lo, hi], fmt="none", ecolor=ink2, elinewidth=1.2, capsize=3, zorder=4)
-        for p_, v, m in zip(pos, vals, METRICS):
-            raw = results[key]["test"][m]
-            txt = "n/a" if raw is None else f"{raw:.2f}"
-            ax.text(p_, (v + (hi[METRICS.index(m)] if raw is not None else 0)) + 0.02, txt, ha="center", va="bottom", fontsize=10, color=ink)
-    ax.set_xticks(x); ax.set_xticklabels(labels, fontsize=13, color=ink)
-    ax.set_ylim(0, 1.12); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0]); ax.tick_params(axis="y", labelsize=11, colors=ink2)
-    ax.grid(axis="y", color=grid, linewidth=0.8, zorder=0)
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_color(grid)
-    n = results["model"]["test"]["n"]; pos_n = results["model"]["test"]["positives"]
-    ax.set_title(f"Reoffending risk on held-out 2024–early-2025 cutoffs (n = {n} person-cutoffs, {pos_n} reoffended)",
-                 fontsize=15, color=ink, loc="left", pad=56)
-    ax.text(0, 1.075, "Synthetic data with a planted reoffending process — shows the method end to end, not real-world accuracy. "
-            "Whiskers: 95% person-clustered bootstrap CI.", transform=ax.transAxes, fontsize=10.5, color=ink2)
+        for p_, v, h, raw in zip(pos, vals, hi, raws):
+            ax.text(p_, v + h + 0.02, "n/a" if raw is None else f"{raw:.2f}", ha="center", va="bottom", fontsize=10, color=ink)
+    ax.set_xticks(x); ax.set_xticklabels([lbl for _, lbl in CHART_METRICS], fontsize=13, color=ink)
+    ax.axvspan(len(CHART_METRICS) - 1.5, len(CHART_METRICS) - 0.5, color="#f1f0ec", zorder=0)
     acc0 = results["none"]["test"]["accuracy"]
-    ax.text(0, 1.03, f"Accuracy is ≈ {acc0:.2f} for all three because {acc0:.0%} did not reoffend — compare recall, F1 and ROC-AUC.",
-            transform=ax.transAxes, fontsize=10.5, color=ink2)
-    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.08), ncol=3, frameon=False, fontsize=12, labelcolor=ink)
-    fig.tight_layout()
+    ax.text(len(CHART_METRICS) - 1, 1.035, f"{acc0:.0%} did not reoffend —\naccuracy alone rewards flagging no one", ha="center", va="bottom",
+            fontsize=9.5, color=ink2)
+    ax.set_ylim(0, 1.16); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0]); ax.tick_params(axis="y", labelsize=11, colors=ink2)
+    ax.grid(axis="y", color=grid, linewidth=0.8, zorder=1)
+    for s_ in ("top", "right", "left"):
+        ax.spines[s_].set_visible(False)
+    ax.spines["bottom"].set_color(grid)
+    m, r = results["model"]["test"], results["rule"]["test"]
+    ax.set_title(title or f"Catches {m['recall']:.0%} of reoffenders vs {r['recall']:.0%} for the prior-cases rule", fontsize=17, color=ink, loc="left", pad=52)
+    n = m["n"]; pos_n = m["positives"]
+    ax.text(0, 1.115, f"Held-out 2024–early-2025 cutoffs · {n} person-cutoffs · {pos_n} reoffended in 12 months · synthetic data: a method check, "
+            "not real-world accuracy", transform=ax.transAxes, fontsize=10, color=ink2)
+    ax.text(0, 1.065, "Recall @ top 20 %: share of reoffenders inside the top 20 % of scores at each cutoff (budget fixed in advance) · whiskers: 95 % CI",
+            transform=ax.transAxes, fontsize=10, color=ink2)
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -0.08), ncol=3, frameon=False, fontsize=11.5, labelcolor=ink)
+    fig.subplots_adjust(left=0.055, right=0.985, top=0.80, bottom=0.15)
     fig.savefig(path, facecolor=surface)
     plt.close(fig)
 
@@ -268,6 +327,22 @@ def render(ev: dict) -> str:
           "**Confusion matrix — logistic regression on the test cutoffs**", "",
           "| | predicted: reoffend | predicted: no |", "|---|---|---|",
           f"| **actually reoffended** | {c['tp']} | {c['fn']} |", f"| **did not** | {c['fp']} | {c['tn']} |", ""]
+    L += ["### Review budget fixed at 20 % (P9a)", "",
+          "The budget was fixed at 20 % **before** this figure was computed, on the same stored test predictions (no re-tuning): at each test "
+          "cutoff officers review the 20 % of scored persons with the highest scores (rounded up; ties at the boundary shared in expectation). "
+          "Recall @ top 20 % = share of all reoffenders inside the reviewed lists; precision = share of reviewed persons who reoffended.", "",
+          "| System | Reviewed | Reoffenders caught | Recall @ top 20 % | Precision within the 20 % |", "|---|---|---|---|---|"]
+    for key, name in (("model", "**Logistic regression (model)**"), ("rule", "Rule baseline: prior-case count"),
+                      ("none", "Baseline: no score (random order)"), ("forest", "Random forest (comparison)")):
+        b = ev["systems"][key]["budget"]; ci = ev["systems"][key]["ci"]
+        L.append(f"| {name} | {b['reviewed']} | {b['caught']:.1f} of {ev['systems'][key]['test']['positives']} | {_f(b['recall'])}{_ci(ci, 'recall_at_budget')} | "
+                 f"{_f(b['precision'])}{_ci(ci, 'precision_at_budget')} |")
+    mb, rb = ev["systems"]["model"]["budget"], ev["systems"]["rule"]["budget"]
+    L += ["", f"At the same review effort the model finds {mb['recall']:.0%} of reoffenders and the prior-case count {rb['recall']:.0%}. Note that the "
+          f"headline recall ({ev['systems']['model']['test']['recall']:.2f} vs {ev['systems']['rule']['test']['recall']:.2f}) compares different review "
+          f"loads: at its threshold the model flags {(ev['systems']['model']['test']['confusion']['tp'] + ev['systems']['model']['test']['confusion']['fp']) / ev['systems']['model']['test']['n']:.0%} "
+          f"of persons, the ≥ 2-priors rule {(ev['systems']['rule']['test']['confusion']['tp'] + ev['systems']['rule']['test']['confusion']['fp']) / ev['systems']['rule']['test']['n']:.0%}; "
+          "the 20 % budget is the like-for-like comparison.", ""]
     d = ev["delta_vs_rule"]
     L += [f"Model minus rule baseline (paired person-clustered bootstrap): ROC-AUC {d['roc_auc'][0]:+.3f} [{d['roc_auc'][1]:+.2f}, {d['roc_auc'][2]:+.2f}], "
           f"F1 {d['f1'][0]:+.3f} [{d['f1'][1]:+.2f}, {d['f1'][2]:+.2f}].", ""]

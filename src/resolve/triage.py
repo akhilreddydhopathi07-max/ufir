@@ -108,13 +108,13 @@ def triage(res: Resolution, network_of: dict[int, str], pid_of_root: dict[int, s
         evidence = []
         for r in roots:
             p = profiles.setdefault(r, _cluster_profile(res, r))
-            evidence.append({"person_id": pid_of_root[r], "is_anchor": r == anchor, "spellings": p["names"], "roles": sorted(p["roles"]), "cases": sorted(p["cases"]),
+            evidence.append({"person_id": pid_of_root[r], "root": r, "is_anchor": r == anchor, "spellings": p["names"], "roles": sorted(p["roles"]), "cases": sorted(p["cases"]),
                              "relation_names": sorted({m.relation_name for m in p["mentions"] if m.relation_name}),
                              "villages": sorted(p["villages"]), "ages": sorted({f"{a} ({y})" for y, a in p["ages"]}),
                              "phones": sorted(p["phones"]), "vehicles": sorted(p["vehicles"]),
                              "score_vs_anchor": next((e["score"] for c, e in items if c == r), None)})
         spellings = sorted({s for e in evidence for s in e["spellings"]})
-        cards.append({"card_id": f"CARD{k:04d}", "n_persons": len(roots), "persons": [pid_of_root[r] for r in roots], "spellings": spellings,
+        cards.append({"card_id": f"CARD{k:04d}", "n_persons": len(roots), "roots": roots, "persons": [pid_of_root[r] for r in roots], "spellings": spellings,
                       "reasons": reasons + [f"queue: {w}" for w in why], "evidence": evidence, "n_pairs": len(items),
                       "max_score": max(e["score"] for _, e in items)})
     stats = {"queue_pairs": len(tiers), "active_pairs": sum(1 for e in tiers if e["tier"] == "active"),
@@ -163,9 +163,35 @@ def apply_pooled_merges(res: Resolution, merges: list[tuple]) -> Resolution:
     return res
 
 
+def remap_cards(cards: list[dict], pid_of_root: dict[int, str]) -> list[dict]:
+    """Cards are built from pre-merge cluster roots; person ids are re-numbered after the pooled-evidence merges, so map every
+    root to its CURRENT person id (P9a fix: cards used to keep the pre-merge ids). Roots that a pooled merge put into one person
+    become one evidence entry; a card left with fewer than two persons is dropped."""
+    out = []
+    for c in cards:
+        ev = {}
+        for e in c["evidence"]:
+            pid = pid_of_root[e["root"]]
+            e = {k: v for k, v in e.items() if k != "root"} | {"person_id": pid}
+            if pid in ev:
+                d = ev[pid]
+                for k in ("spellings", "roles", "cases", "relation_names", "villages", "ages", "phones", "vehicles"):
+                    d[k] = sorted(set(d[k]) | set(e[k]))
+                d["is_anchor"] = d["is_anchor"] or e["is_anchor"]
+            else:
+                ev[pid] = e
+        persons = list(dict.fromkeys(pid_of_root[r] for r in c["roots"]))
+        if len(persons) < 2:
+            continue
+        out.append({k: v for k, v in c.items() if k != "roots"} | {"persons": persons, "n_persons": len(persons), "evidence": [ev[p] for p in persons]})
+    return out
+
+
 def save_triage(con: sqlite3.Connection, tri: dict, pid_of_root: dict[int, str]) -> None:
     con.executescript(TRIAGE_SCHEMA)
     con.execute("DELETE FROM identity_review_cards")
+    tri["cards"] = remap_cards(tri["cards"], pid_of_root)
+    tri["stats"]["cards_stored"] = len(tri["cards"])
     cols = [r[1] for r in con.execute("PRAGMA table_info(identity_review_queue)")]
     for col, typ in (("tier", "TEXT"), ("active_reasons_json", "TEXT"), ("card_id", "TEXT"), ("pooled_score", "REAL")):
         if col not in cols:

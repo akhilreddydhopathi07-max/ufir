@@ -1,1 +1,1 @@
-"""Streamlit officer dashboard in Telugu and English: fact review, case view, graph, sections, drafts, risk, hotspots, chatbot, audit viewer."""
+"""u-FIR dashboard (P9a): streamlit run src/ui/app.py"""

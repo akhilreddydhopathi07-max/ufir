@@ -1,0 +1,751 @@
+"""Shared service layer (P9a). Every read and write of the prototype goes through these functions — the FastAPI app
+(src/api) and the Streamlit dashboard (src/ui) are thin wrappers over them.
+
+Role scoping is applied INSIDE every function, from data/jurisdictions.json:
+    SI  — one station · CI — one circle · DS (District Superintendent) — one district · HQ — the state.
+A record outside the user's jurisdiction never returns content: only
+    {"restricted": True, "district": "<district>", "message": "a linked record exists in <district>; request access from the District office"}.
+
+AI outputs stay in their own tables; officer decisions are stored separately (`officer_decisions`) and overlaid on read, so a
+re-run of the batch pipeline never erases a decision. Every decision is also written to the hash-chained audit log.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sqlite3
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+from .audit import log as audit
+from .extract.store import DB_PATH, load_case_facts, load_case_meta
+from .ingest.jurisdiction import load_jurisdictions, station_code_from_case_id
+
+_DB = {"path": DB_PATH}
+ROLES = {"SI": "station_si", "CI": "circle_inspector", "DS": "district_superintendent", "HQ": "hq_commissioner"}
+ROLE_LABEL = {"SI": "Sub-Inspector", "CI": "Circle Inspector", "DS": "District Superintendent", "HQ": "Commissioner (HQ)"}
+RESTRICTED_EN = "a linked record exists in {d}; request access from the District office"
+RESTRICTED_TE = "{d} జిల్లాలో అనుసంధానిత రికార్డు ఉంది; జిల్లా కార్యాలయం నుండి అనుమతి కోరండి"
+FACT_ACTIONS = {"accept", "edit", "reject"}
+CARD_DECISIONS = {"same_person", "different_people", "unsure"}
+LEGAL_ACTIONS = {"accept", "edit", "reject"}
+FLAG_ACTIONS = {"acknowledge", "dismiss", "corrected"}
+DECISION_SCHEMA = """
+CREATE TABLE IF NOT EXISTS officer_decisions (
+  decision_id INTEGER PRIMARY KEY AUTOINCREMENT, object_type TEXT, object_id TEXT, case_id TEXT, action TEXT, value_json TEXT,
+  reason TEXT, user_id TEXT, role TEXT, jurisdiction TEXT, ts TEXT, audit_seq INTEGER);
+CREATE INDEX IF NOT EXISTS idx_dec_obj ON officer_decisions(object_type, object_id);
+"""
+
+
+def configure(db_path: Path | str) -> None:
+    """Point the service at another store (tests)."""
+    _DB["path"] = Path(db_path)
+    _cache_key.cache_clear()
+
+
+def _con() -> sqlite3.Connection:
+    con = sqlite3.connect(_DB["path"], check_same_thread=False)
+    con.executescript(DECISION_SCHEMA)
+    return con
+
+
+# ------------------------------------------------------------------------------------------------ users and scope
+def _jur():
+    return load_jurisdictions()["by_code"]
+
+
+def district_te(d: str | None) -> str | None:
+    for s in _jur().values():
+        if s["district"] == d:
+            return s.get("district_te") or d
+    return d
+
+
+@dataclass(frozen=True)
+class User:
+    user_id: str
+    name: str
+    role: str                      # SI | CI | DS | HQ
+    station: str | None = None
+    circle: str | None = None
+    district: str | None = None
+    stations: frozenset = field(default_factory=frozenset)
+
+    @property
+    def jurisdiction(self) -> str:
+        return {"SI": self.station, "CI": f"{self.circle} circle", "DS": f"{self.district} district", "HQ": "State"}[self.role] or "?"
+
+    def sees(self, case_id: str | None) -> bool:
+        return bool(case_id) and station_code_from_case_id(case_id) in self.stations
+
+
+def make_user(role: str, jurisdiction: str | None = None, user_id: str | None = None, name: str | None = None) -> User:
+    """role SI → jurisdiction = station code (e.g. MTM); CI → circle name; DS → district name; HQ → none."""
+    role = (role or "").upper()
+    if role not in ROLES:
+        raise ValueError(f"unknown role {role!r}; use one of {sorted(ROLES)}")
+    j = _jur()
+    if role == "HQ":
+        st = frozenset(j)
+        return User(user_id or "hq", name or "Commissioner, HQ", "HQ", stations=st)
+    if role == "SI":
+        if jurisdiction not in j:
+            raise ValueError(f"unknown station code {jurisdiction!r}")
+        s = j[jurisdiction]
+        return User(user_id or f"si_{jurisdiction.lower()}", name or f"SI {s['station']}", "SI", jurisdiction, s["circle"], s["district"], frozenset([jurisdiction]))
+    if role == "CI":
+        st = frozenset(c for c, s in j.items() if s["circle"].lower() == (jurisdiction or "").lower())
+        if not st:
+            raise ValueError(f"unknown circle {jurisdiction!r}")
+        s = j[next(iter(st))]
+        return User(user_id or f"ci_{s['circle'].lower().replace(' ', '_')}", name or f"CI {s['circle']}", "CI", None, s["circle"], s["district"], st)
+    st = frozenset(c for c, s in j.items() if s["district"].lower() == (jurisdiction or "").lower())
+    if not st:
+        raise ValueError(f"unknown district {jurisdiction!r}")
+    d = j[next(iter(st))]["district"]
+    return User(user_id or f"ds_{d.lower().replace(' ', '_')}", name or f"District Superintendent, {d}", "DS", None, None, d, st)
+
+
+DEMO_USERS = {
+    "si_mtm": ("SI", "MTM", "Mekala Prasad — SI, Machilipatnam station"),
+    "ci_mtm": ("CI", "Machilipatnam", "Gorantla Hanumantha Rao — CI, Machilipatnam circle"),
+    "ds_krishna": ("DS", "Krishna", "District Superintendent, Krishna"),
+    "hq": ("HQ", None, "Commissioner, Prohibition & Excise (HQ)"),
+}
+
+
+def demo_user(user_id: str) -> User:
+    role, jur, name = DEMO_USERS[user_id]
+    return make_user(role, jur, user_id, name)
+
+
+def _district_of_case(case_id: str) -> str | None:
+    s = _jur().get(station_code_from_case_id(case_id) or "")
+    return s["district"] if s else None
+
+
+def restricted(district: str | None) -> dict:
+    d = district or "another district"
+    return {"restricted": True, "district": d, "message": RESTRICTED_EN.format(d=d), "message_te": RESTRICTED_TE.format(d=district_te(d) or d)}
+
+
+def _stubs(case_ids) -> list[dict]:
+    """Aggregate out-of-scope cases into one stub per district (no ids, no counts beyond 'linked')."""
+    return [restricted(d) for d in sorted({_district_of_case(c) for c in case_ids} - {None})]
+
+
+# ------------------------------------------------------------------------------------------------ cached indexes
+@lru_cache(maxsize=4)
+def _cache_key(path: str, mtime: float) -> dict:
+    con = sqlite3.connect(path)
+    con.executescript(DECISION_SCHEMA)
+    from .resolve.normalise import normalise_name
+    mentions = defaultdict(list)          # person -> [(fact_id, case_id, role, name)]
+    names = {fid: json.loads(vj).get("name_as_written", "") for fid, vj in con.execute("SELECT fact_id, value_json FROM facts WHERE field='person'")}
+    for fid, pid, cid, role in con.execute("SELECT fact_id, person_id, case_id, role FROM mention_links"):
+        mentions[pid].append((fid, cid, role, names.get(fid, "")))
+    canon = dict(con.execute("SELECT person_id, canonical_name FROM resolved_persons"))
+    spell_index = []
+    seen = set()
+    for pid, ms in mentions.items():
+        for fid, cid, role, nm in ms:
+            k = (pid, nm, cid)
+            if nm and k not in seen:
+                seen.add(k)
+                spell_index.append((pid, nm, cid, normalise_name(nm)))
+    cases = {r[0]: {"case_id": r[0], "station": r[1], "district": r[2], "cr_no": r[3], "fir_date": r[4], "n_documents": r[5]}
+             for r in con.execute("SELECT case_id, station, district, cr_no, fir_date, n_documents FROM cases")}
+    con.close()
+    return {"mentions": dict(mentions), "canon": canon, "spell_index": spell_index, "cases": cases}
+
+
+def _idx() -> dict:
+    p = Path(_DB["path"])
+    return _cache_key(str(p), p.stat().st_mtime)
+
+
+def _person_cases(pid: str) -> set[str]:
+    return {c for _, c, _, _ in _idx()["mentions"].get(pid, [])}
+
+
+def _person_visible(user: User, pid: str) -> bool:
+    return any(user.sees(c) for c in _person_cases(pid))
+
+
+def _person_fully_visible(user: User, pid: str) -> bool:
+    cs = _person_cases(pid)
+    return bool(cs) and all(user.sees(c) for c in cs)
+
+
+def _display_name(user: User, pid: str) -> str:
+    ms = _idx()["mentions"].get(pid, [])
+    canon = _idx()["canon"].get(pid)
+    vis = [nm for _, c, _, nm in ms if user.sees(c) and nm]
+    if canon in vis or (_person_fully_visible(user, pid) and canon):
+        return canon
+    return Counter(vis).most_common(1)[0][0] if vis else "—"
+
+
+# ------------------------------------------------------------------------------------------------ decisions overlay
+def _latest_decisions(con, object_type: str, ids: list[str] | None = None) -> dict[str, dict]:
+    q = "SELECT object_id, action, value_json, reason, user_id, role, ts, audit_seq FROM officer_decisions WHERE object_type=?"
+    out = {}
+    for oid, action, vj, reason, uid, role, ts, seq in con.execute(q + " ORDER BY decision_id", (object_type,)):
+        if ids is None or oid in ids:
+            out[oid] = {"action": action, "value": json.loads(vj) if vj else None, "reason": reason, "by": uid, "role": role, "at": ts, "audit_seq": seq}
+    return out
+
+
+def _record_decision(con, user: User, object_type: str, object_id: str, case_id: str | None, scope_cases, action: str,
+                     before, after, reason: str) -> dict:
+    seq = audit.append(con, {"actor_type": "officer", "actor_id": user.user_id, "role": user.role, "jurisdiction": user.jurisdiction,
+                             "event_type": "officer_action", "object_type": object_type, "object_id": object_id, "case_id": case_id,
+                             "scope_stations": [station_code_from_case_id(c) for c in scope_cases], "action": action,
+                             "before": before, "after": after, "reason": reason}, commit=False)
+    ts = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    con.execute("INSERT INTO officer_decisions(object_type, object_id, case_id, action, value_json, reason, user_id, role, jurisdiction, ts, audit_seq) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?)", (object_type, object_id, case_id, action, json.dumps(after, ensure_ascii=False, default=str), reason,
+                                                   user.user_id, user.role, user.jurisdiction, ts, seq))
+    con.commit()
+    return {"ok": True, "object_type": object_type, "object_id": object_id, "action": action, "audit_seq": seq, "at": ts}
+
+
+# ------------------------------------------------------------------------------------------------ cases and documents
+def _case_row(c: dict, con) -> dict:
+    meta = con.execute("SELECT facts_json FROM legal_case_meta WHERE case_id=?", (c["case_id"],)).fetchone()
+    fj = json.loads(meta[0]) if meta and meta[0] else {}
+    return {**c, "station_code": station_code_from_case_id(c["case_id"]), "substances": sorted({s["cls"] for s in fj.get("seizures", [])}),
+            "n_accused": fj.get("n_accused"), "vehicle": bool(fj.get("vehicles"))}
+
+
+def list_cases(user: User, q: str | None = None, year: int | None = None, district: str | None = None, limit: int = 100, offset: int = 0) -> dict:
+    con = _con()
+    rows = [c for cid, c in sorted(_idx()["cases"].items(), key=lambda kv: (kv[1]["fir_date"] or "", kv[0]), reverse=True)
+            if user.sees(cid) and (year is None or (c["fir_date"] or "").startswith(str(year))) and (district is None or c["district"] == district)
+            and (not q or q.lower() in f"{cid} {c['cr_no']} {c['station']}".lower())]
+    out = {"total": len(rows), "items": [_case_row(c, con) for c in rows[offset:offset + limit]]}
+    con.close()
+    return out
+
+
+def get_case(user: User, case_id: str, lang: str = "en") -> dict:
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    con = _con()
+    meta = load_case_meta(con, case_id)
+    from .summarise.summarise import build_summary
+    sents, tl, info = build_summary(case_id, con, lang)
+    persons = []
+    for fid, pid, role in con.execute("SELECT fact_id, person_id, role FROM mention_links WHERE case_id=?", (case_id,)):
+        persons.append({"fact_id": fid, "person_id": pid, "role": role})
+    by_pid = {}
+    for p in persons:
+        e = by_pid.setdefault(p["person_id"], {"person_id": p["person_id"], "name": _display_name(user, p["person_id"]), "roles": set(), "facts": []})
+        e["roles"].add(p["role"]); e["facts"].append(p["fact_id"])
+    people = []
+    for e in by_pid.values():
+        other = _person_cases(e["person_id"]) - {case_id}
+        people.append({**e, "roles": sorted(e["roles"]), "other_cases_in_scope": sorted(c for c in other if user.sees(c)),
+                       "linked_elsewhere": _stubs(c for c in other if not user.sees(c))})
+    n_sug = con.execute("SELECT COUNT(*) FROM legal_suggestions WHERE case_id=?", (case_id,)).fetchone()[0]
+    n_flag = con.execute("SELECT COUNT(*) FROM consistency_flags WHERE case_id=?", (case_id,)).fetchone()[0]
+    con.close()
+    return {"case_id": case_id, "meta": meta, "jurisdiction": {k: (_jur()[station_code_from_case_id(case_id)] or {}).get(k) for k in ("station", "station_te", "circle", "district", "district_te")},
+            "summary": [{"text": s.text, "fact_ids": s.fact_ids} for s in sents],
+            "timeline": [{"date": e.date, "event": e.event, "text": e.text, "fact_ids": e.fact_ids} for e in tl], "info": info,
+            "persons": sorted(people, key=lambda p: (p["roles"][0] != "accused", p["name"])), "legal": {"suggestions": n_sug, "flags": n_flag}}
+
+
+def get_document(user: User, doc_id: str) -> dict:
+    case_id = doc_id.split("/")[0]
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    con = _con()
+    r = con.execute("SELECT doc_id, case_id, file, doc_type, language, source, text FROM documents WHERE doc_id=?", (doc_id,)).fetchone()
+    if not r:
+        con.close()
+        return {"error": "not found"}
+    dec = _latest_decisions(con, "fact")
+    spans = []
+    for fid, field_, vj, nj, conf, status, s, e, txt in con.execute(
+            "SELECT f.fact_id, f.field, f.value_json, f.normalized_json, f.confidence, f.status, e.start, e.end, e.text FROM facts f "
+            "JOIN evidence_spans e ON e.fact_id=f.fact_id WHERE f.doc_id=? ORDER BY e.start", (doc_id,)):
+        spans.append({"fact_id": fid, "field": field_, "start": s, "end": e, "text": txt, "confidence": conf, "status": status,
+                      "value": json.loads(vj), "normalized": json.loads(nj), "officer_decision": dec.get(fid)})
+    con.close()
+    return {"doc_id": r[0], "case_id": r[1], "file": r[2], "doc_type": r[3], "language": r[4], "source": r[5], "text": r[6], "spans": spans}
+
+
+def get_facts(user: User, case_id: str, status: str | None = None) -> dict:
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    con = _con()
+    facts = load_case_facts(con, case_id)
+    dec = _latest_decisions(con, "fact", [f["fact_id"] for f in facts])
+    con.close()
+    for f in facts:
+        f["officer_decision"] = dec.get(f["fact_id"])
+    if status:
+        facts = [f for f in facts if f["status"] == status]
+    return {"case_id": case_id, "facts": facts}
+
+
+# ------------------------------------------------------------------------------------------------ search
+def search_persons(user: User, q: str, limit: int = 20, min_score: float = 0.8) -> dict:
+    from .resolve.normalise import normalise_name
+    from .resolve.resolver import _token_similarity
+    qp = normalise_name(q or "")
+    if not qp.keys:
+        return {"query": q, "persons": [], "restricted": []}
+    best: dict[str, dict] = {}
+    hidden_cases = set()
+    for pid, nm, cid, parts in _idx()["spell_index"]:
+        s = _token_similarity(qp, parts)
+        if s < min_score:
+            continue
+        if not user.sees(cid):
+            hidden_cases.add(cid)
+            continue
+        b = best.setdefault(pid, {"person_id": pid, "score": 0.0, "matched_spellings": set()})
+        b["score"] = max(b["score"], s)
+        b["matched_spellings"].add(nm)
+    out = []
+    for pid, b in sorted(best.items(), key=lambda kv: -kv[1]["score"])[:limit]:
+        cases = _person_cases(pid)
+        roles = sorted({r for _, c, r, _ in _idx()["mentions"][pid] if user.sees(c)})
+        out.append({"person_id": pid, "name": _display_name(user, pid), "score": round(b["score"], 3), "matched_spellings": sorted(b["matched_spellings"]),
+                    "roles": roles, "n_cases_in_scope": sum(1 for c in cases if user.sees(c)),
+                    "linked_elsewhere": _stubs(c for c in cases if not user.sees(c))})
+    # matches that exist only outside the jurisdiction: one stub per district, never the person
+    only_hidden = {c for c in hidden_cases if not any(c in _person_cases(p) for p in best)}
+    return {"query": q, "persons": out, "restricted": _stubs(only_hidden)}
+
+
+def search(user: User, q: str, limit: int = 20) -> dict:
+    """One box: cases (id, Cr. No., station, place, vehicle, phone or any text in the documents) and persons (any spelling, any script)."""
+    q = (q or "").strip()
+    if not q:
+        return {"query": q, "cases": [], "persons": [], "restricted": []}
+    con = _con()
+    ql = q.lower()
+    qn = re.sub(r"[^a-z0-9]", "", ql)
+    hits = set()
+    for cid, c in _idx()["cases"].items():
+        if ql in cid.lower() or (c["cr_no"] and ql == c["cr_no"].lower()) or ql in (c["station"] or "").lower():
+            hits.add(cid)
+    if len(qn) >= 4:
+        for cid, nj in con.execute("SELECT case_id, normalized_json FROM facts WHERE field IN ('vehicle','phone')"):
+            if qn in re.sub(r"[^a-z0-9]", "", (json.loads(nj).get("canonical") or "").lower()):
+                hits.add(cid)
+    if len(q) >= 3:
+        for (cid,) in con.execute("SELECT DISTINCT case_id FROM documents WHERE instr(lower(text), ?) > 0", (ql,)):
+            hits.add(cid)
+    con.close()
+    vis = sorted((c for c in hits if user.sees(c)), reverse=True)[:limit]
+    con = _con()
+    cases = [_case_row(_idx()["cases"][c], con) for c in vis]
+    con.close()
+    ppl = search_persons(user, q, limit)
+    restricted_all = {r["district"]: r for r in _stubs(c for c in hits if not user.sees(c)) + ppl["restricted"]}
+    return {"query": q, "cases": cases, "persons": ppl["persons"], "restricted": list(restricted_all.values())}
+
+
+# ------------------------------------------------------------------------------------------------ persons, risk, networks
+def get_person(user: User, person_id: str) -> dict:
+    ms = _idx()["mentions"].get(person_id)
+    if not ms:
+        return {"error": "not found"}
+    if not _person_visible(user, person_id):
+        return restricted(sorted({_district_of_case(c) for c in _person_cases(person_id)})[0])
+    con = _con()
+    vis = [(fid, c, r, nm) for fid, c, r, nm in ms if user.sees(c)]
+    spellings = Counter(nm for _, _, _, nm in vis if nm)
+    by_case = defaultdict(set)
+    for _, c, r, _ in vis:
+        by_case[c].add(r)
+    cases = [{"case_id": c, "roles": sorted(r), "fir_date": _idx()["cases"][c]["fir_date"], "district": _idx()["cases"][c]["district"],
+              "station": _idx()["cases"][c]["station"]} for c, r in by_case.items()]
+    cases.sort(key=lambda x: x["fir_date"] or "")
+    by_district = defaultdict(list)
+    for c in cases:
+        by_district[c["district"]].append(c)
+    hidden = _person_cases(person_id) - set(by_case)
+    attrs = defaultdict(set)
+    for fid, vj in con.execute(f"SELECT fact_id, value_json FROM facts WHERE fact_id IN ({','.join('?' * len(vis))})", [v[0] for v in vis]):
+        v = json.loads(vj)
+        for k in ("relation_name", "village", "age", "alias"):
+            if v.get(k):
+                attrs[k].add(str(v[k]))
+    con.close()
+    net = person_network(user, person_id)
+    return {"person_id": person_id, "name": _display_name(user, person_id), "spellings": [s for s, _ in spellings.most_common()],
+            "n_mentions_in_scope": len(vis), "roles": sorted({r for _, _, r, _ in vis}), "attributes": {k: sorted(v) for k, v in attrs.items()},
+            "cases": cases, "cases_by_district": {d: [c["case_id"] for c in cs] for d, cs in by_district.items()},
+            "linked_elsewhere": _stubs(hidden), "risk": get_risk_card(user, person_id), "network": net}
+
+
+def list_persons(user: User, role: str | None = None, limit: int = 1000) -> dict:
+    """Persons with at least one mention in the user's jurisdiction (display name from in-scope records only)."""
+    out = []
+    for pid, ms in _idx()["mentions"].items():
+        vis = [(c, r) for _, c, r, _ in ms if user.sees(c)]
+        if not vis or (role and role not in {r for _, r in vis}):
+            continue
+        out.append({"person_id": pid, "name": _display_name(user, pid), "roles": sorted({r for _, r in vis}), "n_cases_in_scope": len({c for c, _ in vis}),
+                    "has_records_elsewhere": not _person_fully_visible(user, pid)})
+    out.sort(key=lambda x: (-x["n_cases_in_scope"], x["name"]))
+    return {"total": len(out), "persons": out[:limit]}
+
+
+GUARDRAIL_EN = ("For prioritising review and follow-up only — never a basis for arrest, bail or any adverse action on its own. "
+                "Every factor can be contested; this score and every action on it are logged in the audit trail.")
+GUARDRAIL_TE = ("సమీక్ష, ఫాలో-అప్ ప్రాధాన్యత కోసం మాత్రమే — అరెస్టు, బెయిల్ లేదా ఏ ప్రతికూల చర్యకూ ఇది ఒక్కటే ఆధారం కాదు. "
+                "ప్రతి అంశాన్ని సవాలు చేయవచ్చు; ఈ స్కోరు, దానిపై ప్రతి చర్య ఆడిట్ ట్రయిల్‌లో నమోదవుతాయి.")
+BAND_TE = {"high": "అధిక", "medium": "మధ్యస్థ", "low": "తక్కువ"}
+
+
+def get_risk_card(user: User, person_id: str) -> dict | None:
+    if not _idx()["mentions"].get(person_id):
+        return {"error": "not found"}
+    if not _person_visible(user, person_id):
+        return restricted(sorted({_district_of_case(c) for c in _person_cases(person_id)})[0])
+    con = _con()
+    try:
+        rows = con.execute("SELECT score_id, cutoff, score, band, district, district_rank, district_n, top_pct, factors_json, model_version, features_json "
+                           "FROM risk_scores WHERE person_id=? AND purpose='current' ORDER BY score DESC", (person_id,)).fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    con.close()
+    if not rows:
+        return None                     # not accused in any case → not scored
+    sid, cutoff, score, band, district, rank, n, top_pct, facs, mv, feats = rows[0]
+    v = json.loads(feats)
+    base = {"score_id": sid, "as_of": cutoff, "score": score, "band": band, "district": district, "district_rank": rank, "district_n": n, "top_pct": top_pct,
+            "band_text_en": f"{band.title()} — top {top_pct}% in {district}", "band_text_te": f"{BAND_TE[band]} — {district_te(district)} జిల్లాలో టాప్ {top_pct}%",
+            "model_version": mv, "guardrail_en": GUARDRAIL_EN, "guardrail_te": GUARDRAIL_TE}
+    if not _person_fully_visible(user, person_id):
+        # the score is state-wide; its factors are built from records outside this user's jurisdiction → not shown
+        hidden = _person_cases(person_id) - {c for c in _person_cases(person_id) if user.sees(c)}
+        return {**base, "factors": None, "summary": None, "factors_restricted": _stubs(hidden), "split_identities": len(rows) > 1}
+    return {"score_id": sid, "as_of": cutoff, "score": score, "band": band, "district": district, "district_rank": rank, "district_n": n, "top_pct": top_pct,
+            "band_text_en": f"{band.title()} — top {top_pct}% in {district}", "band_text_te": f"{BAND_TE[band]} — {district_te(district)} జిల్లాలో టాప్ {top_pct}%",
+            "factors": json.loads(facs), "model_version": mv, "guardrail_en": GUARDRAIL_EN, "guardrail_te": GUARDRAIL_TE,
+            "summary": {"n_prior_cases": int(v["n_prior_cases"]), "days_since_last_case": int(v["days_since_last_case"]), "network_size": int(v["network_size"])},
+            "split_identities": len(rows) > 1}
+
+
+def _projection_edges(con, members: set[str], case_ok=None) -> list[dict]:
+    """Links and leads among `members` (person ids) from graph_edges: co-accused, shared vehicle / phone, disclosed associate.
+    A disclosed-associate edge is a LEAD unless corroborated (≥ 2 cases, or backed by a hard edge for the same pair).
+    `case_ok` restricts the evidence to cases the user may see — an edge seen only in another jurisdiction is not shown at all."""
+    pn = {f"person:{m}" for m in members}
+    pair = defaultdict(lambda: {"types": set(), "cases": set()})
+    owners = defaultdict(set)
+    for src, dst, et, cid in con.execute("SELECT src, dst, edge_type, case_id FROM graph_edges WHERE edge_type IN ('co_accused','disclosed_associate','used_vehicle','phone_of')"):
+        if case_ok is not None and not case_ok(cid):
+            continue
+        if et in ("co_accused", "disclosed_associate"):
+            if src in pn and dst in pn:
+                k = tuple(sorted((src, dst)))
+                pair[k]["types"].add(et); pair[k]["cases"].add(cid)
+        else:
+            for a, b in ((src, dst), (dst, src)):
+                if a in pn and not b.startswith("person:"):
+                    owners[b].add((a, cid))
+    for obj, own in owners.items():
+        ps = sorted({a for a, _ in own})
+        for i in range(len(ps)):
+            for j in range(i + 1, len(ps)):
+                k = (ps[i], ps[j])
+                pair[k]["types"].add("shared_" + obj.split(":")[0]); pair[k]["cases"].update(c for _, c in own)
+    out = []
+    for (a, b), d in pair.items():
+        hard = d["types"] - {"disclosed_associate"}
+        kind = "link" if hard or len(d["cases"]) >= 2 else "lead"
+        out.append({"a": a.replace("person:", ""), "b": b.replace("person:", ""), "types": sorted(d["types"]), "cases": sorted(d["cases"]), "kind": kind})
+    return out
+
+
+def _networks(con) -> list[dict]:
+    return [{"network_id": r[0], "size": r[1], "members": [m.replace("person:", "") for m in json.loads(r[2])]}
+            for r in con.execute("SELECT network_id, size, members_json FROM networks ORDER BY size DESC, network_id")]
+
+
+def _scoped_network(user: User, con, n: dict) -> dict:
+    vis = [m for m in n["members"] if _person_visible(user, m)]
+    hid = [m for m in n["members"] if m not in vis]
+    edges = _projection_edges(con, set(vis), user.sees)
+    return {"network_id": n["network_id"], "size": n["size"], "visible_members": [{"person_id": m, "name": _display_name(user, m)} for m in vis],
+            "links": [e for e in edges if e["kind"] == "link"], "leads": [e for e in edges if e["kind"] == "lead"],
+            "restricted_members": _stubs(c for m in hid for c in _person_cases(m))}
+
+
+def list_networks(user: User, min_size: int = 3) -> dict:
+    con = _con()
+    out = []
+    for n in _networks(con):
+        if n["size"] < min_size or not any(_person_visible(user, m) for m in n["members"]):
+            continue
+        vis = [m for m in n["members"] if _person_visible(user, m)]
+        out.append({"network_id": n["network_id"], "size": n["size"], "n_visible": len(vis),
+                    "visible_districts": sorted({_district_of_case(c) for m in vis for c in _person_cases(m) if user.sees(c)}),
+                    "members_preview": [_display_name(user, m) for m in vis[:4]]})
+    con.close()
+    return {"networks": out}
+
+
+def get_network(user: User, network_id: str) -> dict:
+    con = _con()
+    n = next((x for x in _networks(con) if x["network_id"] == network_id), None)
+    if not n:
+        con.close()
+        return {"error": "not found"}
+    if not any(_person_visible(user, m) for m in n["members"]):
+        con.close()
+        return restricted(sorted({_district_of_case(c) for m in n["members"] for c in _person_cases(m)})[0])
+    out = _scoped_network(user, con, n)
+    con.close()
+    return out
+
+
+def person_network(user: User, person_id: str) -> dict | None:
+    con = _con()
+    n = next((x for x in _networks(con) if f"{person_id}" in x["members"]), None)
+    out = _scoped_network(user, con, n) if n else None
+    con.close()
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ legal
+def get_legal(user: User, case_id: str) -> dict:
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    con = _con()
+    sug = [json.loads(r[1]) | {"suggestion_id": r[0]} for r in con.execute("SELECT suggestion_id, card_json FROM legal_suggestions WHERE case_id=? ORDER BY rowid", (case_id,))]
+    flags = [json.loads(r[1]) | {"flag_id": r[0]} for r in con.execute("SELECT flag_id, flag_json FROM consistency_flags WHERE case_id=? ORDER BY rowid", (case_id,))]
+    meta = con.execute("SELECT era, offence_date, notes_json FROM legal_case_meta WHERE case_id=?", (case_id,)).fetchone()
+    ds = _latest_decisions(con, "legal_suggestion", [s["suggestion_id"] for s in sug])
+    df = _latest_decisions(con, "consistency_flag", [f["flag_id"] for f in flags])
+    con.close()
+    for s in sug:
+        s["officer_decision"] = ds.get(s["suggestion_id"])
+    for f in flags:
+        f["officer_decision"] = df.get(f["flag_id"])
+    return {"case_id": case_id, "era": meta[0] if meta else None, "offence_date": meta[1] if meta else None,
+            "notes": json.loads(meta[2]) if meta and meta[2] else [], "suggestions": sug, "flags": flags}
+
+
+# ------------------------------------------------------------------------------------------------ review queues
+def identity_review_cards(user: User, limit: int = 20, offset: int = 0, include_decided: bool = False) -> dict:
+    con = _con()
+    dec = _latest_decisions(con, "identity_review_card")
+    cards = []
+    for cid_, n, persons, reasons, maxs in con.execute("SELECT card_id, n_persons, persons_json, reasons_json, max_score FROM identity_review_cards ORDER BY card_id"):
+        ps = json.loads(persons)
+        if not any(_person_visible(user, p) for p in ps):
+            continue
+        if dec.get(cid_) and dec[cid_]["action"] != "unsure" and not include_decided:     # 'unsure' keeps the card in the queue
+            continue
+        cards.append((cid_, ps, json.loads(reasons), maxs))
+    total = len(cards)
+    out = []
+    for cid_, ps, reasons, maxs in cards[offset:offset + limit]:
+        out.append(_card_view(user, con, cid_, ps, reasons, maxs, dec.get(cid_)))
+    con.close()
+    return {"total": total, "cards": out}
+
+
+def _card_view(user, con, card_id, ps, reasons, maxs, decision) -> dict:
+    ev = []
+    for p in ps:
+        if not _person_visible(user, p):
+            ev.append({"person_id": None, **restricted(sorted({_district_of_case(c) for c in _person_cases(p)})[0])})
+            continue
+        vis = [(fid, c, r, nm) for fid, c, r, nm in _idx()["mentions"].get(p, []) if user.sees(c)]
+        rows = con.execute(f"SELECT fact_id, case_id, value_json FROM facts WHERE fact_id IN ({','.join('?' * len(vis))})", [v[0] for v in vis]).fetchall()
+        rel, vil, age = set(), set(), set()
+        for fid, cid, vj in rows:
+            v = json.loads(vj)
+            if v.get("relation_name"):
+                rel.add(f"{v.get('relation_type') or ''} {v['relation_name']}".strip())
+            if v.get("village"):
+                vil.add(v["village"])
+            if v.get("age"):
+                age.add(f"{v['age']} ({cid.split('_')[-2]})")
+        cases = sorted({c for _, c, _, _ in vis})
+        veh = {json.loads(nj).get("canonical") for cid, nj in con.execute(f"SELECT case_id, normalized_json FROM facts WHERE field='vehicle' AND case_id IN ({','.join('?' * len(cases))})", cases)}
+        ev.append({"person_id": p, "spellings": sorted({nm for _, _, _, nm in vis if nm}), "roles": sorted({r for _, _, r, _ in vis}), "cases": cases,
+                   "relation_names": sorted(rel), "villages": sorted(vil), "ages": sorted(age), "vehicles": sorted(veh - {None}),
+                   "fully_in_scope": _person_fully_visible(user, p)})
+    return {"card_id": card_id, "n_persons": len(ps), "reasons": reasons, "max_score": maxs, "evidence": ev, "officer_decision": decision,
+            "can_decide": all(_person_fully_visible(user, p) for p in ps)}
+
+
+def low_confidence_facts(user: User, limit: int = 50, offset: int = 0, include_decided: bool = False) -> dict:
+    con = _con()
+    dec = _latest_decisions(con, "fact")
+    rows = [r for r in con.execute("""SELECT f.fact_id, f.case_id, f.doc_id, f.field, f.value_json, f.normalized_json, f.confidence, f.rule, e.start, e.end, e.text
+                                      FROM facts f JOIN evidence_spans e ON e.fact_id=f.fact_id WHERE f.status='needs_review' ORDER BY f.confidence, f.fact_id""")
+            if user.sees(r[1]) and (include_decided or r[0] not in dec)]
+    out = []
+    for fid, cid, did, fld, vj, nj, conf, rule, s, e, txt in rows[offset:offset + limit]:
+        doc = con.execute("SELECT text FROM documents WHERE doc_id=?", (did,)).fetchone()[0]
+        out.append({"fact_id": fid, "case_id": cid, "doc_id": did, "field": fld, "value": json.loads(vj), "normalized": json.loads(nj), "confidence": conf,
+                    "rule": rule, "evidence": {"start": s, "end": e, "text": txt}, "context_before": doc[max(0, s - 90):s], "context_after": doc[e:e + 90],
+                    "officer_decision": dec.get(fid)})
+    con.close()
+    return {"total": len(rows), "facts": out}
+
+
+# ------------------------------------------------------------------------------------------------ officer decisions (all audited)
+def decide_fact(user: User, fact_id: str, action: str, new_value: dict | str | None = None, reason: str = "") -> dict:
+    case_id = fact_id.split(":")[0]
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    if action not in FACT_ACTIONS:
+        return {"error": f"action must be one of {sorted(FACT_ACTIONS)}"}
+    if action == "edit" and new_value in (None, ""):
+        return {"error": "an edit needs the corrected value"}
+    con = _con()
+    r = con.execute("SELECT field, value_json, normalized_json, status, confidence FROM facts WHERE fact_id=?", (fact_id,)).fetchone()
+    if not r:
+        con.close()
+        return {"error": "not found"}
+    prev = _latest_decisions(con, "fact", [fact_id]).get(fact_id)
+    before = {"field": r[0], "value": json.loads(r[1]), "normalized": json.loads(r[2]), "status": r[3], "confidence": r[4], "previous_officer_decision": prev}
+    after = {"status": {"accept": "officer_accepted", "edit": "officer_edited", "reject": "officer_rejected"}[action], "officer_value": new_value}
+    out = _record_decision(con, user, "fact", fact_id, case_id, [case_id], action, before, after, reason)
+    con.close()
+    return out
+
+
+def decide_identity_card(user: User, card_id: str, decision: str, reason: str = "") -> dict:
+    con = _con()
+    r = con.execute("SELECT persons_json FROM identity_review_cards WHERE card_id=?", (card_id,)).fetchone()
+    if not r:
+        con.close()
+        return {"error": "not found"}
+    ps = json.loads(r[0])
+    if not any(_person_visible(user, p) for p in ps):
+        con.close()
+        return restricted(sorted({_district_of_case(c) for p in ps for c in _person_cases(p)})[0])
+    if not all(_person_fully_visible(user, p) for p in ps):
+        hidden = {c for p in ps for c in _person_cases(p) if not user.sees(c)}
+        con.close()
+        return {**restricted(sorted({_district_of_case(c) for c in hidden})[0]), "decision_blocked": True}
+    if decision not in CARD_DECISIONS:
+        con.close()
+        return {"error": f"decision must be one of {sorted(CARD_DECISIONS)}"}
+    cases = sorted({c for p in ps for c in _person_cases(p)})
+    before = {"persons": ps, "previous_officer_decision": _latest_decisions(con, "identity_review_card", [card_id]).get(card_id)}
+    after = {"decision": decision, "effect": {"same_person": "merge applied at the next resolution run (must-link)",
+                                              "different_people": "kept apart at the next resolution run (cannot-link)",
+                                              "unsure": "stays in the queue"}[decision]}
+    out = _record_decision(con, user, "identity_review_card", card_id, None, cases, decision, before, after, reason)
+    con.close()
+    return out
+
+
+def decide_legal_suggestion(user: User, suggestion_id: str, action: str, reason: str = "", edited_citation: str | None = None) -> dict:
+    case_id = suggestion_id.split(":")[0]
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    if action not in LEGAL_ACTIONS:
+        return {"error": f"action must be one of {sorted(LEGAL_ACTIONS)}"}
+    con = _con()
+    r = con.execute("SELECT citation, tier FROM legal_suggestions WHERE suggestion_id=?", (suggestion_id,)).fetchone()
+    if not r:
+        con.close()
+        return {"error": "not found"}
+    if action == "edit":
+        from .legal.index import StatuteIndex
+        m = re.match(r"\s*(.+?)\s+s\.?\s*(\S+)\s*$", edited_citation or "")
+        if not m or not StatuteIndex().verify(m.group(1), m.group(2))[0]:
+            con.close()
+            return {"error": "an edited citation must be a verified section ('<Act> s.<section>' present in data/statutes/index.json)"}
+    out = _record_decision(con, user, "legal_suggestion", suggestion_id, case_id, [case_id], action,
+                           {"citation": r[0], "tier": r[1]}, {"decision": action, "citation": edited_citation or r[0]}, reason)
+    con.close()
+    return out
+
+
+def decide_consistency_flag(user: User, flag_id: str, action: str, reason: str = "") -> dict:
+    case_id = flag_id.split(":")[0]
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    if action not in FLAG_ACTIONS:
+        return {"error": f"action must be one of {sorted(FLAG_ACTIONS)}"}
+    con = _con()
+    r = con.execute("SELECT flag_type, act, section FROM consistency_flags WHERE flag_id=?", (flag_id,)).fetchone()
+    if not r:
+        con.close()
+        return {"error": "not found"}
+    out = _record_decision(con, user, "consistency_flag", flag_id, case_id, [case_id], action, {"type": r[0], "act": r[1], "section": r[2]},
+                           {"decision": action}, reason)
+    con.close()
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ hotspots
+def hotspots(user: User, offence: str | None = None, start: str | None = None, end: str | None = None) -> dict:
+    from .hotspots.hotspots import detect, detect_all, geocode_cases
+    con = _con()
+    pts = geocode_cases(con, stations=set(user.stations))
+    con.close()
+    clusters = detect_all(pts, start, end) if offence is None else {offence: detect(pts, offence, start, end)}
+    return {"points": [p for p in pts if (start is None or p["date"] >= start) and (end is None or p["date"] <= end)
+                       and (offence is None or p["offence"] == offence)], "clusters": clusters}
+
+
+# ------------------------------------------------------------------------------------------------ audit
+def audit_log(user: User, limit: int = 100, offset: int = 0, object_type: str | None = None, case_id: str | None = None,
+              event_type: str | None = None) -> dict:
+    if case_id and not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    con = _con()
+    audit.ensure(con)
+    q = "SELECT " + ", ".join(audit.FIELDS + ["row_hash"]) + " FROM audit_log WHERE 1=1"
+    args = []
+    if object_type:
+        q += " AND object_type=?"; args.append(object_type)
+    if case_id:
+        q += " AND case_id=?"; args.append(case_id)
+    if event_type:
+        q += " AND event_type=?"; args.append(event_type)
+    q += " ORDER BY seq DESC"
+    rows, hidden = [], 0
+    for r in con.execute(q, args):
+        row = dict(zip(audit.FIELDS + ["row_hash"], r))
+        st = set(json.loads(row["scope_stations"])) if row["scope_stations"] else None
+        ok = (user.role == "HQ") or (st is not None and st and st <= set(user.stations))
+        if not ok:
+            hidden += 1
+            continue
+        rows.append(row)
+    con.close()
+    return {"total_visible": len(rows), "not_in_your_jurisdiction": hidden, "rows": rows[offset:offset + limit]}
+
+
+def verify_audit(user: User) -> dict:
+    con = _con()
+    r = audit.verify_chain(con)
+    con.close()
+    return r

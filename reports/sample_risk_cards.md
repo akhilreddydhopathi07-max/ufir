@@ -1,10 +1,12 @@
 # P8 — Sample risk cards (N5 network)
 
-Scored as of 2026-10-25 with model `risk-lr-27f2bdab27` (logistic regression chosen on 2022–2023 training cutoffs; held-out test ROC-AUC 0.82 [0.75–0.89], on synthetic data). Band: high ≥ 0.22; medium ≥ 0.15; low below.
+Scored as of 2026-10-25 with model `risk-lr-27f2bdab27` (logistic regression chosen on 2022–2023 training cutoffs; held-out test ROC-AUC 0.82 [0.75–0.89], on synthetic data). Bands are ranks within the person's district: High = top 10 % of scored persons, Medium = next 20 %, Low = rest.
 
 ## Kakarla Siva — RP0056
 
-**Risk score 0.61 · band: HIGH** (as of 2026-10-25; audit log `risk_scores.score_id = 298`)
+**High — top 7 % in East Godavari** · score 0.61 (rank 3 of 45 scored persons in East Godavari; as of 2026-10-25; audit log `risk_scores.score_id = 298`)
+
+*అధిక — తూర్పు గోదావరి జిల్లాలో టాప్ 7 %*
 
 **Top factors**
 
@@ -22,7 +24,9 @@ Contest a factor: mark it wrong (wrong merge, stale lead, closed case) — it is
 
 ## Chintala Bhaskar — RP0065
 
-**Risk score 0.37 · band: HIGH** (as of 2026-10-25; audit log `risk_scores.score_id = 305`)
+**Medium — top 16 % in East Godavari** · score 0.37 (rank 7 of 45 scored persons in East Godavari; as of 2026-10-25; audit log `risk_scores.score_id = 305`)
+
+*మధ్యస్థ — తూర్పు గోదావరి జిల్లాలో టాప్ 16 %*
 
 **Top factors**
 
@@ -40,7 +44,9 @@ Contest a factor: mark it wrong (wrong merge, stale lead, closed case) — it is
 
 ## Gopi Madala — RP0102
 
-**Risk score 0.46 · band: HIGH** (as of 2026-10-25; audit log `risk_scores.score_id = 318`)
+**High — top 11 % in Krishna** · score 0.46 (rank 5 of 47 scored persons in Krishna; as of 2026-10-25; audit log `risk_scores.score_id = 318`)
+
+*అధిక — కృష్ణా జిల్లాలో టాప్ 11 %*
 
 **Top factors**
 

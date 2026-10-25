@@ -124,6 +124,58 @@ Narrative decoy FIRs say *that* the decoy bought liquor with marked notes but ne
 * **Test results** (95 % person-clustered bootstrap CI): logistic regression ROC-AUC **0.82 [0.75–0.89]**, recall 0.80 [0.68–0.93], precision 0.49 [0.37–0.60], F1 0.61 [0.50–0.70], accuracy 0.77; rule "≥ 2 prior cases" ROC-AUC 0.69, recall 0.55, precision 0.49, F1 0.52, accuracy 0.77; "predict no reoffence" accuracy 0.77. Model − rule: ROC-AUC +0.13 [+0.07, +0.19], F1 +0.09 [-0.01, +0.18] (not clear). Accuracy cannot separate the systems at 23% prevalence and is below the brief's 90 % — reported, not hidden. Random forest: ROC-AUC 0.80 but its CV threshold flags almost everyone (precision 0.27); comparison only. Strict check (train only on cutoffs ≤ 2023-01-01): ROC-AUC 0.76.
 * **Per district:** false-positive rate 0.20–0.30, recall 0.71–0.86 — within sampling noise at 17–28 reoffenders per district; to be monitored in the pilot.
 * **Explanations:** top 3 risk-raising factors per person = coefficient × standardised value, merged into plain sentences in English and Telugu ("5 earlier cases across 3 districts", "member of a detected network of 9 people").
-* **Guardrails** (report + every card): prioritises review and follow-up, never arrest or bail on its own; every factor visible and contestable; every score logged with its model version. As of 2026-10-25: 153 accused persons scored (44 high / 53 medium / 56 low).
+* **Guardrails** (report + every card): prioritises review and follow-up, never arrest or bail on its own; every factor visible and contestable; every score logged with its model version. As of 2026-10-25: 153 accused persons scored (P8 threshold bands 44 high / 53 medium / 56 low; replaced in P9a by rank-based district bands: 17 / 31 / 105).
 * **Synthetic caveat:** the generator planted the reoffending process; these numbers show the method end to end, not real-world accuracy (measured in the pilot).
 * Tests: `tests/test_risk.py` — every fact behind a feature predates the cutoff; deleting all post-cutoff data or injecting a future-dated charge sheet changes no feature; excluded attributes absent and never read.
+
+## P9a — audit log, service layer, API, dashboard, hotspots
+
+Run from the repository root after the pipeline (P5–P8):
+
+```
+python3 -m src.resolve.run            # resolution, graph, review cards (P9a fix below)
+python3 -m src.risk.run               # risk scores, rank-based district bands, risk chart
+python3 -m src.legal.run              # also stores every case's suggestions + consistency flags (legal_suggestions, consistency_flags)
+python3 -m src.audit.backfill         # logs every existing AI output into the hash-chained audit log (idempotent)
+python3 -m src.hotspots.evaluate      # reports/hotspots_eval.{md,json}, reports/hotspots_map.html
+streamlit run src/ui/app.py           # dashboard (theme in .streamlit/config.toml)
+uvicorn src.api.main:app --port 8000  # REST API, OpenAPI docs at http://localhost:8000/docs
+```
+
+### Risk presentation (no re-tuning)
+
+* **Review budget fixed at 20 % before computing**, applied to the stored P8 test predictions: officers review the top 20 % of scores at each test cutoff. Recall @ top 20 %: model **0.45 [0.35–0.67]**, rule "≥ 2 prior cases" **0.45 [0.34–0.59]**, random order 0.20; precision within the 20 %: 0.51 vs 0.50. At the same review effort the model and the rule find about the same reoffenders; the model's advantage is ranking (ROC-AUC 0.82 vs 0.69).
+* `proposal/assets/risk_metrics.png` re-ordered (ROC-AUC, Recall, Recall @ top 20 %, F1, Precision, Accuracy last with the note "77% did not reoffend — accuracy alone rewards flagging no one") with the requested title "Catches 80% of reoffenders vs 55% for the prior-cases rule". Caveat: those two recalls are at different flag rates (model 37 % of persons, rule 25 %). An alternative title that compares like with like is in `proposal/assets/risk_metrics_alt_title.png`.
+* **Bands are rank-based within each district**: High = top 10 % of scored persons in the same district, Medium = next 20 %, Low = rest. Cards read e.g. "High — top 7% in East Godavari" plus the score. Current: 17 high / 31 medium / 105 low. On the test cutoffs 64 % of High, 44 % of Medium and 10 % of Low reoffended. Model unchanged (`risk-lr-27f2bdab27`).
+
+### Audit log (src/audit)
+
+* `audit_log` (in `data/ufir.db`): one row per AI output or officer action — actor, role, jurisdiction, object, case, stations in scope, action, before/after JSON, reason, model version, `prev_hash`, `row_hash` = SHA-256 over the row including the previous hash. Triggers refuse UPDATE and DELETE; `verify_chain()` re-hashes every row and reports the first broken one. Limit: dropping the newest rows leaves a valid shorter chain, so deployment anchors the head hash outside the database (signed daily digest).
+* Backfill: 20,847 AI outputs (14,146 facts auto-accepted or queued, 227 identity merges, 114 review cards, 21 networks, 4,393 legal suggestions, 1,506 consistency flags, 440 risk scores). Re-running appends nothing; a changed output is appended as a new row, so history is kept.
+* Officer decisions (accept / edit / reject facts and legal suggestions, acknowledge / dismiss / corrected for consistency flags, same / different / unsure for identity cards) are written to the audit log and to `officer_decisions`, which is overlaid on read — a pipeline re-run never erases a decision.
+
+### Shared service layer (src/service.py)
+
+* Every read and write goes through it; the API and the dashboard are thin wrappers. Roles from `data/jurisdictions.json`: **SI** (one station), **CI** (one circle), **DS** — District Superintendent (one district), **HQ** (state). Scope is checked inside every function.
+* Out of jurisdiction, nothing but `{"restricted": true, "district": …, "message": "a linked record exists in <district>; request access from the District office"}` (Telugu text included). Persons with records in several jurisdictions show only the spellings, roles and cases inside the user's scope; their risk band and score are shown but the factors are withheld (they draw on records outside the scope); network edges are built only from cases the user can see; an identity card can be decided only by a user who sees every record on it.
+* Search: one box over case id, Cr. No., station, vehicle, phone, document text and person names in any spelling or script ("చ. భాస్కర్" finds Chintala Bhaskar).
+
+### API (src/api)
+
+FastAPI, OpenAPI at `/docs`. Prototype auth: headers `X-Role` (SI | CI | DS | HQ), `X-Jurisdiction` (station code, circle or district), `X-User`. Resources: cases (list / search / detail, `lang=te`), documents with evidence spans, facts, persons (search by any spelling, detail, risk card, network), networks (links and leads separate), legal suggestions + consistency flags, review queues (identity cards, low-confidence facts) with decision endpoints, hotspots, audit log + `/audit/verify`. Out-of-jurisdiction records answer **403** with the stub only.
+
+### Dashboard (src/ui/app.py)
+
+Sign-in panel with four demo users (SI Machilipatnam, CI Machilipatnam circle, District Superintendent Krishna, HQ) and an English / తెలుగు toggle (labels and buttons in `src/ui/i18n.py`). Screens: Search; Case (document with highlighted evidence spans, facts panel, summary + timeline in English or Telugu, legal cards with statute text and official source link, consistency flags "for review", accept / edit / reject); Person (spellings, cases by district, risk card with rank band, top 3 factors and guardrail, network graph); Networks (NET003 hero graph, links and leads listed separately); Hotspot map; Review queue (114 identity cards side by side, low-confidence facts with context); Audit log with "Verify chain". Deep links for demos: `?user=si_mtm&page=case&case=MTM_2024_004&tab=legal&lang=te`. Screenshots: `proposal/assets/screenshots/p9a_*.png`.
+
+### Hotspots (src/hotspots)
+
+Offence locations are matched to the village register in `data/jurisdictions.json` (300 of 300 cases matched to a village of their own station); DBSCAN with haversine distance per offence type, parameters fixed before looking (≥ 5 cases within 1 km); optional date window; folium map. Against the four planted hotspots (labels read only by `evaluate.py`): **4 of 4 recovered, 0 clusters away from a planted hotspot**, in all years and in both 2021–23 and 2024–26. Easy on synthetic data — each hotspot is one village with exact coordinates; geocoding free-text places is the real-world difficulty. Sensitivity: with ≥ 3 cases, 12 clusters of which 7 not near a planted hotspot.
+
+### Fix found while building the review queue
+
+P6b stored review cards with **pre-merge person ids**: after the pooled-evidence merges, person ids are renumbered, and 243 of 450 person entries on the cards pointed at another person's id (the card's own evidence was right; the id label was stale). `src/resolve/triage.py` now maps each card's cluster roots to current ids (`remap_cards`). Still 114 cards; no resolution, network or risk number changed.
+
+### Tests (25 new, 153 in total)
+
+`tests/test_audit.py` (chain verifies; UPDATE/DELETE refused; editing, re-hashing or deleting one row detected; backfill idempotent), `tests/test_service.py` (for SI, CI and DS: no service function, called with the ids, names, vehicles and phones of out-of-jurisdiction cases, returns any of them — only the stub; scope sizes; search across scripts; decisions audited with before/after; legal edits must be verified sections; partial-scope risk cards hide factors), `tests/test_api.py` (smoke tests for every resource, headers, 403 stub, decisions and chain verification).
