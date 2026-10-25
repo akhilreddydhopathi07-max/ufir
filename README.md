@@ -248,3 +248,19 @@ PASSED. Fresh clone of the P9c tree (no `data/ufir.db`), new Python 3.12.3 venv 
 ### Tests (17 new, 177 in total)
 
 `tests/test_draft.py` (6), `tests/test_chat.py` (10), `tests/test_api.py` (+1: draft and ask endpoints); the `tests/test_service.py` leak test now also calls the draft, accept and query-helper functions with out-of-jurisdiction case ids, vehicles and phones (and the other districts by name).
+
+## P10 — proposal deck
+
+The submission is one file: `proposal/u-FIR_CittaAI_Proposal.pdf` (21 pages, 2.04 MB; the form allows 4 MB), exported from
+`proposal/u-FIR_CittaAI_Proposal.pptx`. Slides: title and links · screener map (criterion → evidence → slide) · the problem in the
+brief's words · what we built · architecture · requirements coverage · C1/O1, C4/O3, C3, C2 + C5/O2, O5 + O4, risk · usability ·
+privacy and security · how we measured · scalability and the 60-day pilot · impact (measured proxies, pilot metrics with baselines,
+no invented savings) · assumptions · team · Appendix A (detailed architecture) · Appendix B (where each number comes from).
+`proposal/assets/deck_contact_sheet.png` shows every slide.
+
+* Built by `proposal/build/build_deck.js` (pptxgenjs) from images cropped and compressed by `proposal/build/make_images.py`;
+  see `proposal/build/README.md`. Numbers are typed from `reports/*.md` and `PROGRESS.md` only, and Appendix B lists each one.
+* Placeholders still to fill (highlighted in yellow): `{{LIVE_DEMO_LINK}}`, `{{VIDEO_LINK}}`, `{{GITHUB_LINK}}` on slide 1;
+  four `{{TEAM: name, role, one line of experience}}` rows, `{{ENTITY: CittaAI, entity type, incorporation date, website}}`,
+  `{{EMAIL}}`, `{{PHONE}}` on slide 19.
+* `proposal/demo-video-script.md` now includes the Draft tab (scene 5, 15 s) and Ask u-FIR (scene 6, 10 s) within 3:00.
