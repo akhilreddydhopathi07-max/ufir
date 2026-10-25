@@ -13,7 +13,7 @@ matching (rapidfuzz), so typos and mixed-language questions still work:
 
 Every answer is assembled ONLY from src/service.py functions called as the asking officer, so the role filter applies before
 anything is retrieved. Every answer lists the case ids / documents / facts it used; matches outside the officer's jurisdiction
-come back only as "a linked record exists in <district>; request access from the District office". Every question and its
+come back only as "a linked record exists in <district>; request access from the District office" (or "… in another station in <district> district …" for the user's own district). Every question and its
 answer are written to the hash-chained audit log. Free-form questions are the LLM upgrade path for the pilot: an on-premise model
 would answer from exactly what these same scoped calls return.
 """

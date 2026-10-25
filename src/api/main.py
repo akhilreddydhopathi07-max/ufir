@@ -8,7 +8,7 @@ Prototype authentication: every request carries the officer's role and jurisdict
     X-User: officer id (optional, written to the audit log)
 Production replaces the headers with the Department's SSO / signed tokens; the scoping itself lives in the service layer, so
 every endpoint below is scoped the same way as the dashboard. Out-of-jurisdiction records answer 403 with only
-"a linked record exists in <district>; request access from the District office".
+"a linked record exists in <district>; request access from the District office" (or "… in another station in <district> district …" for the user's own district).
 """
 from __future__ import annotations
 

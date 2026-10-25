@@ -114,7 +114,7 @@ async function icons() {
   const sharp = require("sharp");
   const fa = require("react-icons/fa");
   const out = {};
-  for (const n of ["FaLanguage", "FaCommentDots", "FaUserShield", "FaFileAlt", "FaLock", "FaLink", "FaServer", "FaFlask", "FaShieldAlt", "FaClipboardCheck"]) {
+  for (const n of ["FaLanguage", "FaCommentDots", "FaUserShield", "FaFileAlt", "FaLock", "FaLink", "FaServer", "FaFlask", "FaShieldAlt", "FaClipboardCheck", "FaProjectDiagram"]) {
     const svg = RDS.renderToStaticMarkup(React.createElement(fa[n], { color: "#FFFFFF", size: 256 }));
     const buf = await sharp(Buffer.from(svg)).png().toBuffer();
     out[n] = "image/png;base64," + buf.toString("base64");
@@ -187,7 +187,7 @@ async function main() {
     const s = add("Overview");
     title(s, "At a glance: every screening criterion is answered by something built, running and measured");
     const rows = [
-      ["Innovation & AI Advancement (25%)", "Cross-script identity resolution with a role-aware gate; leads-vs-links networks; legal suggestions only from verified statute text; drafts with 0 unsupported lines", "5, 8–10"],
+      ["Innovation & AI Advancement (25%)", "Cross-script statistical entity resolution; graph analytics (leads vs links); a trained, explained risk model; retrieval over verified statutes; drafts with 0 unsupported lines", "5, 8–10"],
       ["Accuracy & Reliability (20%)", "Tuned on 2021–23, tested once on 2024–26: person F1 0.994 · resolution F1 0.991 · core sections P/R 1.00 · draft fact recall 95.4% — misses disclosed", "7–10, 15"],
       ["Usability & Accessibility (15%)", "Telugu and English on every screen; plain-language review cards; role-based views; officers keep writing exactly as they do today", "4, 13"],
       ["Scalability & Deployment (15%)", "One service layer behind a REST API and the dashboard; runs from a fresh clone; on-prem path; 3-district, 60-day pilot plan", "5, 16"],
@@ -241,11 +241,11 @@ async function main() {
   {
     const s = add("Overview");
     title(s, "One pipeline turns the files officers already write into scoped, evidence-linked, audited answers");
-    img(s, "arch", X0, 1.68, { w: 9.1, border: false, alt: "u-FIR architecture: existing records, AI understanding, case intelligence, officers; foundations: officer-in-the-loop, audit log, role-based access, on-prem" });
-    const notes = [["FaFlask", "No LLM needed today", "Rules extract, draft and answer; every output is checkable"],
-                   ["FaServer", "Model-ready", "An on-prem open-weight model plugs into the same interface in the pilot"],
-                   ["FaLink", "One service layer", "API and dashboard give the same role-scoped answers"]];
-    notes.forEach(([i, h, b], k) => iconRow(s, ic[i], h, b, 9.85, Y0 + 0.15 + k * 1.6, 3.0, { h: 1.4, size: 14 }));
+    img(s, "arch", X0, 1.68, { w: 8.8, border: false, alt: "u-FIR architecture: existing records, AI understanding, case intelligence, officers; foundations: officer-in-the-loop, audit log, role-based access, on-prem" });
+    const notes = [["FaProjectDiagram", "Explainable AI today", "Statistical identity matching across scripts, graph network detection, spatial clustering, a trained risk model and statute retrieval; every output traceable", 0.05, 2.1],
+                   ["FaServer", "Model-ready", "An on-prem open-weight model plugs into the same interface in the pilot", 2.3, 1.25],
+                   ["FaLink", "One service layer", "API and dashboard give the same role-scoped answers", 3.7, 1.1]];
+    notes.forEach(([i, h, b, dy, hh]) => iconRow(s, ic[i], h, b, 9.55, Y0 + dy, 3.28, { h: hh, size: 14 }));
   }
 
   // ======================= 6. Requirements coverage =======================
@@ -357,8 +357,8 @@ async function main() {
     s.addText("Commissioner (HQ), state", { x: 5.1, y: Y0, w: 4.45, h: 0.28, fontSize: 13, bold: true, color: NAVY, margin: 0, isTextBox: true });
     const a = img(s, "ask_si", X0, Y0 + 0.35, { w: 4.45, alt: "Ask u-FIR answer for the Sub-Inspector: one case plus request-access lines" });
     img(s, "ask_hq", 5.1, Y0 + 0.35, { w: 4.45, alt: "Ask u-FIR answer for HQ: all cases" });
-    caption(s, "7 question types, in English or Telugu (script or typed in English letters); scoped by the service layer; every question logged. No LLM needed — free-form questions are the pilot upgrade.",
-      X0, Y0 + 0.35 + a.h + 0.15, 9.05, 0.8, { size: 14, color: INK });
+    caption(s, "7 question types in English or Telugu (script or typed in English letters), scoped by the service layer, every question logged. Deterministic, explainable components today; on-prem open-weight LLM added in the pilot for free-form text and questions.",
+      X0, Y0 + 0.35 + a.h + 0.15, 9.05, 1.05, { size: 14, color: INK });
     s.addText("O4 · Hotspots", { x: 9.85, y: Y0, w: 2.98, h: 0.28, fontSize: 13, bold: true, color: NAVY, margin: 0, isTextBox: true });
     const h = img(s, "hotspots", 9.85, Y0 + 0.35, { w: 2.98, alt: "Hotspot map with five detected clusters" });
     stat(s, "4 of 4", "planted hotspots found, 0 false clusters (≥\u00A05 cases within 1\u00A0km, fixed in advance)",
@@ -407,7 +407,7 @@ async function main() {
     const a = img(s, "si_blocked", X0, Y0, { w: 6.3, alt: "Sub-Inspector opening a case from another district sees only a request-access message" });
     img(s, "audit", X0, Y0 + a.h + 0.2, { w: 6.3, alt: "Audit log: chain intact — 20,847 entries re-hashed and linked" });
     iconRow(s, ic.FaUserShield, "Filter before retrieval", "Leak tests over every service function: 0 out-of-jurisdiction fields", 7.2, Y0, 5.63, { h: 0.95 });
-    iconRow(s, ic.FaLock, "Tamper-evident audit", "20,847 AI outputs + every officer decision, hash-chained; edits refused", 7.2, Y0 + 1.05, 5.63, { h: 0.95 });
+    iconRow(s, ic.FaLock, "Tamper-evident audit", "20,847 AI outputs + every officer decision; any change is detected (hash chain)", 7.2, Y0 + 1.05, 5.63, { h: 0.95 });
     iconRow(s, ic.FaServer, "On-prem", "AP State Data Centre; no case data leaves the Department", 7.2, Y0 + 2.1, 5.63, { h: 0.95 });
     iconRow(s, ic.FaShieldAlt, "Minimal personal data", "Synthetic data only in development; pilot logs mask names, phones, vehicles", 7.2, Y0 + 3.15, 5.63, { h: 0.95 });
   }
@@ -416,7 +416,7 @@ async function main() {
   {
     const s = add("Criteria");
     chips(s, ["ACCURACY & RELIABILITY"]);
-    title(s, "Numbers you can check: rules tuned on 2021–23, tested once on 2024–26, every miss reported");
+    title(s, "Numbers you can check: tuned on 2021–23, tested once on 2024–26, every miss reported");
     const steps = ["Synthetic data with an answer key", "Pipeline never reads the answer key", "Tune on 2021–23 cases (153)", "Run 2024–26 cases once (147)", "Report misses and corrections"];
     steps.forEach((t, i) => {
       const x = X0 + i * 2.49;
@@ -432,9 +432,9 @@ async function main() {
     ], X0, 2.95, [4.6, 7.73], { fontSize: 13, rowH: [0.4, 0.5, 0.5, 0.5, 0.5], colOpts: [{ bold: true, color: NAVY }, {}], name: "disclosure_table" });
     s.addShape("roundRect", { x: X0, y: 5.6, w: 9.3, h: 1.1, rectRadius: 0.06, fill: { color: TINT }, line: { color: TINT }, objectName: "caveat_bg" });
     s.addText([{ text: "Caveat: ", options: { bold: true, color: AMBER } },
-               { text: "one team wrote both the data generator and the rules — clean scores measure template coverage; real-record accuracy comes from the pilot.", options: { color: INK } }],
+               { text: "the same team built the synthetic data and the rules, so clean scores mainly show coverage of known writing styles; the stress tests probe messier text, and the pilot measures accuracy on real records.", options: { color: INK } }],
       { x: X0 + 0.2, y: 5.68, w: 8.9, h: 0.95, fontSize: 14, margin: 0, valign: "middle", isTextBox: true, objectName: "caveat" });
-    stat(s, "177", "automated tests, all passing", 10.1, 5.55, 2.73, { numSize: 34, numH: 0.6, labelSize: 14, labelH: 0.5 });
+    stat(s, "178", "automated tests, all passing", 10.1, 5.55, 2.73, { numSize: 34, numH: 0.6, labelSize: 14, labelH: 0.5 });
   }
 
   // ======================= 16. Scalability & deployment =======================
@@ -446,7 +446,7 @@ async function main() {
     table(s, hdr, [
       ["Runs on", "One machine; fresh-clone deploy tested", "Small server in the AP State Data Centre", "More extraction workers and model servers"],
       ["Data and store", "Synthetic data; SQLite", "3 districts' records in batch, new cases daily; PostgreSQL", "All districts; graph database; row-level security"],
-      ["Language model", "None — rules only", "On-prem open-weight model behind the same interface, for free-form text and hard cases", "Same, scaled; officer decisions as training signal"],
+      ["AI layer", "Deterministic, explainable components today", "On-prem open-weight LLM added for free-form text and questions, behind the same interface", "Same, scaled; officer decisions as training signal"],
       ["Integration", "REST API + dashboard", "API for Department systems", "CCTNS / ICJS adapters; drift and per-district fairness monitoring"],
     ], X0, Y0, [1.9, 2.95, 3.9, 3.58], { fontSize: 13, rowH: [0.42, 0.55, 0.62, 0.75, 0.62], colOpts: [{ bold: true, color: NAVY }, {}, {}, {}], name: "scale_table" });
     s.addText("60-day pilot plan", { x: X0, y: 4.95, w: 6, h: 0.3, fontSize: 14, bold: true, color: NAVY, margin: 0, isTextBox: true });
@@ -533,7 +533,7 @@ async function main() {
     const Y1 = 1.6, H1 = 1.55, BW = 2.3, GAP = 0.2;
     const xs = [0, 1, 2, 3, 4].map(i => X0 + i * (BW + GAP));
     box(xs[0], Y1, BW, H1, "1 · Ingestion", "Files as written: typed, scanned (OCR), Telugu / English / mixed; script detection; transliteration + phonetic keys");
-    box(xs[1], Y1, BW, H1, "2 · Extraction", "Persons, roles, places, vehicles, phones, seizures, sections, dates — each with source span + confidence. Rules now; LLM via provider interface");
+    box(xs[1], Y1, BW, H1, "2 · Extraction", "Persons, roles, places, vehicles, phones, seizures, sections, dates — each with source span + confidence. Explainable today; on-prem LLM via the same interface in the pilot");
     box(xs[2], Y1, BW, H1, "3 · Structured store", "Cases · documents · facts · evidence spans. SQLite now, PostgreSQL in the pilot");
     box(xs[3], Y1, BW, H1, "4 · Entity resolution", "Phonetic blocking · pairwise scoring · role-aware gate: a witness is never merged into an accused");
     box(xs[4], Y1, BW, H1, "5 · Knowledge graph", "Networks (links vs leads) · repeat offenders · stock-witness flag");
@@ -601,7 +601,7 @@ async function main() {
       ["Accuracy model · flag no one", "0.77 · 0.77", "risk_eval.md"],
       ["Recall at 20% budget · bands", "0.45 · High 64%, Low 10%", "risk_eval.md"],
       ["Audit log entries · leak tests", "20,847 · 0 fields", "PROGRESS.md (P9a)"],
-      ["Automated tests", "177", "PROGRESS.md (P9c)"],
+      ["Automated tests", "178", "PROGRESS.md (P10b)"],
     ];
     const cw = [2.75, 1.7, 1.55];
     table(s, ["Number", "Value", "Source (reports/)"], L, X0, 1.5, cw, { fontSize: 10.5, rowH: 0.31, colOpts: [{}, { bold: true, color: NAVY }, { color: MUTED }], name: "sources_left" });

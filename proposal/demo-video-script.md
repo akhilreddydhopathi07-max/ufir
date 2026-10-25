@@ -68,7 +68,7 @@ P10 added scene 5 (Draft, 15 s) and scene 6 (Ask u-FIR, 10 s); scenes 1–4 and 
 |---|---|
 | **Click** | Sidebar **Ask u-FIR** → under *Questions u-FIR understands* click **cases against Chintala Bhaskar**. |
 | **Say** | "I can also just ask. One case here — and for East Godavari, Guntur and other Krishna stations, only where to request access." |
-| **Notice** | "accused in 1 case(s) — MTM_2021_002"; three orange "Outside your jurisdiction" lines; "Question and answer recorded in the audit log (entry #20850)". |
+| **Notice** | "accused in 1 case(s) — MTM_2021_002"; three orange "Outside your jurisdiction" lines — East Godavari, Guntur and "another station in Krishna district"; "Question and answer recorded in the audit log (entry #20850)". |
 
 ### Scene 7 — HQ view: one person, eight spellings, three districts (1:31–1:49)
 

@@ -30,6 +30,9 @@ ROLES = {"SI": "station_si", "CI": "circle_inspector", "DS": "district_superinte
 ROLE_LABEL = {"SI": "Sub-Inspector", "CI": "Circle Inspector", "DS": "District Superintendent", "HQ": "Commissioner (HQ)"}
 RESTRICTED_EN = "a linked record exists in {d}; request access from the District office"
 RESTRICTED_TE = "{d} జిల్లాలో అనుసంధానిత రికార్డు ఉంది; జిల్లా కార్యాలయం నుండి అనుమతి కోరండి"
+# P10b: an SI / CI whose own district holds the record is told it is in another station of that district
+RESTRICTED_OWN_EN = "a linked record exists in another station in {d} district; request access from the District office"
+RESTRICTED_OWN_TE = "{d} జిల్లాలోని మరో స్టేషన్‌లో అనుసంధానిత రికార్డు ఉంది; జిల్లా కార్యాలయం నుండి అనుమతి కోరండి"
 FACT_ACTIONS = {"accept", "edit", "reject"}
 CARD_DECISIONS = {"same_person", "different_people", "unsure"}
 LEGAL_ACTIONS = {"accept", "edit", "reject"}
@@ -151,14 +154,18 @@ def _district_of_case(case_id: str) -> str | None:
     return s["district"] if s else None
 
 
-def restricted(district: str | None) -> dict:
+def restricted(district: str | None, user: "User | None" = None) -> dict:
+    """The only thing an out-of-scope record returns. For an SI or CI the record's district may be their own (another station
+    or circle in it): the message then says so instead of naming the district as if it were elsewhere."""
     d = district or "another district"
-    return {"restricted": True, "district": d, "message": RESTRICTED_EN.format(d=d), "message_te": RESTRICTED_TE.format(d=district_te(d) or d)}
+    own = bool(user is not None and district and user.role in ("SI", "CI") and user.district == district)
+    en, te = (RESTRICTED_OWN_EN, RESTRICTED_OWN_TE) if own else (RESTRICTED_EN, RESTRICTED_TE)
+    return {"restricted": True, "district": d, "message": en.format(d=d), "message_te": te.format(d=district_te(d) or d)}
 
 
-def _stubs(case_ids) -> list[dict]:
+def _stubs(case_ids, user: "User | None" = None) -> list[dict]:
     """Aggregate out-of-scope cases into one stub per district (no ids, no counts beyond 'linked')."""
-    return [restricted(d) for d in sorted({_district_of_case(c) for c in case_ids} - {None})]
+    return [restricted(d, user) for d in sorted({_district_of_case(c) for c in case_ids} - {None})]
 
 
 # ------------------------------------------------------------------------------------------------ cached indexes
@@ -259,7 +266,7 @@ def get_case(user: User, case_id: str, lang: str = "en") -> dict:
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     con = _con()
     meta = load_case_meta(con, case_id)
     from .summarise.summarise import build_summary
@@ -275,7 +282,7 @@ def get_case(user: User, case_id: str, lang: str = "en") -> dict:
     for e in by_pid.values():
         other = _person_cases(e["person_id"]) - {case_id}
         people.append({**e, "roles": sorted(e["roles"]), "other_cases_in_scope": sorted(c for c in other if user.sees(c)),
-                       "linked_elsewhere": _stubs(c for c in other if not user.sees(c))})
+                       "linked_elsewhere": _stubs((c for c in other if not user.sees(c)), user)})
     n_sug = con.execute("SELECT COUNT(*) FROM legal_suggestions WHERE case_id=?", (case_id,)).fetchone()[0]
     n_flag = con.execute("SELECT COUNT(*) FROM consistency_flags WHERE case_id=?", (case_id,)).fetchone()[0]
     con.close()
@@ -290,7 +297,7 @@ def get_document(user: User, doc_id: str) -> dict:
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     con = _con()
     r = con.execute("SELECT doc_id, case_id, file, doc_type, language, source, text FROM documents WHERE doc_id=?", (doc_id,)).fetchone()
     if not r:
@@ -311,7 +318,7 @@ def get_facts(user: User, case_id: str, status: str | None = None) -> dict:
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     con = _con()
     facts = load_case_facts(con, case_id)
     dec = _latest_decisions(con, "fact", [f["fact_id"] for f in facts])
@@ -353,10 +360,10 @@ def search_persons(user: User, q: str, limit: int = 20, min_score: float = 0.8) 
         roles = sorted({r for _, c, r, _ in _idx()["mentions"][pid] if user.sees(c)})
         out.append({"person_id": pid, "name": _display_name(user, pid), "score": round(b["score"], 3), "matched_spellings": sorted(b["matched_spellings"]),
                     "roles": roles, "n_cases_in_scope": sum(1 for c in cases if user.sees(c)),
-                    "linked_elsewhere": _stubs(c for c in cases if not user.sees(c))})
+                    "linked_elsewhere": _stubs((c for c in cases if not user.sees(c)), user)})
     # matches that exist only outside the jurisdiction: one stub per district, never the person
     only_hidden = {c for c in hidden_cases if not any(c in _person_cases(p) for p in best)}
-    return {"query": q, "persons": out, "restricted": _stubs(only_hidden)}
+    return {"query": q, "persons": out, "restricted": _stubs(only_hidden, user)}
 
 
 def search(user: User, q: str, limit: int = 20) -> dict:
@@ -384,7 +391,7 @@ def search(user: User, q: str, limit: int = 20) -> dict:
     cases = [_case_row(_idx()["cases"][c], con) for c in vis]
     con.close()
     ppl = search_persons(user, q, limit)
-    restricted_all = {r["district"]: r for r in _stubs(c for c in hits if not user.sees(c)) + ppl["restricted"]}
+    restricted_all = {r["district"]: r for r in _stubs((c for c in hits if not user.sees(c)), user) + ppl["restricted"]}
     return {"query": q, "cases": cases, "persons": ppl["persons"], "restricted": list(restricted_all.values())}
 
 
@@ -394,7 +401,7 @@ def get_person(user: User, person_id: str) -> dict:
     if not ms:
         return {"error": "not found"}
     if not _person_visible(user, person_id):
-        return restricted(sorted({_district_of_case(c) for c in _person_cases(person_id)})[0])
+        return restricted(sorted({_district_of_case(c) for c in _person_cases(person_id)})[0], user)
     con = _con()
     vis = [(fid, c, r, nm) for fid, c, r, nm in ms if user.sees(c)]
     spellings = Counter(nm for _, _, _, nm in vis if nm)
@@ -419,7 +426,7 @@ def get_person(user: User, person_id: str) -> dict:
     return {"person_id": person_id, "name": _display_name(user, person_id), "spellings": [s for s, _ in spellings.most_common()],
             "n_mentions_in_scope": len(vis), "roles": sorted({r for _, _, r, _ in vis}), "attributes": {k: sorted(v) for k, v in attrs.items()},
             "cases": cases, "cases_by_district": {d: [c["case_id"] for c in cs] for d, cs in by_district.items()},
-            "linked_elsewhere": _stubs(hidden), "risk": get_risk_card(user, person_id), "network": net}
+            "linked_elsewhere": _stubs(hidden, user), "risk": get_risk_card(user, person_id), "network": net}
 
 
 def list_persons(user: User, role: str | None = None, limit: int = 1000) -> dict:
@@ -446,7 +453,7 @@ def get_risk_card(user: User, person_id: str) -> dict | None:
     if not _idx()["mentions"].get(person_id):
         return {"error": "not found"}
     if not _person_visible(user, person_id):
-        return restricted(sorted({_district_of_case(c) for c in _person_cases(person_id)})[0])
+        return restricted(sorted({_district_of_case(c) for c in _person_cases(person_id)})[0], user)
     con = _con()
     try:
         rows = con.execute("SELECT score_id, cutoff, score, band, district, district_rank, district_n, top_pct, factors_json, model_version, features_json "
@@ -464,7 +471,7 @@ def get_risk_card(user: User, person_id: str) -> dict | None:
     if not _person_fully_visible(user, person_id):
         # the score is state-wide; its factors are built from records outside this user's jurisdiction → not shown
         hidden = _person_cases(person_id) - {c for c in _person_cases(person_id) if user.sees(c)}
-        return {**base, "factors": None, "summary": None, "factors_restricted": _stubs(hidden), "split_identities": len(rows) > 1}
+        return {**base, "factors": None, "summary": None, "factors_restricted": _stubs(hidden, user), "split_identities": len(rows) > 1}
     return {"score_id": sid, "as_of": cutoff, "score": score, "band": band, "district": district, "district_rank": rank, "district_n": n, "top_pct": top_pct,
             "band_text_en": f"{band.title()} — top {top_pct}% in {district}", "band_text_te": f"{BAND_TE[band]} — {district_te(district)} జిల్లాలో టాప్ {top_pct}%",
             "factors": json.loads(facs), "model_version": mv, "guardrail_en": GUARDRAIL_EN, "guardrail_te": GUARDRAIL_TE,
@@ -515,7 +522,7 @@ def _scoped_network(user: User, con, n: dict) -> dict:
     edges = _projection_edges(con, set(vis), user.sees)
     return {"network_id": n["network_id"], "size": n["size"], "visible_members": [{"person_id": m, "name": _display_name(user, m)} for m in vis],
             "links": [e for e in edges if e["kind"] == "link"], "leads": [e for e in edges if e["kind"] == "lead"],
-            "restricted_members": _stubs(c for m in hid for c in _person_cases(m))}
+            "restricted_members": _stubs((c for m in hid for c in _person_cases(m)), user)}
 
 
 def list_networks(user: User, min_size: int = 3) -> dict:
@@ -540,7 +547,7 @@ def get_network(user: User, network_id: str) -> dict:
         return {"error": "not found"}
     if not any(_person_visible(user, m) for m in n["members"]):
         con.close()
-        return restricted(sorted({_district_of_case(c) for m in n["members"] for c in _person_cases(m)})[0])
+        return restricted(sorted({_district_of_case(c) for m in n["members"] for c in _person_cases(m)})[0], user)
     out = _scoped_network(user, con, n)
     con.close()
     return out
@@ -559,7 +566,7 @@ def get_legal(user: User, case_id: str) -> dict:
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     con = _con()
     sug = [json.loads(r[1]) | {"suggestion_id": r[0]} for r in con.execute("SELECT suggestion_id, card_json FROM legal_suggestions WHERE case_id=? ORDER BY rowid", (case_id,))]
     flags = [json.loads(r[1]) | {"flag_id": r[0]} for r in con.execute("SELECT flag_id, flag_json FROM consistency_flags WHERE case_id=? ORDER BY rowid", (case_id,))]
@@ -599,7 +606,7 @@ def _card_view(user, con, card_id, ps, reasons, maxs, decision) -> dict:
     ev = []
     for p in ps:
         if not _person_visible(user, p):
-            ev.append({"person_id": None, **restricted(sorted({_district_of_case(c) for c in _person_cases(p)})[0])})
+            ev.append({"person_id": None, **restricted(sorted({_district_of_case(c) for c in _person_cases(p)})[0], user)})
             continue
         vis = [(fid, c, r, nm) for fid, c, r, nm in _idx()["mentions"].get(p, []) if user.sees(c)]
         rows = con.execute(f"SELECT fact_id, case_id, value_json FROM facts WHERE fact_id IN ({','.join('?' * len(vis))})", [v[0] for v in vis]).fetchall()
@@ -643,7 +650,7 @@ def decide_fact(user: User, fact_id: str, action: str, new_value: dict | str | N
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     if action not in FACT_ACTIONS:
         return {"error": f"action must be one of {sorted(FACT_ACTIONS)}"}
     if action == "edit" and new_value in (None, ""):
@@ -670,11 +677,11 @@ def decide_identity_card(user: User, card_id: str, decision: str, reason: str = 
     ps = json.loads(r[0])
     if not any(_person_visible(user, p) for p in ps):
         con.close()
-        return restricted(sorted({_district_of_case(c) for p in ps for c in _person_cases(p)})[0])
+        return restricted(sorted({_district_of_case(c) for p in ps for c in _person_cases(p)})[0], user)
     if not all(_person_fully_visible(user, p) for p in ps):
         hidden = {c for p in ps for c in _person_cases(p) if not user.sees(c)}
         con.close()
-        return {**restricted(sorted({_district_of_case(c) for c in hidden})[0]), "decision_blocked": True}
+        return {**restricted(sorted({_district_of_case(c) for c in hidden})[0], user), "decision_blocked": True}
     if decision not in CARD_DECISIONS:
         con.close()
         return {"error": f"decision must be one of {sorted(CARD_DECISIONS)}"}
@@ -693,7 +700,7 @@ def decide_legal_suggestion(user: User, suggestion_id: str, action: str, reason:
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     if action not in LEGAL_ACTIONS:
         return {"error": f"action must be one of {sorted(LEGAL_ACTIONS)}"}
     con = _con()
@@ -718,7 +725,7 @@ def decide_consistency_flag(user: User, flag_id: str, action: str, reason: str =
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     if action not in FLAG_ACTIONS:
         return {"error": f"action must be one of {sorted(FLAG_ACTIONS)}"}
     con = _con()
@@ -747,7 +754,7 @@ def hotspots(user: User, offence: str | None = None, start: str | None = None, e
 def audit_log(user: User, limit: int = 100, offset: int = 0, object_type: str | None = None, case_id: str | None = None,
               event_type: str | None = None) -> dict:
     if case_id and not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     con = _con()
     audit.ensure(con)
     q = "SELECT " + ", ".join(audit.FIELDS + ["row_hash"]) + " FROM audit_log WHERE 1=1"
@@ -792,7 +799,7 @@ def get_draft(user: User, case_id: str, kind: str = "chargesheet", lang: str = "
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     from .draft.build import KINDS, build, public, source_details, to_text
     if kind not in KINDS:
         return {"error": f"kind must be one of {list(KINDS)}"}
@@ -805,7 +812,7 @@ def get_draft(user: User, case_id: str, kind: str = "chargesheet", lang: str = "
 
 def list_drafts(user: User, case_id: str, con=None) -> dict:
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     own = con is None
     con = con or _con()
     con.executescript(DRAFT_SCHEMA)
@@ -824,7 +831,7 @@ def accept_draft(user: User, case_id: str, kind: str, lang: str, officer_text: s
     if case_id not in _idx()["cases"]:
         return {"error": "not found"}
     if not user.sees(case_id):
-        return restricted(_district_of_case(case_id))
+        return restricted(_district_of_case(case_id), user)
     from .draft.build import KINDS, build, to_text
     from .draft.templates import PH
     if kind not in KINDS:
@@ -876,7 +883,7 @@ def persons_linked_to(user: User, vehicle: str | None = None, phone: str | None 
     vis_cases = sorted(c for c in cases_with if user.sees(c))
     out = [{"person_id": p, "name": _display_name(user, p), "cases": sorted(v["cases"]), "facts": sorted(v["facts"])} for p, v in people.items()]
     out.sort(key=lambda x: (-len(x["cases"]), x["name"]))
-    return {"query": vehicle or phone, "kind": field, "persons": out, "cases": vis_cases, "restricted": _stubs(c for c in cases_with if not user.sees(c))}
+    return {"query": vehicle or phone, "kind": field, "persons": out, "cases": vis_cases, "restricted": _stubs((c for c in cases_with if not user.sees(c)), user)}
 
 
 def cases_between(user: User, stations: list[str] | None = None, district: str | None = None, start: str | None = None,
@@ -897,7 +904,7 @@ def cases_between(user: User, stations: list[str] | None = None, district: str |
     con = _con()
     items = [_case_row(_idx()["cases"][c], con) for c in vis]
     con.close()
-    return {"total": len(vis), "items": items, "restricted": _stubs(c for c in hits if not user.sees(c))}
+    return {"total": len(vis), "items": items, "restricted": _stubs((c for c in hits if not user.sees(c)), user)}
 
 
 def repeat_offenders(user: User, min_cases: int = 2) -> dict:
@@ -909,6 +916,6 @@ def repeat_offenders(user: User, min_cases: int = 2) -> dict:
         vis = sorted(c for c in acc if user.sees(c))
         if len(vis) >= min_cases or (vis and len(acc) >= min_cases):
             out.append({"person_id": pid, "name": _display_name(user, pid), "cases_in_scope": vis,
-                        "repeat_in_scope": len(vis) >= min_cases, "linked_elsewhere": _stubs(acc - set(vis))})
+                        "repeat_in_scope": len(vis) >= min_cases, "linked_elsewhere": _stubs(acc - set(vis), user)})
     out.sort(key=lambda x: (-len(x["cases_in_scope"]), x["name"]))
     return {"persons": out}

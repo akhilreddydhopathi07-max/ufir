@@ -2,7 +2,8 @@
 
 The central test: for an SI (and a CI and a District Superintendent), no service function — called with the ids, names, vehicle
 and phone numbers of out-of-jurisdiction cases — returns any field of an out-of-jurisdiction case. Only the stub
-"a linked record exists in <district>; request access from the District office" may come back.
+"a linked record exists in <district>; request access from the District office" may come back (for a record in another
+station of the user's own district: "a linked record exists in another station in <district> district; …").
 """
 from __future__ import annotations
 
@@ -185,6 +186,17 @@ def test_restricted_answer_is_only_the_stub(db):
     r = S.get_case(si, "PDP_2025_002")
     assert set(r) == STUB_KEYS
     assert r["message"] == "a linked record exists in East Godavari; request access from the District office"
+
+
+def test_own_district_stub_names_another_station(db):
+    """P10b: for an SI or CI, a record in another station of their own district is not described as if it were in another district."""
+    for uid in ("si_mtm", "ci_mtm"):
+        r = S.get_case(S.demo_user(uid), "GNV_2021_004")          # Gannavaram: Krishna district, outside MTM station and MTM circle
+        assert set(r) == STUB_KEYS
+        assert r["message"] == "a linked record exists in another station in Krishna district; request access from the District office"
+        assert "మరో స్టేషన్" in r["message_te"]
+        assert S.get_case(S.demo_user(uid), "PDP_2025_002")["message"] == "a linked record exists in East Godavari; request access from the District office"
+    assert not S.get_case(S.demo_user("ds_krishna"), "GNV_2021_004").get("restricted")
 
 
 def test_scope_sizes_follow_the_jurisdiction_master(db):
