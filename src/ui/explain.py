@@ -147,3 +147,24 @@ def pair_sentence(a: dict, b: dict, lang: str = "en") -> str:
     else:
         s = "పోల్చడానికి వివరాలు లేవు" if te else "too few details to compare"
     return s[:1].upper() + s[1:]
+
+
+def pair_conflicts(a: dict, b: dict) -> bool:
+    """True when two records disagree on something other than spelling (father's name, village, age, role)."""
+    _agree, differ = compare(a, b, "en")
+    return any(not d.startswith("different spelling") for d in differ)
+
+
+def card_badge(card: dict) -> str:
+    """'mixed' when the pairs on one card point different ways (some agree, some conflict) — then each pair must be checked;
+    otherwise 'strong' / 'moderate' from the resolver score (P9c)."""
+    vis = [e for e in card.get("evidence", []) if e.get("person_id")]
+    if len(vis) >= 3:
+        verdicts = {pair_conflicts(vis[0], e) for e in vis[1:]}
+        if len(verdicts) > 1:
+            return "mixed"
+    return "strong" if card.get("max_score", 0) >= STRONG else "moderate"
+
+
+BADGE_TEXT = {"mixed": ("Mixed — check each pair", "మిశ్రమం — ప్రతి జంటను విడిగా చూడండి"), "strong": ("Strong match", "బలమైన పోలిక"),
+              "moderate": ("Moderate match", "మధ్యస్థ పోలిక")}

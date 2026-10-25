@@ -195,7 +195,7 @@ P6b stored review cards with **pre-merge person ids**: after the pooled-evidence
 
 ### Runs from a fresh clone (Streamlit Community Cloud)
 
-* `demo/ufir_demo.db.gz` (6 MB; synthetic) is committed: `python3 -m src.demo_db build` writes it from `data/ufir.db` (drops three build-only tables, clears officer decisions, checks the audit chain). When `data/ufir.db` is absent — a fresh clone or the hosted app — `src/service.select_store()` decompresses it to the temp folder and uses that copy; the copy is replaced after 24 h and on every restart, and the app says so under the banner. `UFIR_DEMO=1` forces demo mode locally. A missing store is now an error, never a silently created empty file.
+* `demo/ufir_demo.db.gz` (6 MB; synthetic) is committed: `python3 -m src.demo_db build` writes it from `data/ufir.db` (drops build-only tables — three in P9b, two from P9c, which keeps the identity review queue for the drafts — clears officer decisions, checks the audit chain). When `data/ufir.db` is absent — a fresh clone or the hosted app — `src/service.select_store()` decompresses it to the temp folder and uses that copy; the copy is replaced after 24 h and on every restart, and the app says so under the banner. `UFIR_DEMO=1` forces demo mode locally. A missing store is now an error, never a silently created empty file.
 * `src/ui/requirements.txt` — only what the dashboard imports (Community Cloud reads the file next to the entrypoint first). `runtime.txt` records Python 3.12, but Community Cloud takes the version **only** from *Advanced settings* (see DEPLOY.md). `.streamlit/config.toml`: theme + `toolbarMode = "minimal"`.
 * `.gitignore`: `.env.*` (except `.env.example`), test/tool caches, scratch folders; `demo/ufir_demo.db.gz` explicitly kept. The two old diagram drafts under `Claude outputs/` that were committed in P4/P5 are no longer tracked (they stay in those older commits).
 * **DEPLOY.md** — click-by-click: GitHub repository (GitHub Desktop or command line), share.streamlit.io deployment (main file `src/ui/app.py`, Python 3.12), private-repository access and sharing, reset / wake / logs.
@@ -207,3 +207,44 @@ P6b stored review cards with **pre-merge person ids**: after the pooled-evidence
 ### Tests
 
 `tests/test_p9b.py` (7): demo store complete with a valid audit chain and no officer decisions; the app falls back to the demo store when `data/ufir.db` is absent and decisions still work; the demo copy resets after the period; a missing store is an error; plain-language wording (agreements, differences, no internal codes).
+
+## P9c — drafting and the query assistant (no LLM)
+
+### Drafts: charge sheet and next case-diary entry (src/draft, C5 / O2)
+
+* `templates.py` holds every sentence as a fixed English + Telugu template; `build.py` fills the slots only from stored facts, verified offence-map entries, officer decisions, identity review cards, the case's document list and the jurisdiction register. Every line carries its sources (`F…` fact ids, `MAP:`, `SUG:`, `DEC:`, `CARD:`, `DOC:`, `JUR:`); the dashboard shows them as footnotes with the evidence on hover.
+* Charge sheet sections: case particulars (Cr. No., station, district, FIR and raid dates, place), accused (name, age, father, residence, other spellings, status, identity notes), sections, brief facts, property / seizure list with quantities, vehicle, witnesses and mediators, Chemical Examiner report status, list of documents, submission block. Sections: officer-accepted suggestions; if none, the engine's core suggestions marked "suggested — pending officer decision"; sections the FIR cites are listed separately.
+* Anything not in the record is a visible **[to be filled by officer]** / **[అధికారి నింపాలి]** — the court, submission date, the accused's status and so on are never guessed.
+* The charge sheet draft uses only the documents before the charge sheet (FIR, case diaries); the case's real charge sheet is never read, so it can be the reference in the evaluation.
+* **Evaluation** (`python3 -m src.draft.evaluate` → `reports/draft_eval.md`): on the 55 test cases (2024–26) with a real charge sheet, **fact recall 95.4 %** of the 857 charge-sheet facts a draft can know (dev 96.1 % of 696); 76.2 % of all 1,073 counting submission date, signing officer and the s.173 CrPC / s.193 BNSS basis, which are left to the officer by design. **Unsupported lines 0 of 7,650** (test) and 0 of 6,188 (dev): each line is re-rendered from its cited sources, all inside the draft's basis — and a test checks this for all 300 cases × both drafts × both languages. Placeholders per draft: charge sheet mean 8.8 (median 9, range 7–12), diary entry 5.9 (median 6, range 5–7). Misses (shown as placeholders or simply absent, never invented): absconding status 0 of 24 (only stated in the charge sheet itself), phones 13 of 18, seizure items 55 of 59, witnesses / mediators / officers 161 of 164.
+* **Disclosed correction:** the by-design rule first named only s.173 CrPC (all dev cases are before 1 July 2024). On the single test run, all 86 "missed offence sections" were s.193 BNSS, the same provision under the new code; the rule now names both, the generator did not change. As run, test recall was 86.7 % — kept unchanged in `reports/draft_eval_asrun.md` / `.json`.
+* **Dashboard:** Case → **Draft** tab: choose charge sheet or next diary entry and English or తెలుగు → Generate → edit the text → **Accept draft** saves the officer's version (table `officer_drafts`) and writes generated text, sources, officer text and placeholders left to the audit log (action `accept` or `accept_edited`). API: `GET /cases/{id}/draft`, `GET /cases/{id}/drafts`, `POST /cases/{id}/draft/accept`.
+
+### Ask u-FIR (src/chat, O5)
+
+* No LLM. `assistant.py` recognises seven question types in English, transliterated Telugu keywords and Telugu script, with patterns + fuzzy keyword matching (`rapidfuzz`): cases against <person, any spelling or script>; persons linked to <vehicle / phone>; cases in <station / district> between <dates>; repeat offenders in my jurisdiction; sections suggested for <case>; my pending review items; network of <person>. Examples: "Bhaskar meeda kesulu", "vahanam AP16DA3571 evaridi", "Krishna district lo 2024 kesulu", "malli malli nerasthulu".
+* Answers come only from `src/service.py` (new: `persons_linked_to`, `cases_between`, `repeat_offenders`), so the role filter applies before anything is retrieved. Every answer lists the case ids and facts it used; out-of-jurisdiction matches return only "a linked record exists in <district>; request access from the District office". Every question and answer is written to the audit log (event `query`).
+* Unrecognised questions get the list of question types with clickable examples; the page footer says free-form questions are the LLM upgrade path for the pilot. API: `POST /ask`.
+* **Tests** (`tests/test_chat.py`): 26 questions asked by SI, CI, District Superintendent and HQ (104 answers) — 0 out-of-jurisdiction fields leaked (secret-string scan of every answer, as in `test_service.py`), every cited case visible to the asker, 26 audit rows per user; the same question is scoped by role (SI ⊂ CI ⊂ District ⊂ HQ); out-of-jurisdiction questions get only the stub. Cited cases over the suite: SI 41, CI 77, District 114, HQ 379.
+* Search change: a name typed in part now finds every spelling that contains it ("Bhaskar" finds "Chintala Bhaskar"), unless a typed initial contradicts it ("చ. భాస్కర్" still returns only Chintala Bhaskar — the demo script's search).
+
+### Fixes
+
+* Demo video scene 11: "u-FIR is designed to run on-premise in the State Data Centre — no case data leaves the Department."
+* Review cards: when the pair evidence inside a card disagrees (some pairs same person, some not, 3 or more records), the badge is **Mixed — check each pair** instead of Strong match (16 of 114 cards for HQ).
+* Case page facts table: this document's facts in reading order, needs-review rows marked "● needs review" and highlighted; "Show all documents" lists the whole case. The case header still gives the total (e.g. 87 facts, 7 needing review).
+* Drafts found a leak the tests caught: the identity-card evidence behind a draft line listed a person from another district; draft sources now show only this case's persons.
+* `src/demo_db.py` keeps `identity_review_queue` in the demo store (the drafts' identity notes read it).
+* Found by the clone test on the device VM: the facts-table row tint uses the pandas Styler, which needs jinja2 ≥ 3.1.2; with the VM's system jinja2 3.0.3 the Case page failed. The tint is now optional (the "● needs review" marker still shows) and `jinja2>=3.1.2` is declared in both requirements files (the hosted install already got it through folium).
+
+### Screenshots
+
+`proposal/assets/screenshots/p9c_draft_chargesheet_en.png`, `p9c_draft_chargesheet_te.png`, `p9c_ask_si.png`, `p9c_ask_hq.png` (same question, SI vs HQ); `p9a_case_view_evidence.png` and `p9a_review_queue.png` retaken with the new facts table and the Mixed badge.
+
+### Clone test (hosted app)
+
+PASSED. Fresh clone of the P9c tree (no `data/ufir.db`), new Python 3.12.3 venv with only `src/ui/requirements.txt` (streamlit 1.65.0, pandas 3.1.0, scikit-learn 1.9.1, numpy 2.5.4, jinja2 3.1.6), app run headless and opened in Chromium: 8 screens × (SI EN, HQ EN, HQ TE) plus Draft (charge sheet EN and TE, diary entry EN), Ask u-FIR (SI and HQ, transliterated Telugu, an unrecognised question), a review card and the audit log = 35 loads, 0 errors, 0 server tracebacks, demo notice on every screen. Recorded through the UI: one edited charge-sheet draft accepted (`accept_edited`), one identity decision, four questions — six new audit entries (20,848–20,853), chain verified. Second clone on the device VM (Python 3.10, system packages): 16 screen runs (SI EN, HQ TE, with the Draft tab and an Ask question), 0 exceptions.
+
+### Tests (17 new, 177 in total)
+
+`tests/test_draft.py` (6), `tests/test_chat.py` (10), `tests/test_api.py` (+1: draft and ask endpoints); the `tests/test_service.py` leak test now also calls the draft, accept and query-helper functions with out-of-jurisdiction case ids, vehicles and phones (and the other districts by name).

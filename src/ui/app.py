@@ -30,7 +30,7 @@ from src.ui.i18n import (ACTION_TEXT, EDGE_TEXT, FIELD_TE, LEGAL_ROLE_TE, OBJECT
 
 st.set_page_config(page_title="u-FIR", layout="wide", initial_sidebar_state="expanded")
 ss = st.session_state
-PAGES = ["search", "case", "person", "networks", "hotspots", "review", "audit"]
+PAGES = ["search", "ask", "case", "person", "networks", "hotspots", "review", "audit"]
 FIELD_COLOR = {"person": "#dbeafe", "seizure": "#fde68a", "place": "#d1fae5", "date": "#ede9fe", "section": "#fee2e2", "vehicle": "#fce7f3",
                "phone": "#fce7f3", "station": "#e5e7eb", "district": "#e5e7eb", "cr_no": "#e5e7eb", "event": "#e0f2fe"}
 STORE = S.select_store()          # local data/ufir.db, or the demo store (fresh clone / hosted)
@@ -47,6 +47,9 @@ if "init" not in ss:
     ss.q = qp.get("q", "")
     ss.case_tab = qp.get("tab")
     ss.card_idx = int(qp.get("card", 1)) if str(qp.get("card", "1")).isdigit() else 1
+    ss.draft_auto = (qp.get("draft"), qp.get("dlang") or ss.lang) if qp.get("draft") in ("chargesheet", "diary") else None
+    ss.ask_q = qp.get("ask", "")
+    ss.ask_go = bool(qp.get("ask"))
     ss.flash = None
     ss.init = True
 
@@ -148,6 +151,17 @@ st.markdown("""
 .match {display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 10px; margin-left: 8px;}
 .match-strong {background: #e6f0e6; color: #2f5d34; border: 1px solid #a9c7a9;}
 .match-moderate {background: #fff6e0; color: #8a5a00; border: 1px solid #e8c77a;}
+.match-mixed {background: #fdecea; color: #9b1c1c; border: 1px solid #e5a29b;}
+.draft {background: #fff; border: 1px solid #d0d7de; border-radius: 4px; padding: 14px 18px; font-size: .9rem; line-height: 1.55; max-height: 760px; overflow: auto;}
+.draft .dt {font-weight: 700; font-size: 1.02rem; color: #12355b; margin-bottom: 6px;}
+.draft .dh {font-weight: 650; margin: 12px 0 4px 0; color: #12355b;}
+.draft .dl {margin: 1px 0; white-space: pre-wrap;}
+.draft .dl.banner {color: #4b5563; font-size: .82rem;}
+.draft sup {color: #12355b; font-size: .68rem; cursor: help; margin-left: 1px;}
+.draft .ph {background: #fde68a; padding: 0 3px; border-radius: 2px;}
+.answer {background: #fff; border: 1px solid #d0d7de; border-left: 4px solid #12355b; border-radius: 4px; padding: 12px 16px; margin: 8px 0;}
+.answer .at {font-weight: 650; color: #12355b; margin-bottom: 6px;}
+.answer pre {white-space: pre-wrap; font-family: inherit; margin: 0; font-size: .92rem;}
 .cmp {font-size: .9rem; margin: 2px 0 6px 0;}
 </style>""", unsafe_allow_html=True)
 
@@ -334,9 +348,9 @@ def page_case():
     st.markdown(f"#### {cid} — {esc(stn)}, {esc(dname)}")
     st.caption(f"{tr('cr_no')} {m['cr_no']} · {tr('fir_date')} {m['fir_date']} · {m['n_documents']} {tr('documents').lower()} · "
                f"{c['info']['facts_total']} {tr('facts_word')}, {c['info']['needs_review']} {tr('needs_review')}")
-    tabs_keys = ["evidence", "summary", "legal", "persons"]
+    tabs_keys = ["evidence", "summary", "legal", "persons", "draft"]
     labels = [tr("document") + " & " + tr("facts").lower(), tr("summary_tl"),
-              f"{tr('legal')} ({c['legal']['suggestions']}) · {tr('flags').split(' —')[0]} ({c['legal']['flags']})", tr("persons_in_case")]
+              f"{tr('legal')} ({c['legal']['suggestions']}) · {tr('flags').split(' —')[0]} ({c['legal']['flags']})", tr("persons_in_case"), tr("draft_tab")]
     default = labels[tabs_keys.index(ss.case_tab)] if ss.case_tab in tabs_keys else labels[0]     # deep link ?tab=legal
     tabs = dict(zip(tabs_keys, st.tabs(labels, default=default)))
 
@@ -350,12 +364,24 @@ def page_case():
             st.markdown(f'<div class="doc">{highlight(d["text"], d["spans"])}</div>', unsafe_allow_html=True)
         with right:
             facts = S.get_facts(user, cid)["facts"]
-            st.markdown(f"**{tr('facts')}** ({len(facts)})")
+            dorder = {x["doc_id"]: i for i, x in enumerate(docs)}
+            ordered = sorted(facts, key=lambda f: (dorder.get(f["doc_id"], 99), f["evidence"]["start"]))      # reading order
+            all_docs = st.checkbox(tr("facts_all_docs"), key=f"fa_{cid}")
+            shown = ordered if all_docs else [f for f in ordered if f["doc_id"] == dsel]
+            n_rev = sum(1 for f in shown if f["status"] == "needs_review" and not f["officer_decision"])
+            st.markdown(f"**{tr('facts')}**")
+            st.caption(tr("facts_all", n=len(shown), r=n_rev) if all_docs else tr("facts_this_doc", n=len(shown), r=n_rev, t=len(facts)))
+            rev_label = "● " + tr("needs_review")
             df = pd.DataFrame([{tr("col_field"): fld(f["field"]),
                                 tr("col_value"): fact_text(f["field"], f["value"], f["normalized"]), tr("confidence"): round(f["confidence"], 2),
                                 tr("col_status"): act((f["officer_decision"] or {}).get("action")) if f["officer_decision"]
-                                else (tr("needs_review") if f["status"] == "needs_review" else tr("auto_accepted"))}
-                               for f in sorted(facts, key=lambda f: (f["status"] != "needs_review", f["fact_id"]))])
+                                else (rev_label if f["status"] == "needs_review" else tr("auto_accepted"))}
+                               for f in shown])
+            if len(df):
+                try:        # row tint needs jinja2 (installed with folium); without it the "● needs review" marker still shows
+                    df = df.style.apply(lambda row: ["background-color: #fff3e0" if row[tr("col_status")] == rev_label else "" for _ in row], axis=1)
+                except (ImportError, AttributeError):
+                    pass
             st.dataframe(df, hide_index=True, width="stretch", height=330,
                          column_config={tr("col_field"): st.column_config.TextColumn(width="small"), tr("col_value"): st.column_config.TextColumn(width="medium"),
                                         tr("confidence"): st.column_config.NumberColumn(width="small", format="%.2f"),
@@ -421,6 +447,9 @@ def page_case():
                             show_decision_result(S.decide_consistency_flag(user, f["flag_id"], a_, rsn))
                             st.rerun()
 
+    with tabs["draft"]:
+        draft_tab(cid)
+
     with tabs["persons"]:
         for p in c["persons"]:
             with st.container(border=True):
@@ -430,6 +459,110 @@ def page_case():
                 b.button(tr("open"), key=f"cp_{p['person_id']}", on_click=goto, args=("person",), kwargs={"person_id": p["person_id"]})
                 for stub in p["linked_elsewhere"]:
                     st.caption("↳ " + (stub["message_te"] if te() else stub["message"]))
+
+
+def _draft_html(d: dict) -> tuple[str, dict]:
+    """Rendered draft: every line with numbered sources (hover shows each source), placeholders highlighted."""
+    from src.draft.templates import PH
+    num, out = {}, [f'<div class="dt">{esc(d["title"])}</div>']
+    for s_ in d["sections"]:
+        if s_["heading"]:
+            out.append(f'<div class="dh">{esc(s_["heading"])}</div>')
+        for ln in s_["lines"]:
+            text = esc(ln["text"]).replace(esc(PH[d["lang"]]), f'<span class="ph">{esc(PH[d["lang"]])}</span>')
+            sups = []
+            for ref in ln["sources"]:
+                num.setdefault(ref, len(num) + 1)
+                info = d["sources"].get(ref, {})
+                tip = f'{ref} · {info.get("field") or info.get("type", "")}: {info.get("evidence", "")}' + (f' ({info["doc_id"].split("/")[-1]})' if info.get("doc_id") else "")
+                sups.append(f'<sup title="{esc(tip)}">{num[ref]}</sup>')
+            cls = "dl banner" if ln["tid"] in ("banner", "basis_cs", "basis_cd") else "dl"
+            out.append(f'<div class="{cls}">{text}{"".join(sups)}</div>')
+    return '<div class="draft">' + "".join(out) + "</div>", num
+
+
+def draft_tab(cid: str):
+    a, b, c = st.columns([3, 2, 1.4])
+    auto = ss.get("draft_auto")
+    kinds = ["chargesheet", "diary"]
+    kind = a.radio(tr("draft_kind"), kinds, horizontal=True, format_func=lambda k: tr("draft_" + k), key=f"dk_{cid}",
+                   index=kinds.index(auto[0]) if auto else 0)
+    langs = ["en", "te"]
+    dlang = b.radio(tr("draft_lang"), langs, horizontal=True, format_func=lambda x: {"en": "English", "te": "తెలుగు"}[x], key=f"dl_{cid}",
+                    index=langs.index(auto[1]) if auto else langs.index(ss.lang))
+    key = f"draft_{cid}_{kind}_{dlang}"
+    c.write("")
+    if c.button(tr("draft_generate"), type="primary", key=f"dg_{cid}", width="stretch") or (auto and auto == (kind, dlang)):
+        ss[key] = S.get_draft(user, cid, kind, dlang)
+        ss.draft_auto = None
+    d = ss.get(key)
+    if not d:
+        st.caption(tr("draft_none"))
+        return
+    if d.get("restricted"):
+        show_restricted(d)
+        return
+    st.caption(tr("draft_hint") + " · " + tr("draft_stats", lines=d["n_lines"], facts=d["n_fact_lines"], ph=d["n_placeholders"], docs=len(d["basis_documents"])))
+    left, right = st.columns([3, 2])
+    with left:
+        html_, num = _draft_html(d)
+        st.markdown(html_, unsafe_allow_html=True)
+        with st.expander(tr("draft_sources", n=len(num))):
+            st.dataframe(pd.DataFrame([{"#": n, "id": ref, tr("col_field"): (d["sources"].get(ref) or {}).get("field") or (d["sources"].get(ref) or {}).get("type"),
+                                        tr("col_evidence"): (d["sources"].get(ref) or {}).get("evidence"), tr("document"): ((d["sources"].get(ref) or {}).get("doc_id") or "").split("/")[-1]}
+                                       for ref, n in num.items()]), hide_index=True, width="stretch")
+    with right:
+        with st.form(f"draftform_{key}"):
+            txt = st.text_area(tr("draft_edit"), value=d["text"], height=640)
+            rsn = st.text_input(tr("reason"))
+            if st.form_submit_button(tr("draft_accept"), type="primary"):
+                r = S.accept_draft(user, cid, kind, dlang, txt, rsn)
+                if r.get("ok"):
+                    flash(tr("draft_saved", seq=r["audit_seq"]))
+                    ss[key] = S.get_draft(user, cid, kind, dlang)
+                else:
+                    show_decision_result(r)
+                st.rerun()
+        if d.get("accepted"):
+            with st.expander(tr("draft_accepted") + f" ({len(d['accepted'])})"):
+                for v in d["accepted"]:
+                    st.caption(f"#{v['draft_id']} · {tr('draft_' + v['kind'])} · {v['lang']} · {act('accept_edited' if v['edited'] else 'accept')} — "
+                               f"{v['by']} ({v['role']}), {v['at'][:16].replace('T', ' ')} · {tr('blanks_left', n=v['placeholders_left'])}")
+
+
+def page_ask():
+    from src.chat import assistant as A
+    st.subheader(tr("p_ask"))
+    st.caption(tr("ask_intro"))
+    a, b = st.columns([6, 1])
+    a.text_input(tr("ask_box"), key="ask_q", label_visibility="collapsed", placeholder=tr("ask_box"))
+    b.button(tr("ask_btn"), type="primary", width="stretch", on_click=lambda: ss.__setitem__("ask_go", True))
+    if ss.get("ask_go") and (ss.ask_q or "").strip():
+        ss.ask_answer = (ss.user_id, A.answer(user, ss.ask_q, ss.lang))
+        ss.ask_go = False
+    res = ss.get("ask_answer")
+    if res and res[0] == ss.user_id:
+        ans = res[1]
+        body = "\n".join(ans["lines"])
+        st.markdown(f'<div class="answer"><div class="at">{esc(ans.get("title", ""))}</div><pre>{esc(body)}</pre></div>', unsafe_allow_html=True)
+        for stub in ans["restricted"]:
+            show_restricted(stub, compact=True)
+        if ans["recognised"]:
+            srcs = ans["sources"]
+            st.markdown(f"**{tr('ask_sources')}:** {len(srcs['cases'])} {tr('ask_cases')} · {len(srcs['facts'])} {tr('ask_facts')}")
+            if srcs["cases"]:
+                cols = st.columns(6)
+                for i, cid in enumerate(srcs["cases"][:30]):
+                    cols[i % 6].button(cid, key=f"askc_{cid}", on_click=goto, args=("case",), kwargs={"case_id": cid}, width="stretch")
+            st.caption(tr("ask_logged", seq=ans.get("audit_seq", "—")))
+    st.markdown(f"**{tr('ask_examples')}**")
+    for intent, exs in A.EXAMPLES.items():
+        cols = st.columns([2.2] + [1.6] * 3)
+        cols[0].caption(A.LABEL[intent][1 if te() else 0])
+        for col, e in zip(cols[1:], exs):
+            col.button(e, key=f"askx_{e}", on_click=lambda e=e: (ss.__setitem__("ask_q", e), ss.__setitem__("ask_go", True)), width="stretch")
+    st.divider()
+    st.caption(tr("ask_footer"))
 
 
 def risk_card(rc: dict | None):
@@ -637,10 +770,11 @@ def page_review():
             ss.card_idx = min(max(1, ss.card_idx), total)
             i = st.number_input(tr("card_no"), 1, total, key="card_idx") - 1
             card = S.identity_review_cards(user, limit=1, offset=int(i))["cards"][0]
-            strength = X.match_strength(card["max_score"], ss.lang)
+            badge = X.card_badge(card)
+            strength = X.BADGE_TEXT[badge][1 if te() else 0]
             with st.container(border=True):
                 st.markdown(f"#### {card['card_id']} — {tr('card_q', n=card['n_persons'])}"
-                            f"<span class='match match-{'strong' if card['max_score'] >= X.STRONG else 'moderate'}'>{esc(strength)}</span>",
+                            f"<span class='match match-{badge}'>{esc(strength)}</span>",
                             unsafe_allow_html=True)
                 st.markdown(f"<span class='small'>{tr('card_why')}:</span><br>" +
                             "".join(f"<span class='chip'>{esc(X.reason_text(r, ss.lang))}</span>" for r in card["reasons"]), unsafe_allow_html=True)
@@ -693,9 +827,10 @@ def page_audit():
         else:
             st.error(tr("chain_bad", seq=r["first_bad_seq"], reason=r["reason"]))
     a, b = st.columns(2)
-    ev = a.radio(tr("event"), [None, "officer_action", "ai_output"], horizontal=True,
-                 format_func=lambda x: {None: tr("ev_all"), "officer_action": tr("ev_officer"), "ai_output": tr("ev_ai")}[x])
-    ot = b.selectbox(tr("object_type"), [None, "fact", "identity_merge", "identity_review_card", "network", "legal_suggestion", "consistency_flag", "risk_score"],
+    ev = a.radio(tr("event"), [None, "officer_action", "ai_output", "query"], horizontal=True,
+                 format_func=lambda x: {None: tr("ev_all"), "officer_action": tr("ev_officer"), "ai_output": tr("ev_ai"), "query": tr("ev_query")}[x])
+    ot = b.selectbox(tr("object_type"), [None, "fact", "identity_merge", "identity_review_card", "network", "legal_suggestion", "consistency_flag",
+                                         "risk_score", "draft", "query"],
                      format_func=lambda x: tr("ev_all") if x is None else pick(OBJECT_TEXT[x]))
     r = S.audit_log(user, limit=300, object_type=ot, event_type=ev)
     st.caption(tr("visible_rows", v=f"{r['total_visible']:,}", h=f"{r['not_in_your_jurisdiction']:,}"))
@@ -707,5 +842,5 @@ def page_audit():
                  hide_index=True, width="stretch", height=520)
 
 
-{"search": page_search, "case": page_case, "person": page_person, "networks": page_networks, "hotspots": page_hotspots,
+{"search": page_search, "ask": page_ask, "case": page_case, "person": page_person, "networks": page_networks, "hotspots": page_hotspots,
  "review": page_review, "audit": page_audit}[ss.nav]()

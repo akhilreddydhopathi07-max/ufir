@@ -32,7 +32,7 @@ Total narration ≈ 420 words (≈ 2:50 at a calm pace). Times are targets, not 
 |---|---|
 | **Click** | **Case** → in **Cases in your jurisdiction** pick `MTM_2021_002` → tab **Document & extracted facts** → document `01_fir.txt`. Hover over the yellow **96 bottles** and the blue **చ. భాస్కర్**. Scroll the **Extracted facts** table a little. |
 | **Say** | "Here is an FIR written in Telugu. u-FIR has read it and pulled out the facts: the station, the sections cited, the complainant, the accused — *Cha. Bhaskar* — the place, ninety-six bottles seized and the tractor's number plate. Every fact is highlighted in the original text, with a confidence score. Low-confidence facts — the ones with a dashed red outline — go to an officer instead of being accepted automatically." |
-| **Notice** | Colour-coded highlights inside Telugu text; the facts table (87 facts, 7 needing review) next to the document. |
+| **Notice** | Colour-coded highlights inside Telugu text; next to the document, this document's facts in reading order — most auto-accepted, the one needing review marked (the case header: 87 facts, 7 needing review). |
 
 ### Scene 3 — Summary in English and Telugu (0:40–0:55)
 
@@ -103,7 +103,7 @@ Total narration ≈ 420 words (≈ 2:50 at a calm pace). Times are targets, not 
 | | |
 |---|---|
 | **Click** | Sidebar **Sign in as** → *Mekala Prasad — SI*. **Case** → in **…or type a case ID** type `PDP_2025_002` → Enter. |
-| **Say** | "And back as the Sub-Inspector: a case from another district shows nothing but where to ask for access. u-FIR runs on-premise in the State Data Centre, with open models — no case data leaves the Department." |
+| **Say** | "And back as the Sub-Inspector: a case from another district shows nothing but where to ask for access. u-FIR is designed to run on-premise in the State Data Centre — no case data leaves the Department." |
 | **Notice** | "a linked record exists in East Godavari; request access from the District office". End on this screen for two seconds. |
 
 ---

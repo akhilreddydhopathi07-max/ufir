@@ -152,9 +152,9 @@ class LegalEngine:
                 "suggestions": cards, "refused_unverified": refused, "retrieval_top": retrieved[:8], "notes": notes}
 
 
-def suggest_for_case(con: sqlite3.Connection, case_id: str, engine: LegalEngine | None = None) -> tuple[CaseFacts, dict]:
+def suggest_for_case(con: sqlite3.Connection, case_id: str, engine: LegalEngine | None = None, facts: list[dict] | None = None) -> tuple[CaseFacts, dict]:
     engine = engine or LegalEngine()
-    cf = build_case_facts(con, case_id, engine.map)
+    cf = build_case_facts(con, case_id, engine.map, facts)
     return cf, engine.suggest(cf)
 
 

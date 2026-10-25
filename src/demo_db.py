@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEMO_GZ = ROOT / "demo" / "ufir_demo.db.gz"
 RESET_HOURS = 24
 # tables written while building the store and never read by the service layer, API or dashboard
-BUILD_ONLY_TABLES = ("mentions", "identity_review_queue", "stock_witness_flags")
+BUILD_ONLY_TABLES = ("mentions", "stock_witness_flags")     # P9c: identity_review_queue is now read by the drafts
 
 
 def runtime_path() -> Path:

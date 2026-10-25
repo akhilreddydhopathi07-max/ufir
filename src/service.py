@@ -332,8 +332,13 @@ def search_persons(user: User, q: str, limit: int = 20, min_score: float = 0.8) 
         return {"query": q, "persons": [], "restricted": []}
     best: dict[str, dict] = {}
     hidden_cases = set()
+    qkeys = set(qp.keys)
     for pid, nm, cid, parts in _idx()["spell_index"]:
         s = _token_similarity(qp, parts)
+        # P9c: every typed name token is in this spelling ("Bhaskar" ⊂ "Chintala Bhaskar") and no typed initial contradicts it
+        # ("Ch. Bhaskar" must not lift "Kotha Bhaskar")
+        if qkeys and qkeys <= set(parts.keys) and set(qp.initials) <= ({t[0] for t in parts.tokens if t} | set(parts.initials)):
+            s = max(s, 0.97)
         if s < min_score:
             continue
         if not user.sees(cid):
@@ -772,3 +777,138 @@ def verify_audit(user: User) -> dict:
     r = audit.verify_chain(con)
     con.close()
     return r
+
+
+# ------------------------------------------------------------------------------------------------ drafts (P9c, C5 / O2)
+DRAFT_SCHEMA = """
+CREATE TABLE IF NOT EXISTS officer_drafts (
+  draft_id INTEGER PRIMARY KEY AUTOINCREMENT, case_id TEXT, kind TEXT, lang TEXT, officer_text TEXT, generated_text TEXT,
+  edited INTEGER, placeholders_left INTEGER, reason TEXT, user_id TEXT, role TEXT, jurisdiction TEXT, ts TEXT, audit_seq INTEGER);
+"""
+
+
+def get_draft(user: User, case_id: str, kind: str = "chargesheet", lang: str = "en") -> dict:
+    """Charge sheet or next case diary draft, built from stored facts only, every line with its sources."""
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    from .draft.build import KINDS, build, public, source_details, to_text
+    if kind not in KINDS:
+        return {"error": f"kind must be one of {list(KINDS)}"}
+    con = _con()
+    d = build(con, case_id, kind, lang)
+    out = public(d) | {"text": to_text(d), "sources": source_details(d), "accepted": list_drafts(user, case_id, con=con)["drafts"]}
+    con.close()
+    return out
+
+
+def list_drafts(user: User, case_id: str, con=None) -> dict:
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    own = con is None
+    con = con or _con()
+    con.executescript(DRAFT_SCHEMA)
+    rows = [{"draft_id": r[0], "kind": r[1], "lang": r[2], "officer_text": r[3], "edited": bool(r[4]), "placeholders_left": r[5],
+             "by": r[6], "role": r[7], "at": r[8], "audit_seq": r[9]}
+            for r in con.execute("SELECT draft_id, kind, lang, officer_text, edited, placeholders_left, user_id, role, ts, audit_seq "
+                                 "FROM officer_drafts WHERE case_id=? ORDER BY draft_id DESC", (case_id,))]
+    if own:
+        con.close()
+    return {"case_id": case_id, "drafts": rows}
+
+
+def accept_draft(user: User, case_id: str, kind: str, lang: str, officer_text: str, reason: str = "") -> dict:
+    """Save the officer's version of a draft; the audit log keeps the generated draft (with every line's sources) as `before`
+    and the officer's text as `after`."""
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id))
+    from .draft.build import KINDS, build, to_text
+    from .draft.templates import PH
+    if kind not in KINDS:
+        return {"error": f"kind must be one of {list(KINDS)}"}
+    if not (officer_text or "").strip():
+        return {"error": "the officer's text is empty"}
+    con = _con()
+    con.executescript(DRAFT_SCHEMA)
+    d = build(con, case_id, kind, lang)
+    generated = to_text(d)
+    edited = officer_text.strip() != generated.strip()
+    left = officer_text.count(PH["en"]) + officer_text.count(PH["te"])
+    before = {"generated_text": generated, "line_sources": [[ln["text"], ln["sources"]] for s in d["sections"] for ln in s["lines"]],
+              "basis_documents": d["basis_documents"]}
+    after = {"officer_text": officer_text, "edited": edited, "placeholders_left": left}
+    out = _record_decision(con, user, "draft", f"{case_id}:{kind}:{lang}", case_id, [case_id], "accept_edited" if edited else "accept",
+                           before, after, reason)
+    con.execute("INSERT INTO officer_drafts(case_id, kind, lang, officer_text, generated_text, edited, placeholders_left, reason, user_id, role, "
+                "jurisdiction, ts, audit_seq) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (case_id, kind, lang, officer_text, generated, int(edited), left, reason, user.user_id, user.role, user.jurisdiction, out["at"], out["audit_seq"]))
+    con.commit()
+    con.close()
+    return out | {"edited": edited, "placeholders_left": left}
+
+
+# ------------------------------------------------------------------------------------------------ query helpers (P9c, used by src/chat)
+def _canon(s: str | None) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (s or "").upper())
+
+
+def persons_linked_to(user: User, vehicle: str | None = None, phone: str | None = None) -> dict:
+    """Persons the record links to a vehicle or phone number (resolver graph: used_vehicle / phone_of edges), in scope only.
+    Cases outside the jurisdiction that hold the same number come back only as district stubs."""
+    key = ("vehicle:" + _canon(vehicle)) if vehicle else ("phone:" + _canon(phone)[-10:])
+    field = "vehicle" if vehicle else "phone"
+    con = _con()
+    cases_with = set()
+    for cid, nj, vj in con.execute("SELECT case_id, normalized_json, value_json FROM facts WHERE field=?", (field,)):
+        canon = _canon(json.loads(nj).get("canonical") or json.loads(vj).get("as_written"))
+        if (vehicle and canon == _canon(vehicle)) or (phone and canon[-10:] == _canon(phone)[-10:]):
+            cases_with.add(cid)
+    people = defaultdict(lambda: {"cases": set(), "facts": set()})
+    for src, dst, cid, fid in con.execute("SELECT src, dst, case_id, evidence_fact_id FROM graph_edges WHERE edge_type IN ('used_vehicle','phone_of')"):
+        if dst.replace(" ", "") == key and user.sees(cid):
+            pid = src.replace("person:", "")
+            people[pid]["cases"].add(cid)
+            people[pid]["facts"].add(fid)
+    con.close()
+    vis_cases = sorted(c for c in cases_with if user.sees(c))
+    out = [{"person_id": p, "name": _display_name(user, p), "cases": sorted(v["cases"]), "facts": sorted(v["facts"])} for p, v in people.items()]
+    out.sort(key=lambda x: (-len(x["cases"]), x["name"]))
+    return {"query": vehicle or phone, "kind": field, "persons": out, "cases": vis_cases, "restricted": _stubs(c for c in cases_with if not user.sees(c))}
+
+
+def cases_between(user: User, stations: list[str] | None = None, district: str | None = None, start: str | None = None,
+                  end: str | None = None) -> dict:
+    """Cases by station(s) / district and FIR-date window, in scope; matching cases outside scope → district stubs."""
+    hits = []
+    for cid, c in _idx()["cases"].items():
+        code = station_code_from_case_id(cid)
+        if stations and code not in stations:
+            continue
+        if district and (c["district"] or "").lower() != district.lower():
+            continue
+        d = c["fir_date"] or ""
+        if (start and d < start) or (end and d > end):
+            continue
+        hits.append(cid)
+    vis = sorted((c for c in hits if user.sees(c)), key=lambda c: (_idx()["cases"][c]["fir_date"] or "", c))
+    con = _con()
+    items = [_case_row(_idx()["cases"][c], con) for c in vis]
+    con.close()
+    return {"total": len(vis), "items": items, "restricted": _stubs(c for c in hits if not user.sees(c))}
+
+
+def repeat_offenders(user: User, min_cases: int = 2) -> dict:
+    """Persons accused in at least `min_cases` cases inside the user's jurisdiction; persons whose other accused cases lie
+    outside it are flagged with district stubs only."""
+    out = []
+    for pid, ms in _idx()["mentions"].items():
+        acc = {c for _, c, r, _ in ms if r == "accused"}
+        vis = sorted(c for c in acc if user.sees(c))
+        if len(vis) >= min_cases or (vis and len(acc) >= min_cases):
+            out.append({"person_id": pid, "name": _display_name(user, pid), "cases_in_scope": vis,
+                        "repeat_in_scope": len(vis) >= min_cases, "linked_elsewhere": _stubs(acc - set(vis))})
+    out.sort(key=lambda x: (-len(x["cases_in_scope"]), x["name"]))
+    return {"persons": out}

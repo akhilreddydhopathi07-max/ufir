@@ -27,7 +27,7 @@ app = FastAPI(
     version="0.9a",
     description="AI-Enabled Unified FIR — AP Prohibition & Excise. Every response is scoped to the caller's role and jurisdiction; "
                 "every officer decision is written to the hash-chained audit log. Prototype auth: X-Role / X-Jurisdiction / X-User headers.",
-    openapi_tags=[{"name": t} for t in ("session", "cases", "persons", "networks", "legal", "review", "hotspots", "audit")],
+    openapi_tags=[{"name": t} for t in ("session", "cases", "persons", "networks", "legal", "drafts", "ask", "review", "hotspots", "audit")],
 )
 
 
@@ -188,6 +188,40 @@ def review_facts(limit: int = 50, offset: int = 0, include_decided: bool = False
 @app.post("/facts/{fact_id:path}/decision", tags=["review"], summary="Accept / edit / reject an extracted fact (logged with before and after)")
 def fact_decision(fact_id: str, body: FactDecision, user: S.User = Depends(current_user)):
     return _out(S.decide_fact(user, fact_id, body.action, body.value, body.reason))
+
+
+# ------------------------------------------------------------------------------------------------ drafts and questions (P9c)
+class DraftAccept(BaseModel):
+    kind: Literal["chargesheet", "diary"]
+    lang: Literal["en", "te"] = "en"
+    text: str = Field(..., description="the officer's version (edited or not)")
+    reason: str = ""
+
+
+class Question(BaseModel):
+    question: str
+    lang: Literal["en", "te"] = "en"
+
+
+@app.get("/cases/{case_id}/draft", tags=["drafts"], summary="Charge sheet or next case diary draft from stored facts; every line lists its sources")
+def draft(case_id: str, kind: Literal["chargesheet", "diary"] = "chargesheet", lang: Literal["en", "te"] = "en", user: S.User = Depends(current_user)):
+    return _out(S.get_draft(user, case_id, kind, lang))
+
+
+@app.get("/cases/{case_id}/drafts", tags=["drafts"], summary="Officer-accepted draft versions")
+def drafts(case_id: str, user: S.User = Depends(current_user)):
+    return _out(S.list_drafts(user, case_id))
+
+
+@app.post("/cases/{case_id}/draft/accept", tags=["drafts"], summary="Save the officer's version; generated and final text go to the audit log")
+def draft_accept(case_id: str, body: DraftAccept, user: S.User = Depends(current_user)):
+    return _out(S.accept_draft(user, case_id, body.kind, body.lang, body.text, body.reason))
+
+
+@app.post("/ask", tags=["ask"], summary="Ask u-FIR: seven question types, no language model, role-filtered, logged")
+def ask(body: Question, user: S.User = Depends(current_user)):
+    from ..chat.assistant import answer
+    return answer(user, body.question, body.lang)
 
 
 # ------------------------------------------------------------------------------------------------ hotspots

@@ -96,11 +96,13 @@ def _name_key(name: str) -> str:
     return " ".join(sorted(t for t in (name or "").lower().replace(".", " ").split() if t))
 
 
-def build_case_facts(con: sqlite3.Connection, case_id: str, offence_map: dict | None = None) -> CaseFacts:
+def build_case_facts(con: sqlite3.Connection, case_id: str, offence_map: dict | None = None, facts: list[dict] | None = None) -> CaseFacts:
+    """`facts` (P9c): an explicit subset of the case's stored facts — e.g. the chargesheet draft uses only the facts known
+    before a chargesheet exists. Default: every stored fact of the case."""
     offence_map = offence_map or load_map()
     classes = offence_map["substance_classes"]
     meta = load_case_meta(con, case_id) or {}
-    facts = load_case_facts(con, case_id)
+    facts = load_case_facts(con, case_id) if facts is None else facts
 
     # ---- dates: offence date = best raid date, else FIR date fact, else case FIR date
     date_facts = [f for f in facts if f["field"] == "date" and f["normalized"].get("iso")]

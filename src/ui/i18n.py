@@ -208,10 +208,16 @@ ACTION_TEXT = {"accept": ("accepted", "ఆమోదించారు"), "edit":
                "same_person": ("same person", "ఒకే వ్యక్తి"), "different_people": ("different people", "వేర్వేరు వ్యక్తులు"), "unsure": ("unsure", "ఖచ్చితంగా తెలియదు"),
                "auto_accepted": ("auto-accepted", "స్వయంచాలకంగా ఆమోదం"), "queued_for_review": ("queued for review", "సమీక్షకు పంపారు"),
                "auto_merged": ("merged automatically", "స్వయంచాలకంగా కలిపారు"), "detected": ("detected", "గుర్తించారు"), "suggested": ("suggested", "సూచించారు"),
-               "flagged_for_review": ("flagged for review", "సమీక్షకు ఫ్లాగ్"), "scored": ("scored", "స్కోరు ఇచ్చారు")}
+               "flagged_for_review": ("flagged for review", "సమీక్షకు ఫ్లాగ్"), "scored": ("scored", "స్కోరు ఇచ్చారు"),
+               "accept_edited": ("accepted after editing", "సవరించి ఆమోదించారు"), "unrecognised": ("not recognised", "అర్థం కాలేదు"),
+               "cases_against": ("cases against a person", "వ్యక్తిపై కేసులు"), "linked_to": ("linked to a number", "నంబరుతో అనుసంధానం"),
+               "cases_in_place": ("cases in a place", "ప్రదేశంలో కేసులు"), "repeat_offenders": ("repeat offenders", "పునరావృత నేరస్థులు"),
+               "sections_for_case": ("sections for a case", "కేసు సెక్షన్లు"), "my_pending": ("pending items", "పెండింగ్ అంశాలు"),
+               "network_of": ("network of a person", "వ్యక్తి నెట్‌వర్క్")}
 OBJECT_TEXT = {"fact": ("fact", "వాస్తవం"), "identity_merge": ("identity merge", "గుర్తింపు కలయిక"), "identity_review_card": ("identity card", "గుర్తింపు కార్డు"),
                "network": ("network", "నెట్‌వర్క్"), "legal_suggestion": ("section suggestion", "సెక్షన్ సూచన"),
-               "consistency_flag": ("consistency flag", "సమన్వయ ఫ్లాగ్"), "risk_score": ("risk score", "రిస్క్ స్కోరు")}
+               "consistency_flag": ("consistency flag", "సమన్వయ ఫ్లాగ్"), "risk_score": ("risk score", "రిస్క్ స్కోరు"),
+               "draft": ("draft", "ముసాయిదా"), "query": ("question", "ప్రశ్న")}
 SUBSTANCE_TE = {"arrack": "నాటుసారా", "liquor": "మద్యం", "ganja": "గంజాయి", "wash": "బెల్లం ఊట", "imfl": "IMFL", "toddy": "కల్లు"}
 
 FIELD_TE = {"person": "వ్యక్తి", "seizure": "స్వాధీనం", "place": "ప్రదేశం", "date": "తేదీ", "section": "సెక్షన్", "vehicle": "వాహనం",
@@ -219,3 +225,48 @@ FIELD_TE = {"person": "వ్యక్తి", "seizure": "స్వాధీన
 ROLE_TE = {"accused": "నిందితుడు", "witness": "సాక్షి", "officer": "అధికారి", "complainant": "ఫిర్యాదుదారు", "disclosed_associate": "వెల్లడించిన సహచరుడు"}
 ROLE_LABEL = {"SI": ("Sub-Inspector", "సబ్-ఇన్‌స్పెక్టర్"), "CI": ("Circle Inspector", "సర్కిల్ ఇన్‌స్పెక్టర్"),
               "DS": ("District Superintendent", "జిల్లా సూపరింటెండెంట్"), "HQ": ("Commissioner (HQ)", "కమిషనర్ (ప్రధాన కార్యాలయం)")}
+
+T.update({
+    # ---- P9c: drafts
+    "draft_tab": ("Draft", "ముసాయిదా"),
+    "draft_kind": ("Draft", "ముసాయిదా రకం"),
+    "draft_chargesheet": ("Charge sheet", "ఛార్జిషీట్"),
+    "draft_diary": ("Next case diary entry", "తదుపరి కేసు డైరీ ఎంట్రీ"),
+    "draft_lang": ("Draft language", "ముసాయిదా భాష"),
+    "draft_generate": ("Generate draft", "ముసాయిదా తయారు చేయండి"),
+    "draft_hint": ("Built only from stored facts. Hover a number to see its source; yellow marks what the officer must fill in.",
+                   "నిల్వ చేసిన వాస్తవాల నుండి మాత్రమే. మూలం చూడటానికి సంఖ్యపై కర్సర్ ఉంచండి; పసుపు రంగు — అధికారి నింపాల్సినవి."),
+    "draft_stats": ("{lines} lines · {facts} built from facts · {ph} placeholders · basis: {docs} document(s)",
+                    "{lines} వాక్యాలు · {facts} వాస్తవాల ఆధారంగా · {ph} ఖాళీలు · ఆధారం: {docs} పత్రాలు"),
+    "draft_sources": ("Sources ({n})", "మూలాలు ({n})"),
+    "draft_edit": ("Officer's version (edit freely, then accept)", "అధికారి వెర్షన్ (సవరించి, ఆమోదించండి)"),
+    "draft_accept": ("Accept draft", "ముసాయిదాను ఆమోదించండి"),
+    "draft_accepted": ("Accepted versions", "ఆమోదించిన వెర్షన్లు"),
+    "draft_saved": ("Draft saved; the generated and the officer's versions are in the audit log (entry #{seq}).",
+                    "ముసాయిదా సేవ్ అయింది; తయారైన, అధికారి వెర్షన్లు ఆడిట్ లాగ్‌లో ఉన్నాయి (ఎంట్రీ #{seq})."),
+    "draft_none": ("Choose a draft and click Generate.", "ముసాయిదా రకం ఎంచుకుని, తయారు చేయండి నొక్కండి."),
+    # ---- P9c: facts table
+    "facts_this_doc": ("{n} facts in this document, in reading order · needing review: {r} · {t} in the case", "ఈ పత్రంలో {n} వాస్తవాలు, చదివే క్రమంలో · {r} సమీక్ష అవసరం · కేసులో మొత్తం {t}"),
+    "facts_all_docs": ("Show all documents", "అన్ని పత్రాలు చూపండి"),
+    "facts_all": ("{n} facts in the case, in document order · needing review: {r}", "కేసులో {n} వాస్తవాలు, పత్రాల క్రమంలో · {r} సమీక్ష అవసరం"),
+    # ---- P9c: Ask u-FIR
+    "p_ask": ("Ask u-FIR", "u-FIR ను అడగండి"),
+    "ask_intro": ("Ask in English or Telugu (script or typed in English letters). Answers use only what your role may see, list the cases they "
+                  "used, and are recorded in the audit log.",
+                  "ఇంగ్లీష్ లేదా తెలుగులో (లిపిలో లేదా ఇంగ్లీష్ అక్షరాల్లో) అడగండి. జవాబులు మీ హోదాకు కనిపించే వాటినే వాడతాయి, వాడిన కేసులను చూపుతాయి, "
+                  "ఆడిట్ లాగ్‌లో నమోదవుతాయి."),
+    "ask_box": ("Your question", "మీ ప్రశ్న"),
+    "ask_btn": ("Ask", "అడగండి"),
+    "ask_examples": ("Questions u-FIR understands — click one to ask it", "u-FIR అర్థం చేసుకునే ప్రశ్నలు — ఒకదాన్ని నొక్కి అడగండి"),
+    "ask_sources": ("Sources used", "వాడిన మూలాలు"),
+    "ask_cases": ("cases", "కేసులు"),
+    "ask_facts": ("facts", "వాస్తవాలు"),
+    "ask_logged": ("Question and answer recorded in the audit log (entry #{seq}).", "ప్రశ్న, జవాబు ఆడిట్ లాగ్‌లో నమోదయ్యాయి (ఎంట్రీ #{seq})."),
+    "ask_footer": ("u-FIR answers seven kinds of question without a language model, so every answer is predictable and checkable. Free-form "
+                   "questions are the upgrade path for the pilot: an on-premise language model would phrase answers from exactly what these same "
+                   "role-filtered calls return.",
+                   "u-FIR భాషా మోడల్ లేకుండా ఏడు రకాల ప్రశ్నలకు జవాబిస్తుంది — అందుకే ప్రతి జవాబు ఊహించదగినది, తనిఖీ చేయదగినది. స్వేచ్ఛా ప్రశ్నలు పైలట్‌లో "
+                   "చేర్చే అప్‌గ్రేడ్: ఇదే హోదా-ఫిల్టర్ ఇచ్చిన సమాచారంతోనే ఆన్-ప్రెమిస్ భాషా మోడల్ జవాబు రాస్తుంది."),
+    "ev_query": ("Questions", "ప్రశ్నలు"),
+    "blanks_left": ("{n} blank(s) left", "{n} ఖాళీలు మిగిలాయి"),
+})

@@ -113,6 +113,20 @@ def _calls(user: S.User, con, sec):
             r = fn(c)
             assert _is_stub(r), (name, c, r)
             yield f"{name}({c})", r
+    for c in some[:15]:                                      # P9c: drafts
+        for name, fn in (("get_draft", lambda c: S.get_draft(user, c, "chargesheet", "te")), ("get_draft_diary", lambda c: S.get_draft(user, c, "diary")),
+                         ("list_drafts", lambda c: S.list_drafts(user, c)), ("accept_draft", lambda c: S.accept_draft(user, c, "chargesheet", "en", "x"))):
+            r = fn(c)
+            assert _is_stub(r), (name, c, r)
+            yield f"{name}({c})", r
+    for v in sorted(sec["vehicles"])[:10]:                    # P9c: query helpers
+        yield f"persons_linked_to(vehicle={v})", S.persons_linked_to(user, vehicle=v)
+    for ph in sorted(sec["phones"])[:10]:
+        yield f"persons_linked_to(phone={ph})", S.persons_linked_to(user, phone=ph)
+    for dname in ("East Godavari", "Guntur", "Krishna"):
+        yield f"cases_between({dname})", S.cases_between(user, district=dname, start="2021-01-01", end="2026-12-31")
+    yield "repeat_offenders", S.repeat_offenders(user)
+    yield "get_draft(own case)", S.get_draft(user, sorted(c for c in con.execute("SELECT case_id FROM cases").fetchall() if user.sees(c[0]))[0][0])
     for d in hid_docs:
         r = S.get_document(user, d)
         assert _is_stub(r), (d, r)

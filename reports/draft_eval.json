@@ -1,0 +1,336 @@
+{
+ "dev": {
+  "split": "dev",
+  "cases": 45,
+  "cs_facts": 870,
+  "cs_facts_scored": 696,
+  "recall_all": 0.7689655172413793,
+  "recall_excl_by_design": 0.9612068965517241,
+  "by_field": {
+   "cr_no": {
+    "recalled": 45,
+    "total": 45,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "date: fir": {
+    "recalled": 45,
+    "total": 45,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "date: submission": {
+    "recalled": 0,
+    "total": 45,
+    "recall": 0.0,
+    "by_design": true
+   },
+   "district": {
+    "recalled": 1,
+    "total": 1,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "event: absconding": {
+    "recalled": 0,
+    "total": 17,
+    "recall": 0.0,
+    "by_design": false
+   },
+   "event: arrest": {
+    "recalled": 20,
+    "total": 20,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "event: sample_sent": {
+    "recalled": 45,
+    "total": 45,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "person: accused": {
+    "recalled": 57,
+    "total": 57,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "person: officer signing the charge sheet": {
+    "recalled": 0,
+    "total": 42,
+    "recall": 0.0,
+    "by_design": true
+   },
+   "person: witness / mediator / officer": {
+    "recalled": 133,
+    "total": 134,
+    "recall": 0.9925373134328358,
+    "by_design": false
+   },
+   "phone": {
+    "recalled": 14,
+    "total": 21,
+    "recall": 0.6666666666666666,
+    "by_design": false
+   },
+   "place: offence_location": {
+    "recalled": 45,
+    "total": 45,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "place: residence": {
+    "recalled": 55,
+    "total": 57,
+    "recall": 0.9649122807017544,
+    "by_design": false
+   },
+   "section: offence": {
+    "recalled": 135,
+    "total": 135,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "section: s.173 CrPC / s.193 BNSS (the charge sheet's own basis)": {
+    "recalled": 0,
+    "total": 87,
+    "recall": 0.0,
+    "by_design": true
+   },
+   "seizure": {
+    "recalled": 47,
+    "total": 47,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "station": {
+    "recalled": 3,
+    "total": 3,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "vehicle": {
+    "recalled": 24,
+    "total": 24,
+    "recall": 1.0,
+    "by_design": false
+   }
+  },
+  "lines_checked": 6188,
+  "unsupported_lines": 0,
+  "unsupported_rate": 0.0,
+  "problems": [],
+  "placeholders": {
+   "chargesheet/en": {
+    "mean": 8.822222222222223,
+    "median": 9,
+    "min": 7,
+    "max": 11
+   },
+   "chargesheet/te": {
+    "mean": 8.822222222222223,
+    "median": 9,
+    "min": 7,
+    "max": 11
+   },
+   "diary/en": {
+    "mean": 5.933333333333334,
+    "median": 6,
+    "min": 5,
+    "max": 6
+   },
+   "diary/te": {
+    "mean": 5.933333333333334,
+    "median": 6,
+    "min": 5,
+    "max": 6
+   }
+  },
+  "misses": [
+   [
+    "event: absconding",
+    17
+   ],
+   [
+    "phone",
+    7
+   ],
+   [
+    "place: residence",
+    2
+   ],
+   [
+    "person: witness / mediator / officer",
+    1
+   ]
+  ]
+ },
+ "test": {
+  "split": "test",
+  "cases": 55,
+  "cs_facts": 1073,
+  "cs_facts_scored": 857,
+  "recall_all": 0.7623485554520038,
+  "recall_excl_by_design": 0.9544924154025671,
+  "by_field": {
+   "cr_no": {
+    "recalled": 55,
+    "total": 55,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "date: fir": {
+    "recalled": 55,
+    "total": 55,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "date: submission": {
+    "recalled": 0,
+    "total": 55,
+    "recall": 0.0,
+    "by_design": true
+   },
+   "event: absconding": {
+    "recalled": 0,
+    "total": 24,
+    "recall": 0.0,
+    "by_design": false
+   },
+   "event: arrest": {
+    "recalled": 20,
+    "total": 20,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "event: sample_sent": {
+    "recalled": 55,
+    "total": 55,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "person: accused": {
+    "recalled": 71,
+    "total": 72,
+    "recall": 0.9861111111111112,
+    "by_design": false
+   },
+   "person: officer signing the charge sheet": {
+    "recalled": 0,
+    "total": 53,
+    "recall": 0.0,
+    "by_design": true
+   },
+   "person: witness / mediator / officer": {
+    "recalled": 161,
+    "total": 164,
+    "recall": 0.9817073170731707,
+    "by_design": false
+   },
+   "phone": {
+    "recalled": 13,
+    "total": 18,
+    "recall": 0.7222222222222222,
+    "by_design": false
+   },
+   "place: offence_location": {
+    "recalled": 55,
+    "total": 55,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "place: residence": {
+    "recalled": 70,
+    "total": 72,
+    "recall": 0.9722222222222222,
+    "by_design": false
+   },
+   "section: offence": {
+    "recalled": 172,
+    "total": 172,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "section: s.173 CrPC / s.193 BNSS (the charge sheet's own basis)": {
+    "recalled": 0,
+    "total": 108,
+    "recall": 0.0,
+    "by_design": true
+   },
+   "seizure": {
+    "recalled": 55,
+    "total": 59,
+    "recall": 0.9322033898305084,
+    "by_design": false
+   },
+   "station": {
+    "recalled": 2,
+    "total": 2,
+    "recall": 1.0,
+    "by_design": false
+   },
+   "vehicle": {
+    "recalled": 34,
+    "total": 34,
+    "recall": 1.0,
+    "by_design": false
+   }
+  },
+  "lines_checked": 7650,
+  "unsupported_lines": 0,
+  "unsupported_rate": 0.0,
+  "problems": [],
+  "placeholders": {
+   "chargesheet/en": {
+    "mean": 8.8,
+    "median": 9,
+    "min": 7,
+    "max": 12
+   },
+   "chargesheet/te": {
+    "mean": 8.8,
+    "median": 9,
+    "min": 7,
+    "max": 12
+   },
+   "diary/en": {
+    "mean": 5.909090909090909,
+    "median": 6,
+    "min": 5,
+    "max": 7
+   },
+   "diary/te": {
+    "mean": 5.909090909090909,
+    "median": 6,
+    "min": 5,
+    "max": 7
+   }
+  },
+  "misses": [
+   [
+    "event: absconding",
+    24
+   ],
+   [
+    "phone",
+    5
+   ],
+   [
+    "seizure",
+    4
+   ],
+   [
+    "person: witness / mediator / officer",
+    3
+   ],
+   [
+    "place: residence",
+    2
+   ],
+   [
+    "person: accused",
+    1
+   ]
+  ]
+ }
+}

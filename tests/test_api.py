@@ -115,3 +115,17 @@ def test_hotspots(client):
     assert sum(len(v) for k, v in h["clusters"].items() if k != "all") >= 4
     si = client.get("/hotspots", headers=SI).json()
     assert all(p["station"] == "MTM" for p in si["points"])
+
+
+def test_draft_and_ask_endpoints(client):
+    r = client.get("/cases/MTM_2021_002/draft", headers=SI, params={"kind": "chargesheet", "lang": "te"})
+    assert r.status_code == 200 and r.json()["lang"] == "te" and r.json()["sources"]
+    assert client.get("/cases/PDP_2025_002/draft", headers=SI).status_code == 403
+    acc = client.post("/cases/MTM_2021_002/draft/accept", headers=SI, json={"kind": "diary", "lang": "en", "text": "officer text", "reason": "test"})
+    assert acc.status_code == 200 and acc.json()["edited"] is True
+    assert client.get("/cases/MTM_2021_002/drafts", headers=SI).json()["drafts"][0]["kind"] == "diary"
+    a = client.post("/ask", headers=SI, json={"question": "cases against Chintala Bhaskar"}).json()
+    assert a["intent"] == "cases_against" and a["sources"]["cases"] == ["MTM_2021_002"] and a["audit_seq"] > 0
+    h = client.post("/ask", headers=HQ, json={"question": "cases against Chintala Bhaskar"}).json()
+    assert len(h["sources"]["cases"]) > 1
+    assert "/ask" in client.get("/openapi.json").json()["paths"]
