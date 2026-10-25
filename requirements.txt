@@ -7,4 +7,6 @@ pytest>=7.0
 networkx>=3.0
 pyvis>=0.3
 matplotlib>=3.7
-# Later tasks (P7–P9): scikit-learn, lightgbm, shap, folium, fastapi, uvicorn, streamlit
+# P7 statute index BUILD only (python3 -m src.legal.build_index); the engine itself needs nothing beyond the stdlib
+pdfplumber>=0.10
+# Later tasks (P8–P9): scikit-learn, lightgbm, shap, folium, fastapi, uvicorn, streamlit

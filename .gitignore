@@ -8,3 +8,5 @@ __pycache__/
 data/ufir.db
 .env
 Claude outputs/
+# P7: raw official downloads (PDFs / API dumps) are re-fetchable; hashes are recorded in data/statutes/SOURCES.md
+data/statutes/raw/
