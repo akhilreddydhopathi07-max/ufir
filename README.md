@@ -8,6 +8,8 @@ This is CittaAI's working repository for the **AI-Enabled Unified First Informat
 ap-hackathon/
 ├── PROGRESS.md          # task tracker — updated at the end of every task
 ├── README.md
+├── DEPLOY.md            # putting the dashboard online (GitHub + Streamlit Community Cloud)
+├── demo/                # prebuilt demo store (ufir_demo.db.gz) used when data/ufir.db is absent
 ├── docs/                # reference material (application requirements, research notes)
 ├── proposal/            # numbered sections of the submission proposal
 ├── data/                # synthetic case records and ground-truth labels
@@ -145,7 +147,7 @@ uvicorn src.api.main:app --port 8000  # REST API, OpenAPI docs at http://localho
 ### Risk presentation (no re-tuning)
 
 * **Review budget fixed at 20 % before computing**, applied to the stored P8 test predictions: officers review the top 20 % of scores at each test cutoff. Recall @ top 20 %: model **0.45 [0.35–0.67]**, rule "≥ 2 prior cases" **0.45 [0.34–0.59]**, random order 0.20; precision within the 20 %: 0.51 vs 0.50. At the same review effort the model and the rule find about the same reoffenders; the model's advantage is ranking (ROC-AUC 0.82 vs 0.69).
-* `proposal/assets/risk_metrics.png` re-ordered (ROC-AUC, Recall, Recall @ top 20 %, F1, Precision, Accuracy last with the note "77% did not reoffend — accuracy alone rewards flagging no one") with the requested title "Catches 80% of reoffenders vs 55% for the prior-cases rule". Caveat: those two recalls are at different flag rates (model 37 % of persons, rule 25 %). An alternative title that compares like with like is in `proposal/assets/risk_metrics_alt_title.png`.
+* `proposal/assets/risk_metrics.png` re-ordered (ROC-AUC, Recall, Recall @ top 20 %, F1, Precision, Accuracy last with the note "77% did not reoffend — accuracy alone rewards flagging no one") with the requested title "Catches 80% of reoffenders vs 55% for the prior-cases rule". Caveat: those two recalls are at different flag rates (model 37 % of persons, rule 25 %). **P9b:** the proposal now uses the like-for-like title ("Ranks reoffenders better (ROC-AUC 0.82 vs 0.69); at a 20 % review budget both find 45%") as `proposal/assets/risk_metrics.png`; the 80-vs-55 version is kept, unused, as `proposal/assets/risk_metrics_80v55_unused.png`.
 * **Bands are rank-based within each district**: High = top 10 % of scored persons in the same district, Medium = next 20 %, Low = rest. Cards read e.g. "High — top 7% in East Godavari" plus the score. Current: 17 high / 31 medium / 105 low. On the test cutoffs 64 % of High, 44 % of Medium and 10 % of Low reoffended. Model unchanged (`risk-lr-27f2bdab27`).
 
 ### Audit log (src/audit)
@@ -179,3 +181,29 @@ P6b stored review cards with **pre-merge person ids**: after the pooled-evidence
 ### Tests (25 new, 153 in total)
 
 `tests/test_audit.py` (chain verifies; UPDATE/DELETE refused; editing, re-hashing or deleting one row detected; backfill idempotent), `tests/test_service.py` (for SI, CI and DS: no service function, called with the ids, names, vehicles and phones of out-of-jurisdiction cases, returns any of them — only the stub; scope sizes; search across scripts; decisions audited with before/after; legal edits must be verified sections; partial-scope risk cards hide factors), `tests/test_api.py` (smoke tests for every resource, headers, 403 stub, decisions and chain verification).
+
+## P9b — polish, hosting, demo video
+
+### Dashboard polish (presentation only — no scores, rules or decisions changed)
+
+* **Person:** officers see only the three plain-language risk factors; the log-odds weights, factor values, model version and score record sit behind a closed **Details: model weights** expander (kept for audit and contest).
+* **Review queue:** internal codes are gone. Each card says *why it needs a person* in plain words ("Decides whether someone is a repeat offender", "One record is a witness or officer, the other an accused — these are never merged automatically") and *what the records say* for every record against the first one ("Same father's / husband's name, same village (Bhatlapalem), same vehicle (AP07BJ3085), ages fit — but different spelling"). The raw score is shown only as **Strong match** (≥ 0.95, the resolver's automatic-merge threshold) or **Moderate match**. Low-confidence facts show *found as* ("named as a mediator / panch witness") and *why it needs a look* ("no age, village or father's name next to the name") instead of rule names. Wording lives in `src/ui/explain.py` (English + Telugu).
+* **Case:** the list is labelled "Cases in your jurisdiction" and shows no selection when an out-of-jurisdiction id is typed; the page then shows only "Case PDP_2025_002" and the blocked message.
+* **Telugu:** every screen was checked with the toggle on. Translated in P9b: table headers (facts, timeline, networks, links/leads, hotspots, audit log), legal tier/role badges and the source line, person details (father/husband, village, age, alias), district and station names, substances, network size, edge types, decision and audit action names, review reasons, the pager label, the risk details. Left in English on purpose: names and document text as recorded, statute text and official section titles, ids, the term "log-odds" inside the details expander.
+* Fix found on the way: legal cards printed the unit twice ("96 bottles bottles", "20 ltrs L") — `src/legal/facts.py` now adds a unit only to a bare number. No suggestion, flag or metric changed (`reports/legal_eval.md` identical; `reports/sample_legal.md` text only).
+* Screenshots retaken in `proposal/assets/screenshots/` (9 updated + 2 Telugu: `p9b_case_telugu.png`, `p9b_review_card_telugu.png`).
+
+### Runs from a fresh clone (Streamlit Community Cloud)
+
+* `demo/ufir_demo.db.gz` (6 MB; synthetic) is committed: `python3 -m src.demo_db build` writes it from `data/ufir.db` (drops three build-only tables, clears officer decisions, checks the audit chain). When `data/ufir.db` is absent — a fresh clone or the hosted app — `src/service.select_store()` decompresses it to the temp folder and uses that copy; the copy is replaced after 24 h and on every restart, and the app says so under the banner. `UFIR_DEMO=1` forces demo mode locally. A missing store is now an error, never a silently created empty file.
+* `src/ui/requirements.txt` — only what the dashboard imports (Community Cloud reads the file next to the entrypoint first). `runtime.txt` records Python 3.12, but Community Cloud takes the version **only** from *Advanced settings* (see DEPLOY.md). `.streamlit/config.toml`: theme + `toolbarMode = "minimal"`.
+* `.gitignore`: `.env.*` (except `.env.example`), test/tool caches, scratch folders; `demo/ufir_demo.db.gz` explicitly kept. The two old diagram drafts under `Claude outputs/` that were committed in P4/P5 are no longer tracked (they stay in those older commits).
+* **DEPLOY.md** — click-by-click: GitHub repository (GitHub Desktop or command line), share.streamlit.io deployment (main file `src/ui/app.py`, Python 3.12), private-repository access and sharing, reset / wake / logs.
+
+### Demo video
+
+`proposal/demo-video-script.md` — 3:00, 11 scenes (Telugu FIR → highlights → summary EN/TE → verified sections + 34(e) flag → linked records the SI cannot open → HQ: eight spellings, three districts → NET003 links vs leads → risk card + guardrail → identity decision → audit log + verify → SI blocked + on-prem), with what to click, what to say, what to notice, and Windows recording tips. Every on-screen value in the script was checked against a fresh demo store.
+
+### Tests
+
+`tests/test_p9b.py` (7): demo store complete with a valid audit chain and no officer decisions; the app falls back to the demo store when `data/ufir.db` is absent and decisions still work; the demo copy resets after the period; a missing store is an error; plain-language wording (agreements, differences, no internal codes).

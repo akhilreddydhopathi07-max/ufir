@@ -1,4 +1,5 @@
-# u-FIR dashboard look (read when `streamlit run src/ui/app.py` is started from the repository root)
+# u-FIR dashboard look. Read from the repository root — locally (`streamlit run src/ui/app.py` started in the repo folder)
+# and on Streamlit Community Cloud (which always runs apps from the repository root).
 [theme]
 base = "light"
 primaryColor = "#12355b"
@@ -6,6 +7,10 @@ backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f2f4f7"
 textColor = "#1f2937"
 font = "sans serif"
+
+[client]
+# hide developer items (e.g. "Deploy", "Rerun") from the top-right menu for a clean officer-facing screen
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false

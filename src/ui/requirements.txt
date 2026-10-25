@@ -1,0 +1,11 @@
+# Hosted dashboard only (Streamlit Community Cloud reads this file because it sits next to the entrypoint src/ui/app.py;
+# a dependency file beside the entrypoint takes precedence over the repository root). The full pipeline, tests and API
+# need ../../requirements.txt instead.
+streamlit==1.65.0
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.5
+rapidfuzz>=3.0
+folium>=0.17
+pydantic>=2.0
+indic-transliteration>=2.3

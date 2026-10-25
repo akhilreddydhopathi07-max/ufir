@@ -20,6 +20,8 @@ from pydantic import BaseModel, Field
 
 from .. import service as S
 
+STORE = S.select_store()          # data/ufir.db, or the prebuilt demo store on a fresh clone (src/demo_db.py)
+
 app = FastAPI(
     title="u-FIR prototype API",
     version="0.9a",
@@ -75,7 +77,7 @@ class FlagDecision(BaseModel):
 # ------------------------------------------------------------------------------------------------ session
 @app.get("/health", tags=["session"])
 def health():
-    return {"ok": True}
+    return {"ok": True, "store": STORE["mode"]}
 
 
 @app.get("/me", tags=["session"])

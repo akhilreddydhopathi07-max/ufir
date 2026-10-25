@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 .env
+.env.*
+!.env.example
 *.db
 *.sqlite
 .streamlit/secrets.toml
@@ -10,3 +12,13 @@ data/ufir.db
 Claude outputs/
 # P7: raw official downloads (PDFs / API dumps) are re-fetchable; hashes are recorded in data/statutes/SOURCES.md
 data/statutes/raw/
+# test / tool caches and scratch folders
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.p9*_tmp/
+*.tmp
+# P9b: the prebuilt demo store IS committed, compressed (demo/ufir_demo.db.gz, synthetic data only); its uncompressed
+# working copy lives in the temp folder and any stray demo/*.db stays ignored by the *.db rule above
+!demo/ufir_demo.db.gz

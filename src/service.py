@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import sqlite3
 from collections import Counter, defaultdict
@@ -42,13 +43,35 @@ CREATE INDEX IF NOT EXISTS idx_dec_obj ON officer_decisions(object_type, object_
 
 
 def configure(db_path: Path | str) -> None:
-    """Point the service at another store (tests)."""
+    """Point the service at another store (tests, demo mode)."""
     _DB["path"] = Path(db_path)
     _cache_key.cache_clear()
 
 
+def select_store() -> dict:
+    """data/ufir.db when it exists (the full local pipeline). Otherwise — a fresh clone or the hosted demo — a working copy
+    of the prebuilt demo/ufir_demo.db.gz in the temp folder, refreshed every 24 h (src/demo_db.py). UFIR_DEMO=1 forces the
+    demo store even when data/ufir.db exists."""
+    if os.environ.get("UFIR_DEMO", "") != "1" and Path(DB_PATH).exists():
+        info = {"mode": "local", "path": Path(DB_PATH)}
+    else:
+        from .demo_db import ensure_runtime_copy
+        info = {"mode": "demo", **ensure_runtime_copy()}
+    if Path(_DB["path"]) != Path(info["path"]):
+        configure(info["path"])
+    return info
+
+
+def _connect(path) -> sqlite3.Connection:
+    """Open an EXISTING store read-write; never create an empty file by accident (a missing store is an error)."""
+    p = Path(path)
+    if not p.exists():
+        raise FileNotFoundError(f"store not found: {p} — run the pipeline, or start the app without data/ufir.db to use the demo store")
+    return sqlite3.connect(p, check_same_thread=False)
+
+
 def _con() -> sqlite3.Connection:
-    con = sqlite3.connect(_DB["path"], check_same_thread=False)
+    con = _connect(_DB["path"])
     con.executescript(DECISION_SCHEMA)
     return con
 
@@ -141,7 +164,7 @@ def _stubs(case_ids) -> list[dict]:
 # ------------------------------------------------------------------------------------------------ cached indexes
 @lru_cache(maxsize=4)
 def _cache_key(path: str, mtime: float) -> dict:
-    con = sqlite3.connect(path)
+    con = _connect(path)
     con.executescript(DECISION_SCHEMA)
     from .resolve.normalise import normalise_name
     mentions = defaultdict(list)          # person -> [(fact_id, case_id, role, name)]

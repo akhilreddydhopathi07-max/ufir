@@ -20,7 +20,7 @@ Sections cited in the documents: A.P. Excise Act, 1968 s.34(a), A.P. Excise Act,
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -38,7 +38,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49285
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -56,7 +56,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49285
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -74,7 +74,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49284
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -92,7 +92,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49284
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -114,7 +114,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49284
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 * `GNV_2021_004:F019` person — accused Hanumantha Rao Kakarla (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 574–596: “Hanumantha Rao Kakarla”
 
 **Statute passage (verified text):**
@@ -135,7 +135,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49285
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 * `GNV_2021_004:F019` person — accused Hanumantha Rao Kakarla (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 574–596: “Hanumantha Rao Kakarla”
 
 **Statute passage (verified text):**
@@ -156,7 +156,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49284
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 * `GNV_2021_004:F008` date — raid date 2021-03-26 (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 370–385: “26th March 2021”
 
 **Statute passage (verified text):**
@@ -177,7 +177,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/48847
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -195,7 +195,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49285
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -213,7 +213,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49285
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -231,7 +231,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49285
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -249,7 +249,7 @@ Source: [indiacode_official_pdf](https://indiacode.gov.in/handle/123456789/49284
 
 **Triggering facts (evidence):**
 
-* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls bottles (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
+* `GNV_2021_004:F011` seizure — liquor bottles: 480 btls (conf 0.90, auto_accepted) — `GNV_2021_004/01_fir.txt` chars 649–657: “480 btls”
 
 **Statute passage (verified text):**
 
@@ -294,7 +294,7 @@ Sections cited in the documents: BNSS, 2023 s.180, NDPS Act, 1985 s.20(b)(ii)(B)
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -312,7 +312,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -330,7 +330,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -352,7 +352,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F010` vehicle — vehicle AP09DK1480 (conf 0.95, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 708–721: “AP 09 DK-1480”
 
 **Statute passage (verified text):**
@@ -373,7 +373,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F032` person — accused P. Venkatesh (conf 0.95, auto_accepted) — `PDP_2025_002/02_case_diary_1.txt` chars 169–181: “P. Venkatesh”
 * `PDP_2025_002:F034` person — accused Chintala Durgarao (conf 0.95, auto_accepted) — `PDP_2025_002/02_case_diary_1.txt` chars 221–238: “Chintala Durgarao”
 * `PDP_2025_002:F030` person — accused Naga Raju Yarlagadda (conf 0.95, auto_accepted) — `PDP_2025_002/02_case_diary_1.txt` chars 123–143: “Naga Raju Yarlagadda”
@@ -396,7 +396,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F009` date — raid date 2025-01-21 (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 334–351: “21st January 2025”
 * `PDP_2025_002:F018` person — accused యార్లగడ్డ నాగరాజు (conf 0.80, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 496–513: “యార్లగడ్డ నాగరాజు”
 * `PDP_2025_002:F032` person — accused P. Venkatesh (conf 0.95, auto_accepted) — `PDP_2025_002/02_case_diary_1.txt` chars 169–181: “P. Venkatesh”
@@ -421,7 +421,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F018` person — accused యార్లగడ్డ నాగరాజు (conf 0.80, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 496–513: “యార్లగడ్డ నాగరాజు”
 * `PDP_2025_002:F032` person — accused P. Venkatesh (conf 0.95, auto_accepted) — `PDP_2025_002/02_case_diary_1.txt` chars 169–181: “P. Venkatesh”
 * `PDP_2025_002:F034` person — accused Chintala Durgarao (conf 0.95, auto_accepted) — `PDP_2025_002/02_case_diary_1.txt` chars 221–238: “Chintala Durgarao”
@@ -445,7 +445,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F009` date — raid date 2025-01-21 (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 334–351: “21st January 2025”
 
 **Statute passage (verified text):**
@@ -464,7 +464,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F009` date — raid date 2025-01-21 (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 334–351: “21st January 2025”
 
 **Statute passage (verified text):**
@@ -483,7 +483,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F009` date — raid date 2025-01-21 (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 334–351: “21st January 2025”
 
 **Statute passage (verified text):**
@@ -502,7 +502,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F009` date — raid date 2025-01-21 (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 334–351: “21st January 2025”
 
 **Statute passage (verified text):**
@@ -521,7 +521,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F009` date — raid date 2025-01-21 (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 334–351: “21st January 2025”
 
 **Statute passage (verified text):**
@@ -540,7 +540,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F009` date — raid date 2025-01-21 (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 334–351: “21st January 2025”
 
 **Statute passage (verified text):**
@@ -559,7 +559,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -577,7 +577,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -595,7 +595,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -613,7 +613,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 * `PDP_2025_002:F010` vehicle — vehicle AP09DK1480 (conf 0.95, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 708–721: “AP 09 DK-1480”
 
 **Statute passage (verified text):**
@@ -632,7 +632,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -650,7 +650,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 
@@ -668,7 +668,7 @@ Source: [indiacode_api_section_record](https://indiacode.gov.in/handle/123456789
 
 **Triggering facts (evidence):**
 
-* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms kg (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
+* `PDP_2025_002:F011` seizure — dry ganja: 2 kg 500 gms (conf 0.90, auto_accepted) — `PDP_2025_002/01_fir.txt` chars 628–640: “2 kg 500 gms”
 
 **Statute passage (verified text):**
 

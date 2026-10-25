@@ -218,11 +218,12 @@ def main():
            "rank and band in data/ufir.db `risk_scores` (purpose = 'current'); the "
            f"{len(test_rows)} test-cutoff scores are stored with purpose = 'test_evaluation'.\n")
     (rep / "risk_eval.md").write_text(md, encoding="utf-8")
-    chart(systems, assets / "risk_metrics.png")
-    # alternative title for the deck: the like-for-like (same review budget) reading of the same numbers
-    chart(systems, assets / "risk_metrics_alt_title.png",
+    # proposal chart (P9b): the like-for-like reading — same review budget for model and rule
+    chart(systems, assets / "risk_metrics.png",
           title=f"Ranks reoffenders better (ROC-AUC {systems['model']['test']['roc_auc']:.2f} vs {systems['rule']['test']['roc_auc']:.2f}); "
                 f"at a 20 % review budget both find {systems['model']['budget']['recall']:.0%}")
+    # kept, not used: "catches 80 % vs 55 %" compares recalls at different flag rates (model 37 % of persons, rule 25 %)
+    chart(systems, assets / "risk_metrics_80v55_unused.png")
 
     cards = ["# P8 — Sample risk cards (N5 network)", "",
              f"Scored as of {SCORING_DATE} with model `{model_version}` (logistic regression chosen on 2022–2023 training cutoffs; held-out test ROC-AUC "
@@ -254,7 +255,7 @@ def main():
                   "Contest a factor: mark it wrong (wrong merge, stale lead, closed case) — it is removed, the score recomputed and both versions logged.", ""]
     (rep / "sample_risk_cards.md").write_text("\n".join(cards), encoding="utf-8")
     print(md)
-    print("wrote reports/risk_eval.{md,json}, reports/sample_risk_cards.md, proposal/assets/risk_metrics.png; risk_scores rows:",
+    print("wrote reports/risk_eval.{md,json}, reports/sample_risk_cards.md, proposal/assets/risk_metrics.png (+ risk_metrics_80v55_unused.png); risk_scores rows:",
           len(test_rows) + len(current))
 
 
