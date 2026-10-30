@@ -152,8 +152,6 @@ async function main() {
     s.addText("u-FIR: an AI layer that turns 5 years of Excise case files into searchable, connected, reviewable intelligence",
       { x: X0, y: 1.4, w: 11.2, h: 2.3, fontSize: 40, bold: true, color: WHITE, margin: 0, valign: "top", isTextBox: true,
         objectName: "cover_title" });
-    s.addText([{ text: "u-FIR — ", options: { fontFace: "Calibri" } }, { text: "ఏకీకృత ప్రథమ సమాచార నివేదిక", options: { fontFace: TE } }],
-      { x: X0, y: 3.9, w: 10, h: 0.5, fontSize: 20, color: HILITE, margin: 0, isTextBox: true, objectName: "cover_telugu" });
     s.addText([{ text: "CittaAI", options: { bold: true, fontSize: 26, color: WHITE, breakLine: true } },
                { text: "Working prototype on synthetic data · Telugu and English · built for on-premise use in the AP State Data Centre",
                  options: { fontSize: 15, color: NAVY_SOFT } }],
@@ -217,8 +215,8 @@ async function main() {
     const codes = ["C1", "C2", "C3", "C4", "C5", "O1", "O2", "O3", "O4", "O5"];
     s.addText("Built and running:", { x: X0, y: 5.2, w: 6.3, h: 0.3, fontSize: 13, bold: true, color: NAVY, margin: 0, isTextBox: true });
     codes.forEach((c, i) => chip(s, "✓ " + c, X0 + (i % 5) * 1.0, 5.55 + Math.floor(i / 5) * 0.4, { w: 0.88 }));
-    caption(s, "Right: the Case page in Telugu — the Telugu FIR with every extracted fact highlighted where it was found.", X0, 6.42, 6.3, 0.5, { size: 12 });
-    img(s, "hero_te", 7.15, Y0, { h: 5.15, alt: "u-FIR Case page in Telugu showing a Telugu FIR with extracted facts highlighted" });
+    caption(s, "A Telugu FIR read as written — the English interface lists every extracted fact. Typed FIRs today; scanned Telugu FIRs through Telugu OCR in the pilot.", X0, 6.42, 6.3, 0.75, { size: 12 });
+    img(s, "hero_te", 7.15, Y0, { h: 5.15, alt: "u-FIR Case page in English showing the Telugu FIR MTM_2021_002 with extracted facts highlighted and listed" });
   }
 
   // ======================= 5. Architecture =======================
@@ -326,8 +324,7 @@ async function main() {
     stat(s, "95.4%", "of knowable charge-sheet facts pre-filled (55 test cases)", x, Y0, w, { numSize: 30, labelSize: 13, labelH: 0.6 });
     stat(s, "0 of 7,650", "draft lines without a source", x, 2.95, w, { numSize: 26, labelSize: 13, labelH: 0.35 });
     stat(s, "8.8", "blanks per charge sheet on average", x, 3.85, w, { numSize: 26, labelSize: 13, labelH: 0.35 });
-    s.addText([{ text: "[to be filled by officer]", options: { fontFace: "Calibri", breakLine: true } }, { text: "= ", options: { fontFace: "Calibri" } },
-               { text: "[అధికారి నింపాలి]", options: { fontFace: TE } }],
+    s.addText([{ text: "[to be filled by officer]", options: { fontFace: "Calibri" } }],
       { x, y: 4.8, w, h: 0.75, fontSize: 13, color: NAVY, bold: true, fill: { color: HILITE }, margin: 6, valign: "middle", isTextBox: true, objectName: "blank_te" });
     caption(s, "Of all facts, including officer-only fields: 76.2%.", x, 5.7, w, 0.95, { size: 11 });
   }
@@ -376,11 +373,10 @@ async function main() {
     const r = img(s, "review", X0, Y0, { w: 6.9, alt: "Identity review card in plain language with a Mixed — check each pair badge" });
     caption(s, "Plain-language review card; “Mixed — check each pair” when evidence conflicts.",
       X0, Y0 + r.h + 0.12, 6.9, 0.6, { size: 12 });
-    iconRow(s, ic.FaLanguage, "Telugu ⇄ English everywhere", [{ text: "Screens, summaries, drafts, review cards: " },
-      { text: "కేసు · సమీక్ష జాబితా · ఆడిట్ లాగ్", options: { fontFace: TE, color: NAVY } }], 7.75, Y0, 5.08, { h: 1.05 });
+    iconRow(s, ic.FaLanguage, "Telugu ⇄ English everywhere", "Screens, summaries, drafts and review cards switch between Telugu and English.", 7.75, Y0, 5.08, { h: 1.05 });
     iconRow(s, ic.FaCommentDots, "Plain language", "Reasons in words; no raw scores or codes", 7.75, Y0 + 1.25, 5.08, { h: 1.0 });
     iconRow(s, ic.FaUserShield, "Role-based views", "SI, CI, District, HQ see their own jurisdiction", 7.75, Y0 + 2.45, 5.08, { h: 1.0 });
-    iconRow(s, ic.FaFileAlt, "Nothing new to fill in", "Typed, scanned, Telugu or mixed files read as written", 7.75, Y0 + 3.65, 5.08, { h: 1.0 });
+    iconRow(s, ic.FaFileAlt, "Nothing new to fill in", "Typed Telugu, English or mixed FIRs read as written today; scanned FIRs via Telugu + English OCR in the pilot.", 7.75, Y0 + 3.65, 5.08, { h: 1.2 });
   }
 
   // ======================= 14. Privacy & security =======================
@@ -429,7 +425,7 @@ async function main() {
     const hdr = ["", "Prototype (now)", "Pilot: 3 districts · 5–10 users · 60 days", "Statewide"];
     table(s, hdr, [
       ["Runs on", "One machine; fresh-clone deploy tested", "Small server in the AP State Data Centre", "More extraction workers and model servers"],
-      ["Data and store", "Synthetic data; SQLite", "3 districts' records in batch, new cases daily; PostgreSQL", "All districts; graph database; row-level security"],
+      ["Data and store", "Synthetic data; SQLite", "3 districts' records in batch, new cases daily; scanned Telugu and English FIRs via OCR; PostgreSQL", "All districts; graph database; row-level security"],
       ["AI layer", "Deterministic, explainable components today", "On-prem open-weight LLM added for free-form text and questions, behind the same interface", "Same, scaled; officer decisions as training signal"],
       ["Integration", "REST API + dashboard", "API for Department systems", "CCTNS / ICJS adapters; drift and per-district fairness monitoring"],
     ], X0, Y0, [1.9, 2.95, 3.9, 3.58], { fontSize: 13, rowH: [0.42, 0.55, 0.62, 0.75, 0.62], colOpts: [{ bold: true, color: NAVY }, {}, {}, {}], name: "scale_table" });

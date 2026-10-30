@@ -9,7 +9,7 @@ SS = A / "screenshots"
 OUT = Path(__file__).resolve().parent / "img"
 
 CROPS = {  # name: (source, (left, top, right, bottom) or None, max width px)
-    "hero_te":    (SS / "p10_case_telugu.png",          (375, 60, 1425, 1120), None),
+    "hero_te":    (SS / "p9a_case_view_evidence.png",   (375, 60, 1425, 1120), None),
     "evidence":   (SS / "p11_case_english.png",         (375, 530, 1425, 1062), None),
     "legal":      (SS / "p10_case_legal.png",           (375, 545, 1425, 1362), None),
     "summary":    (SS / "p10_case_summary.png",         (375, 455, 1425, 1230), None),
