@@ -262,8 +262,8 @@ async function main() {
     const s = add("Capabilities");
     chips(s, ["C1 · O1", "EXTRACTION"]);
     title(s, "Facts come out of Telugu, English and mixed files with their source text — person F1 0.994 on unseen cases");
-    img(s, "evidence", X0, Y0, { w: 6.6, alt: "Telugu FIR with highlighted evidence spans and the extracted-facts table" });
-    caption(s, "Telugu FIR: every highlight is an extracted fact, with field and confidence on hover.",
+    img(s, "evidence", X0, Y0, { w: 6.6, alt: "English FIR with highlighted evidence spans and the extracted-facts table" });
+    caption(s, "English FIR: every highlight is an extracted fact, with field and confidence on hover.",
       X0, 5.15, 6.6, 0.5, { size: 12 });
     stat(s, "0.998", "language-mode detection · Telugu-script person F1 0.980", X0, 5.75, 6.6, { numSize: 22, numH: 0.38, labelH: 0.35, labelSize: 13 });
     stat(s, "0.994", "person F1 on the 2024–26 test cases", 7.45, Y0, 2.6, { numSize: 30, labelSize: 13, labelH: 0.5 });
