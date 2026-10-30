@@ -9,8 +9,7 @@ Export to PDF with PowerPoint (File → Export → PDF) or LibreOffice (`soffice
 then check the size is under 4 MB. `python3 proposal/build/contact_sheet.py <folder of slide-NN.jpg> proposal/assets/deck_contact_sheet.png`
 rebuilds the contact sheet from page images (`pdftoppm -jpeg -r 150 deck.pdf slide`).
 
-**Placeholders.** Fill the values in `PLACEHOLDERS` at the top of `build_deck.js` and rebuild: a filled value loses its yellow highlight,
-and links (https://…) and e-mail addresses become clickable. Or edit the .pptx directly in PowerPoint.
+**Final build (P11).** No placeholders: the link boxes on slide 1 and the team/entity/contact slide were removed; the closing line on slide 18 says the prototype, code, tests and reports are available to the Department on request.
 
 **Fonts.** Calibri for all text; Telugu runs use Nirmala UI (Windows). On Linux the PDF render maps Nirmala UI to Noto Sans Telugu
 (fontconfig alias), which is embedded in the PDF.

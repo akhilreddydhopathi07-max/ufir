@@ -24,7 +24,7 @@ for i, f in enumerate(files):
     sheet.paste(im, (x, y + lab))
     d.rectangle([x - 1, y + lab - 1, x + tw, y + lab + th], outline=(208, 215, 222))
     n = i + 1
-    name = {20: "Appendix A", 21: "Appendix B"}.get(n, f"Slide {n}")
+    name = {len(files) - 1: "Appendix A", len(files): "Appendix B"}.get(n, f"Slide {n}")
     d.text((x, y + 4), name, fill=(18, 53, 91), font=font)
 sheet.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(out, optimize=True)
 print(out, sheet.size, out.stat().st_size // 1024, "KB")

@@ -1,8 +1,6 @@
 // P10 — u-FIR proposal deck (16:9). Run from the repository root:
 //   python3 proposal/build/make_images.py && node proposal/build/build_deck.js
 // Writes proposal/u-FIR_CittaAI_Proposal.pptx. Every number on a slide comes from reports/*.md or PROGRESS.md (see Appendix B).
-// Placeholders the team must fill are written as {{...}} and highlighted in yellow; fill them in PLACEHOLDERS below and rebuild,
-// or edit the .pptx directly.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -12,16 +10,6 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const IMG = path.join(__dirname, "img");
 const OUT = path.join(ROOT, "proposal", "u-FIR_CittaAI_Proposal.pptx");
 
-const PLACEHOLDERS = {
-  LIVE_DEMO_LINK: "{{LIVE_DEMO_LINK}}",
-  VIDEO_LINK: "{{VIDEO_LINK}}",
-  GITHUB_LINK: "{{GITHUB_LINK}}",
-  TEAM: ["{{TEAM: name, role, one line of experience}}", "{{TEAM: name, role, one line of experience}}",
-         "{{TEAM: name, role, one line of experience}}", "{{TEAM: name, role, one line of experience}}"],
-  ENTITY: "{{ENTITY: CittaAI, entity type, incorporation date, website}}",
-  EMAIL: "{{EMAIL}}",
-  PHONE: "{{PHONE}}",
-};
 
 // ---------- palette (dashboard: navy header #12355b, white background; one accent: amber) ----------
 const NAVY = "12355B", INK = "1F2937", MUTED = "5B6472", PANEL = "F2F4F7", BORDER = "D0D7DE";
@@ -160,26 +148,22 @@ async function main() {
   {
     const s = add("Overview", "COVER");
     s.addText("PROPOSAL  ·  AI-ENABLED UNIFIED FIRST INFORMATION REPORT (u-FIR)  ·  AP PROHIBITION & EXCISE DEPARTMENT",
-      { x: X0, y: 0.55, w: XW, h: 0.35, fontSize: 12, color: NAVY_SOFT, bold: true, charSpacing: 1, margin: 0, isTextBox: true });
+      { x: X0, y: 0.7, w: XW, h: 0.35, fontSize: 12, color: NAVY_SOFT, bold: true, charSpacing: 1, margin: 0, isTextBox: true });
     s.addText("u-FIR: an AI layer that turns 5 years of Excise case files into searchable, connected, reviewable intelligence",
-      { x: X0, y: 1.15, w: 11.2, h: 2.3, fontSize: 38, bold: true, color: WHITE, margin: 0, valign: "top", isTextBox: true,
+      { x: X0, y: 1.4, w: 11.2, h: 2.3, fontSize: 40, bold: true, color: WHITE, margin: 0, valign: "top", isTextBox: true,
         objectName: "cover_title" });
     s.addText([{ text: "u-FIR — ", options: { fontFace: "Calibri" } }, { text: "ఏకీకృత ప్రథమ సమాచార నివేదిక", options: { fontFace: TE } }],
-      { x: X0, y: 3.55, w: 10, h: 0.5, fontSize: 20, color: HILITE, margin: 0, isTextBox: true, objectName: "cover_telugu" });
+      { x: X0, y: 3.9, w: 10, h: 0.5, fontSize: 20, color: HILITE, margin: 0, isTextBox: true, objectName: "cover_telugu" });
     s.addText([{ text: "CittaAI", options: { bold: true, fontSize: 26, color: WHITE, breakLine: true } },
                { text: "Working prototype on synthetic data · Telugu and English · built for on-premise use in the AP State Data Centre",
                  options: { fontSize: 15, color: NAVY_SOFT } }],
-      { x: X0, y: 4.2, w: XW, h: 0.95, margin: 0, valign: "top", isTextBox: true, objectName: "cover_entity" });
-    const labels = ["Live demo", "3-minute demo video", "Source code"];
-    const vals = [PLACEHOLDERS.LIVE_DEMO_LINK, PLACEHOLDERS.VIDEO_LINK, PLACEHOLDERS.GITHUB_LINK];
-    labels.forEach((l, i) => {
-      const x = X0 + i * 4.18;
-      s.addText(l, { x, y: 5.55, w: 3.9, h: 0.3, fontSize: 12, color: NAVY_SOFT, bold: true, margin: 0, isTextBox: true });
-      placeholderBox(s, vals[i], x, 5.9, 3.9, 0.55, 15, true);
-    });
+      { x: X0, y: 4.55, w: XW, h: 0.95, margin: 0, valign: "top", isTextBox: true, objectName: "cover_entity" });
+    const proof = ["All 5 capabilities and 5 outcomes built", "Measured once on unseen 2024–26 cases", "Telugu and English on every screen"];
+    proof.forEach((t, i) => s.addText(t, { x: X0 + i * 4.18, y: 5.85, w: 3.97, h: 0.5, fontSize: 14, bold: true, color: WHITE,
+      align: "center", valign: "middle", margin: 0, line: { color: NAVY_SOFT, width: 1 }, shape: "roundRect", rectRadius: 0.06,
+      isTextBox: true, objectName: "cover_proof" + i }));
     s.addText("Screeners: slide 2 maps each screening criterion to its evidence.", { x: X0, y: 6.75, w: XW, h: 0.3, fontSize: 12,
       color: NAVY_SOFT, margin: 0, isTextBox: true });
-    s.addNotes("Fill the three links before submitting: the live demo (Streamlit Community Cloud, see DEPLOY.md), the unlisted video, and the repository.");
   }
 
   // ======================= 2. At a glance =======================
@@ -499,22 +483,11 @@ async function main() {
       ["4", "Roles: Station SI, Circle Inspector, District Superintendent, HQ", "Exact roles and jurisdiction tree; who approves drafts and reads the audit trail"],
       ["5", "On-prem in the AP State Data Centre; synthetic data in development", "Hosting, GPU / CPU capacity and the approved model list"],
       ["6", "REST API now; CCTNS / e-Courts integration later", "Whether read access to CCTNS or e-Courts is in pilot scope"],
-    ], X0, Y0, [0.5, 5.6, 6.23], { fontSize: 14, rowH: [0.44, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66], colOpts: [{ align: "center", bold: true, color: AMBER }, {}, {}], name: "assumptions_table" });
-    caption(s, "Also at kickoff: the three pilot districts, the 5–10 users and the baseline measures (slide 17).", X0, 6.4, XW, 0.3, { size: 13, color: INK });
-  }
-
-  // ======================= 19. Team =======================
-  {
-    const s = add("Delivery");
-    title(s, "CittaAI built and tested this prototype end to end — the same team runs the pilot");
-    s.addText("Team", { x: X0, y: Y0, w: 7.2, h: 0.3, fontSize: 14, bold: true, color: NAVY, margin: 0, isTextBox: true });
-    PLACEHOLDERS.TEAM.forEach((t, i) => placeholderBox(s, t, X0, Y0 + 0.4 + i * 0.85, 7.2, 0.65, 15));
-    s.addText("Entity", { x: 8.1, y: Y0, w: 4.73, h: 0.3, fontSize: 14, bold: true, color: NAVY, margin: 0, isTextBox: true });
-    placeholderBox(s, PLACEHOLDERS.ENTITY, 8.1, Y0 + 0.4, 4.73, 1.35, 15);
-    s.addText("Contact", { x: 8.1, y: 3.75, w: 4.73, h: 0.3, fontSize: 14, bold: true, color: NAVY, margin: 0, isTextBox: true });
-    placeholderBox(s, PLACEHOLDERS.EMAIL, 8.1, 4.15, 4.73, 0.6, 15);
-    placeholderBox(s, PLACEHOLDERS.PHONE, 8.1, 4.95, 4.73, 0.6, 15);
-    caption(s, "Prototype, tests and reports: see the source-code link on slide 1.", X0, 5.6, 7.2, 0.4, { size: 13, color: INK });
+    ], X0, Y0, [0.5, 5.6, 6.23], { fontSize: 14, rowH: [0.44, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], colOpts: [{ align: "center", bold: true, color: AMBER }, {}, {}], name: "assumptions_table" });
+    caption(s, "Also at kickoff: the three pilot districts, the 5–10 users and the baseline measures (slide 17).", X0, 5.9, XW, 0.3, { size: 13, color: INK });
+    s.addText("Working prototype, source code, tests and evaluation reports available to the Department on request; live demo at the presentation round.",
+      { x: X0, y: 6.32, w: XW, h: 0.55, shape: "roundRect", rectRadius: 0.06, fill: { color: NAVY }, color: WHITE, bold: true, fontSize: 14,
+        align: "left", valign: "middle", margin: [12, 12, 2, 2], isTextBox: true, objectName: "closing" });
   }
 
   // ======================= Appendix A: detailed architecture =======================
