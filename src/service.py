@@ -48,6 +48,7 @@ CREATE INDEX IF NOT EXISTS idx_dec_obj ON officer_decisions(object_type, object_
 
 SYNTHETIC_LABEL = "prototype on synthetic data — no real case records used"
 REGISTER_DB = Path(DB_PATH).parent / "testdata" / "ufir_register.db"      # built by `python3 -m src.register.build`
+DEMO_DB = Path(DB_PATH).parent / "testdata" / "ufir_demo.db"               # P14: working copy of the frozen demo store (src/register/demo_store.py)
 _STORE = {"kind": "synthetic", "label": SYNTHETIC_LABEL}
 _SYNTHETIC_DEMO_USERS: dict = {}
 
@@ -107,10 +108,11 @@ def select_store() -> dict:
     demo store even when data/ufir.db exists.
 
     P13 - UFIR_STORE chooses the store for the API and the dashboard: unset or "synthetic" = the behaviour above;
-    "testdata" = data/testdata/ufir_register.db (the Department's test register); anything else = a path to a store."""
+    "testdata" = data/testdata/ufir_register.db (the Department's test register); "demo" = data/testdata/ufir_demo.db (the
+    working copy of the frozen demo store, reset with `python3 -m src.register.demo_store reset`); anything else = a path."""
     choice = os.environ.get("UFIR_STORE", "").strip()
     if choice and choice.lower() != "synthetic":
-        path = REGISTER_DB if choice.lower() in ("testdata", "register") else Path(choice)
+        path = REGISTER_DB if choice.lower() in ("testdata", "register") else DEMO_DB if choice.lower() == "demo" else Path(choice)
         if not path.exists():
             raise FileNotFoundError(f"UFIR_STORE={choice}: store not found at {path} — build it with: python3 -m src.register.build --xlsx <TESTDATA.xlsx>")
         configure(path)

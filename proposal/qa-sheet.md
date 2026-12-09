@@ -1,0 +1,75 @@
+# u-FIR — likely jury questions and honest answers (11 Dec 2026)
+
+Every number is from `reports/testdata/P12_validation.md` or `P13_improvements.md`. If a question goes beyond what was measured, say so.
+
+## The numbers most likely to be challenged
+
+**1. Your legal suggestions agree with officers only 32% of the time. Why should we trust them?**
+You should not trust them yet, and the screen does not ask you to. On 2026 cases, 32% of the charging sections u-FIR suggests are ones the officer cited (precision 0.32), and it finds 57% of the sections officers cited (recall 0.57). The cause is known: the offence → section map was written for synthetic data before we saw the register, and it proposes sections from both Acts where officers charge under one. What does hold: 0 suggestions fall outside the verified statute index, every card shows the statute text, and the screen now shows what officers charged for the same offence type. The map needs the legal cell's validation; that is a pilot task.
+
+**2. Is "what officers charged" the correct answer?**
+No. It is practice, not ground truth. Stations differ: Illicitly Distilled Liquor is charged as 7B r/w 8B in 66% of 2025 cases, but as 7A r/w 8(e) in 79% of one station's cases. We show the difference for legal-cell review and never label it an error.
+
+**3. Do your hotspots predict where crime will happen?**
+Not better than counting. Hotspots built from 2025 and ranked by our priority score capture 12.9% of 2026 cases in the top 20; ranking by case count alone captures 12.1%, and at the top 10 the plain count is ahead (10.7% vs 7.9%). We present the ranking as an ordering for review — recent and serious first — not as a forecast. The detection rule itself (5+ cases of one type within 1 km) was fixed in the proposal and not changed.
+
+**4. How do you know two cases involve the same person?**
+On this data we do not know; we use a proxy. The register replaces names with "Test Accused-N". We count one person as the same ID in the same village and mandal: 286 such people appear in two or more cases, 2 across stations, none across districts. Three IDs (4, 7 and 23) appear in 1,920 cases across hundreds of villages; we treat them as placeholders and never link them. How IDs were assigned is one of our questions to the Department. Matching names across spellings and scripts — resolution F1 0.991 in the proposal — was measured on synthetic data only.
+
+**5. The proposal targets more than 90% accuracy for risk. Where is it?**
+There is no risk score on the test data, deliberately. 9.9% of people (161 of 1,621) reappear within 12 months, so a system that flags no one is 90.1% accurate. Accuracy alone would mislead. Only first cases up to October 2025 have a full year of follow-up, which is too little to train and test honestly. On synthetic data the model ranks better than a prior-cases rule (ROC-AUC 0.82 vs 0.69). In the pilot we would report recall and ROC-AUC next to accuracy.
+
+**6. Which sections can u-FIR not handle?**
+Three Act sections cited in the register are not yet in our verified index: Excise Act s.41 (12 cases), s.31 (9) and Prohibition Act s.9 (2). They are recognised and marked "not in the verified index"; we did not add them in time. 153 cases cite rules or orders: the shop and bar licence rules were supplied but are not yet indexed; the IMFL, toddy and in-house rules and the Gur Order were not supplied.
+
+## The data and the method
+
+**7. Does the demo run on our data?**
+Yes for segments 2, 3 and 5: all 5,098 register cases. Segment 4 (Telugu FIR, summary of a narrative, charge-sheet draft) is on synthetic data and labelled so, because the register has no FIR text.
+
+**8. What did not work on our data?**
+As first run, with no changes: the free-text extractor captured 0 of 5,619 accused and found 32% of sections on 2026 cases; no user could see a test case; no hotspot formed. We report this in full. The fix was to read the register's own columns rather than re-extract them; the extractor stays in use for FIR text.
+
+**9. Did you tune on the data you report?**
+Tuning used 2025 cases only; 2026 cases were scored once. The one tuned parameter, the hotspot recency half-life, made no measurable difference. One exception we disclose: we read the list of distinct section spellings for the whole register before writing the normaliser, so its 2026 result is not a blind test of unseen spellings — although the 9 spellings that occur only in 2026 all parsed.
+
+**10. Is an LLM used?**
+No. Today every component is deterministic and explainable. An on-premise open-weight model is the pilot upgrade for free-form text and questions, behind the same interface.
+
+**11. Can it read scanned or handwritten FIRs?**
+Not today. OCR for scanned Telugu and English FIRs is pilot work. The test data contains no scans.
+
+**12. Why is Telugu missing from the test-data screens' content?**
+Labels and summaries are in Telugu and English on every screen. The data itself — station names, offence types, sections — is shown as the register records it, in English.
+
+## Privacy and security
+
+**13. What happens to personal details in the register?**
+They are masked before anything is stored: 878 place parts with a person cue, 24 phone numbers, 66 vehicle numbers. In place cells we also withhold door and street detail by default (3,918 cells), because a pattern cannot tell a person's name from a street name. A test confirms no 10-digit number, vehicle-number pattern or "S/o" marker remains in documents, facts or the audit log.
+
+**14. Can a Sub-Inspector see another station's cases?**
+No. In 654 out-of-scope checks across 17 sign-ins, every answer was the "restricted" stub. The filter is applied before retrieval, in one service layer shared by the API and the dashboard.
+
+**15. Where is the Circle Inspector view?**
+Pending a station → circle list. The register does not say which circle a station belongs to, and we did not invent one.
+
+**16. Did our data leave the laptop?**
+The register is read in place, is not in the code repository, and reports hold counts only. The store built from it sits in a git-ignored folder on the laptop.
+
+## Scale and pilot
+
+**17. How fast is it?**
+The full build for 5,098 cases takes 132 seconds on a 4-core laptop-class machine; 109 of those are legal suggestions. The slowest dashboard page loads in 2.1 seconds on the 424 MB store. Statewide volumes need PostgreSQL and more workers, as slide 16 says; we have not measured beyond this register.
+
+**18. Why 18 suggestions per case?**
+Eleven of them are procedure sections that apply to almost every case, plus confiscation. The screen now shows the charging sections by default — about three — with the rest behind a switch.
+
+**19. What do you need from us for the pilot?**
+FIR texts and case diaries (Telugu and scanned included); how accused IDs were assigned; a station → circle list; legal-cell validation of the section map; the rule texts cited in the register.
+
+**20. What would you do first in the pilot?**
+Measure baselines in weeks 1–2 on real FIRs — extraction accuracy first, because everything else depends on it — before claiming any time saved.
+
+## If asked about something we did not measure
+
+Say: "We have not measured that on your data." Do not quote a synthetic number as if it applied to the register.

@@ -1,0 +1,73 @@
+# u-FIR — rehearsal checklist and backup video (11 Dec 2026)
+
+## The day before (10 Dec)
+
+- [ ] `git pull` / confirm the laptop is on commit "P14".
+- [ ] Python environment works: `python -m pytest -q` passes (237 tests, about 2.5 minutes).
+- [ ] Test store exists: `python -m src.register.demo_store status` shows a frozen and a working copy, 5,098 cases, chain ok.
+      If the frozen copy is missing: `python -m src.register.build --xlsx "<Downloads>\Datasets for u-FIR\TESTDATA.xlsx"`, then `python -m src.register.demo_store freeze`.
+- [ ] Disk: the four stores in `data/testdata/` take about 1.6 GB. Keep at least 1 GB free (each reset rewrites 424 MB).
+- [ ] Laptop check — open every page in a real browser as HQ and as SI Korukonda and note anything broken, slow, unmasked or English-only. **This has not been done yet**: all testing so far was headless.
+
+## Offline run from a clean store
+
+- [ ] Turn Wi-Fi off.
+- [ ] `python -m src.register.demo_store reset` → prints "audit log starts at entry 148,578".
+- [ ] Terminal A: `$env:UFIR_STORE = "demo"; $env:UFIR_OFFLINE_MAP = "1"; streamlit run src/ui/app.py --server.port 8501`
+- [ ] Terminal B (new window): `streamlit run src/ui/app.py --server.port 8502` → banner says "prototype on synthetic data".
+- [ ] Port 8501 banner and footer say "Department test data: accused pseudonymised, personal details masked".
+- [ ] Run the whole script in `demo-script-testdata.md`. The three questions in segment 3 must be entries 148,579, 148,580 and 148,581.
+- [ ] **Map:** with Wi-Fi off the interactive map has no background. The **Offline map** switch draws the same ranked hotspots with no network; `UFIR_OFFLINE_MAP=1` makes it the default. Slide 19 carries the same picture (`proposal/assets/testdata_ranked_hotspots_top20.png`). Decide now which one you will show.
+- [ ] Synthetic segment: the Telugu FIR renders in Telugu script (font present on this laptop).
+- [ ] Telugu toggle on the HQ overview shows Telugu labels. Ask a Telugu speaker on the team to read the two new pages once: the labels were written for this round and have not been proofread.
+
+## Timings (stopwatch, twice)
+
+| Segment | Target | Run 1 | Run 2 |
+|---|---|---|---|
+| 1 Problem | 1:00 | | |
+| 2 HQ view | 3:00 | | |
+| 3 SI view | 3:00 | | |
+| 4 Beyond the register (synthetic) | 2:30 | | |
+| 5 Trust | 1:30 | | |
+| 6 Pilot and data requests | 1:00 | | |
+| Total | 12:00 | | |
+
+If over 12:30, cut in this order: the "Cases and seizures" tab (segment 2); the second question in segment 3; the draft tab in segment 4.
+
+## Reset between rehearsals
+
+1. Stop terminal A (Ctrl+C). The working copy cannot be replaced while the dashboard has it open.
+2. `python -m src.register.demo_store reset`
+3. Start terminal A again. Entry numbers begin at 148,579 again.
+
+`python -m src.register.demo_store status` tells you at any time how many entries the working copy is ahead of the frozen one.
+
+## Backup laptop
+
+- [ ] Same commit, same Python packages (`pip install -r requirements.txt`).
+- [ ] Copy `data/testdata/ufir_demo_frozen.db` by USB stick, not by cloud or email: it is built from confidential data. Then `python -m src.register.demo_store reset` on that laptop.
+- [ ] Check the head matches: `status` must show the same entry number (148,578) and the same hash on both laptops.
+- [ ] Both dashboards start; run segments 2 and 3 once.
+- [ ] Deck on both laptops: `proposal/u-FIR_CittaAI_Presentation_11Dec.pptx` and the PDF.
+
+## On the day
+
+- [ ] Reset the store. Close every other window. Do Not Disturb on.
+- [ ] Browser at 100% zoom, full screen; four tabs open in script order.
+- [ ] `DEMO_CARD.md` open on the presenter's side only (it names the demo case).
+- [ ] Q&A sheet printed.
+- [ ] Charger, HDMI adapter, backup video on the desktop.
+
+## Recording the backup video
+
+Record it after a clean rehearsal, from a freshly reset store, so the entry numbers match the script.
+
+1. Reset the store and start both dashboards as above. Wi-Fi on (so the interactive map shows) or off with the offline map — record what you plan to show.
+2. Windows: press **Win + Alt + R** (Xbox Game Bar) with the browser window focused, or use OBS at 1920 × 1080, 30 fps. Record the browser window only, never the whole desktop.
+3. Before recording, check the screen: no other tabs, no notifications, no file explorer showing the Downloads folder or the register's file name.
+4. Follow `demo-script-testdata.md` exactly, with narration. Pause two seconds after each click.
+5. Stop with **Win + Alt + R**. The file is in `Videos\Captures`.
+6. Watch it once end to end. Check: footers readable; no unmasked name, phone or vehicle number on any frame; entry numbers 148,579–148,581 visible.
+7. Keep the file on the two laptops and a USB stick only. It shows the Department's test data: do not upload it or commit it.
+8. Reset the store again after recording.

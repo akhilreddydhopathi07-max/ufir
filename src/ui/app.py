@@ -187,7 +187,7 @@ with st.sidebar:
     st.divider()
     st.radio(tr("go_to"), PAGES, key="nav", format_func=lambda p: tr("p_" + p))
 
-_dept = ("Prohibition & Excise Department, Andhra Pradesh · " + S.store_info()["label"]) if IS_REGISTER else tr("dept")
+_dept = tr("dept_register") if IS_REGISTER else tr("dept")
 st.markdown(f'<div class="ufir-banner"><div><div class="t">{esc(tr("app_title"))}</div><div class="s">{esc(_dept)}</div></div>'
             f'<div class="u">{esc(S.DEMO_USERS[ss.user_id][2])}<br>{esc(rl)} · {esc(user.jurisdiction)}</div></div>', unsafe_allow_html=True)
 if STORE["mode"] == "demo":
@@ -414,7 +414,14 @@ def page_case():
             st.caption("• " + (n.get("text_te") if te() else n.get("text")))
         lc, rc = st.columns([3, 2])
         with lc:
-            for s in lg["suggestions"]:
+            shown = lg["suggestions"]
+            if IS_REGISTER:
+                # P14: charging sections first; procedure, confiscation and conditional sections behind a toggle
+                charging = [s for s in shown if s["tier"] == "core" and s["role"] in ("prohibition", "penalty")]
+                show_all = st.toggle(tr("legal_show_all"), key=f"lg_all_{cid}")
+                st.caption(tr("legal_counts", c=len(charging), o=len(shown) - len(charging)))
+                shown = shown if show_all else charging
+            for s in shown:
                 tier = TIER_TE.get(s["tier"], s["tier"]) if te() else s["tier"]
                 lrole = LEGAL_ROLE_TE.get(s["role"], s["role"]) if te() else s["role"]
                 with st.container(border=True):
@@ -438,10 +445,10 @@ def page_case():
         with rc:
             ch = lg.get("charged") or {}
             if ch:                              # P13, register store: what officers charged + common practice (for legal-cell review)
-                st.markdown("**Charged in the register**")
+                st.markdown(f"**{tr('charged_title')}**")
                 st.markdown(f'<div class="flag">{esc(ch["charged"])}<br><span class="small">{esc(ch["offence_type"])}</span></div>', unsafe_allow_html=True)
                 if ch.get("practice_2025"):
-                    st.caption("How this offence type was charged in 2025 (what officers charged — for legal-cell review): "
+                    st.caption(tr("charged_practice") + " "
                                + "; ".join(f"{p['pattern']} — {100 * p['share_2025']:.0f}%" for p in ch["practice_2025"]))
             st.markdown(f"**{tr('flags')}**")
             if not lg["flags"]:
@@ -857,8 +864,8 @@ _PAGES = {"search": page_search, "ask": page_ask, "case": page_case, "person": p
           "review": page_review, "audit": page_audit}
 if IS_REGISTER:
     from src.ui import register_pages as RP
-    _PAGES["overview"] = lambda: RP.page_overview(S, user, str(STORE["path"]))
-    _PAGES["hotspots"] = lambda: RP.page_hotspots(S, user, str(STORE["path"]))
+    _PAGES["overview"] = lambda: RP.page_overview(S, user, str(STORE["path"]), ss.lang)
+    _PAGES["hotspots"] = lambda: RP.page_hotspots(S, user, str(STORE["path"]), ss.lang)
 _PAGES[ss.nav]()
 if IS_REGISTER:
-    st.caption(S.store_info()["label"])
+    st.caption(tr("register_footer"))

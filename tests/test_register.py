@@ -308,3 +308,39 @@ def test_search_by_pseudonymised_id(store):
     r = S.search_persons(S.demo_user("si_elr"), "Test Accused-900")
     assert len(r["persons"]) == 1 and r["persons"][0]["n_cases_in_scope"] == 3 and r["label"] == "pseudonymised records"
     assert len(S.search_persons(S.demo_user("hq"), "Test Accused-900")["persons"]) == 2        # same id, another village: another person
+
+
+# ---------------------------------------------------------------------------------------------- P14: Telugu labels, offline map, demo store
+def test_register_pages_have_both_languages_and_an_offline_map(store):
+    import re
+    from src.ui import register_pages as RP
+    for key, (en, te) in RP.T.items():
+        assert en and re.search("[\u0C00-\u0C7F]", te), key
+        assert set(re.findall(r"\{(\w+)\}", en)) == set(re.findall(r"\{(\w+)\}", te)), key
+    S = store["S"]
+    hq = S.demo_user("hq")
+    fig = RP.offline_figure(S.ranked_hotspots(hq)["clusters"], RP._stations_in_scope(S, hq), "test")     # no network involved
+    assert len(fig.axes[0].collections) == 2 and len(fig.axes[0].texts) >= 2
+    from src.ui.i18n import T
+    for k in ("legal_show_all", "legal_counts", "charged_title", "charged_practice", "register_footer", "dept_register", "p_overview"):
+        assert re.search("[\u0C00-\u0C7F]", T[k][1])
+
+
+def test_charging_sections_are_a_small_part_of_the_suggestions(store):
+    S = store["S"]
+    si = S.demo_user("si_elr")
+    lg = S.get_legal(si, S.list_cases(si, q="ELR_2026")["items"][0]["case_id"])
+    charging = [s for s in lg["suggestions"] if s["tier"] == "core" and s["role"] in ("prohibition", "penalty")]
+    assert 0 < len(charging) < len(lg["suggestions"]) and lg["charged"]["practice_2025"]
+
+
+def test_demo_store_copy_is_exact_and_head_is_read_only(store, tmp_path):
+    from src.register import demo_store as D
+    D._copy(store["db"], tmp_path / "frozen.db")
+    assert (tmp_path / "frozen.db").read_bytes() == store["db"].read_bytes()
+    before = store["db"].stat().st_mtime
+    h = D.head(tmp_path / "frozen.db")
+    assert h["chain_ok"] and h["cases"] == store["n"] and h["audit_rows"] == h["head_seq"]
+    assert D.head(store["db"])["head_hash"] == h["head_hash"] and store["db"].stat().st_mtime == before
+    case = D.pick_demo_case(tmp_path / "frozen.db", "ELR")        # chosen by rule; the invented workbook may hold no qualifying case
+    assert case is None or case["case_id"].startswith("ELR_2026_")
