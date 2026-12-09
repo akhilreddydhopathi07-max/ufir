@@ -165,6 +165,8 @@ class User:
 
     @property
     def jurisdiction(self) -> str:
+        if self.role == "HQ" and is_register():        # the test register covers two districts, not the state
+            return f"the {len(self.stations)} stations in the test data"
         return {"SI": self.station, "CI": f"{self.circle} circle", "DS": f"{self.district} district", "HQ": "State"}[self.role] or "?"
 
     def sees(self, case_id: str | None) -> bool:

@@ -94,7 +94,7 @@ def pick_demo_case(path: Path, station: str = DEMO_SI_STATION) -> dict | None:
             continue
         key = (rank_of[cid], -n, -int(date.replace("-", "")))
         if best is None or key < best[0]:
-            best = (key, {"case_id": cid, "date": date, "litres": litres, "person_id": pid, "accused_cases": n, "hotspot_rank_statewide": rank_of[cid],
+            best = (key, {"case_id": cid, "date": date, "litres": litres, "person_id": pid, "accused_cases": n, "hotspot_rank_all_stations": rank_of[cid],
                           "median_litres_for_offence_type": med})
     con.close()
     return best[1] if best else None
@@ -116,7 +116,7 @@ def write_card(h: dict, case: dict | None, other: str | None = None):
         L += ["", "## Legal-segment case", "",
               f"* Case: **{case['case_id']}** ({case['date']}, {case['litres']:g} litres, the median for the offence type)",
               f"* Why this one: chosen by rule — commonest offence type, charged the commonest way, median seizure, accused in {case['accused_cases']} cases of the station, "
-              f"inside hotspot ranked {case['hotspot_rank_statewide']} statewide. See `pick_demo_case` in src/register/demo_store.py.",
+              f"inside hotspot ranked {case['hotspot_rank_all_stations']} across the 14 stations in the test data. See `pick_demo_case` in src/register/demo_store.py.",
               f"* Case, legal tab: {BASE}?user={si}&page=case&case={case['case_id']}&tab=legal",
               f"* The accused's other cases: {BASE}?user={si}&page=person&person={case['person_id']}",
               f"* Ask: `sections suggested for {case['case_id']}`",
