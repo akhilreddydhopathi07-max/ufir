@@ -297,6 +297,6 @@ Footer on test-data screens and slides: "Department test data: accused pseudonym
 ### P14 — presentation round
 
 * Demo store: `python3 -m src.register.demo_store freeze` once, `… reset` before every rehearsal; run the dashboard with `UFIR_STORE=demo`. The audit log then always starts at the same entry, so the numbers in `proposal/demo-script-testdata.md` match. `reset` writes `data/testdata/DEMO_CARD.md` (not committed) with the demo case and the links.
-* No internet: the **Offline map** switch on the hotspot screens (or `UFIR_OFFLINE_MAP=1`) draws the ranked hotspots without map tiles.
+* Maps: the **offline map** is the default on the hotspot screens of both stores and needs no internet. The interactive map needs internet (scripts and tiles are fetched online); switch **Offline map** off to show it, or start with `UFIR_OFFLINE_MAP=0`.
 * On the test-data store the case screen shows charging sections by default; procedural and confiscation sections are behind a switch.
 * Presentation material in `proposal/`: `u-FIR_CittaAI_Presentation_11Dec.pptx` / `.pdf` (the proposal deck plus slides 19–21 "on your test data"), `demo-script-testdata.md`, `qa-sheet.md`, `rehearsal-checklist.md`.

@@ -139,7 +139,8 @@ def detect_all(points: list[dict], start: str | None = None, end: str | None = N
 
 def folium_map(points: list[dict], clusters: dict[str, list[dict]], path: Path | None = None, lang: str = "en"):
     import folium
-    colors = {"arrack": "#2a78d6", "wash": "#008300", "liquor": "#eb6834", "ganja": "#6250d6", "decoy_sale": "#e87ba4", None: "#52514e"}
+    # P15: the same colour per offence type as every other screen (src/ui/style.py OFFENCE)
+    colors = {"arrack": "#B42318", "wash": "#B54708", "liquor": "#175CD3", "ganja": "#067647", "decoy_sale": "#C11574", None: "#344054"}
     pts = [p for p in points if p["lat"] is not None]
     center = [float(np.mean([p["lat"] for p in pts])), float(np.mean([p["lon"] for p in pts]))] if pts else [16.5, 81.0]
     m = folium.Map(location=center, zoom_start=8, tiles="OpenStreetMap", control_scale=True)

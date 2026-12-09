@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import os
+
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 import streamlit.components.v1 as components  # noqa: E402
@@ -25,6 +27,7 @@ import streamlit.components.v1 as components  # noqa: E402
 from src import service as S  # noqa: E402
 from src.ingest.jurisdiction import load_jurisdictions, station_code_from_case_id  # noqa: E402
 from src.ui import explain as X  # noqa: E402
+from src.ui import style as UI  # noqa: E402
 from src.ui.i18n import (ACTION_TEXT, EDGE_TEXT, FIELD_TE, LEGAL_ROLE_TE, OBJECT_TEXT, ROLE_LABEL, ROLE_TE, SUBSTANCE_TE, T,  # noqa: E402
                          TIER_TE)
 
@@ -118,55 +121,7 @@ def show_decision_result(r: dict):
 
 
 # ------------------------------------------------------------------------------------------------ look
-st.markdown("""
-<style>
-.block-container {padding-top: 3.2rem; max-width: 1500px;}
-[data-testid="stSidebar"] {background: #f2f4f7;}
-.ufir-banner {background: #12355b; color: #fff; padding: 12px 18px; border-radius: 4px; margin-bottom: 14px; display: flex;
-              justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;}
-.ufir-banner .t {font-size: 1.25rem; font-weight: 600; letter-spacing: .2px;}
-.ufir-banner .s {font-size: .82rem; opacity: .85;}
-.ufir-banner .u {font-size: .85rem; background: rgba(255,255,255,.12); padding: 6px 10px; border-radius: 4px; text-align: right;}
-.demo-note {font-size: .8rem; color: #5b4a12; background: #fdf6e3; border: 1px solid #ecd9a0; border-radius: 4px; padding: 6px 10px; margin: -6px 0 12px 0;}
-.restricted {border-left: 5px solid #9a3412; background: #fff7ed; padding: 14px 18px; border-radius: 4px; margin: 6px 0 10px 0;}
-.restricted .rt {font-weight: 700; color: #9a3412; text-transform: uppercase; font-size: .78rem; letter-spacing: .6px;}
-.restricted .rm {font-size: 1.05rem; margin: 4px 0; color: #1f2937;}
-.restricted .rn {font-size: .82rem; color: #57534e;}
-.doc {font-family: ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; border: 1px solid #d0d7de; padding: 12px 14px;
-      height: 540px; overflow: auto; background: #fff; font-size: .82rem; line-height: 1.55; border-radius: 4px;}
-.doc mark {padding: 0 1px; border-radius: 2px; color: inherit;}
-.doc mark.rv {outline: 1.5px dashed #b91c1c;}
-.chip {display: inline-block; padding: 1px 9px; border: 1px solid #c8d1dc; border-radius: 10px; margin: 2px 3px 2px 0; font-size: .8rem; background: #f6f8fa;}
-.risk {border-radius: 6px; padding: 12px 16px; margin-bottom: 8px; border: 1px solid;}
-.risk .rb {font-size: 1.35rem; font-weight: 700;}
-.risk .rs {font-size: .85rem; color: #374151;}
-.band-high {background: #fdecea; border-color: #e5a29b;} .band-high .rb {color: #9b1c1c;}
-.band-medium {background: #fff6e0; border-color: #e8c77a;} .band-medium .rb {color: #8a5a00;}
-.band-low {background: #eef4ee; border-color: #a9c7a9;} .band-low .rb {color: #2f5d34;}
-.guard {border: 1px solid #9fb3c8; background: #f4f7fb; padding: 9px 12px; border-radius: 4px; font-size: .84rem; color: #1e3a5f;}
-.cite {font-size: 1.05rem; font-weight: 650; color: #12355b;}
-.tier {font-size: .72rem; text-transform: uppercase; letter-spacing: .5px; padding: 1px 7px; border-radius: 3px; background: #e3ebf5; color: #12355b; margin-left: 6px;}
-.passage {border-left: 3px solid #12355b; background: #f7f9fc; padding: 6px 10px; margin: 6px 0; font-size: .86rem; font-family: Georgia, serif;}
-.small {font-size: .8rem; color: #4b5563;}
-.flag {border-left: 4px solid #b45309; background: #fffbeb; padding: 8px 12px; border-radius: 3px; margin-bottom: 4px; font-size: .9rem;}
-.ctx {font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; background: #fff; border: 1px solid #e5e7eb; padding: 6px 9px; border-radius: 3px;}
-.ctx mark {background: #fde68a; outline: 1.5px dashed #b91c1c;}
-.match {display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 9px; border-radius: 10px; margin-left: 8px;}
-.match-strong {background: #e6f0e6; color: #2f5d34; border: 1px solid #a9c7a9;}
-.match-moderate {background: #fff6e0; color: #8a5a00; border: 1px solid #e8c77a;}
-.match-mixed {background: #fdecea; color: #9b1c1c; border: 1px solid #e5a29b;}
-.draft {background: #fff; border: 1px solid #d0d7de; border-radius: 4px; padding: 14px 18px; font-size: .9rem; line-height: 1.55; max-height: 760px; overflow: auto;}
-.draft .dt {font-weight: 700; font-size: 1.02rem; color: #12355b; margin-bottom: 6px;}
-.draft .dh {font-weight: 650; margin: 12px 0 4px 0; color: #12355b;}
-.draft .dl {margin: 1px 0; white-space: pre-wrap;}
-.draft .dl.banner {color: #4b5563; font-size: .82rem;}
-.draft sup {color: #12355b; font-size: .68rem; cursor: help; margin-left: 1px;}
-.draft .ph {background: #fde68a; padding: 0 3px; border-radius: 2px;}
-.answer {background: #fff; border: 1px solid #d0d7de; border-left: 4px solid #12355b; border-radius: 4px; padding: 12px 16px; margin: 8px 0;}
-.answer .at {font-weight: 650; color: #12355b; margin-bottom: 6px;}
-.answer pre {white-space: pre-wrap; font-family: inherit; margin: 0; font-size: .92rem;}
-.cmp {font-size: .9rem; margin: 2px 0 6px 0;}
-</style>""", unsafe_allow_html=True)
+UI.inject(st)                     # P15: one shared style module (src/ui/style.py) for every page and both stores
 
 
 def show_restricted(r: dict, compact: bool = False):
@@ -183,13 +138,24 @@ with st.sidebar:
     st.selectbox(tr("sign_in"), list(S.DEMO_USERS), key="user_id", format_func=lambda u: S.DEMO_USERS[u][2])
     user = S.demo_user(ss.user_id)
     rl = ROLE_LABEL[user.role][1 if te() else 0]
-    st.caption(f"{rl} · {tr('jurisdiction')}: **{user.jurisdiction}**  \n{tr('stations')}: {len(user.stations)}")
+    st.caption(f"{rl} · {tr('jurisdiction')}: **{user.jurisdiction if not (IS_REGISTER and user.role == 'HQ') else tr('jur_all_test_stations', n=len(user.stations))}**  \n{tr('stations')}: {len(user.stations)}")
     st.divider()
     st.radio(tr("go_to"), PAGES, key="nav", format_func=lambda p: tr("p_" + p))
 
 _dept = tr("dept_register") if IS_REGISTER else tr("dept")
-st.markdown(f'<div class="ufir-banner"><div><div class="t">{esc(tr("app_title"))}</div><div class="s">{esc(_dept)}</div></div>'
-            f'<div class="u">{esc(S.DEMO_USERS[ss.user_id][2])}<br>{esc(rl)} · {esc(user.jurisdiction)}</div></div>', unsafe_allow_html=True)
+
+
+def jur_label(u) -> str:
+    """The jurisdiction as shown on screen. The service layer's English label for HQ on the test register gets its Telugu form here."""
+    if IS_REGISTER and u.role == "HQ":
+        return tr("jur_all_test_stations", n=len(u.stations))
+    return u.jurisdiction
+
+
+# the banner names the department only: the store statement is in the badge beside it and in the footer
+st.markdown(UI.banner(tr("app_title"), _dept.split(" · ")[0], IS_REGISTER, tr("badge_register" if IS_REGISTER else "badge_synthetic"),
+                      tr("badge_register_sub" if IS_REGISTER else "badge_synthetic_sub"), S.DEMO_USERS[ss.user_id][2], f"{rl} · {jur_label(user)}",
+                      "తెలుగు" if te() else "English"), unsafe_allow_html=True)
 if STORE["mode"] == "demo":
     st.markdown(f'<div class="demo-note">{esc(tr("demo_note"))}</div>', unsafe_allow_html=True)
 if ss.flash:
@@ -199,6 +165,14 @@ if ss.flash:
 
 
 # ------------------------------------------------------------------------------------------------ helpers
+
+def show_table(df, height: int | None = None, index: bool = False):
+    """P15: small tables as styled HTML (navy header, zebra rows, right-aligned numbers, 16 px text)."""
+    if index:
+        df = df.reset_index().rename(columns={"index": ""})
+    st.markdown(UI.table(df, height=height or (560 if len(df) > 14 else None)), unsafe_allow_html=True)
+
+
 def fact_text(field: str, v: dict, n: dict) -> str:
     v, n = v or {}, n or {}
     if field == "person":
@@ -382,14 +356,9 @@ def page_case():
                                 else (rev_label if f["status"] == "needs_review" else tr("auto_accepted"))}
                                for f in shown])
             if len(df):
-                try:        # row tint needs jinja2 (installed with folium); without it the "● needs review" marker still shows
-                    df = df.style.apply(lambda row: ["background-color: #fff3e0" if row[tr("col_status")] == rev_label else "" for _ in row], axis=1)
-                except (ImportError, AttributeError):
-                    pass
-            st.dataframe(df, hide_index=True, width="stretch", height=330,
-                         column_config={tr("col_field"): st.column_config.TextColumn(width="small"), tr("col_value"): st.column_config.TextColumn(width="medium"),
-                                        tr("confidence"): st.column_config.NumberColumn(width="small", format="%.2f"),
-                                        tr("col_status"): st.column_config.TextColumn(width="small")})
+                df[tr("confidence")] = [f"{v:.2f}" for v in df[tr("confidence")]]
+                df[tr("col_status")] = [f'<span class="pill">{esc(v)}</span>' if v == rev_label else esc(v) for v in df[tr("col_status")]]
+            st.markdown(UI.table(df, numeric=(tr("confidence"),), html_cols=(tr("col_status"),), height=360), unsafe_allow_html=True)
             with st.expander(tr("decide_fact"), expanded=False):
                 with st.form(f"factform_{cid}"):
                     fid = st.selectbox(tr("fact"), [f["fact_id"] for f in facts],
@@ -405,7 +374,7 @@ def page_case():
         st.markdown(f"**{tr('summary')}**")
         st.markdown("\n".join(f"- {esc(s['text'])}" for s in c["summary"]))
         st.markdown(f"**{tr('timeline')}**")
-        st.dataframe(pd.DataFrame([{tr("col_date"): e["date"], tr("col_event"): e["text"]} for e in c["timeline"]]), hide_index=True, width="stretch")
+        show_table(pd.DataFrame([{tr("col_date"): e["date"], tr("col_event"): e["text"]} for e in c["timeline"]]))
 
     with tabs["legal"]:
         lg = S.get_legal(user, cid)
@@ -526,9 +495,9 @@ def draft_tab(cid: str):
         html_, num = _draft_html(d)
         st.markdown(html_, unsafe_allow_html=True)
         with st.expander(tr("draft_sources", n=len(num))):
-            st.dataframe(pd.DataFrame([{"#": n, "id": ref, tr("col_field"): (d["sources"].get(ref) or {}).get("field") or (d["sources"].get(ref) or {}).get("type"),
+            show_table(pd.DataFrame([{"#": n, "id": ref, tr("col_field"): (d["sources"].get(ref) or {}).get("field") or (d["sources"].get(ref) or {}).get("type"),
                                         tr("col_evidence"): (d["sources"].get(ref) or {}).get("evidence"), tr("document"): ((d["sources"].get(ref) or {}).get("doc_id") or "").split("/")[-1]}
-                                       for ref, n in num.items()]), hide_index=True, width="stretch")
+                                       for ref, n in num.items()]))
     with right:
         with st.form(f"draftform_{key}"):
             txt = st.text_area(tr("draft_edit"), value=d["text"], height=640)
@@ -561,8 +530,8 @@ def page_ask():
     res = ss.get("ask_answer")
     if res and res[0] == ss.user_id:
         ans = res[1]
-        body = "\n".join(ans["lines"])
-        st.markdown(f'<div class="answer"><div class="at">{esc(ans.get("title", ""))}</div><pre>{esc(body)}</pre></div>', unsafe_allow_html=True)
+        body = "".join(f'<div class="al">{esc(ln)}</div>' for ln in ans["lines"])
+        st.markdown(f'<div class="answer"><div class="at">{esc(ans.get("title", ""))}</div>{body}</div>', unsafe_allow_html=True)
         for stub in ans["restricted"]:
             show_restricted(stub, compact=True)
         if ans["recognised"]:
@@ -608,8 +577,8 @@ def risk_card(rc: dict | None):
     with st.expander(tr("risk_details")):
         st.caption(tr("risk_details_note"))
         if rc.get("factors"):
-            st.dataframe(pd.DataFrame([{tr("col_factor"): f["text_te"] if te() else f["text_en"], tr("col_weight"): f"+{f['contribution_logodds']:.2f}",
-                                        tr("col_fvalue"): f.get("value")} for f in rc["factors"]]), hide_index=True, width="stretch")
+            show_table(pd.DataFrame([{tr("col_factor"): f["text_te"] if te() else f["text_en"], tr("col_weight"): f"+{f['contribution_logodds']:.2f}",
+                                        tr("col_fvalue"): f.get("value")} for f in rc["factors"]]))
         st.caption(f"{tr('model_word')} {rc['model_version']} · {tr('score_record', n=rc['score_id'])}")
 
 
@@ -675,9 +644,9 @@ def page_networks():
     if not nl:
         st.info(tr("no_results"))
         return
-    st.dataframe(pd.DataFrame([{tr("col_network"): n["network_id"], tr("col_size"): n["size"], tr("col_visible"): n["n_visible"],
+    show_table(pd.DataFrame([{tr("col_network"): n["network_id"], tr("col_size"): n["size"], tr("col_visible"): n["n_visible"],
                                 tr("col_districts"): ", ".join(dist(d) for d in n["visible_districts"]), tr("col_members"): ", ".join(n["members_preview"])}
-                               for n in nl]), hide_index=True, width="stretch")
+                               for n in nl]))
     ids = [n["network_id"] for n in nl]
     if ss.network_id not in ids:
         ss.network_id = ids[0]
@@ -697,11 +666,11 @@ def page_networks():
     with a:
         st.markdown(f"**{tr('links')}** ({len(net['links'])})")
         if net["links"]:
-            st.dataframe(edge_table(net, net["links"]), hide_index=True, width="stretch")
+            show_table(edge_table(net, net["links"]))
     with b:
         st.markdown(f"**{tr('leads')}** ({len(net['leads'])})")
         if net["leads"]:
-            st.dataframe(edge_table(net, net["leads"]), hide_index=True, width="stretch")
+            show_table(edge_table(net, net["leads"]))
     if net["restricted_members"]:
         st.markdown(f"**{tr('members_hidden')}**")
         for stub in net["restricted_members"]:
@@ -726,17 +695,24 @@ def page_hotspots():
     n = sum(len(v) for v in clusters.values())
     st.markdown(f"**{tr('hotspots_found', n=n)}**")
     st.caption(tr("hotspot_note"))
-    m = folium_map(h["points"], clusters, None, ss.lang)
-    map_html = m.get_root().render()          # our own map of our own records (not user-supplied HTML)
-    if hasattr(st, "iframe"):
-        st.iframe(map_html, height=560)
-    else:
-        components.html(map_html, height=560)
+    shown = [k for k in clusters if clusters[k]] or sorted({p["offence"] for p in h["points"] if p["offence"]})
+    st.markdown(UI.legend(shown, labels), unsafe_allow_html=True)
+    if st.toggle(tr("offline_map"), value=os.environ.get("UFIR_OFFLINE_MAP", "1") != "0", key="off_syn"):
+        flat = [dict(c, offence=k) for k, v in clusters.items() for c in v]
+        mc, _ = st.columns([3, 1])
+        mc.pyplot(UI.offline_map(flat, None, h["points"], rank_key="cluster_id", fs=1.15), width="stretch")
+    else:                                   # interactive map: needs internet (Leaflet scripts and map tiles are fetched online)
+        m = folium_map(h["points"], clusters, None, ss.lang)
+        map_html = m.get_root().render()          # our own map of our own records (not user-supplied HTML)
+        if hasattr(st, "iframe"):
+            st.iframe(map_html, height=560)
+        else:
+            components.html(map_html, height=560)
     rows = [{tr("col_hotspot"): c["cluster_id"], tr("col_offence"): labels.get(k, k), tr("col_cases"): c["n_cases"],
              tr("col_places"): ", ".join(f"{p} ({k2})" for p, k2 in c["places"]), tr("col_districts"): ", ".join(dist(d) for d in c["districts"]),
              tr("col_first"): c["first"], tr("col_last"): c["last"]} for k, v in clusters.items() for c in v]
     if rows:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        show_table(pd.DataFrame(rows))
 
 
 def _person_lines(e: dict) -> str:
@@ -775,7 +751,7 @@ def _card_evidence(card: dict):
             table[colname] = {tr("spellings"): " · ".join(e["spellings"]), tr("roles"): ", ".join(rol(r) for r in e["roles"]),
                               tr("col_cases"): ", ".join(e["cases"]), tr("attr_relation"): ", ".join(e["relation_names"]),
                               tr("attr_village"): ", ".join(e["villages"]), tr("attr_age"): ", ".join(e["ages"]), tr("attr_vehicle"): ", ".join(e["vehicles"])}
-        st.dataframe(pd.DataFrame(table), width="stretch")
+        show_table(pd.DataFrame(table), index=True)
 
 
 def page_review():
@@ -852,20 +828,19 @@ def page_audit():
                      format_func=lambda x: tr("ev_all") if x is None else pick(OBJECT_TEXT[x]))
     r = S.audit_log(user, limit=300, object_type=ot, event_type=ev)
     st.caption(tr("visible_rows", v=f"{r['total_visible']:,}", h=f"{r['not_in_your_jurisdiction']:,}"))
-    st.dataframe(pd.DataFrame([{tr("col_seq"): x["seq"], tr("col_time"): x["ts"][:19].replace("T", " "), tr("col_actor"): x["actor_id"],
+    show_table(pd.DataFrame([{tr("col_seq"): x["seq"], tr("col_time"): x["ts"][:19].replace("T", " "), tr("col_actor"): x["actor_id"],
                                 tr("col_role"): x["role"] or "", tr("col_kind"): tr("ev_" + x["event_type"]) if ("ev_" + x["event_type"]) in T else x["event_type"],
                                 tr("col_object"): f"{pick(OBJECT_TEXT[x['object_type']]) if x['object_type'] in OBJECT_TEXT else x['object_type']} {x['object_id']}",
                                 tr("col_action"): act(x["action"]), tr("col_reason"): x["reason"] or "", tr("col_model"): x["model_version"] or "",
                                 tr("col_hash"): x["row_hash"][:12] + "…", tr("col_prev"): x["prev_hash"][:12] + "…"} for x in r["rows"]]),
-                 hide_index=True, width="stretch", height=520)
+                 height=520)
 
 
 _PAGES = {"search": page_search, "ask": page_ask, "case": page_case, "person": page_person, "networks": page_networks, "hotspots": page_hotspots,
           "review": page_review, "audit": page_audit}
 if IS_REGISTER:
     from src.ui import register_pages as RP
-    _PAGES["overview"] = lambda: RP.page_overview(S, user, str(STORE["path"]), ss.lang)
-    _PAGES["hotspots"] = lambda: RP.page_hotspots(S, user, str(STORE["path"]), ss.lang)
+    _PAGES["overview"] = lambda: RP.page_overview(S, user, str(STORE["path"]), ss.lang, jur_label(user))
+    _PAGES["hotspots"] = lambda: RP.page_hotspots(S, user, str(STORE["path"]), ss.lang, jur_label(user))
 _PAGES[ss.nav]()
-if IS_REGISTER:
-    st.caption(tr("register_footer"))
+st.markdown(UI.footer(tr("register_footer") if IS_REGISTER else tr("synthetic_footer"), IS_REGISTER), unsafe_allow_html=True)

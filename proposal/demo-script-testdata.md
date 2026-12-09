@@ -15,7 +15,7 @@ Footer on every test-data screen and slide: **Department test data: accused pseu
 4. Terminal B (synthetic, port 8502), a **new** PowerShell window so the variable is not set:
    `streamlit run src/ui/app.py --server.port 8502`
 5. Open the tabs in this order: HQ overview · SI overview (Korukonda) · synthetic case · HQ audit log. Keep the HQ tab open throughout: the legal block in segment 3 switches back to it.
-6. No internet in the room? Switch on **Offline map** on the hotspot tab (or start terminal A with `$env:UFIR_OFFLINE_MAP = "1"`).
+6. The hotspot map is the **offline map** by default: it needs no internet. The interactive map needs internet (its scripts and background tiles are fetched online); with internet in the room you can switch **Offline map** off on the hotspot tab to show it.
 
 ## Presenting path for a 15-minute slot
 
@@ -63,7 +63,7 @@ Link: HQ overview (`?user=hq&page=overview`).
 | Click | Say | Notice |
 |---|---|---|
 | The five tiles | "HQ sees the whole test register — two districts, 14 stations: 5,098 cases, 761,170 litres, 33,304 kg, 230 vehicles; 4,181 arrested and 1,438 still to be arrested." | The litres, kg and vehicle totals equal the register's own total row. |
-| Tab **Ranked hotspots** | "The rule from our proposal — five or more cases of one offence type within one kilometre — gives 222 hotspots on your coordinates. That is too many to act on, so they are ranked: recent and serious first. Number 1 is Illicitly Distilled Liquor in Rajamahendravaram: 195 cases, 27 in the last 90 days." | Circle numbers match the table rows. |
+| Tab **Ranked hotspots** | "The rule from our proposal — five or more cases of one offence type within one kilometre — gives 222 hotspots on your coordinates. That is too many to act on, so they are ranked: recent and serious first. Number 1 is Illicitly Distilled Liquor in Rajamahendravaram: 195 cases, 27 in the last 90 days." | The numbers on the map match the table rows. The offline map is showing; switch to the interactive map if online. |
 | *(say, do not click)* | "One honest caveat: we checked whether this ranking predicts where next year's cases fall. It does no better than a plain count — 12.9% against 12.1%. So it is an ordering for review, not a forecast." | |
 | Tab **Cases and seizures** | "The same register by station and by offence type." | Rajamahendravaram (South), Chintalapudi and Korukonda lead on cases. |
 | Tab **Section consistency** | "The same section is written 91 different ways in this register. After normalising them there are 35 patterns, so stations can be compared. Four station–offence pairs differ from the common practice. We come back to this table in a minute, from a station's side." | Leave this tab open: segment 3 returns to it. |
@@ -118,7 +118,7 @@ Port 8502. Links are in `demo-video-script.md`; the four to use:
 
 | Problem | Do this |
 |---|---|
-| Map background is blank | Switch on **Offline map**. Or show slide 19, which carries the saved map. |
+| Map is blank or does not load | The interactive map needs internet. Switch **Offline map** back on (it is the default). Or show slide 19, which carries the saved map. |
 | Entry numbers do not match | Someone asked a question since the reset. Say "the next entry", not the number. Reset before the real run. |
 | Dashboard will not start on test data | Check `$env:UFIR_STORE`; run `python -m src.register.demo_store status`. |
 | Laptop fails | Backup laptop with the same reset store, or the backup video (see `rehearsal-checklist.md`). |

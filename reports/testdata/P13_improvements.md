@@ -132,7 +132,7 @@ Patterns are what officers charged, after normalising how sections are written.
 - **Licence rules from the G.O.s** (cut 1): listed as "supplied, not yet indexed". IMFL, toddy and in-house rules and the Gur Order are listed as "not supplied".
 - **Risk model on the test data** (cut 2): only the base rate is shown.
 - **Telugu on the new screens**: the overview and ranked-hotspot pages are in English only. Summaries of register rows are in English and Telugu.
-- **Map background offline**: the map tiles come from the internet. Offline, the ranked circles still draw on a blank background.
+- **Map offline** (corrected in P15): the interactive map needs internet. Its scripts as well as its background tiles are fetched online, so with no connection it does not draw at all — the earlier line here, that the circles still draw on a blank background, was wrong. The offline map (no network) is now the default on both stores.
 
 ## 9. How the run was kept honest
 

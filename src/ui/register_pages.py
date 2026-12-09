@@ -15,8 +15,9 @@ import os
 import pandas as pd
 import streamlit as st
 
-COLOURS = {"Illicitly Distilled - Liquor": "#b42318", "Fermented Jaggery Wash": "#b54708", "Duty Paid - Liquor": "#175cd3",
-           "Public Consumption": "#667085", "Non-Duty Paid - Liquor": "#6941c6", "Dry Ganja": "#067647"}
+from src.ui import style as UI
+
+COLOURS = {k: v[0] for k, v in UI.OFFENCE.items()}        # P15: one palette for every screen (src/ui/style.py)
 T = {
     "overview": ("Overview", "అవలోకనం"),
     "footer": ("Department test data: accused pseudonymised, personal details masked", "శాఖ పరీక్షా డేటా: నిందితుల పేర్లు మారుపేర్లతో, వ్యక్తిగత వివరాలు మరుగుపరచబడ్డాయి"),
@@ -83,55 +84,31 @@ def _overview(user_id: str, store: str, mtime: float):
     return S.overview(S.demo_user(user_id))
 
 
-def offline_figure(clusters: list[dict], stations: list[dict] | None = None, title: str | None = None):
-    """The ranked hotspots drawn with no network: numbered circles at the cluster centres, station names for orientation."""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(10, 6.2), dpi=110)
-    for s in stations or []:
-        ax.plot(s["lon"], s["lat"], marker="s", ms=5, color="#98a2b3", zorder=1)
-        ax.annotate(s["station"], (s["lon"], s["lat"]), xytext=(0, -11), textcoords="offset points", ha="center", fontsize=7, style="italic", color="#667085", zorder=1)
-    for c in sorted(clusters, key=lambda c: -c["n_cases"]):
-        col = COLOURS.get(c["offence"], "#344054")
-        ax.scatter(c["lon"], c["lat"], s=70 + 6 * min(c["n_cases"], 100), color=col, alpha=0.25, edgecolor=col, linewidth=1.2, zorder=2)
-    placed = []
-    for c in sorted(clusters, key=lambda c: c.get("rank_in_scope", c["rank"])):
-        col = COLOURS.get(c["offence"], "#344054")
-        # two hotspots of different offence types can share a spot: nudge the later number so both ranks stay readable
-        k = sum(1 for (x, y) in placed if abs(x - c["lon"]) < 0.012 and abs(y - c["lat"]) < 0.012)
-        placed.append((c["lon"], c["lat"]))
-        ax.annotate(str(c.get("rank_in_scope", c["rank"])), (c["lon"], c["lat"]), xytext=(13 * k, 9 * k), textcoords="offset points", ha="center", va="center",
-                    fontsize=8, fontweight="bold", color=col, zorder=4, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=col, lw=0.6, alpha=0.9))
-    seen = sorted({c["offence"] for c in clusters})
-    ax.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=COLOURS.get(o, "#344054"), label=o) for o in seen], loc="upper left", fontsize=8, frameon=False)
-    ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude"); ax.grid(True, color="#eaecf0", linewidth=0.6); ax.set_aspect(1.04)
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    if title:
-        ax.set_title(title, fontsize=10, loc="left")
-    fig.tight_layout()
-    return fig
+def offline_figure(clusters: list[dict], stations: list[dict] | None = None, title: str | None = None, wide: bool = False):
+    """The ranked hotspots drawn with no network (shared implementation in src/ui/style.py)."""
+    return UI.offline_map(clusters, stations, None, title, figsize=(14, 5.6) if wide else (7.6, 5.8), fs=1.2 if wide else 1.25)
 
 
 def _stations_in_scope(S, user) -> list[dict]:
     return [{"station": v["station"], "lat": v["lat"], "lon": v["lon"]} for k, v in S._jur().items() if k in user.stations]
 
 
-def _map(S, user, clusters: list[dict], lang: str, height: int = 480, key: str = "m"):
+def _map(S, user, clusters: list[dict], lang: str, height: int = 480, key: str = "m", wide: bool = False):
     if not clusters:
-        st.info(L("no_hotspot", lang))
+        st.markdown(UI.empty(L("no_hotspot", lang)), unsafe_allow_html=True)
         return
-    offline = st.toggle(L("offline", lang), value=os.environ.get("UFIR_OFFLINE_MAP", "") == "1", key=f"off_{key}")
+    st.markdown(UI.legend(list(dict.fromkeys(c["offence"] for c in clusters))), unsafe_allow_html=True)
+    # P15: the offline map is the default; the interactive map needs internet (its scripts and tiles are fetched online)
+    offline = st.toggle(L("offline", lang), value=os.environ.get("UFIR_OFFLINE_MAP", "1") != "0", key=f"off_{key}")
     if offline:
-        st.pyplot(offline_figure(clusters, _stations_in_scope(S, user)), width="stretch")
+        st.pyplot(offline_figure(clusters, _stations_in_scope(S, user), wide=wide), width="stretch")
         return
     import folium
     lat = sum(c["lat"] for c in clusters) / len(clusters)
     lon = sum(c["lon"] for c in clusters) / len(clusters)
     m = folium.Map(location=[lat, lon], zoom_start=10, control_scale=True)
     for c in clusters:
-        col = COLOURS.get(c["offence"], "#344054")
+        col = UI.offence_colour(c["offence"])
         tip = (f"#{c.get('rank_in_scope', c['rank'])} {c['cluster_id']} · {c['offence']} · {c['n_cases']} {L('cases', lang)}, {c['n_recent']} {L('last90', lang)} · "
                f"{', '.join(c['localities'][:2])} · {c['first']} → {c['last']}")
         folium.Circle([c["lat"], c["lon"]], radius=max(600, min(c["radius_km"], 2.0) * 1000 + 300), color=col, weight=2, fill=True, fill_opacity=0.15,
@@ -148,17 +125,29 @@ def _map(S, user, clusters: list[dict], lang: str, height: int = 480, key: str =
         components.html(page, height=height)
 
 
-def _hotspot_table(clusters: list[dict], lang: str) -> pd.DataFrame:
-    return pd.DataFrame([{L("c_rank", lang): c.get("rank_in_scope", c["rank"]), L("c_hotspot", lang): c["cluster_id"], L("offence", lang): c["offence"],
-                          L("c_cases", lang): c["n_cases"], L("c_recent", lang): c["n_recent"], L("c_priority", lang): c["priority"],
-                          L("c_locality", lang): ", ".join(c["localities"][:2]), L("c_stations", lang): ", ".join(c["stations"]),
-                          L("c_first", lang): c["first"], L("c_last", lang): c["last"], L("c_note", lang): L("wide", lang) if c["wide_area"] else ""} for c in clusters])
+def _hotspot_table(clusters: list[dict], lang: str) -> str:
+    df = pd.DataFrame([{L("c_rank", lang): c.get("rank_in_scope", c["rank"]), L("c_hotspot", lang): c["cluster_id"], L("offence", lang): UI.offence_chip(c["offence"]),
+                        L("c_cases", lang): c["n_cases"], L("c_recent", lang): c["n_recent"], L("c_priority", lang): round(c["priority"], 1),
+                        L("c_locality", lang): ", ".join(c["localities"][:2]), L("c_stations", lang): ", ".join(c["stations"]),
+                        L("c_first", lang): c["first"], L("c_last", lang): c["last"],
+                        L("c_note", lang): f'<span class="pill">{L("wide", lang)}</span>' if c["wide_area"] else ""} for c in clusters])
+    return UI.table(df, numeric=(L("c_cases", lang), L("c_recent", lang), L("c_priority", lang)), html_cols=(L("offence", lang), L("c_note", lang)),
+                    rank_col=L("c_rank", lang), height=560)
 
 
-def page_overview(S, user, store_path: str, lang: str = "en"):
+def _tbl(df, lang: str, offence_col: bool = True, height: int | None = None) -> None:
+    """Small table as styled HTML; the offence-type column gets its colour + shape chip."""
+    oc = L("offence", lang)
+    html_cols = ()
+    if offence_col and oc in df.columns:
+        df = df.copy(); df[oc] = [UI.offence_chip(v) for v in df[oc]]; html_cols = (oc,)
+    st.markdown(UI.table(df, html_cols=html_cols, height=height), unsafe_allow_html=True)
+
+
+def page_overview(S, user, store_path: str, lang: str = "en", scope_label: str | None = None):
     o = _overview(user.user_id, store_path, os.path.getmtime(store_path))
-    st.subheader(f"{L('overview', lang)} — {o['scope']}")
-    st.caption(L("footer", lang))
+    scope = scope_label or o["scope"]
+    st.subheader(f"{L('overview', lang)} — {scope}")
     t = o["total"]
     a, b, c, d, e = st.columns(5)
     a.metric(L("cases", lang), f"{t['cases']:,.0f}")
@@ -171,22 +160,26 @@ def page_overview(S, user, store_path: str, lang: str = "en"):
         h = o["hotspots"]
         st.markdown("**" + L("top_of", lang, a=len(h["clusters"]), b=h["total"], d=h["as_of"] or "—") + "**")
         st.caption(L("rank_note", lang))
-        _map(S, user, h["clusters"], lang, key="ov")
+        left, right = st.columns([5, 6])
+        with left:
+            _map(S, user, h["clusters"], lang, key="ov")
         if h["clusters"]:
-            st.dataframe(_hotspot_table(h["clusters"], lang), hide_index=True, width="stretch")
+            right.markdown(_hotspot_table(h["clusters"], lang), unsafe_allow_html=True)
     with tab_s:
         l, r = st.columns(2)
         ds = pd.DataFrame([{L("c_station", lang): x["key"], L("c_cases", lang): x["cases"], L("c_litres", lang): x["litres"], L("c_kg", lang): x["kgs"],
                             L("vehicles", lang): x["vehicles"], L("c_arr", lang): x["arrested"], L("c_toarr", lang): x["to_be_arrested"]} for x in o["by_station"]])
         l.markdown(f"**{L('by_station', lang)}**")
-        l.dataframe(ds, hide_index=True, width="stretch")
+        with l:
+            _tbl(ds, lang)
         do = pd.DataFrame([{L("offence", lang): x["key"], L("c_cases", lang): x["cases"], L("c_litres", lang): x["litres"], L("c_kg", lang): x["kgs"]} for x in o["by_offence"]])
         r.markdown(f"**{L('by_offence', lang)}**")
-        r.dataframe(do, hide_index=True, width="stretch", height=320)
+        with r:
+            _tbl(do, lang, height=420)
         dm = pd.DataFrame([{L("c_month", lang): x["key"], L("c_cases", lang): x["cases"]} for x in o["by_month"]])
         if len(dm):
             st.markdown(f"**{L('per_month', lang)}**")
-            st.bar_chart(dm, x=L("c_month", lang), y=L("c_cases", lang), height=220)
+            st.bar_chart(dm, x=L("c_month", lang), y=L("c_cases", lang), height=240, color=UI.NAVY)
     with tab_c:
         cv = o["consistency"]
         st.markdown(f"**{L('how_charged', lang)}**")
@@ -194,24 +187,23 @@ def page_overview(S, user, store_path: str, lang: str = "en"):
         pr = pd.DataFrame([{L("offence", lang): p["offence_type"], L("c_sections", lang): p["pattern"], L("c_2025", lang): p["cases_2025"],
                             L("c_share", lang): f"{100 * p['share_2025']:.0f}%", L("c_all", lang): p["cases_all"]}
                            for p in cv["practice"] if p["cases_2025"] >= 10])
-        st.dataframe(pr, hide_index=True, width="stretch", height=280)
+        _tbl(pr, lang, height=330)
         # how the stations in scope charged each offence type (all rows, not only the ones that differ)
         own = pd.DataFrame([{L("c_station", lang): s["station"], L("offence", lang): s["offence_type"], L("c_cases", lang): s["cases"],
                              L("c_st_mostly", lang): s["top_pattern"], L("c_sh", lang): f"{100 * s['top_share']:.0f}%",
                              L("c_most", lang): s["overall_pattern"]} for s in sorted(cv["stations"], key=lambda s: (s["station"], -s["cases"]))])
         if user.role == "HQ":
-            with st.expander(L("own_practice", lang, j=o["scope"])):
-                st.dataframe(own, hide_index=True, width="stretch")
+            with st.expander(L("own_practice", lang, j=scope)):
+                _tbl(own, lang, height=420)
         elif len(own):
-            st.markdown("**" + L("own_practice", lang, j=o["scope"]) + "**")
-            st.dataframe(own, hide_index=True, width="stretch")
+            st.markdown("**" + L("own_practice", lang, j=scope) + "**")
+            _tbl(own, lang)
         diff = [s for s in cv["stations"] if s["differs"]]
         st.markdown("**" + L("differs", lang, n=len(diff)) + "**")
         if diff:
-            st.dataframe(pd.DataFrame([{L("c_station", lang): s["station"], L("offence", lang): s["offence_type"], L("c_cases", lang): s["cases"],
+            _tbl(pd.DataFrame([{L("c_station", lang): s["station"], L("offence", lang): s["offence_type"], L("c_cases", lang): s["cases"],
                                         L("c_st_mostly", lang): s["top_pattern"], L("c_sh", lang): f"{100 * s['top_share']:.0f}%",
-                                        L("c_most", lang): s["overall_pattern"], L("c_st_share", lang): f"{100 * s['share_of_overall_pattern']:.0f}%"} for s in diff]),
-                         hide_index=True, width="stretch")
+                                        L("c_most", lang): s["overall_pattern"], L("c_st_share", lang): f"{100 * s['share_of_overall_pattern']:.0f}%"} for s in diff]), lang)
         st.caption(L("rare", lang, n=f"{cv['cases_flagged_in_scope']:,}"))
     with tab_p:
         st.markdown("**" + L("repeat", lang, n=f"{o['repeat_accused_in_scope']:,}") + "**")
@@ -231,9 +223,8 @@ def _ranked(user_id: str, store: str, mtime: float, offence):
     return S.ranked_hotspots(S.demo_user(user_id), offence)
 
 
-def page_hotspots(S, user, store_path: str, lang: str = "en"):
+def page_hotspots(S, user, store_path: str, lang: str = "en", scope_label: str | None = None):
     st.subheader(L("ranked", lang))
-    st.caption(L("footer", lang))
     allr = _ranked(user.user_id, store_path, os.path.getmtime(store_path), None)
     types = sorted({c["offence"] for c in allr["clusters"]})
     a, b = st.columns([2, 1])
@@ -241,8 +232,10 @@ def page_hotspots(S, user, store_path: str, lang: str = "en"):
     top = b.selectbox(L("show", lang), [10, 20, 50, "all"], index=1, format_func=lambda v: L("all", lang) if v == "all" else str(v))
     cl = [c for c in allr["clusters"] if off is None or c["offence"] == off]
     shown = cl if top == "all" else cl[:top]
-    st.markdown("**" + L("n_in", lang, n=len(cl), j=user.jurisdiction) + "**")
+    st.markdown("**" + L("n_in", lang, n=len(cl), j=scope_label or user.jurisdiction) + "**")
     st.caption(L("hs_note", lang))
-    _map(S, user, shown, lang, height=540, key="hs")
+    left, right = st.columns([5, 7])
+    with left:
+        _map(S, user, shown, lang, height=540, key="hs")
     if shown:
-        st.dataframe(_hotspot_table(shown, lang), hide_index=True, width="stretch")
+        right.markdown(_hotspot_table(shown, lang), unsafe_allow_html=True)      # eleven columns: scrolls sideways inside its frame

@@ -13,12 +13,12 @@
 
 - [ ] Turn Wi-Fi off.
 - [ ] `python -m src.register.demo_store reset` → prints "audit log starts at entry 148,578".
-- [ ] Terminal A: `$env:UFIR_STORE = "demo"; $env:UFIR_OFFLINE_MAP = "1"; streamlit run src/ui/app.py --server.port 8501`
-- [ ] Terminal B (new window): `streamlit run src/ui/app.py --server.port 8502` → banner says "prototype on synthetic data".
-- [ ] Port 8501 banner and footer say "Department test data: accused pseudonymised, personal details masked".
+- [ ] Terminal A: `$env:UFIR_STORE = "demo"; streamlit run src/ui/app.py --server.port 8501` (the offline map is the default; nothing to set)
+- [ ] Terminal B (new window): `streamlit run src/ui/app.py --server.port 8502` → the banner badge says "SYNTHETIC DATA" and the footer says "Prototype on synthetic data — no real case records used".
+- [ ] Port 8501: the banner badge says "DEPARTMENT TEST DATA — accused pseudonymised · personal details masked" and the footer says "Department test data: accused pseudonymised, personal details masked".
 - [ ] Run the whole script in `demo-script-testdata.md`, slides included (presenting path: slides 1, 3, 19 → demo → 20, 21, 16). The three questions in segment 3 must be entries 148,579, 148,580 and 148,581.
 - [ ] Legal block order: Korukonda's own charging → the HQ consistency tab → the demo case's suggestion with statute text → "the officer decides; the offence-to-section map awaits the legal cell's validation".
-- [ ] **Map:** with Wi-Fi off the interactive map has no background. The **Offline map** switch draws the same ranked hotspots with no network; `UFIR_OFFLINE_MAP=1` makes it the default. Slide 19 carries the same picture (`proposal/assets/testdata_ranked_hotspots_top20.png`). Decide now which one you will show.
+- [ ] **Map:** the interactive map needs internet — with Wi-Fi off it does not draw at all (its scripts are fetched online, not only the background). The **offline map** is the default on both stores and draws the same ranked hotspots with no network; switch it off only if the room has internet (`UFIR_OFFLINE_MAP=0` starts on the interactive map). Slide 19 carries the same picture (`proposal/assets/testdata_ranked_hotspots_top20.png`). Decide now which one you will show.
 - [ ] Synthetic segment: the Telugu FIR renders in Telugu script (font present on this laptop).
 - [ ] Telugu toggle on the HQ overview shows Telugu labels. Ask a Telugu speaker on the team to read the two new pages once: the labels were written for this round and have not been proofread.
 
@@ -64,7 +64,7 @@ If over 13:30, cut in this order: slide 16; the draft tab in segment 4; the "Cas
 
 Record it after a clean rehearsal, from a freshly reset store, so the entry numbers match the script.
 
-1. Reset the store and start both dashboards as above. Wi-Fi on (so the interactive map shows) or off with the offline map — record what you plan to show.
+1. Reset the store and start both dashboards as above. The offline map is the default and needs no internet; the interactive map needs Wi-Fi on. Record what you plan to show.
 2. Windows: press **Win + Alt + R** (Xbox Game Bar) with the browser window focused, or use OBS at 1920 × 1080, 30 fps. Record the browser window only, never the whole desktop.
 3. Before recording, check the screen: no other tabs, no notifications, no file explorer showing the Downloads folder or the register's file name.
 4. Follow `demo-script-testdata.md` exactly, with narration. Pause two seconds after each click.

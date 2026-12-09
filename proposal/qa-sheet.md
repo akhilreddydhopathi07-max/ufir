@@ -58,6 +58,9 @@ The register is read in place, is not in the code repository, and reports hold c
 
 ## Scale and pilot
 
+**16a. Does the demo need internet?**
+No. Every screen in the demo runs with no connection, and the hotspot map shown by default is drawn offline. One optional view, the interactive map, needs internet for its scripts and background tiles; it is behind a switch.
+
 **17. How fast is it?**
 The full build for 5,098 cases takes 132 seconds on a 4-core laptop-class machine; 109 of those are legal suggestions. The slowest dashboard page loads in 2.1 seconds on the 424 MB store. Statewide volumes need PostgreSQL and more workers, as slide 16 says; we have not measured beyond this register.
 
