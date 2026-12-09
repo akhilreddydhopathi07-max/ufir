@@ -1,0 +1,97 @@
+{
+ "stage": "risk",
+ "seconds": 2.43,
+ "peak_rss_mb": 90.8,
+ "as_is_cutoffs": {
+  "train": [
+   "2022-01-01",
+   "2022-07-01",
+   "2023-01-01",
+   "2023-07-01"
+  ],
+  "test": [
+   "2024-01-01",
+   "2024-07-01",
+   "2025-01-01"
+  ]
+ },
+ "as_is": {
+  "runs": true,
+  "rows": 0,
+  "positives": 0,
+  "snapshots": {
+   "2022-01-01": {
+    "split": "train",
+    "cases": 0,
+    "documents": 0,
+    "persons": 0,
+    "networks_ge3": 0
+   },
+   "2022-07-01": {
+    "split": "train",
+    "cases": 0,
+    "documents": 0,
+    "persons": 0,
+    "networks_ge3": 0
+   },
+   "2023-01-01": {
+    "split": "train",
+    "cases": 0,
+    "documents": 0,
+    "persons": 0,
+    "networks_ge3": 0
+   },
+   "2023-07-01": {
+    "split": "train",
+    "cases": 0,
+    "documents": 0,
+    "persons": 0,
+    "networks_ge3": 0
+   },
+   "2024-01-01": {
+    "split": "test",
+    "cases": 0,
+    "documents": 0,
+    "persons": 0,
+    "networks_ge3": 0
+   },
+   "2024-07-01": {
+    "split": "test",
+    "cases": 0,
+    "documents": 0,
+    "persons": 0,
+    "networks_ge3": 0
+   },
+   "2025-01-01": {
+    "split": "test",
+    "cases": 0,
+    "documents": 0,
+    "persons": 0,
+    "networks_ge3": 0
+   }
+  }
+ },
+ "register_base_rate_excluding_placeholder_ids": {
+  "data_end": "2026-10-31",
+  "last_index_date_with_full_12_months": "2025-10-31",
+  "persons_first_seen_in_window": 1621,
+  "of_them_in_another_case_within_12_months": 161,
+  "base_rate_pct": 9.9,
+  "flag_no_one_accuracy_pct": 90.1,
+  "person_case_rows": 1716,
+  "person_case_followed_within_12_months": 187,
+  "person_case_rate_pct": 10.9
+ },
+ "register_base_rate_all_ids": {
+  "data_end": "2026-10-31",
+  "last_index_date_with_full_12_months": "2025-10-31",
+  "persons_first_seen_in_window": 2165,
+  "of_them_in_another_case_within_12_months": 401,
+  "base_rate_pct": 18.5,
+  "flag_no_one_accuracy_pct": 81.5,
+  "person_case_rows": 2882,
+  "person_case_followed_within_12_months": 951,
+  "person_case_rate_pct": 33.0
+ },
+ "risk_scores_in_test_store": 0
+}

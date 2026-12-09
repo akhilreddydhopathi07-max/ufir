@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "sheet": "24-11-2026",
+  "title": "TEST DATA FOR THE PURPOSE OF DEMO",
+  "n_rows_in_sheet": 5103,
+  "n_cols": 17,
+  "total_row": {
+   "litres": 761169.946,
+   "kgs": 33304.07,
+   "count": 2366.0,
+   "vehicles": 230.0
+  },
+  "duplicate_case_keys": 0
+ },
+ "n_cases": 5098,
+ "sums": {
+  "litres": 761169.946,
+  "kgs": 33304.07,
+  "count": 2369.07,
+  "vehicles": 230
+ },
+ "date_min": "2025-01-01",
+ "date_max": "2026-10-31",
+ "by_year": {
+  "2025": 3112,
+  "2026": 1986
+ },
+ "crime_year_differs_from_date_year": 0,
+ "by_district": {
+  "East Godavari": 2983,
+  "Eluru": 2115
+ },
+ "by_station": {
+  "East Godavari / DEVARAPALLI": 249,
+  "East Godavari / KORUKONDA": 710,
+  "East Godavari / KOVVURU": 188,
+  "East Godavari / NIDADAVOLU": 226,
+  "East Godavari / RAJAMAHENDRAVARAM (NORTH)": 494,
+  "East Godavari / RAJAMAHENDRAVARAM (SOUTH)": 781,
+  "East Godavari / RANGAMPETA": 335,
+  "Eluru / BHIMADOLE": 167,
+  "Eluru / CHINTALAPUDI": 711,
+  "Eluru / ELURU": 211,
+  "Eluru / JANGAREDDY GUDEM": 253,
+  "Eluru / KAIKALURU": 208,
+  "Eluru / NUZVID": 342,
+  "Eluru / POLAVARAM": 223
+ },
+ "n_offence_types": 26,
+ "offence_types": {
+  "Illicitly Distilled - Liquor": 1781,
+  "Duty Paid - Liquor": 1490,
+  "Fermented Jaggery Wash": 1051,
+  "Public Consumption": 657,
+  "Non-Duty Paid - Liquor": 31,
+  "A4 Shops - MRP Violation": 13,
+  "Toddy Samples - TCS": 11,
+  "Duty Paid - Beer": 10,
+  "Black Jaggery": 10,
+  "Non-Duty Paid - Beer": 9,
+  "A4 Shops - Permitting Consumption of Liquor in the licensed premises": 8,
+  "Dry Ganja": 5,
+  "A4 Shops - Un-authorized storage of Liquor": 4,
+  "Bars - Sample drawn for dilution Check": 3,
+  "A4 Shops - Sample drawn for dilution Check": 3,
+  "A4 Shops - Non-adherence of Business hours": 2,
+  "A4 Shops - Double Door Exit": 1,
+  "A4 Shops - Sales by other than nowkarnama": 1,
+  "Bars - Non-adherence of Business hours": 1,
+  "Narcotics Drugs & Psychotropic Substances": 1,
+  "A4 Shops - Non production of Records / License / Nowkarnama": 1,
+  "A4 Shops - Dilution of Liquor": 1,
+  "Rectified Spirit": 1,
+  "A4 Shops - Loose Sale": 1,
+  "Toddy Samples - TFT": 1,
+  "A4 Shops - Underage Sale": 1
+ },
+ "rows_with_telugu_script": 0,
+ "accused_cells_not_parsed_by_shape": {
+  "Ua-Ka": 294,
+  "UDC": 80,
+  "Sa": 12,
+  "UDCUDCUDC": 1,
+  "UDCUDC": 1,
+  "UDCUDCUDCUDC": 1,
+  "UDCUDCUDCUDCUDCUDC": 1
+ },
+ "cases_with_named_accused": 4708,
+ "accused_mentions": 5619,
+ "accused_names_not_test_accused_pattern": 0,
+ "max_accused_in_one_case": 7,
+ "ids_in_100plus_cases": [
+  {
+   "id": "4",
+   "cases": 1189,
+   "villages": 422
+  },
+  {
+   "id": "7",
+   "cases": 642,
+   "villages": 250
+  },
+  {
+   "id": "23",
+   "cases": 117,
+   "villages": 79
+  }
+ ],
+ "largest_case_count_of_any_other_id": 8,
+ "distinct_ids": 2764,
+ "cases_with_placeholder_id": 1920,
+ "proxy_persons_all_ids": {
+  "persons": 3723,
+  "in_2plus_cases": 575,
+  "across_stations": 31,
+  "across_districts": 0
+ },
+ "proxy_persons_excluding_placeholders": {
+  "persons": 2972,
+  "in_2plus_cases": 286,
+  "across_stations": 2,
+  "across_districts": 0
+ },
+ "co_accused_groups": {
+  "largest": 7,
+  "groups_of_2plus": 158,
+  "groups_of_3plus": 26
+ },
+ "crime_no_order": {
+  "adjacent_pairs": 5070,
+  "date_goes_backwards": 2520
+ },
+ "place_cells_naming_third_party": 246,
+ "descriptions_with_vehicle_number": 63,
+ "descriptions_with_phone_number": 19,
+ "coords_inside_ap_bbox": 5098,
+ "coords_zero_or_missing": 0,
+ "distinct_section_strings": 91,
+ "itemised_litres_differs_from_litres_column": 0,
+ "vehicles_cases": 219
+}

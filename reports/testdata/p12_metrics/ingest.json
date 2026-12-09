@@ -1,0 +1,29 @@
+{
+ "stage": "ingest",
+ "seconds": 18.45,
+ "peak_rss_mb": 81.8,
+ "cases": 5098,
+ "documents": 10196,
+ "extractor_facts": 22503,
+ "by_field": {
+  "cr_no": 1,
+  "district": 5098,
+  "event": 5126,
+  "person": 329,
+  "phone": 23,
+  "place": 3,
+  "section": 3786,
+  "seizure": 8076,
+  "vehicle": 61
+ },
+ "by_status": {
+  "auto_accepted": 19845,
+  "needs_review": 2658
+ },
+ "needs_review_pct": 11.8,
+ "language_detected": {
+  "english": 5098
+ },
+ "extractor_errors": {},
+ "register_facts": 46222
+}

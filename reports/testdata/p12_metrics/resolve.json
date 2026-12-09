@@ -1,0 +1,57 @@
+{
+ "stage": "resolve",
+ "seconds": 0.88,
+ "peak_rss_mb": 62.7,
+ "person_mentions_loaded": 329,
+ "mention_roles": {
+  "disclosed_associate": 60,
+  "accused": 121,
+  "officer": 147,
+  "witness": 1
+ },
+ "accused_mentions_in_register": 5619,
+ "candidate_pairs": 12073,
+ "candidate_pair_seconds": 0.01,
+ "resolution_stats": {
+  "mentions": 329,
+  "candidate_pairs": 12073,
+  "cannot_link_pairs": 1,
+  "scored_pairs": 8548,
+  "auto_merge_pairs": 5843,
+  "role_gated_pairs": 0,
+  "closure_blocked": 0,
+  "clusters": 168,
+  "clusters_multi": 12,
+  "review_queue": 7,
+  "t_auto": 0.95,
+  "t_review": 0.9
+ },
+ "triage_stats": {
+  "queue_pairs": 7,
+  "active_pairs": 4,
+  "deferred_pairs": 3,
+  "auto_merged_by_pooled_evidence": 0,
+  "cards": 3,
+  "cards_by_size": {
+   "2": 2,
+   "3": 1
+  },
+  "active_reasons": {
+   "changes network membership": 1,
+   "changes repeat-offender status": 1,
+   "recent case (2026)": 4
+  },
+  "cards_stored": 3
+ },
+ "resolved_persons": 168,
+ "graph_nodes": 5267,
+ "graph_edges": 139,
+ "projection_persons": 148,
+ "projection_edges": 9,
+ "networks_size_2plus": 4,
+ "networks_size_3plus": 2,
+ "largest_network": 6,
+ "stock_witness_flags": 0,
+ "repeat_offender_rows": 5,
+ "identity_review_cards": 3
+}

@@ -1,0 +1,68 @@
+{
+ "cases": 5098,
+ "distinct_strings": 91,
+ "cases_citing_only_act_sections_in_index": 4939,
+ "pct": 96.9,
+ "act_sections_not_in_index_cases": {
+  "A.P. Excise Act, 1968 s.41": 12,
+  "A.P. Excise Act, 1968 s.31": 9,
+  "A.P. Prohibition Act, 1995 s.9": 2,
+  "OTHER_ACT s.8": 1
+ },
+ "cases_citing_rules_orders_other_acts": {
+  "IMFL import/export/transport permit rules 2005": 108,
+  "Rule cited without naming the rules": 19,
+  "Shop licence rules 2024": 18,
+  "Toddy licence rules 2007": 12,
+  "Gur (Regulation of Use) Order 1968": 5,
+  "Bar licence rules 2022": 3,
+  "In-house licence rules 2005": 2,
+  "Advertisements Act 1978": 1
+ },
+ "cases_citing_any_rule_order_other_act": 153,
+ "spellings_per_charge": {
+  "7BR/W8B": {
+   "total": 1533,
+   "ways_written": 4
+  },
+  "7BR/W8A": {
+   "total": 1126,
+   "ways_written": 2
+  },
+  "7AR/W8E": {
+   "total": 307,
+   "ways_written": 3
+  },
+  "7BR/W8C": {
+   "total": 1,
+   "ways_written": 1
+  }
+ },
+ "ambiguous_8(a)_vs_8A": {
+  "written_8(a)_lowercase_in_parentheses": 592,
+  "written_8-A_or_8A": 1126
+ },
+ "idl_cases": 1781,
+ "idl_charging": {
+  "7B r/w 8B": 1394,
+  "other": 86,
+  "7A r/w 8(e)": 300,
+  "both": 1
+ },
+ "idl_stations_with_cases": 12,
+ "idl_stations_mostly_7A_8e": 2,
+ "idl_share_7A_8e_by_station": {
+  "BHIMADOLE": "2 of 2",
+  "CHINTALAPUDI": "293 of 365",
+  "DEVARAPALLI": "0 of 96",
+  "ELURU": "0 of 2",
+  "JANGAREDDY GUDEM": "0 of 40",
+  "KORUKONDA": "0 of 322",
+  "KOVVURU": "0 of 34",
+  "NUZVID": "0 of 138",
+  "POLAVARAM": "5 of 107",
+  "RAJAMAHENDRAVARAM (NORTH)": "0 of 242",
+  "RAJAMAHENDRAVARAM (SOUTH)": "0 of 287",
+  "RANGAMPETA": "0 of 146"
+ }
+}

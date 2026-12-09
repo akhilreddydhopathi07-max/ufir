@@ -1,0 +1,302 @@
+{
+ "stage": "c1",
+ "seconds": 0.38,
+ "peak_rss_mb": 225.9,
+ "dev": {
+  "cases": 3112,
+  "station_pct": 0.0,
+  "district_pct": 100.0,
+  "date_pct": 0.0,
+  "cr_no_pct": 0.0,
+  "offence_type_pct_all_26_types": 56.5,
+  "offence_type_cases_in_prototype_classes_pct": 88.6,
+  "offence_type_pct_within_prototype_classes": 53.8,
+  "litres_case_match_pct": 36.0,
+  "litres_total_register": 527852.8,
+  "litres_total_extracted": 698139.9,
+  "kgs_cases": 15,
+  "kgs_match_pct_when_present": 73.3,
+  "vehicles_case_match_pct": 96.4,
+  "vehicle_cases": 133,
+  "vehicles_match_pct_when_present": 21.8,
+  "vehicle_fact_but_register_zero": 7,
+  "accused_count_match_pct": 10.9,
+  "accused_cases": 2821,
+  "accused_count_match_pct_when_present": 1.7,
+  "accused_mentions_in_register": 3420,
+  "accused_extracted_as_written_in_register": 0,
+  "accused_extracted_other_strings": 83,
+  "non_accused_persons_extracted": 97,
+  "arrest_event_facts": 3112,
+  "cases_with_arrested_cell_filled": 2381,
+  "sections_number_level": {
+   "precision": 0.992,
+   "recall": 0.503,
+   "cases_all_cited_numbers_found_pct": 34.9,
+   "cases_exact_set_pct": 34.9,
+   "cases_with_no_section_fact_pct": 17.4,
+   "section_facts": 2656,
+   "act_unresolved": 71,
+   "cases_citing_rules_or_orders": 80
+  },
+  "facts": 14037,
+  "needs_review_pct": 11.0,
+  "dev_only_by_offence_type": {
+   "Illicitly Distilled - Liquor": {
+    "n": 1173,
+    "litres_match_pct": 53.4,
+    "offence_type_pct": 69.9,
+    "no_seizure_fact": 80,
+    "only_bottle_units": 1
+   },
+   "Duty Paid - Liquor": {
+    "n": 894,
+    "litres_match_pct": 6.9,
+    "offence_type_pct": 1.9,
+    "no_seizure_fact": 214,
+    "only_bottle_units": 559
+   },
+   "Fermented Jaggery Wash": {
+    "n": 655,
+    "litres_match_pct": 57.4,
+    "offence_type_pct": 96.9,
+    "no_seizure_fact": 12,
+    "only_bottle_units": 0
+   },
+   "Public Consumption": {
+    "n": 302,
+    "litres_match_pct": 0.7,
+    "offence_type_pct": 77.2,
+    "no_seizure_fact": 221,
+    "only_bottle_units": 80
+   },
+   "Non-Duty Paid - Liquor": {
+    "n": 22,
+    "litres_match_pct": 0.0,
+    "offence_type_pct": 27.3,
+    "no_seizure_fact": 10,
+    "only_bottle_units": 12
+   },
+   "Toddy Samples - TCS": {
+    "n": 11,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 11,
+    "only_bottle_units": 0
+   },
+   "Black Jaggery": {
+    "n": 9,
+    "litres_match_pct": 66.7,
+    "offence_type_pct": 22.2,
+    "no_seizure_fact": 0,
+    "only_bottle_units": 0
+   },
+   "A4 Shops - Permitting Consumption of Liquor in the licensed premises": {
+    "n": 8,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 75.0,
+    "no_seizure_fact": 6,
+    "only_bottle_units": 1
+   },
+   "A4 Shops - MRP Violation": {
+    "n": 6,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 50.0,
+    "no_seizure_fact": 2,
+    "only_bottle_units": 3
+   },
+   "Duty Paid - Beer": {
+    "n": 6,
+    "litres_match_pct": 0.0,
+    "offence_type_pct": 16.7,
+    "no_seizure_fact": 2,
+    "only_bottle_units": 4
+   },
+   "Non-Duty Paid - Beer": {
+    "n": 4,
+    "litres_match_pct": 0.0,
+    "offence_type_pct": 50.0,
+    "no_seizure_fact": 2,
+    "only_bottle_units": 2
+   },
+   "A4 Shops - Un-authorized storage of Liquor": {
+    "n": 3,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 2,
+    "only_bottle_units": 1
+   },
+   "Bars - Sample drawn for dilution Check": {
+    "n": 3,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 3,
+    "only_bottle_units": 0
+   },
+   "Dry Ganja": {
+    "n": 3,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 0,
+    "only_bottle_units": 0
+   },
+   "A4 Shops - Sample drawn for dilution Check": {
+    "n": 3,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 0,
+    "only_bottle_units": 3
+   },
+   "A4 Shops - Non-adherence of Business hours": {
+    "n": 2,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 2,
+    "only_bottle_units": 0
+   },
+   "A4 Shops - Double Door Exit": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 1,
+    "only_bottle_units": 0
+   },
+   "A4 Shops - Sales by other than nowkarnama": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 1,
+    "only_bottle_units": 0
+   },
+   "Bars - Non-adherence of Business hours": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 1,
+    "only_bottle_units": 0
+   },
+   "A4 Shops - Non production of Records / License / Nowkarnama": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 1,
+    "only_bottle_units": 0
+   },
+   "Rectified Spirit": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 0,
+    "only_bottle_units": 0
+   },
+   "A4 Shops - Loose Sale": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 0.0,
+    "no_seizure_fact": 0,
+    "only_bottle_units": 1
+   },
+   "Toddy Samples - TFT": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 1,
+    "only_bottle_units": 0
+   },
+   "A4 Shops - Underage Sale": {
+    "n": 1,
+    "litres_match_pct": 100.0,
+    "offence_type_pct": 100.0,
+    "no_seizure_fact": 0,
+    "only_bottle_units": 1
+   }
+  },
+  "dev_only_rule_counts": {
+   "event:event_cue_arrest": 3112,
+   "person:staff_list": 49,
+   "person:disclosure": 47,
+   "vehicle:vehicle_regex": 39,
+   "person:accused_found": 38,
+   "event:event_cue_absconding": 28,
+   "person:accused_diary": 27,
+   "person:accused_coaccused": 14,
+   "phone:phone_regex": 12,
+   "person:accused_A_index": 4,
+   "place:offence_place_cue": 3,
+   "person:mediators_list_second": 1
+  },
+  "dev_only_extracted_sections": {
+   "A.P. Prohibition Act, 1995 s.8(a)": 628,
+   "A.P. Prohibition Act, 1995 s.8(b)": 626,
+   "A.P. Excise Act, 1968 s.34(a)": 460,
+   "A.P. Excise Act, 1968 s.34(1)(i)": 354,
+   "A.P. Prohibition Act, 1995 s.8(e)": 221,
+   "A.P. Excise Act, 1968 s.34(1)(ii)": 112,
+   "None s.None": 71,
+   "A.P. Prohibition Act, 1995 s.8(d)": 57,
+   "A.P. Prohibition Act, 1995 s.13(b)": 44,
+   "A.P. Prohibition Act, 1995 s.7(a)": 20,
+   "A.P. Excise Act, 1968 s.13(1)(a)": 16,
+   "A.P. Excise Act, 1968 s.200(7)": 12,
+   "A.P. Excise Act, 1968 s.34(e)": 8,
+   "A.P. Excise Act, 1968 s.36(1)(i)": 5,
+   "A.P. Excise Act, 1968 s.31(1)(b)": 4
+  },
+  "dev_only_reference_sections": {
+   "A.P. Prohibition Act, 1995 s.8": 2061,
+   "A.P. Prohibition Act, 1995 s.7": 1985,
+   "A.P. Excise Act, 1968 s.34": 964,
+   "A.P. Prohibition Act, 1995 s.13": 45,
+   "A.P. Excise Act, 1968 s.13": 16,
+   "A.P. Excise Act, 1968 s.41": 9,
+   "A.P. Excise Act, 1968 s.31": 6,
+   "A.P. Excise Act, 1968 s.36": 6,
+   "NDPS Act, 1985 s.20": 3,
+   "NDPS Act, 1985 s.8": 3,
+   "A.P. Prohibition Act, 1995 s.9": 2,
+   "A.P. Excise Act, 1968 s.42": 1,
+   "OTHER_ACT s.8": 1,
+   "A.P. Excise Act, 1968 s.46": 1
+  }
+ },
+ "test": {
+  "cases": 1986,
+  "station_pct": 0.0,
+  "district_pct": 100.0,
+  "date_pct": 0.0,
+  "cr_no_pct": 0.0,
+  "offence_type_pct_all_26_types": 61.0,
+  "offence_type_cases_in_prototype_classes_pct": 81.6,
+  "offence_type_pct_within_prototype_classes": 58.5,
+  "litres_case_match_pct": 26.0,
+  "litres_total_register": 233317.2,
+  "litres_total_extracted": 313392.9,
+  "kgs_cases": 4,
+  "kgs_match_pct_when_present": 100.0,
+  "vehicles_case_match_pct": 96.8,
+  "vehicle_cases": 86,
+  "vehicles_match_pct_when_present": 25.6,
+  "vehicle_fact_but_register_zero": 0,
+  "accused_count_match_pct": 6.6,
+  "accused_cases": 1887,
+  "accused_count_match_pct_when_present": 1.7,
+  "accused_mentions_in_register": 2199,
+  "accused_extracted_as_written_in_register": 0,
+  "accused_extracted_other_strings": 38,
+  "non_accused_persons_extracted": 111,
+  "arrest_event_facts": 1986,
+  "cases_with_arrested_cell_filled": 1602,
+  "sections_number_level": {
+   "precision": 1.0,
+   "recall": 0.315,
+   "cases_all_cited_numbers_found_pct": 30.8,
+   "cases_exact_set_pct": 30.8,
+   "cases_with_no_section_fact_pct": 46.7,
+   "section_facts": 1130,
+   "act_unresolved": 72,
+   "cases_citing_rules_or_orders": 72
+  },
+  "facts": 8466,
+  "needs_review_pct": 13.1
+ }
+}

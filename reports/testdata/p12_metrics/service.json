@@ -1,0 +1,63 @@
+{
+ "stage": "service",
+ "seconds": 6.96,
+ "peak_rss_mb": 65.5,
+ "as_is": {
+  "hq_cases_visible": 0,
+  "cases_in_store": 5098,
+  "si_for_test_station": "ValueError: unknown station code 'ELR'"
+ },
+ "with_test_jurisdiction_map": {
+  "users": 17,
+  "scope_size_correct": 17,
+  "out_of_scope_case_checks": 640,
+  "leaks": 0,
+  "ask_answers": 135,
+  "ask_recognised": 80,
+  "ask_with_items": 21,
+  "per_role": {
+   "HQ": {
+    "answers": 7,
+    "intent_repeat_offenders": 1,
+    "with_items": 2,
+    "restricted_stub": 0,
+    "intent_my_pending": 1,
+    "intent_None": 3,
+    "intent_cases_against": 1,
+    "intent_network_of": 1
+   },
+   "DS": {
+    "answers": 16,
+    "intent_repeat_offenders": 2,
+    "with_items": 4,
+    "restricted_stub": 0,
+    "intent_my_pending": 2,
+    "intent_None": 7,
+    "intent_cases_in_place": 1,
+    "intent_cases_against": 2,
+    "intent_network_of": 2
+   },
+   "SI": {
+    "answers": 112,
+    "intent_repeat_offenders": 14,
+    "with_items": 15,
+    "restricted_stub": 5,
+    "intent_my_pending": 14,
+    "intent_None": 45,
+    "intent_cases_against": 14,
+    "intent_network_of": 14,
+    "intent_sections_for_case": 7,
+    "intent_cases_in_place": 4
+   }
+  },
+  "ask_median_seconds": 0.017,
+  "ask_max_seconds": 0.161,
+  "audit_rows_added": 135,
+  "audit_chain_after": {
+   "ok": true,
+   "rows_checked": 130390,
+   "head_seq": 130390,
+   "head_hash": "c28e9a9d40c8ccb841d3d68a45e956113bcc65b73aef531c5964debe761470ed"
+  }
+ }
+}

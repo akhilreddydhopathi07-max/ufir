@@ -1,0 +1,81 @@
+{
+ "stage": "text",
+ "seconds": 66.44,
+ "peak_rss_mb": 40.4,
+ "cases": 5098,
+ "total_seconds": 66.4,
+ "dev": {
+  "cases": 3112,
+  "sum_en": {
+   "ok": 3112,
+   "sentences": 12495,
+   "sentences_without_fact": 6793,
+   "timeline_events": 2540,
+   "sentences_per_case": 4.0
+  },
+  "sum_te": {
+   "ok": 3112,
+   "sentences": 12495,
+   "sentences_without_fact": 6793,
+   "timeline_events": 2540,
+   "sentences_per_case": 4.0
+  },
+  "draft_chargesheet": {
+   "ok": 3112,
+   "lines": 85963,
+   "fact_lines": 28113,
+   "placeholders": 51626,
+   "unsupported_lines": 0,
+   "lines_per_draft": 27.6,
+   "fact_lines_per_draft": 9.0,
+   "placeholders_per_draft": 16.6
+  },
+  "draft_diary": {
+   "ok": 3112,
+   "lines": 45023,
+   "fact_lines": 10792,
+   "placeholders": 28007,
+   "unsupported_lines": 0,
+   "lines_per_draft": 14.5,
+   "fact_lines_per_draft": 3.5,
+   "placeholders_per_draft": 9.0
+  }
+ },
+ "test": {
+  "cases": 1986,
+  "sum_en": {
+   "ok": 1986,
+   "sentences": 7974,
+   "sentences_without_fact": 4174,
+   "timeline_events": 1784,
+   "sentences_per_case": 4.0
+  },
+  "sum_te": {
+   "ok": 1986,
+   "sentences": 7974,
+   "sentences_without_fact": 4174,
+   "timeline_events": 1784,
+   "sentences_per_case": 4.0
+  },
+  "draft_chargesheet": {
+   "ok": 1986,
+   "lines": 54867,
+   "fact_lines": 18143,
+   "placeholders": 32752,
+   "unsupported_lines": 0,
+   "lines_per_draft": 27.6,
+   "fact_lines_per_draft": 9.1,
+   "placeholders_per_draft": 16.5
+  },
+  "draft_diary": {
+   "ok": 1986,
+   "lines": 28781,
+   "fact_lines": 6935,
+   "placeholders": 17874,
+   "unsupported_lines": 0,
+   "lines_per_draft": 14.5,
+   "fact_lines_per_draft": 3.5,
+   "placeholders_per_draft": 9.0
+  }
+ }
+}

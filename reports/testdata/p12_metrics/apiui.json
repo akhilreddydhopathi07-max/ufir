@@ -1,0 +1,304 @@
+{
+ "stage": "apiui",
+ "seconds": 15.19,
+ "peak_rss_mb": 614.9,
+ "store_selection_as_built": "select_store() knows data/ufir.db or the demo store only - no way to choose the test store without a change",
+ "api": {
+  "HQ": [
+   {
+    "call": "GET /health",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.02
+   },
+   {
+    "call": "GET /me",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /cases?limit=20",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.16
+   },
+   {
+    "call": "GET /cases/<own case>",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.04
+   },
+   {
+    "call": "GET /cases/<own case>/facts",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /cases/<own case>/legal",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /cases/<own case>/draft?kind=chargesheet",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.1
+   },
+   {
+    "call": "GET /cases/<other-station case>",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /search?q=Eluru",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.05
+   },
+   {
+    "call": "GET /networks",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /review/facts",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.02
+   },
+   {
+    "call": "GET /review/identity-cards",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /hotspots",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.76
+   },
+   {
+    "call": "GET /audit?limit=5",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.7
+   },
+   {
+    "call": "GET /audit/verify",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 1.3
+   },
+   {
+    "call": "POST /ask",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.06
+   },
+   {
+    "call": "GET /docs",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.0
+   }
+  ],
+  "SI_ELR": [
+   {
+    "call": "GET /health",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.0
+   },
+   {
+    "call": "GET /me",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.0
+   },
+   {
+    "call": "GET /cases?limit=20",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.05
+   },
+   {
+    "call": "GET /cases/<own case>",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /cases/<own case>/facts",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.0
+   },
+   {
+    "call": "GET /cases/<own case>/legal",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /cases/<own case>/draft?kind=chargesheet",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.01
+   },
+   {
+    "call": "GET /cases/<other-station case>",
+    "status": 403,
+    "restricted_stub": true,
+    "seconds": 0.0
+   },
+   {
+    "call": "GET /search?q=Eluru",
+    "status": 200,
+    "restricted_stub": true,
+    "seconds": 0.03
+   },
+   {
+    "call": "GET /networks",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.0
+   },
+   {
+    "call": "GET /review/facts",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.02
+   },
+   {
+    "call": "GET /review/identity-cards",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.0
+   },
+   {
+    "call": "GET /hotspots",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.05
+   },
+   {
+    "call": "GET /audit?limit=5",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.63
+   },
+   {
+    "call": "GET /audit/verify",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 1.3
+   },
+   {
+    "call": "POST /ask",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.02
+   },
+   {
+    "call": "GET /docs",
+    "status": 200,
+    "restricted_stub": false,
+    "seconds": 0.0
+   }
+  ]
+ },
+ "api_summary": {
+  "HQ": {
+   "calls": 17,
+   "http_200": 17,
+   "errors": 0,
+   "slowest_seconds": 1.3
+  },
+  "SI_ELR": {
+   "calls": 17,
+   "http_200": 16,
+   "errors": 0,
+   "slowest_seconds": 1.3
+  }
+ },
+ "dashboard": {
+  "first_load": {
+   "exceptions": 0,
+   "exception_types": [],
+   "seconds": 0.5,
+   "default_user": "si_mtm"
+  },
+  "pages_as_hq": {
+   "search": {
+    "rendered_page": "search",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 0,
+    "seconds": 0.3,
+    "user": "hq"
+   },
+   "ask": {
+    "rendered_page": "ask",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 0,
+    "seconds": 0.3,
+    "user": "hq"
+   },
+   "case": {
+    "rendered_page": "case",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 2,
+    "seconds": 2.6,
+    "user": "hq"
+   },
+   "person": {
+    "rendered_page": "person",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 0,
+    "seconds": 0.4,
+    "user": "hq"
+   },
+   "networks": {
+    "rendered_page": "networks",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 2,
+    "seconds": 0.4,
+    "user": "hq"
+   },
+   "hotspots": {
+    "rendered_page": "hotspots",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 0,
+    "seconds": 3.3,
+    "user": "hq"
+   },
+   "review": {
+    "rendered_page": "review",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 0,
+    "seconds": 0.4,
+    "user": "hq"
+   },
+   "audit": {
+    "rendered_page": "audit",
+    "exceptions": 0,
+    "exception_messages": [],
+    "tables": 1,
+    "seconds": 1.1,
+    "user": "hq"
+   }
+  }
+ }
+}

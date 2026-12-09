@@ -1,0 +1,109 @@
+{
+ "stage": "legal",
+ "seconds": 102.53,
+ "peak_rss_mb": 39.8,
+ "cases": 5098,
+ "total_seconds": 102.5,
+ "index_entries": 82,
+ "dev": {
+  "cases": 3112,
+  "errors": {},
+  "suggestions": 30243,
+  "outside_verified_index": 0,
+  "by_tier": {
+   "core": 8739,
+   "procedural": 19562,
+   "conditional": 1942
+  },
+  "cases_with_core_suggestion_pct": 57.1,
+  "core_vs_cited_number_level": {
+   "precision": 0.336,
+   "recall": 0.55,
+   "cases_core_equals_cited_pct": 0.0
+  },
+  "consistency_flags": 7996,
+  "cases_with_flag_pct": 98.3,
+  "flag_types": {
+   "cited_but_unsupported": 2209,
+   "supported_but_not_cited": 5630,
+   "cited_not_in_verified_index": 157
+  }
+ },
+ "test": {
+  "cases": 1986,
+  "errors": {},
+  "suggestions": 18586,
+  "outside_verified_index": 0,
+  "by_tier": {
+   "core": 5468,
+   "conditional": 1092,
+   "procedural": 12026
+  },
+  "cases_with_core_suggestion_pct": 55.0,
+  "core_vs_cited_number_level": {
+   "precision": 0.35,
+   "recall": 0.54,
+   "cases_core_equals_cited_pct": 0.0
+  },
+  "consistency_flags": 4543,
+  "cases_with_flag_pct": 97.9
+ },
+ "dev_only_by_offence_type": {
+  "Illicitly Distilled - Liquor": {
+   "n": 1173,
+   "with_core_suggestion": 1014,
+   "core_equals_cited": 0
+  },
+  "Duty Paid - Liquor": {
+   "n": 894,
+   "with_core_suggestion": 31,
+   "core_equals_cited": 0
+  },
+  "Fermented Jaggery Wash": {
+   "n": 655,
+   "with_core_suggestion": 640,
+   "core_equals_cited": 0
+  },
+  "Public Consumption": {
+   "n": 302,
+   "with_core_suggestion": 69,
+   "core_equals_cited": 0
+  },
+  "Non-Duty Paid - Liquor": {
+   "n": 22,
+   "with_core_suggestion": 7,
+   "core_equals_cited": 0
+  },
+  "Toddy Samples - TCS": {
+   "n": 11,
+   "with_core_suggestion": 0,
+   "core_equals_cited": 0
+  },
+  "Black Jaggery": {
+   "n": 9,
+   "with_core_suggestion": 7,
+   "core_equals_cited": 0
+  },
+  "A4 Shops - Permitting Consumption of Liquor in the licensed premises": {
+   "n": 8,
+   "with_core_suggestion": 1,
+   "core_equals_cited": 0
+  }
+ },
+ "dev_only_core_sections_suggested": {
+  "A.P. Excise Act, 1968 s.34": 1775,
+  "A.P. Excise Act, 1968 s.45": 1775,
+  "A.P. Prohibition Act, 1995 s.7": 1775,
+  "A.P. Prohibition Act, 1995 s.12": 1112,
+  "A.P. Prohibition Act, 1995 s.8": 1112,
+  "A.P. Excise Act, 1968 s.13": 779,
+  "A.P. Excise Act, 1968 s.15": 10,
+  "NDPS Act, 1985 s.20": 3,
+  "NDPS Act, 1985 s.60": 3,
+  "NDPS Act, 1985 s.8": 3
+ },
+ "rows_stored": {
+  "legal_suggestions": 48829,
+  "consistency_flags": 12539
+ }
+}

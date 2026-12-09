@@ -1,0 +1,25 @@
+{
+ "stage": "audit",
+ "seconds": 14.08,
+ "peak_rss_mb": 327.0,
+ "backfill": {
+  "appended": 130112,
+  "by_type": {
+   "fact": 68725,
+   "identity_merge": 12,
+   "identity_review_card": 3,
+   "network": 4,
+   "legal_suggestion": 48829,
+   "consistency_flag": 12539
+  }
+ },
+ "rows": 130112,
+ "verify": {
+  "ok": true,
+  "rows_checked": 130112,
+  "head_seq": 130112,
+  "head_hash": "8a242e8a772401cc910f8a4f3ee9d96513a677c6adb33abb83ffe1638750a420"
+ },
+ "verify_seconds": 6.16,
+ "second_backfill_appended": 0
+}

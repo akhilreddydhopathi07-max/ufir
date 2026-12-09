@@ -1,0 +1,82 @@
+{
+ "stage": "hotspots",
+ "seconds": 0.79,
+ "peak_rss_mb": 199.6,
+ "rule": {
+  "eps_km": 1.0,
+  "min_cases": 5
+ },
+ "as_is": {
+  "cases": 5098,
+  "geocode": {
+   "approximate": 5098
+  },
+  "with_coordinates": 0,
+  "offence_class": {
+   "None": 2119,
+   "arrack": 1388,
+   "liquor": 282,
+   "decoy_sale": 120,
+   "wash": 1183,
+   "ganja": 6
+  },
+  "clusters": {
+   "all": 0,
+   "arrack": 0,
+   "wash": 0,
+   "liquor": 0,
+   "ganja": 0,
+   "decoy_sale": 0
+  }
+ },
+ "register_coordinates_all_cases": {
+  "cases": 5098,
+  "clusters": 222,
+  "cases_inside_a_cluster": 2728,
+  "share_of_cases_in_clusters_pct": 53.5,
+  "largest": 195,
+  "median_size": 8.0,
+  "clusters_by_offence_type": {
+   "Illicitly Distilled - Liquor": 91,
+   "Duty Paid - Liquor": 62,
+   "Fermented Jaggery Wash": 53,
+   "Public Consumption": 16
+  },
+  "clusters_spanning_2plus_stations": 19,
+  "max_radius_km": 5.82,
+  "size_bands": {
+   "5-9": 132,
+   "10-24": 76,
+   "25-49": 7,
+   "50+": 7
+  }
+ },
+ "register_coordinates_dev_2025": {
+  "cases": 3112,
+  "clusters": 124,
+  "cases_inside_a_cluster": 1257,
+  "share_of_cases_in_clusters_pct": 40.4,
+  "largest": 91,
+  "median_size": 7.0,
+  "clusters_by_offence_type": {
+   "Illicitly Distilled - Liquor": 59,
+   "Fermented Jaggery Wash": 34,
+   "Duty Paid - Liquor": 24,
+   "Public Consumption": 7
+  },
+  "clusters_spanning_2plus_stations": 8,
+  "max_radius_km": 3.43,
+  "size_bands": {
+   "5-9": 92,
+   "10-24": 24,
+   "25-49": 6,
+   "50+": 2
+  }
+ },
+ "register_coordinates_test_2026": {
+  "cases": 1986,
+  "clusters": 84,
+  "cases_inside_a_cluster": 755,
+  "share_of_cases_in_clusters_pct": 38.0
+ }
+}

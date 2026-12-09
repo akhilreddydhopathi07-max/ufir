@@ -1,0 +1,8 @@
+{
+ "stage": "publish",
+ "seconds": 9.34,
+ "peak_rss_mb": 14.0,
+ "integrity_check": "ok",
+ "bytes": 321630208,
+ "path": "data/testdata/ufir_testdata.db"
+}
