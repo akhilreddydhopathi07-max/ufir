@@ -262,3 +262,34 @@ no invented savings) · assumptions and closing line · Appendix A (detailed arc
   see `proposal/build/README.md`. Numbers are typed from `reports/*.md` and `PROGRESS.md` only, and Appendix B lists each one.
 * P11 final build: no placeholders — the link boxes on slide 1 and the team/entity/contact slide were removed; slide 18 ends with "Working prototype, source code, tests and evaluation reports available to the Department on request; live demo at the presentation round."
 * `proposal/demo-video-script.md` now includes the Draft tab (scene 5, 15 s) and Ask u-FIR (scene 6, 10 s) within 3:00.
+
+## P12–P13 — the Department's test register (presentation round, 11 Dec 2026)
+
+The Department supplied a test register (`TESTDATA.xlsx`: one row per case, 5,098 cases, two districts, 14 stations, January 2025 – October 2026; English only; accused pseudonymised as "Test Accused-N"; no FIR narrative). **It is confidential: it is read in place, never committed, and `data/testdata/` is git-ignored.** Reports hold counts and aggregates only. Everything else in this repository is still synthetic.
+
+* **P12 — run as-is** (`src/testdata/`, `reports/testdata/P12_validation.md`): every module on all 5,098 cases with no source change; a verdict for every row of the proposal's slide 6.
+* **P13 — improvements** (`src/register/`, `src/hotspots/ranking.py`, `src/ui/register_pages.py`, `reports/testdata/P13_improvements.md`): tuned on 2025 cases, scored once on 2026.
+
+```
+python3 -m src.register.build --xlsx "<folder>/TESTDATA.xlsx"     # import → persons → legal → hotspots → consistency → audit (about 2 minutes)
+UFIR_STORE=testdata streamlit run src/ui/app.py                    # dashboard on the test register   (PowerShell: $env:UFIR_STORE = "testdata")
+UFIR_STORE=testdata uvicorn src.api.main:app --port 8000           # API on the test register
+python3 -m src.register.evaluate --db data/testdata/ufir_register.db --xlsx "<folder>/TESTDATA.xlsx"
+```
+
+Without `UFIR_STORE` the API and the dashboard run on the synthetic store exactly as before. `data/ufir.db` is never opened by the register code.
+
+| Module | What it does |
+|---|---|
+| `src/register/importer.py` | Register row → case, two documents, facts with the register cell as evidence (accused by pseudonymised id, seizures, sections, date, place with coordinates). The free-text extractor is not used on register rows. |
+| `src/register/mask.py` | Masks third-party names in place cells, phone numbers and vehicle numbers **before anything is stored**; by default also withholds door / street detail in place cells (`UFIR_MASK_PLACE_DETAIL=0` keeps it). |
+| `src/register/sections.py` | Section normaliser: every spelling → Act + section + clause; "8(a)" vs "8A" decided from the verified statute text and the paired section; rules and orders listed, not resolved. |
+| `src/register/persons.py` | Person = pseudonymised id + village + mandal. Ids 4, 7 and 23 are placeholders and are never linked. Results are labelled "pseudonymised records". |
+| `src/hotspots/ranking.py` | The proposal's fixed rule (5+ cases of one offence type within 1 km) on the register's coordinates, ranked by recency and offence type. `ranking_eval.py` shows the ranking is an ordering for review, not a forecast. |
+| `src/register/consistency.py` | How each offence type was charged ("what officers charged") and which stations differ — for legal-cell review, never an error list. |
+| `src/register/summary.py` | Case summary of a register row in English and Telugu; states the register date and sections; says a register row has no narrative. |
+| `src/service.py` | `UFIR_STORE` store selection; the store says what it is (`store_meta.kind`), which switches the station register (`data/jurisdictions_testdata.json`) and the sign-in list; `overview`, `register_summary`, `ranked_hotspots`, `consistency_view` — all scoped by role. The Circle Inspector role is pending a station → circle list. |
+| `src/chat/assistant.py` | Register questions: cases and seizures by station / offence type / period, ranked hotspots, charging practice; 4-digit crime numbers; typed phone or vehicle numbers masked before logging. |
+| `src/ui/register_pages.py` | Overview (ranked hotspots · cases and seizures · section consistency · repeat accused and risk guardrail) and the ranked-hotspot page. |
+
+Footer on test-data screens and slides: "Department test data: accused pseudonymised, personal details masked". Tests: `tests/test_testdata_register.py` (9) and `tests/test_register.py` (47) run on an invented workbook; no Department data is used in tests.

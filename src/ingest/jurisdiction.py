@@ -14,8 +14,23 @@ ROOT = Path(__file__).resolve().parents[2]
 JURISDICTIONS = ROOT / "data" / "jurisdictions.json"
 
 
-@lru_cache(maxsize=1)
-def load_jurisdictions(path: Path = JURISDICTIONS) -> dict:
+TESTDATA_JURISDICTIONS = ROOT / "data" / "jurisdictions_testdata.json"   # P13: the 14 stations of the Department's test register
+_ACTIVE = {"path": JURISDICTIONS}
+
+
+def set_active(path: Path | str | None) -> None:
+    """P13: point every jurisdiction lookup at another register (the service layer does this when it selects a store)."""
+    _ACTIVE["path"] = Path(path) if path else JURISDICTIONS
+    _load.cache_clear()
+    station_names.cache_clear()
+
+
+def load_jurisdictions(path: Path | None = None) -> dict:
+    return _load(Path(path) if path else _ACTIVE["path"])
+
+
+@lru_cache(maxsize=4)
+def _load(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     by_code = {}
     for d in data["districts"]:
@@ -24,7 +39,7 @@ def load_jurisdictions(path: Path = JURISDICTIONS) -> dict:
                 by_code[s["code"]] = {"station_code": s["code"], "station": s["station"], "station_te": s.get("station_te"),
                                       "circle": c["circle"], "district": d["district"], "district_te": d.get("district_te"),
                                       "lat": s["lat"], "lon": s["lon"]}
-    return {"by_code": by_code, "roles": data.get("roles", {})}
+    return {"by_code": by_code, "roles": data.get("roles", {}), "meta": {k: data.get(k) for k in ("kind", "label", "circle_status", "demo_users")}}
 
 
 def station_code_from_case_id(case_id: str) -> str | None:

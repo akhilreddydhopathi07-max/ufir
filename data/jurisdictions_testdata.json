@@ -1,0 +1,375 @@
+{
+ "kind": "register",
+ "label": "Department test data: accused pseudonymised, personal details masked",
+ "circle_status": "pending a station → circle list from the Department",
+ "generated_from": "register_cases (station, district, mean case coordinates) - no personal data",
+ "districts": [
+  {
+   "district": "East Godavari",
+   "circles": [
+    {
+     "circle": "Devarapalli (circle pending)",
+     "stations": [
+      {
+       "station": "Devarapalli",
+       "code": "DVP",
+       "lat": 17.06534,
+       "lon": 81.5283,
+       "cases_in_test_register": 249,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Devarapalli",
+        "rank": "Sub-Inspector of Excise",
+        "station": "DVP"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Korukonda (circle pending)",
+     "stations": [
+      {
+       "station": "Korukonda",
+       "code": "KRK",
+       "lat": 17.16306,
+       "lon": 81.79254,
+       "cases_in_test_register": 710,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Korukonda",
+        "rank": "Sub-Inspector of Excise",
+        "station": "KRK"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Kovvuru (circle pending)",
+     "stations": [
+      {
+       "station": "Kovvuru",
+       "code": "KVU",
+       "lat": 17.03317,
+       "lon": 81.66098,
+       "cases_in_test_register": 188,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Kovvuru",
+        "rank": "Sub-Inspector of Excise",
+        "station": "KVU"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Nidadavolu (circle pending)",
+     "stations": [
+      {
+       "station": "Nidadavolu",
+       "code": "NDD",
+       "lat": 16.86591,
+       "lon": 81.61533,
+       "cases_in_test_register": 226,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Nidadavolu",
+        "rank": "Sub-Inspector of Excise",
+        "station": "NDD"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Rajamahendravaram (North) (circle pending)",
+     "stations": [
+      {
+       "station": "Rajamahendravaram (North)",
+       "code": "RJYN",
+       "lat": 17.02865,
+       "lon": 81.78421,
+       "cases_in_test_register": 494,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Rajamahendravaram (North)",
+        "rank": "Sub-Inspector of Excise",
+        "station": "RJYN"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Rajamahendravaram (South) (circle pending)",
+     "stations": [
+      {
+       "station": "Rajamahendravaram (South)",
+       "code": "RJYS",
+       "lat": 17.00415,
+       "lon": 81.85774,
+       "cases_in_test_register": 781,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Rajamahendravaram (South)",
+        "rank": "Sub-Inspector of Excise",
+        "station": "RJYS"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Rangampeta (circle pending)",
+     "stations": [
+      {
+       "station": "Rangampeta",
+       "code": "RGP",
+       "lat": 17.01853,
+       "lon": 81.96188,
+       "cases_in_test_register": 335,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Rangampeta",
+        "rank": "Sub-Inspector of Excise",
+        "station": "RGP"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "district": "Eluru",
+   "circles": [
+    {
+     "circle": "Bhimadole (circle pending)",
+     "stations": [
+      {
+       "station": "Bhimadole",
+       "code": "BMD",
+       "lat": 16.84346,
+       "lon": 81.32709,
+       "cases_in_test_register": 167,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Bhimadole",
+        "rank": "Sub-Inspector of Excise",
+        "station": "BMD"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Chintalapudi (circle pending)",
+     "stations": [
+      {
+       "station": "Chintalapudi",
+       "code": "CTP",
+       "lat": 17.04569,
+       "lon": 80.91931,
+       "cases_in_test_register": 711,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Chintalapudi",
+        "rank": "Sub-Inspector of Excise",
+        "station": "CTP"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Eluru (circle pending)",
+     "stations": [
+      {
+       "station": "Eluru",
+       "code": "ELR",
+       "lat": 16.72452,
+       "lon": 81.10485,
+       "cases_in_test_register": 211,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Eluru",
+        "rank": "Sub-Inspector of Excise",
+        "station": "ELR"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Jangareddy Gudem (circle pending)",
+     "stations": [
+      {
+       "station": "Jangareddy Gudem",
+       "code": "JRG",
+       "lat": 17.31769,
+       "lon": 81.1553,
+       "cases_in_test_register": 253,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Jangareddy Gudem",
+        "rank": "Sub-Inspector of Excise",
+        "station": "JRG"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Kaikaluru (circle pending)",
+     "stations": [
+      {
+       "station": "Kaikaluru",
+       "code": "KKL",
+       "lat": 16.50104,
+       "lon": 81.21113,
+       "cases_in_test_register": 208,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Kaikaluru",
+        "rank": "Sub-Inspector of Excise",
+        "station": "KKL"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Nuzvid (circle pending)",
+     "stations": [
+      {
+       "station": "Nuzvid",
+       "code": "NZD",
+       "lat": 16.86663,
+       "lon": 80.88271,
+       "cases_in_test_register": 342,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Nuzvid",
+        "rank": "Sub-Inspector of Excise",
+        "station": "NZD"
+       }
+      }
+     ]
+    },
+    {
+     "circle": "Polavaram (circle pending)",
+     "stations": [
+      {
+       "station": "Polavaram",
+       "code": "PLV",
+       "lat": 17.17398,
+       "lon": 81.49096,
+       "cases_in_test_register": 223,
+       "places": [],
+       "sub_inspector": {
+        "name": "Sub-Inspector, Polavaram",
+        "rank": "Sub-Inspector of Excise",
+        "station": "PLV"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "roles": {
+  "station_si": {
+   "scope": "station",
+   "description": "Station Sub-Inspector — sees own station's cases"
+  },
+  "circle_inspector": {
+   "scope": "circle",
+   "description": "Circle Inspector — all stations in the circle"
+  },
+  "district_superintendent": {
+   "scope": "district",
+   "description": "District Prohibition & Excise Officer / Superintendent — all circles in the district"
+  },
+  "hq_commissioner": {
+   "scope": "state",
+   "description": "Commissioner / HQ — all districts"
+  }
+ },
+ "demo_users": {
+  "hq": [
+   "HQ",
+   null,
+   "Commissioner, Prohibition & Excise (HQ)"
+  ],
+  "ds_east_godavari": [
+   "DS",
+   "East Godavari",
+   "District Prohibition & Excise Officer, East Godavari"
+  ],
+  "ds_eluru": [
+   "DS",
+   "Eluru",
+   "District Prohibition & Excise Officer, Eluru"
+  ],
+  "si_dvp": [
+   "SI",
+   "DVP",
+   "Sub-Inspector, Devarapalli station"
+  ],
+  "si_krk": [
+   "SI",
+   "KRK",
+   "Sub-Inspector, Korukonda station"
+  ],
+  "si_kvu": [
+   "SI",
+   "KVU",
+   "Sub-Inspector, Kovvuru station"
+  ],
+  "si_ndd": [
+   "SI",
+   "NDD",
+   "Sub-Inspector, Nidadavolu station"
+  ],
+  "si_rjyn": [
+   "SI",
+   "RJYN",
+   "Sub-Inspector, Rajamahendravaram (North) station"
+  ],
+  "si_rjys": [
+   "SI",
+   "RJYS",
+   "Sub-Inspector, Rajamahendravaram (South) station"
+  ],
+  "si_rgp": [
+   "SI",
+   "RGP",
+   "Sub-Inspector, Rangampeta station"
+  ],
+  "si_bmd": [
+   "SI",
+   "BMD",
+   "Sub-Inspector, Bhimadole station"
+  ],
+  "si_ctp": [
+   "SI",
+   "CTP",
+   "Sub-Inspector, Chintalapudi station"
+  ],
+  "si_elr": [
+   "SI",
+   "ELR",
+   "Sub-Inspector, Eluru station"
+  ],
+  "si_jrg": [
+   "SI",
+   "JRG",
+   "Sub-Inspector, Jangareddy Gudem station"
+  ],
+  "si_kkl": [
+   "SI",
+   "KKL",
+   "Sub-Inspector, Kaikaluru station"
+  ],
+  "si_nzd": [
+   "SI",
+   "NZD",
+   "Sub-Inspector, Nuzvid station"
+  ],
+  "si_plv": [
+   "SI",
+   "PLV",
+   "Sub-Inspector, Polavaram station"
+  ]
+ }
+}

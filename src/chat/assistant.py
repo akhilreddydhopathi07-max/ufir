@@ -49,7 +49,7 @@ STOP = {"cases", "case", "against", "of", "on", "in", "the", "a", "an", "for", "
         "network", "gang", "associates", "mutha", "muta", "meeda", "pai", "kesulu", "kesu", "lo", "naa", "my", "what", "which", "get", "tell",
         "పై", "మీద", "కేసులు", "కేసు", "ముఠా", "నెట్‌వర్క్", "యొక్క", "sabhyulu", "evaru", "enti", "and", "with", "about", "person", "accused"}
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
-CASE_RE = re.compile(r"\b([A-Z]{2,5}(?:_[A-Z])?_\d{4}_\d{3})\b", re.I)
+CASE_RE = re.compile(r"\b([A-Z]{2,5}(?:_[A-Z])?_\d{4}_\d{3,5}[a-z]?)\b", re.I)   # P13: register crime numbers run to 4 digits
 VEHICLE_RE = re.compile(r"\b([A-Z]{2})[\s-]?(\d{1,2})[\s-]?([A-Z]{1,3})[\s-]?(\d{3,4})\b", re.I)
 PHONE_RE = re.compile(r"(?:\+?91[\s-]?)?\b([6-9]\d{4}[\s-]?\d{5})\b")
 EXAMPLES = {
@@ -68,6 +68,84 @@ LABEL = {"cases_against": ("Cases against a person (any spelling or script)", "�
          "sections_for_case": ("Sections suggested for a case", "ఒక కేసుకు సూచించిన సెక్షన్లు"),
          "my_pending": ("My pending review items", "నా పెండింగ్ సమీక్షలు"),
          "network_of": ("Network of a person", "ఒక వ్యక్తి నెట్‌వర్క్")}
+
+
+# ---- P13: questions answered from the register's structured columns (test-data store only)
+REGISTER_INTENTS = ("register_seizures", "register_counts", "top_hotspots", "charging_practice")
+REGISTER_KEYWORDS = {
+    "register_seizures": ["seized", "seizure", "seizures", "litres", "liters", "ltrs", "quantity", "how much", "contraband", "kgs"],
+    "register_counts": ["how many", "number of cases", "count of cases", "cases by", "case count", "total cases", "cases registered", "cases booked"],
+    "top_hotspots": ["hotspot", "hotspots", "hot spot", "hot spots"],
+    "charging_practice": ["charged", "charging", "which sections are used", "sections used for", "how is", "how are"],
+}
+NATURE_KEYWORDS = [("Illicitly Distilled - Liquor", ["illicitly distilled", "id liquor", "idl", "arrack", "natu sara", "naatu saara"]),
+                   ("Fermented Jaggery Wash", ["jaggery wash", "fj wash", "wash"]),
+                   ("Non-Duty Paid - Liquor", ["non-duty paid", "non duty paid", "ndpl"]),
+                   ("Duty Paid - Liquor", ["duty paid", "dpl", "imfl"]),
+                   ("Public Consumption", ["public consumption", "drinking in public", "consumption"]),
+                   ("Dry Ganja", ["ganja"]), ("Black Jaggery", ["black jaggery"])]
+REGISTER_EXAMPLES = {
+    "register_counts": ["how many cases in my station in 2026", "cases by offence type in 2025", "number of cases by month"],
+    "register_seizures": ["how many litres were seized by station in 2025", "ID liquor seized in 2026", "seizures by offence type"],
+    "repeat_offenders": ["repeat offenders in my jurisdiction"],
+    "top_hotspots": ["top hotspots in my jurisdiction", "hotspots for fermented jaggery wash"],
+    "charging_practice": ["how is illicitly distilled liquor charged"],
+    "sections_for_case": ["sections suggested for ELR_2025_012"],
+    "cases_in_place": ["cases in Eluru between 2025 and 2026"],
+    "cases_against": ["cases against Test Accused-123"],
+}
+REGISTER_LABEL = {
+    "register_counts": ("Cases by station, offence type or period (register)", "స్టేషన్, నేర రకం లేదా కాలం వారీగా కేసులు (రిజిస్టర్)"),
+    "register_seizures": ("Seizures by station, offence type or period (register)", "స్టేషన్, నేర రకం లేదా కాలం వారీగా స్వాధీనాలు (రిజిస్టర్)"),
+    "top_hotspots": ("Ranked hotspots in my jurisdiction", "నా పరిధిలో ర్యాంక్ చేసిన హాట్‌స్పాట్‌లు"),
+    "charging_practice": ("How an offence type was charged (for legal-cell review)", "ఒక నేర రకానికి ఏ సెక్షన్లు వాడారు (న్యాయ విభాగం సమీక్ష కోసం)"),
+}
+
+
+def examples() -> dict:
+    """Example questions for the store in use (the dashboard lists these when a question is not recognised)."""
+    return REGISTER_EXAMPLES if S.is_register() else EXAMPLES
+
+
+def label(intent: str) -> tuple[str, str]:
+    return REGISTER_LABEL.get(intent) or LABEL[intent]
+
+
+def _nature(q: str) -> str | None:
+    ql = q.lower()
+    for nature, kws in NATURE_KEYWORDS:
+        if any(k in ql for k in kws):
+            return nature
+    return None
+
+
+def _group_by(q: str, default: str) -> str:
+    ql = q.lower()
+    if re.search(r"by (offence|offense|type|nature|crime)|per (offence|type)|offence[- ]wise|type[- ]wise", ql):
+        return "offence"
+    if re.search(r"by month|per month|month[- ]wise|monthly", ql):
+        return "month"
+    if re.search(r"by year|per year|year[- ]wise|yearly", ql):
+        return "year"
+    if re.search(r"by station|per station|station[- ]wise|each station", ql):
+        return "station"
+    if re.search(r"by district|per district|district[- ]wise", ql):
+        return "district"
+    return default
+
+
+def _parse_register(q: str) -> "Parsed | None":
+    scores = {i: _kw_score(q, REGISTER_KEYWORDS[i]) for i in REGISTER_INTENTS}
+    if CASE_RE.search(q) or not any(scores.values()):
+        return None
+    intent = "register_seizures" if scores["register_seizures"] else max(REGISTER_INTENTS, key=lambda i: scores[i])
+    place = _find_place(q)
+    start, end = _dates(q)
+    slots = {"nature": _nature(q), "start": start, "end": end,
+             "station": place[1] if place and place[0] == "station" else None, "district": place[1] if place and place[0] == "district" else None}
+    if intent in ("register_seizures", "register_counts"):
+        slots["group_by"] = _group_by(q, "offence" if (slots["station"] or re.search(r"\bmy (station|jurisdiction)\b", q.lower())) and not slots["nature"] else "station")
+    return Parsed(intent, slots, scores[intent])
 
 
 @dataclass
@@ -159,6 +237,10 @@ def parse(question: str) -> Parsed:
     q = (question or "").strip()
     if not q:
         return Parsed(None)
+    if S.is_register():
+        pr = _parse_register(q)
+        if pr:
+            return pr
     case = CASE_RE.search(q)
     veh = VEHICLE_RE.search(q) if not case else None
     phone = PHONE_RE.search(q)
@@ -205,7 +287,7 @@ def answer(user: S.User, question: str, lang: str = "en", log: bool = True) -> d
            "sources": {"cases": [], "documents": [], "facts": []}, "restricted": []}
     if p.intent is None:
         out["title"] = _t(lang, "Question not recognised — u-FIR answers these kinds of question:", "ప్రశ్న అర్థం కాలేదు — u-FIR ఈ రకాల ప్రశ్నలకు జవాబిస్తుంది:")
-        out["examples"] = EXAMPLES
+        out["examples"] = examples()
     else:
         globals()["_a_" + p.intent](user, p.slots, lang, out)
     out["sources"]["cases"] = sorted(set(out["sources"]["cases"]))
@@ -306,6 +388,70 @@ def _a_repeat_offenders(user, slots, lang, out):
         out["lines"].append(_t(lang, "None in your jurisdiction.", "మీ పరిధిలో ఎవరూ లేరు."))
 
 
+def _span(slots) -> str:
+    return f"{slots.get('start') or '…'} → {slots.get('end') or '…'}" if (slots.get("start") or slots.get("end")) else "all dates"
+
+
+def _register_rows(user, slots, lang, out, what: str):
+    r = S.register_summary(user, slots.get("group_by") or "station", station=slots.get("station"), nature=slots.get("nature"),
+                           start=slots.get("start"), end=slots.get("end"), district=slots.get("district"))
+    scope = slots.get("station") or slots.get("district") or user.jurisdiction
+    kind = slots.get("nature") or "all offence types"
+    out["title"] = f"{what} by {r.get('group_by', slots.get('group_by'))} · {kind} · {scope} · {_span(slots)}"
+    if r.get("restricted"):
+        out["restricted"].append(r)
+        return None
+    for row in r["rows"]:
+        out["items"].append(row)
+    t = r["total"]
+    out["lines"].append(f"Total in your jurisdiction: {t['cases']:,.0f} cases · {t['litres']:,.1f} litres · {t['kgs']:,.1f} kg · {t['vehicles']:,.0f} vehicles "
+                        f"· {t['arrested']:,.0f} arrested, {t['to_be_arrested']:,.0f} to be arrested.")
+    out["lines"].append("Source: the register's structured columns (Department test data: accused pseudonymised, personal details masked).")
+    return r
+
+
+def _a_register_counts(user, slots, lang, out):
+    r = _register_rows(user, slots, lang, out, "Cases")
+    if r:
+        for row in r["rows"][:40]:
+            out["lines"].insert(len(out["lines"]) - 2, f"{row['key']}: {row['cases']:,} cases ({row['first']} → {row['last']})")
+
+
+def _a_register_seizures(user, slots, lang, out):
+    r = _register_rows(user, slots, lang, out, "Seizures")
+    if r:
+        for row in r["rows"][:40]:
+            out["lines"].insert(len(out["lines"]) - 2, f"{row['key']}: {row['litres']:,.1f} litres · {row['kgs']:,.1f} kg · {row['vehicles']} vehicles · {row['cases']:,} cases")
+
+
+def _a_top_hotspots(user, slots, lang, out):
+    r = S.ranked_hotspots(user, slots.get("nature"), 10)
+    out["title"] = f"Top hotspots in {user.jurisdiction}" + (f" · {slots['nature']}" if slots.get("nature") else "") + f" (as of {r['as_of'] or '—'})"
+    for c in r["clusters"]:
+        out["items"].append({k: c[k] for k in ("cluster_id", "offence", "n_cases", "n_recent", "priority", "first", "last", "stations", "localities")})
+        out["lines"].append(f"#{c['rank_in_scope']} {c['cluster_id']} · {c['offence']} · {c['n_cases']} cases, {c['n_recent']} in the last 90 days · "
+                            f"{', '.join(c['localities'][:2])} · {c['first']} → {c['last']}" + (" · wide area" if c["wide_area"] else ""))
+        out["sources"]["cases"] += c["case_ids"]
+    out["lines"].append(f"{r['total']} hotspot(s) lie wholly inside your jurisdiction. Rule: 5+ cases of one offence type within 1 km; ranked by recency and offence type."
+                        if r["total"] else "No hotspot lies wholly inside your jurisdiction.")
+
+
+def _a_charging_practice(user, slots, lang, out):
+    v = S.consistency_view(user)
+    nature = slots.get("nature")
+    out["title"] = "How " + (nature or "each offence type") + " was charged in 2025 — what officers charged, for legal-cell review"
+    rows = [p for p in v["practice"] if (nature is None or p["offence_type"] == nature) and p["rank_2025"] and p["rank_2025"] <= (5 if nature else 2)]
+    for p in rows:
+        out["items"].append(p)
+        out["lines"].append(f"{p['offence_type']}: {p['pattern']} — {p['cases_2025']:,} cases ({100 * p['share_2025']:.0f}%)")
+    for s_ in v["stations"]:
+        if s_["differs"] and (nature is None or s_["offence_type"] == nature):
+            out["lines"].append(f"{s_['station']} mostly charges {s_['offence_type']} as {s_['top_pattern']} ({100 * s_['top_share']:.0f}% of {s_['cases']} cases); "
+                                f"most stations use {s_['overall_pattern']}. For legal-cell review — not an error.")
+    if not rows:
+        out["lines"].append("No offence type recognised in the question. Try: how is illicitly distilled liquor charged")
+
+
 def _a_sections_for_case(user, slots, lang, out):
     cid = slots["case_id"]
     out["title"] = _t(lang, "Sections suggested for {c}", "{c} కు సూచించిన సెక్షన్లు", c=cid)
@@ -322,6 +468,13 @@ def _a_sections_for_case(user, slots, lang, out):
         out["lines"].append(f"{s['citation']} — {s['tier']}" + (f" · {dec['action']} by {dec['by']}" if dec else ""))
         out["sources"]["facts"] += [t["fact_id"] for t in s["triggering_facts"]]
     out["sources"]["cases"].append(cid)
+    ch = r.get("charged") or {}
+    if ch:                                  # P13 (register store): what officers charged, and common practice for the offence type
+        out["lines"].insert(0, f"Charged in the register: {ch['charged']} ({ch['offence_type']}).")
+        if ch.get("practice_2025"):
+            out["lines"].insert(1, "In 2025 this offence type was charged as: " + "; ".join(
+                f"{p['pattern']} ({100 * p['share_2025']:.0f}%)" for p in ch["practice_2025"]) + ". What officers charged — for legal-cell review.")
+        out["lines"].insert(2, "Suggestions from the verified statute index:")
     if r["flags"]:
         out["lines"].append(_t(lang, "{k} consistency flag(s) for review — open the case's legal tab.", "{k} సమన్వయ ఫ్లాగ్‌లు సమీక్షకు — కేసు లీగల్ ట్యాబ్ చూడండి.",
                                k=len(r["flags"])))
@@ -370,6 +523,14 @@ def _a_network_of(user, slots, lang, out):
     out["restricted"] += net["restricted_members"]
 
 
+def _mask_q(q: str) -> str:
+    """P13: on the test-data store a typed phone or vehicle number is masked before the question reaches the audit log."""
+    if not S.is_register():
+        return q
+    from ..register.mask import mask_free_text
+    return mask_free_text(q)
+
+
 def _log(user: S.User, out: dict) -> int:
     srcs = out["sources"]["cases"]
     con = S._con()
@@ -377,7 +538,7 @@ def _log(user: S.User, out: dict) -> int:
                              "event_type": "query", "object_type": "query", "object_id": dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%f"),
                              "scope_stations": sorted(set(user.stations) | {station_code_from_case_id(c) for c in srcs}),
                              "action": out["intent"] or "unrecognised",
-                             "before": {"question": out["question"]},
+                             "before": {"question": _mask_q(out["question"])},
                              "after": {"intent": out["intent"], "slots": out["slots"], "title": out.get("title"), "lines": out["lines"],
                                        "sources": out["sources"], "restricted": [r["message"] for r in out["restricted"]]}})
     con.close()

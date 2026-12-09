@@ -69,9 +69,9 @@ def test_documents_keep_cells_verbatim_and_separate(book):
 
 
 def test_station_codes_do_not_collide_with_the_synthetic_register():
-    from src.ingest.jurisdiction import load_jurisdictions
+    from src.ingest.jurisdiction import JURISDICTIONS, load_jurisdictions
     assert len(set(STATION_CODES.values())) == 14
-    assert not set(STATION_CODES.values()) & set(load_jurisdictions()["by_code"])
+    assert not set(STATION_CODES.values()) & set(load_jurisdictions(JURISDICTIONS)["by_code"])
 
 
 @pytest.mark.parametrize("cell, expected, has_rule", [

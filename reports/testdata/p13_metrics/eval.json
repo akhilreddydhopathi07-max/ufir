@@ -1,0 +1,367 @@
+{
+ "store": {
+  "cases": 5098,
+  "mb": 424.3,
+  "build_timings_s": {
+   "import": 9.07,
+   "jurisdiction": 0.04,
+   "persons": 0.84,
+   "legal": 108.91,
+   "hotspots": 0.92,
+   "consistency": 0.48,
+   "audit": 11.96
+  }
+ },
+ "import": {
+  "dev": {
+   "cases": 3112,
+   "station_pct": 100.0,
+   "district_pct": 100.0,
+   "cr_no_pct": 100.0,
+   "date_pct": 100.0,
+   "accused_count_pct": 100.0,
+   "litres_pct": 100.0,
+   "accused_in_register": 3420,
+   "accused_stored": 3420,
+   "sections_vs_p12_reference_number_level": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "cells_with_unparsed_token": 0,
+   "cells_with_nothing_parsed": 0,
+   "cells_with_ambiguous_clause_resolved_by_partner": 511
+  },
+  "test": {
+   "cases": 1986,
+   "station_pct": 100.0,
+   "district_pct": 100.0,
+   "cr_no_pct": 100.0,
+   "date_pct": 100.0,
+   "accused_count_pct": 100.0,
+   "litres_pct": 100.0,
+   "accused_in_register": 2199,
+   "accused_stored": 2199,
+   "sections_vs_p12_reference_number_level": {
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "cells_with_unparsed_token": 0,
+   "cells_with_nothing_parsed": 0,
+   "cells_with_ambiguous_clause_resolved_by_partner": 351,
+   "cells_with_spelling_not_seen_in_2025": 20,
+   "of_those_fully_parsed": 20,
+   "distinct_strings_2026_not_seen_in_2025": 9
+  }
+ },
+ "summaries": {
+  "dev": {
+   "cases": 3112,
+   "summaries_saying_date_or_sections_missing": 0,
+   "sentences": 15560,
+   "sentences_without_a_fact": 3403
+  },
+  "test": {
+   "cases": 1986,
+   "summaries_saying_date_or_sections_missing": 0,
+   "sentences": 9930,
+   "sentences_without_a_fact": 2085
+  }
+ },
+ "legal_core_vs_charged_after": {
+  "dev": {
+   "cases": 3112,
+   "cases_with_core_suggestion_pct": 98.6,
+   "precision": 0.279,
+   "recall": 0.504,
+   "cases_equal_pct": 0.1
+  },
+  "test": {
+   "cases": 1986,
+   "cases_with_core_suggestion_pct": 99.5,
+   "precision": 0.318,
+   "recall": 0.573,
+   "cases_equal_pct": 0.2
+  }
+ },
+ "legal_suggestions_after": {
+  "total": 90917,
+  "by_tier": {
+   "conditional": 9757,
+   "core": 25659,
+   "procedural": 55501
+  },
+  "by_role": {
+   "confiscation": 9321,
+   "general": 760,
+   "penalty": 16718,
+   "procedural": 55501,
+   "prohibition": 8617
+  }
+ },
+ "legal_core_vs_charged_before": {
+  "dev": {
+   "cases": 3112,
+   "cases_with_core_suggestion_pct": 57.1,
+   "precision": 0.239,
+   "recall": 0.253,
+   "cases_equal_pct": 0.1
+  },
+  "test": {
+   "cases": 1986,
+   "cases_with_core_suggestion_pct": 55.0,
+   "precision": 0.238,
+   "recall": 0.24,
+   "cases_equal_pct": 0.2
+  }
+ },
+ "legal_suggestions_before": {
+  "total": 48829,
+  "by_tier": {
+   "conditional": 3034,
+   "core": 14207,
+   "procedural": 31588
+  },
+  "by_role": {
+   "confiscation": 4735,
+   "general": 15,
+   "penalty": 7815,
+   "procedural": 31588,
+   "prohibition": 4676
+  },
+  "most_frequent": [
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "BNSS, 2023 s.105",
+    "cases": 2871
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "BNSS, 2023 s.173",
+    "cases": 2871
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "BNSS, 2023 s.180",
+    "cases": 2871
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "BNSS, 2023 s.185",
+    "cases": 2871
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "BNSS, 2023 s.193",
+    "cases": 2871
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "BNSS, 2023 s.35",
+    "cases": 2871
+   },
+   {
+    "tier": "core",
+    "role": "confiscation",
+    "citation": "A.P. Excise Act, 1968 s.45",
+    "cases": 2865
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "A.P. Excise Act, 1968 s.53",
+    "cases": 2865
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "A.P. Excise Act, 1968 s.57",
+    "cases": 2865
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "A.P. Excise Act, 1968 s.60A",
+    "cases": 2865
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "A.P. Prohibition Act, 1995 s.11A",
+    "cases": 2865
+   },
+   {
+    "tier": "procedural",
+    "role": "procedural",
+    "citation": "A.P. Prohibition Act, 1995 s.21",
+    "cases": 2865
+   },
+   {
+    "tier": "core",
+    "role": "confiscation",
+    "citation": "A.P. Prohibition Act, 1995 s.12",
+    "cases": 1864
+   },
+   {
+    "tier": "core",
+    "role": "penalty",
+    "citation": "A.P. Excise Act, 1968 s.34(a)",
+    "cases": 1864
+   }
+  ]
+ },
+ "charging_practice_2025_describes_2026": {
+  "by_offence_type": {
+   "cases_2026": 1986,
+   "same_as_top_2025_pattern_pct": 88.1,
+   "in_top_2_pct": 97.8,
+   "no_2025_reference": 2,
+   "by_station": false
+  },
+  "by_offence_type_and_station": {
+   "cases_2026": 1986,
+   "same_as_top_2025_pattern_pct": 81.0,
+   "in_top_2_pct": 96.1,
+   "no_2025_reference": 13,
+   "by_station": true
+  }
+ },
+ "consistency": {
+  "stations_differing": 4,
+  "station_rows_compared": 51,
+  "cases_flagged": {
+   "dev": 317,
+   "test": 34
+  }
+ },
+ "hotspots_tune_2025": {
+  "fit_period": [
+   "2025-01-01",
+   "2025-06-30"
+  ],
+  "later_period": [
+   "2025-07-01",
+   "2025-12-31"
+  ],
+  "fit_cases": 1988,
+  "later_cases": 1124,
+  "clusters": 68,
+  "by_count": {
+   "top_10": 7.9,
+   "top_20": 9.2,
+   "top_50": 13.9
+  },
+  "all_clusters": 16.1,
+  "priority_half_life_90": {
+   "top_10": 7.1,
+   "top_20": 8.4,
+   "top_50": 13.5
+  },
+  "priority_half_life_180": {
+   "top_10": 6.5,
+   "top_20": 8.8,
+   "top_50": 13.4
+  },
+  "priority_half_life_365": {
+   "top_10": 6.3,
+   "top_20": 8.8,
+   "top_50": 13.4
+  }
+ },
+ "hotspots_test_2026": {
+  "fit_period": [
+   "2025-01-01",
+   "2025-12-31"
+  ],
+  "later_period": [
+   "2026-01-01",
+   "2026-12-31"
+  ],
+  "fit_cases": 3112,
+  "later_cases": 1986,
+  "clusters": 124,
+  "by_count": {
+   "top_10": 10.7,
+   "top_20": 12.1,
+   "top_50": 16.8
+  },
+  "all_clusters": 25.3,
+  "priority_half_life_180": {
+   "top_10": 7.9,
+   "top_20": 12.9,
+   "top_50": 17.8
+  }
+ },
+ "hotspots_store": {
+  "clusters": 222,
+  "wide_area": 14
+ },
+ "roles": {
+  "users": 17,
+  "scope_sizes_correct": 17,
+  "out_of_scope_checks": 654,
+  "leaks": 0,
+  "ask_p12_question_set": {
+   "asked": 135,
+   "recognised": 135,
+   "with_content": 98,
+   "restricted_stub_only": 20
+  },
+  "ask_register_questions": {
+   "asked": 102,
+   "recognised": 102,
+   "with_content": 99,
+   "restricted_stub_only": 0
+  },
+  "ask_median_s": 0.019,
+  "ask_slowest_s": 0.891,
+  "audit_rows_added": 237,
+  "audit_chain": {
+   "ok": true,
+   "rows_checked": 148815,
+   "head_seq": 148815,
+   "head_hash": "a1ab7f8ec7cdc00c209330c70f207372fa5e26ae85c5eb1bc33b3cd79ca90878"
+  }
+ },
+ "masking": {
+  "masks_in_documents": {
+   "name": 1080,
+   "phone": 24,
+   "vehicle": 66
+  },
+  "left_in_store": {
+   "ten_digit_numbers": 0,
+   "relation_markers_in_place_cells": 0
+  },
+  "place_cells_with_a_person_cue_in_the_workbook": 809,
+  "import_stats": {
+   "cells_with_description_names_masked": 1,
+   "cells_with_phones": 19,
+   "cells_with_place_parts_detail_withheld": 3918,
+   "cells_with_place_parts_masked": 700,
+   "cells_with_vehicles": 63,
+   "description_names_masked": 1,
+   "phones": 24,
+   "place_parts_detail_withheld": 6221,
+   "place_parts_masked": 878,
+   "vehicles": 66
+  }
+ },
+ "persons": {
+  "persons_first_seen_with_12_months_follow_up": 1621,
+  "in_another_case_within_12_months": 161,
+  "base_rate_pct": 9.9,
+  "flag_no_one_accuracy_pct": 90.1,
+  "last_first_case_date_counted": "2025-10-31",
+  "data_end": "2026-10-31",
+  "identity": "pseudonymised_id+village+mandal",
+  "label": "pseudonymised records",
+  "in_2plus_cases": 286
+ },
+ "seconds": 77.8
+}

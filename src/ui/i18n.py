@@ -10,6 +10,7 @@ T = {
     "go_to": ("Go to", "వెళ్ళండి"),
     "jurisdiction": ("Jurisdiction", "అధికార పరిధి"),
     "stations": ("Stations in scope", "పరిధిలోని స్టేషన్లు"),
+    "p_overview": ("Overview", "అవలోకనం"),
     "p_search": ("Search", "శోధన"),
     "p_case": ("Case", "కేసు"),
     "p_person": ("Person", "వ్యక్తి"),

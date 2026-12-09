@@ -1,0 +1,208 @@
+{
+ "store": "data/testdata/ufir_register.db (working copy)",
+ "store_mb": 425.5,
+ "pages": {
+  "hq": {
+   "overview": {
+    "first_s": 2.14,
+    "repeat_s": 0.47,
+    "exceptions": 0,
+    "rendered": "overview"
+   },
+   "hotspots": {
+    "first_s": 0.4,
+    "repeat_s": 0.41,
+    "exceptions": 0,
+    "rendered": "hotspots"
+   },
+   "search (q)": {
+    "first_s": 0.9,
+    "repeat_s": 0.87,
+    "exceptions": 0,
+    "rendered": "search"
+   },
+   "ask (ask)": {
+    "first_s": 0.45,
+    "repeat_s": 0.46,
+    "exceptions": 0,
+    "rendered": "ask"
+   },
+   "case (case)": {
+    "first_s": 1.25,
+    "repeat_s": 0.97,
+    "exceptions": 0,
+    "rendered": "case"
+   },
+   "case (case, tab)": {
+    "first_s": 0.96,
+    "repeat_s": 0.98,
+    "exceptions": 0,
+    "rendered": "case"
+   },
+   "person (person)": {
+    "first_s": 1.1,
+    "repeat_s": 1.18,
+    "exceptions": 0,
+    "rendered": "person"
+   },
+   "networks": {
+    "first_s": 0.95,
+    "repeat_s": 1.02,
+    "exceptions": 0,
+    "rendered": "networks"
+   },
+   "review": {
+    "first_s": 0.39,
+    "repeat_s": 0.35,
+    "exceptions": 0,
+    "rendered": "review"
+   },
+   "audit": {
+    "first_s": 1.34,
+    "repeat_s": 1.27,
+    "exceptions": 0,
+    "rendered": "audit"
+   }
+  },
+  "si_elr": {
+   "overview": {
+    "first_s": 1.0,
+    "repeat_s": 0.45,
+    "exceptions": 0,
+    "rendered": "overview"
+   },
+   "hotspots": {
+    "first_s": 0.4,
+    "repeat_s": 0.42,
+    "exceptions": 0,
+    "rendered": "hotspots"
+   },
+   "search (q)": {
+    "first_s": 0.94,
+    "repeat_s": 0.96,
+    "exceptions": 0,
+    "rendered": "search"
+   },
+   "ask (ask)": {
+    "first_s": 0.42,
+    "repeat_s": 0.39,
+    "exceptions": 0,
+    "rendered": "ask"
+   },
+   "case (case)": {
+    "first_s": 0.92,
+    "repeat_s": 0.98,
+    "exceptions": 0,
+    "rendered": "case"
+   },
+   "case (case, tab)": {
+    "first_s": 0.98,
+    "repeat_s": 0.99,
+    "exceptions": 0,
+    "rendered": "case"
+   },
+   "person (person)": {
+    "first_s": 0.93,
+    "repeat_s": 0.87,
+    "exceptions": 0,
+    "rendered": "person"
+   },
+   "networks": {
+    "first_s": 0.92,
+    "repeat_s": 0.92,
+    "exceptions": 0,
+    "rendered": "networks"
+   },
+   "review": {
+    "first_s": 0.4,
+    "repeat_s": 0.44,
+    "exceptions": 0,
+    "rendered": "review"
+   },
+   "audit": {
+    "first_s": 1.27,
+    "repeat_s": 1.24,
+    "exceptions": 0,
+    "rendered": "audit"
+   }
+  }
+ },
+ "api": {
+  "HQ": {
+   "/cases?limit=20": {
+    "status": 200,
+    "seconds": 0.54
+   },
+   "/cases/<case>": {
+    "status": 200,
+    "seconds": 0.01
+   },
+   "/cases/<case>/facts": {
+    "status": 200,
+    "seconds": 0.01
+   },
+   "/cases/<case>/legal": {
+    "status": 200,
+    "seconds": 0.01
+   },
+   "/hotspots": {
+    "status": 200,
+    "seconds": 0.15
+   },
+   "/search?q=Eluru": {
+    "status": 200,
+    "seconds": 0.04
+   },
+   "/audit?limit=20": {
+    "status": 200,
+    "seconds": 0.91
+   },
+   "/audit/verify": {
+    "status": 200,
+    "seconds": 1.74
+   },
+   "POST /ask": {
+    "status": 200,
+    "seconds": 0.04
+   }
+  },
+  "SI": {
+   "/cases?limit=20": {
+    "status": 200,
+    "seconds": 0.54
+   },
+   "/cases/<case>": {
+    "status": 200,
+    "seconds": 0.01
+   },
+   "/cases/<case>/facts": {
+    "status": 200,
+    "seconds": 0.0
+   },
+   "/cases/<case>/legal": {
+    "status": 200,
+    "seconds": 0.01
+   },
+   "/hotspots": {
+    "status": 200,
+    "seconds": 0.02
+   },
+   "/search?q=Eluru": {
+    "status": 200,
+    "seconds": 0.03
+   },
+   "/audit?limit=20": {
+    "status": 200,
+    "seconds": 0.8
+   },
+   "/audit/verify": {
+    "status": 200,
+    "seconds": 1.75
+   },
+   "POST /ask": {
+    "status": 200,
+    "seconds": 0.03
+   }
+  }
+ }
+}

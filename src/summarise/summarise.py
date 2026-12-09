@@ -180,6 +180,10 @@ def build_summary(case_id: str, con: sqlite3.Connection | None = None, lang: str
     if not meta:
         raise KeyError(f"{case_id} not in {DB_PATH}; run src.extract.run first")
     facts = load_case_facts(con, case_id)
+    if meta["documents"] and all(d["doc_type"] == "register" for d in meta["documents"]):
+        # P13: a register row has no narrative - summarise what the row holds (src/register/summary.py)
+        from ..register.summary import build_register_summary
+        return build_register_summary(case_id, facts, meta, lang)
     by_doc: dict[str, list[dict]] = defaultdict(list)
     for f in facts:
         by_doc[f["doc_id"]].append(f)

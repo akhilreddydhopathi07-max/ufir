@@ -23,6 +23,7 @@ from pathlib import Path
 
 from .audit import log as audit
 from .extract.store import DB_PATH, load_case_facts, load_case_meta
+from .ingest import jurisdiction as _jurisdiction
 from .ingest.jurisdiction import load_jurisdictions, station_code_from_case_id
 
 _DB = {"path": DB_PATH}
@@ -45,22 +46,81 @@ CREATE INDEX IF NOT EXISTS idx_dec_obj ON officer_decisions(object_type, object_
 """
 
 
+SYNTHETIC_LABEL = "prototype on synthetic data — no real case records used"
+REGISTER_DB = Path(DB_PATH).parent / "testdata" / "ufir_register.db"      # built by `python3 -m src.register.build`
+_STORE = {"kind": "synthetic", "label": SYNTHETIC_LABEL}
+_SYNTHETIC_DEMO_USERS: dict = {}
+
+
+def _store_meta(path: Path) -> dict:
+    """store_meta of a store (written by the register importer); {} for the synthetic store or a missing file."""
+    try:
+        con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        try:
+            return dict(con.execute("SELECT key, value FROM store_meta"))
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return {}
+
+
 def configure(db_path: Path | str) -> None:
-    """Point the service at another store (tests, demo mode)."""
+    """Point the service at another store (tests, demo mode, the Department's test register).
+
+    P13: the store says what it is. A register store (store_meta.kind = 'register') switches the jurisdiction register to the
+    14 test stations and the sign-in list to HQ, the two districts and one SI per station; any other store switches back."""
     _DB["path"] = Path(db_path)
     _cache_key.cache_clear()
+    meta = _store_meta(Path(db_path))
+    if not _SYNTHETIC_DEMO_USERS:
+        _SYNTHETIC_DEMO_USERS.update(DEMO_USERS)
+    if meta.get("kind") == "register":
+        _jurisdiction.set_active(_jurisdiction.TESTDATA_JURISDICTIONS)
+        _STORE.update(kind="register", label=meta.get("label") or "Department test data")
+        users = load_jurisdictions()["meta"].get("demo_users") or {}
+        DEMO_USERS.clear(); DEMO_USERS.update({k: tuple(v) for k, v in users.items()})
+    else:
+        _jurisdiction.set_active(None)
+        _STORE.update(kind="synthetic", label=SYNTHETIC_LABEL)
+        DEMO_USERS.clear(); DEMO_USERS.update(_SYNTHETIC_DEMO_USERS)
+
+
+def store_info() -> dict:
+    """kind ('synthetic' | 'register'), the footer label for screens and slides, and the store path."""
+    return {**_STORE, "path": str(_DB["path"]), "is_register": _STORE["kind"] == "register"}
+
+
+def is_register() -> bool:
+    return _STORE["kind"] == "register"
+
+
+def default_user() -> str:
+    """The sign-in the dashboard opens with: SI Machilipatnam on the synthetic store, the first SI on the register store."""
+    if "si_mtm" in DEMO_USERS:
+        return "si_mtm"
+    return next((u for u, v in DEMO_USERS.items() if v[0] == "SI"), next(iter(DEMO_USERS)))
 
 
 def select_store() -> dict:
     """data/ufir.db when it exists (the full local pipeline). Otherwise — a fresh clone or the hosted demo — a working copy
     of the prebuilt demo/ufir_demo.db.gz in the temp folder, refreshed every 24 h (src/demo_db.py). UFIR_DEMO=1 forces the
-    demo store even when data/ufir.db exists."""
+    demo store even when data/ufir.db exists.
+
+    P13 - UFIR_STORE chooses the store for the API and the dashboard: unset or "synthetic" = the behaviour above;
+    "testdata" = data/testdata/ufir_register.db (the Department's test register); anything else = a path to a store."""
+    choice = os.environ.get("UFIR_STORE", "").strip()
+    if choice and choice.lower() != "synthetic":
+        path = REGISTER_DB if choice.lower() in ("testdata", "register") else Path(choice)
+        if not path.exists():
+            raise FileNotFoundError(f"UFIR_STORE={choice}: store not found at {path} — build it with: python3 -m src.register.build --xlsx <TESTDATA.xlsx>")
+        configure(path)
+        return {"mode": _STORE["kind"], "path": path}
     if os.environ.get("UFIR_DEMO", "") != "1" and Path(DB_PATH).exists():
         info = {"mode": "local", "path": Path(DB_PATH)}
     else:
         from .demo_db import ensure_runtime_copy
         info = {"mode": "demo", **ensure_runtime_copy()}
-    if Path(_DB["path"]) != Path(info["path"]):
+    if Path(_DB["path"]) != Path(info["path"]) or _STORE["kind"] != "synthetic":
         configure(info["path"])
     return info
 
@@ -123,6 +183,8 @@ def make_user(role: str, jurisdiction: str | None = None, user_id: str | None = 
             raise ValueError(f"unknown station code {jurisdiction!r}")
         s = j[jurisdiction]
         return User(user_id or f"si_{jurisdiction.lower()}", name or f"SI {s['station']}", "SI", jurisdiction, s["circle"], s["district"], frozenset([jurisdiction]))
+    if role == "CI" and is_register():
+        raise ValueError("the Circle Inspector view is " + (load_jurisdictions()["meta"].get("circle_status") or "pending a station → circle list"))
     if role == "CI":
         st = frozenset(c for c, s in j.items() if s["circle"].lower() == (jurisdiction or "").lower())
         if not st:
@@ -334,6 +396,8 @@ def get_facts(user: User, case_id: str, status: str | None = None) -> dict:
 def search_persons(user: User, q: str, limit: int = 20, min_score: float = 0.8) -> dict:
     from .resolve.normalise import normalise_name
     from .resolve.resolver import _token_similarity
+    if is_register():
+        return _search_pseudonymised(user, q, limit)
     qp = normalise_name(q or "")
     if not qp.keys:
         return {"query": q, "persons": [], "restricted": []}
@@ -578,8 +642,25 @@ def get_legal(user: User, case_id: str) -> dict:
         s["officer_decision"] = ds.get(s["suggestion_id"])
     for f in flags:
         f["officer_decision"] = df.get(f["flag_id"])
-    return {"case_id": case_id, "era": meta[0] if meta else None, "offence_date": meta[1] if meta else None,
-            "notes": json.loads(meta[2]) if meta and meta[2] else [], "suggestions": sug, "flags": flags}
+    out = {"case_id": case_id, "era": meta[0] if meta else None, "offence_date": meta[1] if meta else None,
+           "notes": json.loads(meta[2]) if meta and meta[2] else [], "suggestions": sug, "flags": flags}
+    if is_register():
+        out["charged"] = _charged_and_practice(case_id)
+    return out
+
+
+def _charged_and_practice(case_id: str) -> dict:
+    """P13: what the register says officers charged in this case, and how the same offence type was charged in 2025.
+    Aggregates over all stations (counts only). 'What officers charged' - not ground truth."""
+    con = _con()
+    r = con.execute("SELECT nature, charge_pattern, charge_base FROM register_cases WHERE case_id=?", (case_id,)).fetchone()
+    if not r:
+        con.close()
+        return {}
+    practice = [{"pattern": p, "cases_2025": n, "share_2025": sh} for p, n, sh in con.execute(
+        "SELECT pattern, n_ref, share_ref FROM charge_practice WHERE nature=? AND n_ref>0 ORDER BY n_ref DESC LIMIT 3", (r[0],))]
+    con.close()
+    return {"offence_type": r[0], "charged": r[1], "charged_section_level": r[2], "practice_2025": practice}
 
 
 # ------------------------------------------------------------------------------------------------ review queues
@@ -742,6 +823,16 @@ def decide_consistency_flag(user: User, flag_id: str, action: str, reason: str =
 # ------------------------------------------------------------------------------------------------ hotspots
 def hotspots(user: User, offence: str | None = None, start: str | None = None, end: str | None = None) -> dict:
     from .hotspots.hotspots import detect, detect_all, geocode_cases
+    if is_register():                       # P13: register coordinates and the stored ranked clusters
+        from .hotspots.ranking import register_points
+        con = _con()
+        pts = register_points(con, start, end, set(user.stations))
+        con.close()
+        cl = [c for c in ranked_hotspots(user, offence)["clusters"] if (start is None or c["last"] >= start) and (end is None or c["first"] <= end)]
+        by = defaultdict(list)
+        for c in cl:
+            by[c["offence"]].append(c)
+        return {"points": [p for p in pts if offence is None or p["offence"] == offence], "clusters": dict(by), "ranked": cl}
     con = _con()
     pts = geocode_cases(con, stations=set(user.stations))
     con.close()
@@ -919,3 +1010,112 @@ def repeat_offenders(user: User, min_cases: int = 2) -> dict:
                         "repeat_in_scope": len(vis) >= min_cases, "linked_elsewhere": _stubs(acc - set(vis), user)})
     out.sort(key=lambda x: (-len(x["cases_in_scope"]), x["name"]))
     return {"persons": out}
+
+
+# ------------------------------------------------------------------------------------------------ register store (P13)
+# Everything below reads the Department's test register (store_meta.kind = 'register'). Scope is applied in SQL through the
+# user's station codes before anything is aggregated, so an SI's totals are the SI's station only.
+PSEUDONYMISED_LABEL = "pseudonymised records"
+
+
+def _search_pseudonymised(user: User, q: str, limit: int = 20) -> dict:
+    """Register accused are 'Test Accused-N': names cannot be matched by spelling, only by the pseudonymised id."""
+    m = re.search(r"(\d+)\s*$", (q or "").strip()) or re.search(r"accused\D{0,3}(\d+)", q or "", re.I)
+    if not m:
+        return {"query": q, "persons": [], "restricted": [], "note": "accused are pseudonymised: search by the id number, e.g. Test Accused-123"}
+    want = f"Test Accused-{int(m.group(1))}"
+    out, hidden = [], set()
+    for pid, ms in _idx()["mentions"].items():
+        if not any(nm == want for _, _, _, nm in ms):
+            continue
+        vis = [c for _, c, _, _ in ms if user.sees(c)]
+        if not vis:
+            hidden.update(c for _, c, _, _ in ms)
+            continue
+        out.append({"person_id": pid, "name": _display_name(user, pid), "score": 1.0, "matched_spellings": [want], "roles": ["accused"],
+                    "n_cases_in_scope": len(set(vis)), "linked_elsewhere": _stubs((c for _, c, _, _ in ms if not user.sees(c)), user)})
+    out.sort(key=lambda p: (-p["n_cases_in_scope"], p["name"]))
+    return {"query": q, "persons": out[:limit], "restricted": _stubs(hidden, user) if not out else [], "label": PSEUDONYMISED_LABEL}
+
+
+def _reg_filter(user: User, station: str | None = None, nature: str | None = None, start: str | None = None, end: str | None = None,
+                district: str | None = None) -> tuple[str, list]:
+    codes = sorted(user.stations if station is None else ({station} & set(user.stations)))
+    where = [f"station_code IN ({','.join('?' * len(codes))})" if codes else "0"]
+    args: list = list(codes)
+    for col, op, v in (("nature", "=", nature), ("date", ">=", start), ("date", "<=", end), ("district", "=", district)):
+        if v:
+            where.append(f"{col} {op} ?"); args.append(v)
+    return " AND ".join(where), args
+
+
+def register_summary(user: User, group_by: str = "station", station: str | None = None, nature: str | None = None, start: str | None = None,
+                     end: str | None = None, district: str | None = None) -> dict:
+    """Cases and seizures from the register's structured columns, grouped by station | offence | month | year | district."""
+    if not is_register():
+        return {"error": "register questions need the test-data store"}
+    if station and station not in user.stations:
+        return {**restricted(_jur().get(station, {}).get("district"), user), "rows": []}
+    col = {"station": "station", "offence": "nature", "month": "substr(date,1,7)", "year": "substr(date,1,4)", "district": "district"}.get(group_by)
+    if not col:
+        raise ValueError("group_by must be station, offence, month, year or district")
+    where, args = _reg_filter(user, station, nature, start, end, district)
+    con = _con()
+    q = (f"SELECT {col} AS k, COUNT(*), ROUND(SUM(litres),1), ROUND(SUM(kgs),1), SUM(vehicles), SUM(n_arrested), SUM(n_to_arrest), MIN(date), MAX(date) "
+         f"FROM register_cases WHERE {where} GROUP BY k ORDER BY " + ("k" if group_by in ("month", "year") else "COUNT(*) DESC"))
+    rows = [{"key": r[0], "cases": r[1], "litres": r[2] or 0, "kgs": r[3] or 0, "vehicles": r[4] or 0, "arrested": r[5] or 0, "to_be_arrested": r[6] or 0,
+             "first": r[7], "last": r[8]} for r in con.execute(q, args)]
+    con.close()
+    tot = {k: round(sum(r[k] for r in rows), 1) for k in ("cases", "litres", "kgs", "vehicles", "arrested", "to_be_arrested")}
+    return {"group_by": group_by, "filters": {"station": station, "nature": nature, "start": start, "end": end, "district": district},
+            "rows": rows, "total": tot, "stations_in_scope": len(user.stations), "source": "register structured columns"}
+
+
+def ranked_hotspots(user: User, offence: str | None = None, limit: int | None = None) -> dict:
+    """Ranked hotspots lying wholly inside the user's stations, with the fixed parameters they were built with."""
+    from .hotspots.ranking import load_ranked, params
+    con = _con()
+    cl = load_ranked(con, None if user.role == "HQ" else set(user.stations), offence, None)
+    con.close()
+    for i, c in enumerate(cl, 1):
+        c["rank_in_scope"] = i
+    return {"clusters": cl[:limit] if limit else cl, "total": len(cl), "params": params(), "as_of": cl[0]["as_of"] if cl else None}
+
+
+def consistency_view(user: User) -> dict:
+    """How each offence type was charged (2025 reference year) and, per station in scope, whether the station's most used
+    section-level pattern differs from the one most used overall. For legal-cell review - never an error list."""
+    con = _con()
+    practice = [{"offence_type": r[0], "pattern": r[1], "cases_2025": r[2], "share_2025": r[3], "cases_all": r[4], "rank_2025": r[5]}
+                for r in con.execute("SELECT nature, pattern, n_ref, share_ref, n_all, rank_ref FROM charge_practice WHERE n_ref > 0 ORDER BY nature, n_ref DESC")]
+    stations = [{"offence_type": r[0], "station_code": r[1], "station": r[2], "district": r[3], "cases": r[4], "top_pattern": r[5], "top_share": r[6],
+                 "overall_pattern": r[7], "share_of_overall_pattern": r[8], "differs": bool(r[9])}
+                for r in con.execute("SELECT * FROM station_practice ORDER BY differs DESC, n_cases DESC") if r[1] in user.stations]
+    n_flag = sum(1 for (cid,) in con.execute("SELECT case_id FROM consistency_flags") if user.sees(cid))
+    con.close()
+    return {"practice": practice, "stations": stations, "stations_differing": sum(s["differs"] for s in stations), "cases_flagged_in_scope": n_flag,
+            "note": "Patterns are what officers charged, after normalising the spelling of sections. A difference is for legal-cell review, not an error."}
+
+
+def base_rate() -> dict:
+    con = _con()
+    r = con.execute("SELECT value FROM store_meta WHERE key='base_rate'").fetchone()
+    con.close()
+    return json.loads(r[0]) if r else {}
+
+
+def overview(user: User) -> dict:
+    """HQ / district / station overview on the register: cases, seizures, ranked hotspots, consistency - all within scope."""
+    if not is_register():
+        return {"error": "the overview needs the test-data store"}
+    by_station = register_summary(user, "station")
+    con = _con()
+    where, args = _reg_filter(user)
+    persons_named = con.execute(f"SELECT SUM(n_accused_named), SUM(has_placeholder_id) FROM register_cases WHERE {where}", args).fetchone()
+    scoped_rep = sum(1 for p in repeat_offenders(user)["persons"] if p["repeat_in_scope"])
+    con.close()
+    return {"label": _STORE["label"], "scope": user.jurisdiction, "total": by_station["total"], "by_station": by_station["rows"],
+            "by_offence": register_summary(user, "offence")["rows"], "by_month": register_summary(user, "month")["rows"],
+            "by_year": register_summary(user, "year")["rows"], "hotspots": ranked_hotspots(user, limit=10),
+            "consistency": consistency_view(user), "accused_entries": persons_named[0] or 0, "cases_with_placeholder_id": persons_named[1] or 0,
+            "repeat_accused_in_scope": scoped_rep, "base_rate": base_rate() if user.role == "HQ" else {}, "persons_label": PSEUDONYMISED_LABEL}

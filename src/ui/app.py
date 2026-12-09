@@ -33,14 +33,17 @@ ss = st.session_state
 PAGES = ["search", "ask", "case", "person", "networks", "hotspots", "review", "audit"]
 FIELD_COLOR = {"person": "#dbeafe", "seizure": "#fde68a", "place": "#d1fae5", "date": "#ede9fe", "section": "#fee2e2", "vehicle": "#fce7f3",
                "phone": "#fce7f3", "station": "#e5e7eb", "district": "#e5e7eb", "cr_no": "#e5e7eb", "event": "#e0f2fe"}
-STORE = S.select_store()          # local data/ufir.db, or the demo store (fresh clone / hosted)
+STORE = S.select_store()          # local data/ufir.db, the demo store (fresh clone / hosted), or UFIR_STORE=testdata (P13)
+IS_REGISTER = S.is_register()     # the Department's test register: overview page first, ranked hotspots, test-data sign-ins
+if IS_REGISTER:
+    PAGES = ["overview"] + PAGES
 
 # ------------------------------------------------------------------------------------------------ state, deep links
 if "init" not in ss:
     qp = st.query_params
-    ss.user_id = qp.get("user") if qp.get("user") in S.DEMO_USERS else "si_mtm"
+    ss.user_id = qp.get("user") if qp.get("user") in S.DEMO_USERS else S.default_user()
     ss.lang = qp.get("lang") if qp.get("lang") in ("en", "te") else "en"
-    ss.nav = qp.get("page") if qp.get("page") in PAGES else "search"
+    ss.nav = qp.get("page") if qp.get("page") in PAGES else PAGES[0]
     ss.case_id = qp.get("case")
     ss.person_id = qp.get("person")
     ss.network_id = qp.get("network") or "NET003"
@@ -184,7 +187,8 @@ with st.sidebar:
     st.divider()
     st.radio(tr("go_to"), PAGES, key="nav", format_func=lambda p: tr("p_" + p))
 
-st.markdown(f'<div class="ufir-banner"><div><div class="t">{esc(tr("app_title"))}</div><div class="s">{esc(tr("dept"))}</div></div>'
+_dept = ("Prohibition & Excise Department, Andhra Pradesh · " + S.store_info()["label"]) if IS_REGISTER else tr("dept")
+st.markdown(f'<div class="ufir-banner"><div><div class="t">{esc(tr("app_title"))}</div><div class="s">{esc(_dept)}</div></div>'
             f'<div class="u">{esc(S.DEMO_USERS[ss.user_id][2])}<br>{esc(rl)} · {esc(user.jurisdiction)}</div></div>', unsafe_allow_html=True)
 if STORE["mode"] == "demo":
     st.markdown(f'<div class="demo-note">{esc(tr("demo_note"))}</div>', unsafe_allow_html=True)
@@ -432,6 +436,13 @@ def page_case():
                                 show_decision_result(S.decide_legal_suggestion(user, s["suggestion_id"], a_, rsn, ec or None))
                                 st.rerun()
         with rc:
+            ch = lg.get("charged") or {}
+            if ch:                              # P13, register store: what officers charged + common practice (for legal-cell review)
+                st.markdown("**Charged in the register**")
+                st.markdown(f'<div class="flag">{esc(ch["charged"])}<br><span class="small">{esc(ch["offence_type"])}</span></div>', unsafe_allow_html=True)
+                if ch.get("practice_2025"):
+                    st.caption("How this offence type was charged in 2025 (what officers charged — for legal-cell review): "
+                               + "; ".join(f"{p['pattern']} — {100 * p['share_2025']:.0f}%" for p in ch["practice_2025"]))
             st.markdown(f"**{tr('flags')}**")
             if not lg["flags"]:
                 st.caption(tr("no_flags"))
@@ -556,9 +567,9 @@ def page_ask():
                     cols[i % 6].button(cid, key=f"askc_{cid}", on_click=goto, args=("case",), kwargs={"case_id": cid}, width="stretch")
             st.caption(tr("ask_logged", seq=ans.get("audit_seq", "—")))
     st.markdown(f"**{tr('ask_examples')}**")
-    for intent, exs in A.EXAMPLES.items():
+    for intent, exs in A.examples().items():
         cols = st.columns([2.2] + [1.6] * 3)
-        cols[0].caption(A.LABEL[intent][1 if te() else 0])
+        cols[0].caption(A.label(intent)[1 if te() else 0])
         for col, e in zip(cols[1:], exs):
             col.button(e, key=f"askx_{e}", on_click=lambda e=e: (ss.__setitem__("ask_q", e), ss.__setitem__("ask_go", True)), width="stretch")
     st.divider()
@@ -842,5 +853,12 @@ def page_audit():
                  hide_index=True, width="stretch", height=520)
 
 
-{"search": page_search, "ask": page_ask, "case": page_case, "person": page_person, "networks": page_networks, "hotspots": page_hotspots,
- "review": page_review, "audit": page_audit}[ss.nav]()
+_PAGES = {"search": page_search, "ask": page_ask, "case": page_case, "person": page_person, "networks": page_networks, "hotspots": page_hotspots,
+          "review": page_review, "audit": page_audit}
+if IS_REGISTER:
+    from src.ui import register_pages as RP
+    _PAGES["overview"] = lambda: RP.page_overview(S, user, str(STORE["path"]))
+    _PAGES["hotspots"] = lambda: RP.page_hotspots(S, user, str(STORE["path"]))
+_PAGES[ss.nav]()
+if IS_REGISTER:
+    st.caption(S.store_info()["label"])
