@@ -16,7 +16,8 @@
 - [ ] Terminal A: `$env:UFIR_STORE = "demo"; $env:UFIR_OFFLINE_MAP = "1"; streamlit run src/ui/app.py --server.port 8501`
 - [ ] Terminal B (new window): `streamlit run src/ui/app.py --server.port 8502` → banner says "prototype on synthetic data".
 - [ ] Port 8501 banner and footer say "Department test data: accused pseudonymised, personal details masked".
-- [ ] Run the whole script in `demo-script-testdata.md`. The three questions in segment 3 must be entries 148,579, 148,580 and 148,581.
+- [ ] Run the whole script in `demo-script-testdata.md`, slides included (presenting path: slides 1, 3, 19 → demo → 20, 21, 16). The three questions in segment 3 must be entries 148,579, 148,580 and 148,581.
+- [ ] Legal block order: Korukonda's own charging → the HQ consistency tab → the demo case's suggestion with statute text → "the officer decides; the offence-to-section map awaits the legal cell's validation".
 - [ ] **Map:** with Wi-Fi off the interactive map has no background. The **Offline map** switch draws the same ranked hotspots with no network; `UFIR_OFFLINE_MAP=1` makes it the default. Slide 19 carries the same picture (`proposal/assets/testdata_ranked_hotspots_top20.png`). Decide now which one you will show.
 - [ ] Synthetic segment: the Telugu FIR renders in Telugu script (font present on this laptop).
 - [ ] Telugu toggle on the HQ overview shows Telugu labels. Ask a Telugu speaker on the team to read the two new pages once: the labels were written for this round and have not been proofread.
@@ -25,15 +26,15 @@
 
 | Segment | Target | Run 1 | Run 2 |
 |---|---|---|---|
-| 1 Problem | 1:00 | | |
-| 2 HQ view | 3:00 | | |
-| 3 SI view | 3:00 | | |
-| 4 Beyond the register (synthetic) | 2:30 | | |
+| 1 Slides 1, 3, 19 | 2:00 | | |
+| 2 HQ view | 2:30 | | |
+| 3 SI view, ending with the legal block | 3:30 | | |
+| 4 Beyond the register (synthetic) | 2:00 | | |
 | 5 Trust | 1:30 | | |
-| 6 Pilot and data requests | 1:00 | | |
-| Total | 12:00 | | |
+| 6 Slides 20, 21, 16 | 2:00 | | |
+| Total before questions | 13:30 | | |
 
-If over 12:30, cut in this order: the "Cases and seizures" tab (segment 2); the second question in segment 3; the draft tab in segment 4.
+If over 13:30, cut in this order: slide 16; the draft tab in segment 4; the "Cases and seizures" tab in segment 2.
 
 ## Reset between rehearsals
 

@@ -35,6 +35,8 @@ T = {
                     "ప్రతి నేర రకానికి నమోదైన అభియోగాలు — 2025లో అధికారులు నమోదు చేసినవి, సెక్షన్ల రాత పద్ధతిని ఏకరూపం చేసిన తర్వాత"),
     "review_note": ("Patterns are what officers charged, after normalising the spelling of sections. A difference is for legal-cell review, not an error.",
                     "ఇవి అధికారులు నమోదు చేసిన అభియోగాలు (సెక్షన్ల రాతను ఏకరూపం చేసిన తర్వాత). తేడా న్యాయ విభాగం సమీక్ష కోసం మాత్రమే, తప్పు కాదు."),
+    "own_practice": ("How {j} charged each offence type — what officers charged, all dates",
+                     "{j} లో ప్రతి నేర రకానికి నమోదైన అభియోగాలు — అధికారులు నమోదు చేసినవి, అన్ని తేదీలు"),
     "differs": ("Stations whose usual charge differs from the common one: {n} — for legal-cell review",
                 "సాధారణ అభియోగానికి భిన్నంగా నమోదు చేసే స్టేషన్లు: {n} — న్యాయ విభాగం సమీక్ష కోసం"),
     "rare": ("{n} cases in this jurisdiction carry a charge used in fewer than 10% of 2025 cases of the same offence type.",
@@ -193,6 +195,16 @@ def page_overview(S, user, store_path: str, lang: str = "en"):
                             L("c_share", lang): f"{100 * p['share_2025']:.0f}%", L("c_all", lang): p["cases_all"]}
                            for p in cv["practice"] if p["cases_2025"] >= 10])
         st.dataframe(pr, hide_index=True, width="stretch", height=280)
+        # how the stations in scope charged each offence type (all rows, not only the ones that differ)
+        own = pd.DataFrame([{L("c_station", lang): s["station"], L("offence", lang): s["offence_type"], L("c_cases", lang): s["cases"],
+                             L("c_st_mostly", lang): s["top_pattern"], L("c_sh", lang): f"{100 * s['top_share']:.0f}%",
+                             L("c_most", lang): s["overall_pattern"]} for s in sorted(cv["stations"], key=lambda s: (s["station"], -s["cases"]))])
+        if user.role == "HQ":
+            with st.expander(L("own_practice", lang, j=o["scope"])):
+                st.dataframe(own, hide_index=True, width="stretch")
+        elif len(own):
+            st.markdown("**" + L("own_practice", lang, j=o["scope"]) + "**")
+            st.dataframe(own, hide_index=True, width="stretch")
         diff = [s for s in cv["stations"] if s["differs"]]
         st.markdown("**" + L("differs", lang, n=len(diff)) + "**")
         if diff:
