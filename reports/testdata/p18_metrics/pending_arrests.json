@@ -1,0 +1,500 @@
+{
+ "note": "All 5,098 cases; age counted to the register's last date (2026-10-31). As recorded in the register; later arrests may not be recorded. Counts only.",
+ "total": {
+  "cases": 1321,
+  "cases_with_a_named_entry": 135,
+  "cases_placeholder_id_only": 1186,
+  "entries_named": 146,
+  "entries_placeholder_id": 1292,
+  "by_band": {
+   "0-90": {
+    "cases_named": 17,
+    "cases_placeholder_id_only": 132,
+    "entries_named": 17,
+    "entries_placeholder_id": 139
+   },
+   "91-180": {
+    "cases_named": 18,
+    "cases_placeholder_id_only": 153,
+    "entries_named": 19,
+    "entries_placeholder_id": 162
+   },
+   "181-365": {
+    "cases_named": 25,
+    "cases_placeholder_id_only": 271,
+    "entries_named": 26,
+    "entries_placeholder_id": 305
+   },
+   "over 365": {
+    "cases_named": 75,
+    "cases_placeholder_id_only": 630,
+    "entries_named": 84,
+    "entries_placeholder_id": 686
+   }
+  }
+ },
+ "per_station": {
+  "BMD": {
+   "cases": 0,
+   "cases_with_a_named_entry": 0,
+   "cases_placeholder_id_only": 0,
+   "entries_named": 0,
+   "entries_placeholder_id": 0,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "181-365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "over 365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    }
+   }
+  },
+  "CTP": {
+   "cases": 270,
+   "cases_with_a_named_entry": 23,
+   "cases_placeholder_id_only": 247,
+   "entries_named": 23,
+   "entries_placeholder_id": 262,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 14,
+     "entries_named": 0,
+     "entries_placeholder_id": 15
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 5,
+     "entries_named": 0,
+     "entries_placeholder_id": 5
+    },
+    "181-365": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 39,
+     "entries_named": 1,
+     "entries_placeholder_id": 43
+    },
+    "over 365": {
+     "cases_named": 22,
+     "cases_placeholder_id_only": 189,
+     "entries_named": 22,
+     "entries_placeholder_id": 199
+    }
+   }
+  },
+  "DVP": {
+   "cases": 28,
+   "cases_with_a_named_entry": 11,
+   "cases_placeholder_id_only": 17,
+   "entries_named": 12,
+   "entries_placeholder_id": 19,
+   "by_band": {
+    "0-90": {
+     "cases_named": 3,
+     "cases_placeholder_id_only": 7,
+     "entries_named": 3,
+     "entries_placeholder_id": 7
+    },
+    "91-180": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 3,
+     "entries_named": 1,
+     "entries_placeholder_id": 4
+    },
+    "181-365": {
+     "cases_named": 3,
+     "cases_placeholder_id_only": 3,
+     "entries_named": 4,
+     "entries_placeholder_id": 4
+    },
+    "over 365": {
+     "cases_named": 4,
+     "cases_placeholder_id_only": 4,
+     "entries_named": 4,
+     "entries_placeholder_id": 4
+    }
+   }
+  },
+  "ELR": {
+   "cases": 1,
+   "cases_with_a_named_entry": 0,
+   "cases_placeholder_id_only": 1,
+   "entries_named": 0,
+   "entries_placeholder_id": 1,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 1,
+     "entries_named": 0,
+     "entries_placeholder_id": 1
+    },
+    "181-365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "over 365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    }
+   }
+  },
+  "JRG": {
+   "cases": 27,
+   "cases_with_a_named_entry": 4,
+   "cases_placeholder_id_only": 23,
+   "entries_named": 4,
+   "entries_placeholder_id": 24,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "181-365": {
+     "cases_named": 3,
+     "cases_placeholder_id_only": 5,
+     "entries_named": 3,
+     "entries_placeholder_id": 5
+    },
+    "over 365": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 18,
+     "entries_named": 1,
+     "entries_placeholder_id": 19
+    }
+   }
+  },
+  "KKL": {
+   "cases": 1,
+   "cases_with_a_named_entry": 1,
+   "cases_placeholder_id_only": 0,
+   "entries_named": 1,
+   "entries_placeholder_id": 0,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "91-180": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 1,
+     "entries_placeholder_id": 0
+    },
+    "181-365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "over 365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    }
+   }
+  },
+  "KRK": {
+   "cases": 207,
+   "cases_with_a_named_entry": 23,
+   "cases_placeholder_id_only": 184,
+   "entries_named": 25,
+   "entries_placeholder_id": 200,
+   "by_band": {
+    "0-90": {
+     "cases_named": 4,
+     "cases_placeholder_id_only": 35,
+     "entries_named": 4,
+     "entries_placeholder_id": 37
+    },
+    "91-180": {
+     "cases_named": 6,
+     "cases_placeholder_id_only": 26,
+     "entries_named": 6,
+     "entries_placeholder_id": 27
+    },
+    "181-365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 48,
+     "entries_named": 0,
+     "entries_placeholder_id": 54
+    },
+    "over 365": {
+     "cases_named": 13,
+     "cases_placeholder_id_only": 75,
+     "entries_named": 15,
+     "entries_placeholder_id": 82
+    }
+   }
+  },
+  "KVU": {
+   "cases": 16,
+   "cases_with_a_named_entry": 2,
+   "cases_placeholder_id_only": 14,
+   "entries_named": 2,
+   "entries_placeholder_id": 17,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "181-365": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 3,
+     "entries_named": 1,
+     "entries_placeholder_id": 4
+    },
+    "over 365": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 11,
+     "entries_named": 1,
+     "entries_placeholder_id": 13
+    }
+   }
+  },
+  "NDD": {
+   "cases": 0,
+   "cases_with_a_named_entry": 0,
+   "cases_placeholder_id_only": 0,
+   "entries_named": 0,
+   "entries_placeholder_id": 0,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "181-365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    },
+    "over 365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 0,
+     "entries_named": 0,
+     "entries_placeholder_id": 0
+    }
+   }
+  },
+  "NZD": {
+   "cases": 139,
+   "cases_with_a_named_entry": 24,
+   "cases_placeholder_id_only": 115,
+   "entries_named": 25,
+   "entries_placeholder_id": 117,
+   "by_band": {
+    "0-90": {
+     "cases_named": 2,
+     "cases_placeholder_id_only": 1,
+     "entries_named": 2,
+     "entries_placeholder_id": 2
+    },
+    "91-180": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 5,
+     "entries_named": 1,
+     "entries_placeholder_id": 5
+    },
+    "181-365": {
+     "cases_named": 3,
+     "cases_placeholder_id_only": 26,
+     "entries_named": 3,
+     "entries_placeholder_id": 27
+    },
+    "over 365": {
+     "cases_named": 18,
+     "cases_placeholder_id_only": 83,
+     "entries_named": 19,
+     "entries_placeholder_id": 83
+    }
+   }
+  },
+  "PLV": {
+   "cases": 56,
+   "cases_with_a_named_entry": 1,
+   "cases_placeholder_id_only": 55,
+   "entries_named": 1,
+   "entries_placeholder_id": 60,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 3,
+     "entries_named": 0,
+     "entries_placeholder_id": 3
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 10,
+     "entries_named": 0,
+     "entries_placeholder_id": 12
+    },
+    "181-365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 19,
+     "entries_named": 0,
+     "entries_placeholder_id": 21
+    },
+    "over 365": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 23,
+     "entries_named": 1,
+     "entries_placeholder_id": 24
+    }
+   }
+  },
+  "RGP": {
+   "cases": 69,
+   "cases_with_a_named_entry": 18,
+   "cases_placeholder_id_only": 51,
+   "entries_named": 18,
+   "entries_placeholder_id": 52,
+   "by_band": {
+    "0-90": {
+     "cases_named": 5,
+     "cases_placeholder_id_only": 22,
+     "entries_named": 5,
+     "entries_placeholder_id": 22
+    },
+    "91-180": {
+     "cases_named": 6,
+     "cases_placeholder_id_only": 8,
+     "entries_named": 6,
+     "entries_placeholder_id": 9
+    },
+    "181-365": {
+     "cases_named": 4,
+     "cases_placeholder_id_only": 5,
+     "entries_named": 4,
+     "entries_placeholder_id": 5
+    },
+    "over 365": {
+     "cases_named": 3,
+     "cases_placeholder_id_only": 16,
+     "entries_named": 3,
+     "entries_placeholder_id": 16
+    }
+   }
+  },
+  "RJYN": {
+   "cases": 164,
+   "cases_with_a_named_entry": 27,
+   "cases_placeholder_id_only": 137,
+   "entries_named": 31,
+   "entries_placeholder_id": 158,
+   "by_band": {
+    "0-90": {
+     "cases_named": 3,
+     "cases_placeholder_id_only": 21,
+     "entries_named": 3,
+     "entries_placeholder_id": 23
+    },
+    "91-180": {
+     "cases_named": 3,
+     "cases_placeholder_id_only": 26,
+     "entries_named": 4,
+     "entries_placeholder_id": 26
+    },
+    "181-365": {
+     "cases_named": 10,
+     "cases_placeholder_id_only": 24,
+     "entries_named": 10,
+     "entries_placeholder_id": 29
+    },
+    "over 365": {
+     "cases_named": 11,
+     "cases_placeholder_id_only": 66,
+     "entries_named": 14,
+     "entries_placeholder_id": 80
+    }
+   }
+  },
+  "RJYS": {
+   "cases": 343,
+   "cases_with_a_named_entry": 1,
+   "cases_placeholder_id_only": 342,
+   "entries_named": 4,
+   "entries_placeholder_id": 382,
+   "by_band": {
+    "0-90": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 29,
+     "entries_named": 0,
+     "entries_placeholder_id": 30
+    },
+    "91-180": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 69,
+     "entries_named": 0,
+     "entries_placeholder_id": 73
+    },
+    "181-365": {
+     "cases_named": 0,
+     "cases_placeholder_id_only": 99,
+     "entries_named": 0,
+     "entries_placeholder_id": 113
+    },
+    "over 365": {
+     "cases_named": 1,
+     "cases_placeholder_id_only": 145,
+     "entries_named": 4,
+     "entries_placeholder_id": 166
+    }
+   }
+  }
+ }
+}

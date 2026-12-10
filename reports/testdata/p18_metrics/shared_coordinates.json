@@ -1,0 +1,32 @@
+{
+ "note": "From the stored (masked) data: village = P13 locality. See coordinate_precision.json for the count made on the place cell. Counts only.",
+ "result": {
+  "cases_with_coordinates": 5098,
+  "shared_points": {
+   "points": 490,
+   "cases": 2294
+  },
+  "cases_on_a_shared_point_pct": 45.0,
+  "one_village": {
+   "points": 197,
+   "cases": 586
+  },
+  "several_villages": {
+   "points": 293,
+   "cases": 1708
+  },
+  "heavy_5_or_more": {
+   "points": 147,
+   "cases": 1436
+  },
+  "heavy_several_villages": {
+   "points": 120,
+   "cases": 1248
+  },
+  "shared_across_stations": {
+   "points": 10,
+   "cases": 98
+  },
+  "note": "village = the P13 locality (village and mandal) as stored; the withheld door or street detail is not used"
+ }
+}

@@ -15,7 +15,8 @@ from src.ui import style as UI
 from src.ui.i18n import ROLE_LABEL, V2
 
 TTL = 600          # seconds; register aggregates do not change while the dashboard runs
-V1_PAGE = {"overview": "overview", "hotspots": "hotspots", "case": "cases", "cases": "cases", "ask": "ask", "forms": "forms", "audit": "audit"}
+V1_PAGE = {"overview": "overview", "hotspots": "hotspots", "case": "cases", "cases": "cases", "ask": "ask", "forms": "forms", "audit": "audit",
+           "checks": "checks"}
 V1_TAB = {"evidence": "facts", "summary": "summary", "legal": "legal", "persons": "persons", "draft": "forms",
           "facts": "facts", "forms": "forms"}
 

@@ -1,0 +1,10 @@
+{
+ "note": "Leads built for every case with no accused entry, all years, with the 2025 parameters. Counts only.",
+ "cases_with_no_accused_entry": 390,
+ "by_year": {
+  "2025": 291,
+  "2026": 99
+ },
+ "with_at_least_one_lead": 111,
+ "lead_rows": 283
+}

@@ -1,0 +1,19 @@
+{
+ "note": "2026, run once with the 2025 rule and tolerance. Counts only.",
+ "result": {
+  "rel": 0.01,
+  "floor_l": 0.05,
+  "in_scope": 614,
+  "readable": 470,
+  "readable_pct": 76.5,
+  "agree": 464,
+  "differ": 6,
+  "agree_pct": 98.7,
+  "readable_but_no_litres_recorded": 0,
+  "not_readable": {
+   "no size and count found": 123,
+   "a bottle count with no size": 17,
+   "a size with no count": 4
+  }
+ }
+}

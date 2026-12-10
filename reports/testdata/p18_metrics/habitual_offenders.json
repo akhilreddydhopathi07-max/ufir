@@ -1,0 +1,41 @@
+{
+ "note": "Pseudonymised records (ID + village + mandal), placeholder IDs excluded: a lower bound. Counts only.",
+ "result": {
+  "persons_linked": 2972,
+  "persons_3_or_more_in_365_days": 35,
+  "persons_2_or_more_in_365_days": 240,
+  "per_station_3_or_more": {
+   "BMD": 2,
+   "CTP": 4,
+   "DVP": 2,
+   "ELR": 3,
+   "JRG": 0,
+   "KKL": 0,
+   "KRK": 11,
+   "KVU": 0,
+   "NDD": 1,
+   "NZD": 0,
+   "PLV": 1,
+   "RGP": 6,
+   "RJYN": 5,
+   "RJYS": 0
+  },
+  "per_station_2_or_more": {
+   "BMD": 13,
+   "CTP": 43,
+   "DVP": 22,
+   "ELR": 11,
+   "JRG": 5,
+   "KKL": 3,
+   "KRK": 54,
+   "KVU": 2,
+   "NDD": 11,
+   "NZD": 9,
+   "PLV": 4,
+   "RGP": 40,
+   "RJYN": 21,
+   "RJYS": 0
+  },
+  "note": "per-station figures count only that station's cases; the overall figures count all 14 stations"
+ }
+}

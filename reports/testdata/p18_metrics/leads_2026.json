@@ -1,0 +1,33 @@
+{
+ "note": "2026 targets scored once with all earlier cases (2025 and 2026) as history, parameters fixed on 2025. Counts only.",
+ "result": {
+  "d_km": 2.0,
+  "t_days": 365,
+  "target_year": 2026,
+  "trials": 1356,
+  "reachable": 230,
+  "hit_top3": 60,
+  "hit_top10": 85,
+  "recall_top3_pct": 4.4,
+  "recall_top10_pct": 6.3,
+  "reachable_recall_top3_pct": 26.1,
+  "reachable_recall_top10_pct": 37.0,
+  "station_regulars": {
+   "hit_top3": 17,
+   "hit_top10": 30,
+   "recall_top3_pct": 1.3,
+   "recall_top10_pct": 2.2,
+   "reachable_recall_top3_pct": 7.4,
+   "reachable_recall_top10_pct": 13.0
+  },
+  "random_from_station": {
+   "expected_recall_top3_pct": 0.4,
+   "expected_recall_top10_pct": 1.4
+  },
+  "median_list_length": 2,
+  "lists_empty": 334,
+  "lists": 1283,
+  "bar": "beat the station-regulars baseline on recall in the top 10 on 2026",
+  "bar_met": true
+ }
+}

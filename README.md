@@ -302,3 +302,13 @@ Footer on test-data screens and slides: "Department test data: accused pseudonym
 * Maps: the **offline map** is the default on the hotspot screens of both stores and needs no internet. The interactive map needs internet (scripts and tiles are fetched online); switch **Offline map** off to show it, or start with `UFIR_OFFLINE_MAP=0`.
 * On the test-data store the case screen shows charging sections by default; procedural and confiscation sections are behind a switch.
 * Presentation material in `proposal/`: `u-FIR_CittaAI_Presentation_11Dec.pptx` / `.pdf` (the proposal deck plus slides 19–21 "on your test data"), `demo-script-testdata.md`, `qa-sheet.md`, `rehearsal-checklist.md`.
+
+## Review lists and register checks (P18, UI v2)
+
+Seven review lists on the Department test data, under **Review lists** in UI v2: pending arrests, leads for cases with no named accused, repeat accused, a quantity check, a substance check, shared coordinates and a register-health page per station. They are lists for review, never conclusions.
+
+    $env:UFIR_STORE = "demo"
+    python -m src.insights.build          # writes data\testdata\ufir_demo.insights.db beside the store; the store is only read
+    streamlit run src/ui/app_v2.py --server.port 8501
+
+Each feature has a switch in `src/insights/registry.py`; `$env:UFIR_FEATURES_OFF = "leads,quantity"` hides features for one run. Method, parameters and results: `reports/testdata/designs/` and `reports/testdata/P18_review_lists.md`.
