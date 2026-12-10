@@ -575,7 +575,7 @@ V2.update({
     "form_notice35": ("Notice for appearance (s.35(3) BNSS)", "హాజరు నోటీసు (BNSS సె.35(3))"), "form_grounds47": ("Grounds of arrest (s.47(1) BNSS)", "అరెస్టు కారణాల సమాచారం (BNSS సె.47(1))"),
     "form_intimation48": ("Intimation of arrest (s.48(1) BNSS)", "అరెస్టు సమాచారం (BNSS సె.48(1))"), "form_remand": ("Remand report", "రిమాండ్ రిపోర్ట్"),
     "form_advice": ("Letter of advice (to the expert)", "లెటర్ ఆఫ్ అడ్వైస్ (నిపుణుడికి)"), "form_casediary": ("Case diary, part I", "కేసు డైరీ, భాగం I"),
-    "f20_form": ("Form", "ఫారం"), "f20_accused": ("For accused", "ఏ నిందితుడికి"), "f20_open": ("Preview the chosen form", "ఎంచుకున్న ఫారం ముందు వీక్షణ"),
+    "f20_form": ("Form", "ఫారం"), "f20_accused": ("For accused", "ఏ నిందితుడికి"), "f20_open": ("Open the chosen form", "ఎంచుకున్న ఫారం తెరువు"),
     "cf_head": ("Case file", "కేసు ఫైల్"),
     "cf_note": ("Every form that applies to this case, pre-filled, in one zip. Writes one audit entry for the batch (counts only).",
                 "ఈ కేసుకు వర్తించే ప్రతి ఫారం, ముందుగా నింపి, ఒకే జిప్‌లో. మొత్తం బ్యాచ్‌కు ఒకే ఆడిట్ ఎంట్రీ నమోదవుతుంది (లెక్కలు మాత్రమే)."),
