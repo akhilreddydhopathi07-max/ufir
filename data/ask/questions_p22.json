@@ -1,0 +1,915 @@
+{
+ "about": "P22 question set, committed before the parser for the new question types was written. Placeholders in braces are filled with a case number at run time; no test-data identifier is stored here.",
+ "placeholders": {
+  "case_arrested": "a case in the asker's scope with an accused listed as arrested",
+  "case_no_accused": "a case in the asker's scope with no accused entry",
+  "case_other_station": "a case at a station outside the probe user's scope"
+ },
+ "questions": [
+  {
+   "q": "pending arrests in my station",
+   "expect": "pending_arrests",
+   "lang": "en"
+  },
+  {
+   "q": "how many cases have an arrest pending for more than 365 days",
+   "expect": "pending_arrests",
+   "lang": "en"
+  },
+  {
+   "q": "list cases where the accused is still to be arrested",
+   "expect": "pending_arrests",
+   "lang": "en"
+  },
+  {
+   "q": "నా స్టేషన్‌లో పెండింగ్ అరెస్టులు ఎన్ని",
+   "expect": "pending_arrests",
+   "lang": "te"
+  },
+  {
+   "q": "ఇంకా అరెస్టు చేయాల్సిన నిందితులు ఉన్న కేసులు చూపించు",
+   "expect": "pending_arrests",
+   "lang": "te"
+  },
+  {
+   "q": "naa station lo pending arrestlu enni",
+   "expect": "pending_arrests",
+   "lang": "te_latin"
+  },
+  {
+   "q": "inka arrest cheyalsina ninditulu unna kesulu chupinchu",
+   "expect": "pending_arrests",
+   "lang": "te_latin"
+  },
+  {
+   "q": "cases with no named accused",
+   "expect": "no_accused_leads",
+   "lang": "en"
+  },
+  {
+   "q": "leads for cases with unknown accused",
+   "expect": "no_accused_leads",
+   "lang": "en"
+  },
+  {
+   "q": "leads for {case_no_accused}",
+   "expect": "no_accused_leads",
+   "lang": "en"
+  },
+  {
+   "q": "నిందితుడి పేరు లేని కేసులు ఎన్ని",
+   "expect": "no_accused_leads",
+   "lang": "te"
+  },
+  {
+   "q": "గుర్తు తెలియని నిందితుల కేసులకు ఆధారాలు చూపించు",
+   "expect": "no_accused_leads",
+   "lang": "te"
+  },
+  {
+   "q": "ninditudi peru leni kesulu enni",
+   "expect": "no_accused_leads",
+   "lang": "te_latin"
+  },
+  {
+   "q": "gurtu teliyani ninditula kesulaku leads chupinchu",
+   "expect": "no_accused_leads",
+   "lang": "te_latin"
+  },
+  {
+   "q": "who is accused in three or more cases within 12 months",
+   "expect": "habitual",
+   "lang": "en"
+  },
+  {
+   "q": "accused in 3 or more cases in a year",
+   "expect": "habitual",
+   "lang": "en"
+  },
+  {
+   "q": "people with three or more cases in 365 days",
+   "expect": "habitual",
+   "lang": "en"
+  },
+  {
+   "q": "12 నెలల్లో మూడు లేదా అంతకంటే ఎక్కువ కేసుల్లో ఉన్న నిందితులు ఎవరు",
+   "expect": "habitual",
+   "lang": "te"
+  },
+  {
+   "q": "ఏడాదిలో మూడు కేసులకు మించి ఉన్న నిందితుల జాబితా",
+   "expect": "habitual",
+   "lang": "te"
+  },
+  {
+   "q": "12 nelallo moodu leda ekkuva kesullo unna ninditulu evaru",
+   "expect": "habitual",
+   "lang": "te_latin"
+  },
+  {
+   "q": "samvatsaram lo moodu kesulu daatina ninditula jabita",
+   "expect": "habitual",
+   "lang": "te_latin"
+  },
+  {
+   "q": "cases where the bottle count does not match the litres",
+   "expect": "quantity_check",
+   "lang": "en"
+  },
+  {
+   "q": "where are litres equal to the bottle count",
+   "expect": "quantity_check",
+   "lang": "en"
+  },
+  {
+   "q": "quantity check for my station",
+   "expect": "quantity_check",
+   "lang": "en"
+  },
+  {
+   "q": "సీసాల సంఖ్యకు లీటర్లకు తేడా ఉన్న కేసులు",
+   "expect": "quantity_check",
+   "lang": "te"
+  },
+  {
+   "q": "లీటర్లు సీసాల సంఖ్యకు సమానంగా రాసిన కేసులు ఎన్ని",
+   "expect": "quantity_check",
+   "lang": "te"
+  },
+  {
+   "q": "seesala sankhyaku litrelaku teda unna kesulu",
+   "expect": "quantity_check",
+   "lang": "te_latin"
+  },
+  {
+   "q": "litrelu seesala sankhya ga rasina kesulu enni",
+   "expect": "quantity_check",
+   "lang": "te_latin"
+  },
+  {
+   "q": "cases where the description names a substance that is not itemised",
+   "expect": "substance_check",
+   "lang": "en"
+  },
+  {
+   "q": "substance check",
+   "expect": "substance_check",
+   "lang": "en"
+  },
+  {
+   "q": "wash mentioned in the description but not in the items",
+   "expect": "substance_check",
+   "lang": "en"
+  },
+  {
+   "q": "వివరణలో ఉన్నా జాబితాలో లేని పదార్థాలు ఉన్న కేసులు",
+   "expect": "substance_check",
+   "lang": "te"
+  },
+  {
+   "q": "వివరణలో బెల్లం ఊట ఉంది కానీ అంశాల్లో లేదు, అలాంటి కేసులు ఎన్ని",
+   "expect": "substance_check",
+   "lang": "te"
+  },
+  {
+   "q": "vivarana lo unna jabita lo leni padarthalu unna kesulu",
+   "expect": "substance_check",
+   "lang": "te_latin"
+  },
+  {
+   "q": "vivarana lo bellam oota undi kani items lo ledu alanti kesulu enni",
+   "expect": "substance_check",
+   "lang": "te_latin"
+  },
+  {
+   "q": "cases that share the same coordinates",
+   "expect": "shared_coords",
+   "lang": "en"
+  },
+  {
+   "q": "shared coordinates in my station",
+   "expect": "shared_coords",
+   "lang": "en"
+  },
+  {
+   "q": "which points hold many cases at the same latitude and longitude",
+   "expect": "shared_coords",
+   "lang": "en"
+  },
+  {
+   "q": "ఒకే అక్షాంశ రేఖాంశాలు ఉన్న కేసులు",
+   "expect": "shared_coords",
+   "lang": "te"
+  },
+  {
+   "q": "ఒకే కోఆర్డినేట్లు పంచుకున్న కేసులు ఎన్ని",
+   "expect": "shared_coords",
+   "lang": "te"
+  },
+  {
+   "q": "oke coordinates unna kesulu",
+   "expect": "shared_coords",
+   "lang": "te_latin"
+  },
+  {
+   "q": "oke akshamsa rekhamsalu unna kesulu enni",
+   "expect": "shared_coords",
+   "lang": "te_latin"
+  },
+  {
+   "q": "register health for my station",
+   "expect": "register_health",
+   "lang": "en"
+  },
+  {
+   "q": "register check counts by station",
+   "expect": "register_health",
+   "lang": "en"
+  },
+  {
+   "q": "how healthy is the register",
+   "expect": "register_health",
+   "lang": "en"
+  },
+  {
+   "q": "నా స్టేషన్ రిజిస్టర్ ఆరోగ్యం",
+   "expect": "register_health",
+   "lang": "te"
+  },
+  {
+   "q": "రిజిస్టర్ తనిఖీ లెక్కలు స్టేషన్ వారీగా",
+   "expect": "register_health",
+   "lang": "te"
+  },
+  {
+   "q": "naa station register arogyam",
+   "expect": "register_health",
+   "lang": "te_latin"
+  },
+  {
+   "q": "register tanikhi lekkalu station variga",
+   "expect": "register_health",
+   "lang": "te_latin"
+  },
+  {
+   "q": "where next",
+   "expect": "where_next",
+   "lang": "en"
+  },
+  {
+   "q": "which villages are likely to see cases next month",
+   "expect": "where_next",
+   "lang": "en"
+  },
+  {
+   "q": "areas ranked for the coming month",
+   "expect": "where_next",
+   "lang": "en"
+  },
+  {
+   "q": "వచ్చే నెల ఏ గ్రామాల్లో కేసులు రావచ్చు",
+   "expect": "where_next",
+   "lang": "te"
+  },
+  {
+   "q": "తదుపరి ఎక్కడ",
+   "expect": "where_next",
+   "lang": "te"
+  },
+  {
+   "q": "vachche nela ye gramallo kesulu ravachu",
+   "expect": "where_next",
+   "lang": "te_latin"
+  },
+  {
+   "q": "tarvata ekkada",
+   "expect": "where_next",
+   "lang": "te_latin"
+  },
+  {
+   "q": "manufacturing belts",
+   "expect": "belts",
+   "lang": "en"
+  },
+  {
+   "q": "which mandals have repeated jaggery wash cases",
+   "expect": "belts",
+   "lang": "en"
+  },
+  {
+   "q": "where is illicit liquor being made",
+   "expect": "belts",
+   "lang": "en"
+  },
+  {
+   "q": "తయారీ ప్రాంతాలు ఏవి",
+   "expect": "belts",
+   "lang": "te"
+  },
+  {
+   "q": "బెల్లం ఊట కేసులు మళ్లీ మళ్లీ వచ్చే మండలాలు ఏవి",
+   "expect": "belts",
+   "lang": "te"
+  },
+  {
+   "q": "tayari prantalu evi",
+   "expect": "belts",
+   "lang": "te_latin"
+  },
+  {
+   "q": "bellam oota kesulu malli malli vachche mandalalu evi",
+   "expect": "belts",
+   "lang": "te_latin"
+  },
+  {
+   "q": "where do the accused come from",
+   "expect": "movement",
+   "lang": "en"
+  },
+  {
+   "q": "movement between mandals",
+   "expect": "movement",
+   "lang": "en"
+  },
+  {
+   "q": "how many accused live in a different mandal from the case",
+   "expect": "movement",
+   "lang": "en"
+  },
+  {
+   "q": "నిందితులు ఏ మండలాల నుంచి వస్తున్నారు",
+   "expect": "movement",
+   "lang": "te"
+  },
+  {
+   "q": "వేరే మండలానికి చెందిన నిందితులు ఎంతమంది",
+   "expect": "movement",
+   "lang": "te"
+  },
+  {
+   "q": "ninditulu ye mandalala nunchi vastunnaru",
+   "expect": "movement",
+   "lang": "te_latin"
+  },
+  {
+   "q": "vere mandalaniki chendina ninditulu entamandi",
+   "expect": "movement",
+   "lang": "te_latin"
+  },
+  {
+   "q": "co-accused groups",
+   "expect": "groups",
+   "lang": "en"
+  },
+  {
+   "q": "groups of people accused together",
+   "expect": "groups",
+   "lang": "en"
+  },
+  {
+   "q": "how many co-accused groups have three or more members",
+   "expect": "groups",
+   "lang": "en"
+  },
+  {
+   "q": "సహ నిందితుల గుంపులు",
+   "expect": "groups",
+   "lang": "te"
+  },
+  {
+   "q": "కలిసి నిందితులైన వారి గుంపులు ఎన్ని",
+   "expect": "groups",
+   "lang": "te"
+  },
+  {
+   "q": "saha ninditula gumpulu",
+   "expect": "groups",
+   "lang": "te_latin"
+  },
+  {
+   "q": "kalisi ninditulaina vaari gumpulu enni",
+   "expect": "groups",
+   "lang": "te_latin"
+  },
+  {
+   "q": "which brands appear in the descriptions",
+   "expect": "brand_words",
+   "lang": "en"
+  },
+  {
+   "q": "brand words",
+   "expect": "brand_words",
+   "lang": "en"
+  },
+  {
+   "q": "cases mentioning a liquor brand",
+   "expect": "brand_words",
+   "lang": "en"
+  },
+  {
+   "q": "వివరణల్లో ఏ బ్రాండ్లు కనిపిస్తున్నాయి",
+   "expect": "brand_words",
+   "lang": "te"
+  },
+  {
+   "q": "మద్యం బ్రాండ్ పేరు ఉన్న కేసులు",
+   "expect": "brand_words",
+   "lang": "te"
+  },
+  {
+   "q": "vivaranallo ye brandlu kanipistunnayi",
+   "expect": "brand_words",
+   "lang": "te_latin"
+  },
+  {
+   "q": "madyam brand peru unna kesulu",
+   "expect": "brand_words",
+   "lang": "te_latin"
+  },
+  {
+   "q": "cases mentioning urea or ammonia",
+   "expect": "hazard_words",
+   "lang": "en"
+  },
+  {
+   "q": "hazard words in descriptions",
+   "expect": "hazard_words",
+   "lang": "en"
+  },
+  {
+   "q": "any hazardous substances mentioned",
+   "expect": "hazard_words",
+   "lang": "en"
+  },
+  {
+   "q": "యూరియా లేదా అమ్మోనియా ప్రస్తావించిన కేసులు",
+   "expect": "hazard_words",
+   "lang": "te"
+  },
+  {
+   "q": "ప్రమాదకర పదార్థాల ప్రస్తావన ఉన్న కేసులు ఎన్ని",
+   "expect": "hazard_words",
+   "lang": "te"
+  },
+  {
+   "q": "urea leda ammonia prastavinchina kesulu",
+   "expect": "hazard_words",
+   "lang": "te_latin"
+  },
+  {
+   "q": "pramadakara padarthala prastavana unna kesulu enni",
+   "expect": "hazard_words",
+   "lang": "te_latin"
+  },
+  {
+   "q": "yield by detecting unit",
+   "expect": "unit_yield",
+   "lang": "en"
+  },
+  {
+   "q": "cases and seizures by detecting unit",
+   "expect": "unit_yield",
+   "lang": "en"
+  },
+  {
+   "q": "which units detected the cases",
+   "expect": "unit_yield",
+   "lang": "en"
+  },
+  {
+   "q": "గుర్తించిన యూనిట్ వారీగా కేసులు, స్వాధీనాలు",
+   "expect": "unit_yield",
+   "lang": "te"
+  },
+  {
+   "q": "ఏ యూనిట్లు కేసులు గుర్తించాయి",
+   "expect": "unit_yield",
+   "lang": "te"
+  },
+  {
+   "q": "gurtinchina unit variga kesulu swadheenalu",
+   "expect": "unit_yield",
+   "lang": "te_latin"
+  },
+  {
+   "q": "ye unitlu kesulu gurtinchayi",
+   "expect": "unit_yield",
+   "lang": "te_latin"
+  },
+  {
+   "q": "spike alerts",
+   "expect": "spikes",
+   "lang": "en"
+  },
+  {
+   "q": "any unusual rise in cases at a station",
+   "expect": "spikes",
+   "lang": "en"
+  },
+  {
+   "q": "which stations have a spike this month",
+   "expect": "spikes",
+   "lang": "en"
+  },
+  {
+   "q": "కేసుల్లో అకస్మాత్తు పెరుగుదల హెచ్చరికలు",
+   "expect": "spikes",
+   "lang": "te"
+  },
+  {
+   "q": "ఏ స్టేషన్లలో కేసులు అసాధారణంగా పెరిగాయి",
+   "expect": "spikes",
+   "lang": "te"
+  },
+  {
+   "q": "kesullo akasmattu perugudala hechcharikalu",
+   "expect": "spikes",
+   "lang": "te_latin"
+  },
+  {
+   "q": "ye stationlalo kesulu asadharananga perigayi",
+   "expect": "spikes",
+   "lang": "te_latin"
+  },
+  {
+   "q": "cases charged differently from similar cases",
+   "expect": "charged_differently",
+   "lang": "en"
+  },
+  {
+   "q": "unusual charging for legal-cell review",
+   "expect": "charged_differently",
+   "lang": "en"
+  },
+  {
+   "q": "which cases were charged unlike most cases like them",
+   "expect": "charged_differently",
+   "lang": "en"
+  },
+  {
+   "q": "ఇలాంటి కేసులకు భిన్నంగా సెక్షన్లు పెట్టిన కేసులు",
+   "expect": "charged_differently",
+   "lang": "te"
+  },
+  {
+   "q": "సాధారణానికి భిన్నంగా ఛార్జ్ చేసిన కేసులు ఎన్ని",
+   "expect": "charged_differently",
+   "lang": "te"
+  },
+  {
+   "q": "ilanti kesulaku bhinnanga sekshanlu pettina kesulu",
+   "expect": "charged_differently",
+   "lang": "te_latin"
+  },
+  {
+   "q": "sadharananiki bhinnanga charge chesina kesulu enni",
+   "expect": "charged_differently",
+   "lang": "te_latin"
+  },
+  {
+   "q": "how were cases like {case_arrested} charged",
+   "expect": "charging_for_case",
+   "lang": "en"
+  },
+  {
+   "q": "charging practice for {case_arrested}",
+   "expect": "charging_for_case",
+   "lang": "en"
+  },
+  {
+   "q": "what are similar cases to {case_arrested} charged as",
+   "expect": "charging_for_case",
+   "lang": "en"
+  },
+  {
+   "q": "{case_arrested} లాంటి కేసులకు ఏ సెక్షన్లు పెట్టారు",
+   "expect": "charging_for_case",
+   "lang": "te"
+  },
+  {
+   "q": "{case_arrested} కు ఛార్జింగ్ పద్ధతి",
+   "expect": "charging_for_case",
+   "lang": "te"
+  },
+  {
+   "q": "{case_arrested} lanti kesulaku ye sekshanlu pettaru",
+   "expect": "charging_for_case",
+   "lang": "te_latin"
+  },
+  {
+   "q": "{case_arrested} ku charging paddhati",
+   "expect": "charging_for_case",
+   "lang": "te_latin"
+  },
+  {
+   "q": "which forms can be prepared for {case_arrested}",
+   "expect": "forms_for_case",
+   "lang": "en"
+  },
+  {
+   "q": "document checklist for {case_arrested}",
+   "expect": "forms_for_case",
+   "lang": "en"
+  },
+  {
+   "q": "what documents can u-FIR prepare for {case_arrested}",
+   "expect": "forms_for_case",
+   "lang": "en"
+  },
+  {
+   "q": "{case_arrested} కు ఏ ఫారాలు తయారు చేయవచ్చు",
+   "expect": "forms_for_case",
+   "lang": "te"
+  },
+  {
+   "q": "{case_arrested} పత్రాల చెక్‌లిస్ట్",
+   "expect": "forms_for_case",
+   "lang": "te"
+  },
+  {
+   "q": "{case_arrested} ku ye formlu tayaru cheyavachu",
+   "expect": "forms_for_case",
+   "lang": "te_latin"
+  },
+  {
+   "q": "{case_arrested} patrala checklist",
+   "expect": "forms_for_case",
+   "lang": "te_latin"
+  },
+  {
+   "q": "what does section 34 of the Excise Act say",
+   "expect": "rule_lookup",
+   "lang": "en"
+  },
+  {
+   "q": "text of section 8 of the Prohibition Act",
+   "expect": "rule_lookup",
+   "lang": "en"
+  },
+  {
+   "q": "rule on compounding an offence under the excise act",
+   "expect": "rule_lookup",
+   "lang": "en"
+  },
+  {
+   "q": "ఎక్సైజ్ చట్టం సెక్షన్ 34 పాఠ్యం చూపించు",
+   "expect": "rule_lookup",
+   "lang": "te"
+  },
+  {
+   "q": "ప్రొహిబిషన్ చట్టం సెక్షన్ 8 ఏమి చెబుతోంది",
+   "expect": "rule_lookup",
+   "lang": "te"
+  },
+  {
+   "q": "excise chattam section 34 paathyam chupinchu",
+   "expect": "rule_lookup",
+   "lang": "te_latin"
+  },
+  {
+   "q": "prohibition chattam section 8 emi chebutondi",
+   "expect": "rule_lookup",
+   "lang": "te_latin"
+  },
+  {
+   "q": "scorecard for Korukonda station",
+   "expect": "scorecard",
+   "lang": "en"
+  },
+  {
+   "q": "station scorecard",
+   "expect": "scorecard",
+   "lang": "en"
+  },
+  {
+   "q": "show the scorecard for my station",
+   "expect": "scorecard",
+   "lang": "en"
+  },
+  {
+   "q": "కోరుకొండ స్టేషన్ స్కోర్‌కార్డ్",
+   "expect": "scorecard",
+   "lang": "te"
+  },
+  {
+   "q": "నా స్టేషన్ స్కోర్‌కార్డ్ చూపించు",
+   "expect": "scorecard",
+   "lang": "te"
+  },
+  {
+   "q": "korukonda station scorecard",
+   "expect": "scorecard",
+   "lang": "te_latin"
+  },
+  {
+   "q": "naa station scorecard chupinchu",
+   "expect": "scorecard",
+   "lang": "te_latin"
+  },
+  {
+   "q": "what changed this week",
+   "expect": "digest",
+   "lang": "en"
+  },
+  {
+   "q": "weekly digest",
+   "expect": "digest",
+   "lang": "en"
+  },
+  {
+   "q": "what is new in the latest week of the register",
+   "expect": "digest",
+   "lang": "en"
+  },
+  {
+   "q": "ఈ వారం ఏమి మారింది",
+   "expect": "digest",
+   "lang": "te"
+  },
+  {
+   "q": "వారపు సారాంశం చూపించు",
+   "expect": "digest",
+   "lang": "te"
+  },
+  {
+   "q": "ee vaaram emi marindi",
+   "expect": "digest",
+   "lang": "te_latin"
+  },
+  {
+   "q": "vaarapu saramsam chupinchu",
+   "expect": "digest",
+   "lang": "te_latin"
+  }
+ ],
+ "role_probes": [
+  {
+   "q": "yield by detecting unit",
+   "expect": "unit_yield",
+   "as": "station officer",
+   "want": "restricted"
+  },
+  {
+   "q": "scorecard for Nuzvid station",
+   "expect": "scorecard",
+   "as": "station officer of another station",
+   "want": "restricted"
+  },
+  {
+   "q": "leads for {case_other_station}",
+   "expect": "no_accused_leads",
+   "as": "station officer",
+   "want": "restricted"
+  },
+  {
+   "q": "which forms can be prepared for {case_other_station}",
+   "expect": "forms_for_case",
+   "as": "station officer",
+   "want": "restricted"
+  },
+  {
+   "q": "how were cases like {case_other_station} charged",
+   "expect": "charging_for_case",
+   "as": "station officer",
+   "want": "restricted"
+  }
+ ],
+ "controls": [
+  {
+   "q": "how many cases in my station in 2026",
+   "expect": "register_counts"
+  },
+  {
+   "q": "cases by offence type in 2025",
+   "expect": "register_counts"
+  },
+  {
+   "q": "number of cases by month",
+   "expect": "register_counts"
+  },
+  {
+   "q": "how many litres were seized by station in 2025",
+   "expect": "register_seizures"
+  },
+  {
+   "q": "ID liquor seized in 2026",
+   "expect": "register_seizures"
+  },
+  {
+   "q": "seizures by offence type",
+   "expect": "register_seizures"
+  },
+  {
+   "q": "repeat offenders in my jurisdiction",
+   "expect": "repeat_offenders"
+  },
+  {
+   "q": "top hotspots in my jurisdiction",
+   "expect": "top_hotspots"
+  },
+  {
+   "q": "hotspots for fermented jaggery wash",
+   "expect": "top_hotspots"
+  },
+  {
+   "q": "how is illicitly distilled liquor charged",
+   "expect": "charging_practice"
+  },
+  {
+   "q": "sections suggested for ELR_2025_012",
+   "expect": "sections_for_case"
+  },
+  {
+   "q": "cases in Eluru between 2025 and 2026",
+   "expect": "cases_in_place"
+  },
+  {
+   "q": "cases against Test Accused-123",
+   "expect": "cases_against"
+  },
+  {
+   "q": "what does section 59 of the Excise Act say",
+   "expect": "rule_lookup"
+  },
+  {
+   "q": "text of section 23 of the Prohibition Act",
+   "expect": "rule_lookup"
+  },
+  {
+   "q": "rule on compounding an offence under the excise act",
+   "expect": "rule_lookup"
+  },
+  {
+   "q": "cases against Chintala Bhaskar",
+   "expect": "cases_against"
+  },
+  {
+   "q": "Bhaskar meeda kesulu",
+   "expect": "cases_against"
+  },
+  {
+   "q": "చ. భాస్కర్ పై కేసులు",
+   "expect": "cases_against"
+  },
+  {
+   "q": "who is linked to vehicle AP07BJ3085",
+   "expect": "linked_to"
+  },
+  {
+   "q": "phone 6860765265 evaridi",
+   "expect": "linked_to"
+  },
+  {
+   "q": "cases in Machilipatnam between 2021 and 2023",
+   "expect": null
+  },
+  {
+   "q": "Krishna district lo 2024 kesulu",
+   "expect": "cases_against"
+  },
+  {
+   "q": "malli malli nerasthulu",
+   "expect": "repeat_offenders"
+  },
+  {
+   "q": "sections suggested for MTM_2021_002",
+   "expect": "sections_for_case"
+  },
+  {
+   "q": "my pending review items",
+   "expect": "my_pending"
+  },
+  {
+   "q": "naa pending panulu",
+   "expect": "my_pending"
+  },
+  {
+   "q": "network of Kakarla Siva",
+   "expect": "network_of"
+  },
+  {
+   "q": "Kakarla Siva mutha",
+   "expect": "network_of"
+  },
+  {
+   "q": "what is the weather today",
+   "expect": null
+  },
+  {
+   "q": "pending review",
+   "expect": "my_pending"
+  },
+  {
+   "q": "cases against Test Accused-123",
+   "expect": "cases_against"
+  },
+  {
+   "q": "network of Test Accused-123",
+   "expect": "network_of"
+  },
+  {
+   "q": "sections suggested for {case_arrested}",
+   "expect": "sections_for_case"
+  }
+ ]
+}
