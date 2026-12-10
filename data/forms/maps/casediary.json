@@ -1,0 +1,104 @@
+{
+ "template": "CD  Model_0932.docx",
+ "form": "casediary",
+ "about": "Case diary part I. A stray digit and bracket left in the blank form are removed; the narrative on the right is left with the Department's own gaps.",
+ "leftovers": [
+  "7Date"
+ ],
+ "slots": [
+  {
+   "p": 1,
+   "sub": [
+    [
+     "PROHIBITION & EXCISE STATION\\s+District:\\s*$",
+     "PROHIBITION & EXCISE STATION {c.station}        District: {c.district}"
+    ]
+   ]
+  },
+  {
+   "p": 3,
+   "t": "Cr. No. : {c.cr_no}            Date / Time: on {c.date} at about {c.time}"
+  },
+  {
+   "p": 4,
+   "t": "Place of offence: {c.place}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 0,
+   "t": "       Under Section: {c.sections}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 0,
+   "t": "1) Date (with time ) on which action taken about {c.date} at {c.time}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 2,
+   "t": "2) Complainant : {c.complainant}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 8,
+   "t": "{c.accused}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 10,
+   "t": ""
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 13,
+   "t": "1) Seized {c.property}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 15,
+   "t": "2) Sample taken from the property: {c.sample}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 18,
+   "t": "5) F.I.R Dated: {c.date}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 0,
+   "cp": 20,
+   "t": "6) Names of witnesses  : {c.witnesses}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 1,
+   "cp": 1,
+   "t": "                        C.D. Dated : {c.cd_date}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 1,
+   "cp": 16,
+   "t": "                                                     {c.station}"
+  }
+ ]
+}

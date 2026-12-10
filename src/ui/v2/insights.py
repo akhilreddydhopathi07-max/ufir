@@ -12,7 +12,7 @@ from src.ui.v2 import core as C
 from src.ui.v2 import pages as P
 
 t, ss, esc = C.t, C.ss, C.esc
-SECTIONS = ["health", "pending", "leads", "habitual", "quantity", "substance", "coords"]
+SECTIONS = ["health", "pending", "leads", "habitual", "quantity", "substance", "coords", "charging"]
 
 
 @st.cache_data(show_spinner=False, ttl=C.TTL)
@@ -222,8 +222,33 @@ def sec_coords() -> None:
             P.go("cases")
 
 
+def sec_charging() -> None:
+    from src.insights import views19 as W
+    uid, path, station, district = _args()
+    d = _c_charging(uid, path, station, district)
+    sc = d["scores"]
+    if not sc.get("shown"):
+        st.info(t("not_found"))
+        return
+    st.markdown("**" + t("cp_list_head", n=f"{len(d['rows']):,}", m=f"{d['scored']:,}") + "**")
+    st.caption(t("cp_list_note", k=d["threshold_pct"], a=sc["model"], b=sc["baseline"]))
+    rows = d["rows"][:1000]
+    df = _case_df(rows, {t("cp_charged"): lambda r: r["charged"], t("cp_usual"): lambda r: r["usual"][0], t("cp_share"): lambda r: round(100 * r["share_charged"], 1)})
+    st.caption(t("open_case_hint"))
+    r = _pick(rows, df, "v2_cp_list", height=420)
+    if r:
+        C.open_case(r["case_id"], t("ck_charging"), tab="legal")
+        P.go("cases")
+
+
+@st.cache_data(show_spinner=False, ttl=C.TTL)
+def _c_charging(uid: str, path: str, station: str | None, district: str | None) -> dict:
+    from src.insights import views19 as W
+    return W.charging_unusual(C.S.demo_user(uid), station, district)
+
+
 RENDER = {"health": sec_health, "pending": sec_pending, "leads": sec_leads, "habitual": sec_habitual, "quantity": sec_quantity, "substance": sec_substance,
-          "coords": sec_coords}
+          "coords": sec_coords, "charging": sec_charging}
 
 
 def _sections() -> None:

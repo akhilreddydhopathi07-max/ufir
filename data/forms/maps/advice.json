@@ -1,0 +1,75 @@
+{
+ "template": "New LETTER OF ADVICE_8269.docx",
+ "form": "advice",
+ "about": "Letter of advice. Station, crime number and sections are put after the form's own labels; every other item is left as the form prints it, for the officer.",
+ "leftovers": [],
+ "slots": [
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 1,
+   "sub": [
+    [
+     "P&E\\. Station,\\s*$",
+     "P&E. Station, {a.station}"
+    ]
+   ]
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 2,
+   "sub": [
+    [
+     "CR\\.No:\\s*$",
+     "CR.No: {a.cr_no}"
+    ]
+   ]
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 3,
+   "sub": [
+    [
+     "U/s\\.\\s*$",
+     "U/s. {a.sections}"
+    ]
+   ]
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 46,
+   "sub": [
+    [
+     "P&E\\. Station ,\\s+\\.",
+     "P&E. Station, {a.station}."
+    ]
+   ]
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 56,
+   "sub": [
+    [
+     "P & E Station\\s*$",
+     "P & E Station {a.station}"
+    ]
+   ]
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 57,
+   "t": "Date: {a.date}"
+  }
+ ]
+}

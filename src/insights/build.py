@@ -17,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import belts, coords, flags, forecast, habitual, leads, movement, params, pending, quantity, registry, spikes, substance, units
+from . import belts, charging, coords, flags, forecast, habitual, leads, movement, params, pending, quantity, registry, spikes, substance, units
 from .data import connect_ro, derived_path, load
 
 SCHEMA = """
@@ -41,6 +41,7 @@ CREATE TABLE mandal_points (mandal_key TEXT PRIMARY KEY, lat REAL, lon REAL, n I
 CREATE TABLE word_flags (case_id TEXT, kind TEXT, name TEXT, spans_json TEXT, PRIMARY KEY (case_id, kind, name));
 CREATE TABLE spike_starts (station_code TEXT, nature TEXT, date TEXT, observed INTEGER, expected REAL, next_28_days INTEGER, stayed_above INTEGER);
 CREATE TABLE spike_current (station_code TEXT, nature TEXT, as_of TEXT, observed INTEGER, expected REAL);
+CREATE TABLE charge_pred (case_id TEXT PRIMARY KEY, charged TEXT, share_charged REAL, top_json TEXT, top_station_json TEXT, out_of_fold INTEGER);
 CREATE TABLE build_log (seq INTEGER PRIMARY KEY, ts TEXT, output_type TEXT, counts_json TEXT, prev_hash TEXT, hash TEXT);
 """
 
@@ -70,6 +71,34 @@ def register_notes(store_path) -> list[tuple]:
             out.append((cid, "rule_text_not_supplied"))
     con.close()
     return sorted(set(out))
+
+
+def _charging(con, cases) -> dict:
+    """Charging practice (P20): fitted on the first year in the register; that year's cases get out-of-fold shares."""
+    import warnings
+    charged = [c for c in cases if c.charge_pattern]
+    if not charged:
+        return {"cases_scored": 0}
+    first = min(c.year for c in charged)
+    train = [c for c in charged if c.year == first]
+    later = [c for c in charged if c.year != first]
+    classes = charging.classes_from(train)
+    if len(train) < 200 or len(classes) < 2:
+        return {"cases_scored": 0, "reason": "too few cases in the first year to learn a practice"}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        rows = {}
+        for key, ws, (kind, param) in (("top", False, params.CHARGING_NO_STATION), ("top_station", True, params.CHARGING_WITH_STATION)):
+            oof = charging.out_of_fold(train, classes, kind, param, ws)
+            model = charging.fit(train, classes, kind, param, ws)
+            pred = charging.top(model, later, ws, k=len(classes) + 1) if later else []
+            for c, p, flag in [(c, p, 1) for c, p in zip(train, oof)] + [(c, p, 0) for c, p in zip(later, pred)]:
+                rows.setdefault(c.case_id, {"charged": charging.label(c, classes), "oof": flag})[key] = p
+    con.executemany("INSERT INTO charge_pred VALUES (?,?,?,?,?,?)",
+                    [(cid, r["charged"], round(charging.share_of_charged(r["top"], r["charged"]), 4), json.dumps([(k, round(s, 4)) for k, s in r["top"][:3]]),
+                      json.dumps([(k, round(s, 4)) for k, s in r["top_station"][:3]]), r["oof"]) for cid, r in rows.items()])
+    low = sum(1 for r in rows.values() if charging.share_of_charged(r["top"], r["charged"]) < charging.LOW_SHARE)
+    return {"cases_scored": len(rows), "trained_on_year": first, "patterns": len(classes) + 1, "charged_differently_from_most_cases_like_it": low}
 
 
 def _log(con, output_type: str, counts: dict) -> None:
@@ -161,6 +190,8 @@ def build(store_path, out_path=None, features: list[str] | None = None) -> dict:
         con.executemany("INSERT INTO spike_starts VALUES (:station_code,:nature,:date,:observed,:expected,:next_28_days,:stayed_above)", st)
         con.executemany("INSERT INTO spike_current VALUES (:station_code,:nature,:as_of,:observed,:expected)", cur)
         counts["spikes"] = {"alert_starts": len(st), "alerts_at_register_end": len(cur), "alpha": params.SPIKE_ALPHA}
+    if "charging" in feats:
+        counts["charging"] = _charging(con, cases)
     if "groups" in feats:
         try:
             src = connect_ro(store_path)

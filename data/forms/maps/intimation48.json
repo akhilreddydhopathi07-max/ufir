@@ -1,0 +1,62 @@
+{
+ "template": "48(1) Arrest Intimation.docx",
+ "form": "intimation48",
+ "about": "Intimation of arrest to a relative or friend. The sample narrative left in the blank form (two cans) is removed. The acknowledgement at the foot is left for the person who signs it.",
+ "leftovers": [
+  "two white plastic cans",
+  "each can contains"
+ ],
+ "slots": [
+  {
+   "p": 4,
+   "t": "{i.place_issue},"
+  },
+  {
+   "p": 5,
+   "t": "{i.date}"
+  },
+  {
+   "p": 8,
+   "t": "Sri/smt. {i.rel_name}, S/o. {i.rel_relative}"
+  },
+  {
+   "p": 9,
+   "t": "Age: {i.rel_age} Years, Caste: {i.rel_caste},"
+  },
+  {
+   "p": 10,
+   "t": "Occupation: {i.rel_occupation}, R/o. {i.rel_address}"
+  },
+  {
+   "p": 12,
+   "t": "In pursuance of sub-section(1) of section 48 of the Bharatiya Nagarik Suraksha Sanhita, 2023, I hereby inform you that {i.name}, S/o. {i.relative}, Age: {i.age} Years, Caste: {i.caste}, Occupation: {i.occupation}, R/o. {i.address} has been arrested on {i.arrest_date} at {i.arrest_time} at {i.arrest_place} for illegal possession, manufacture, transportation and sale of {i.property} which is an offence u/s. {i.sections}."
+  },
+  {
+   "p": 13,
+   "sub": [
+    [
+     "known to be\\s*…[….]*\\s*of",
+     "known to be {i.relationship} of"
+    ],
+    [
+     "phone number:\\s*…[….]*,",
+     "phone number: {i.phone},"
+    ]
+   ]
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 1,
+   "cp": 5,
+   "t": "Proh. & Excise Station {i.station}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 1,
+   "cp": 6,
+   "t": "{i.district} District."
+  }
+ ]
+}

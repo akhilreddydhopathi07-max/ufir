@@ -436,6 +436,8 @@ def _sec_legal(c: dict) -> None:
             st.markdown(f'<div class="v2-charged">{esc(ch["charged"])}<small>{UI.offence_chip(ch["offence_type"])}</small></div>', unsafe_allow_html=True)
             if ch.get("practice_2025"):
                 st.caption(t("practice_case") + " " + "; ".join(f"{p['pattern']} — {100 * p['share_2025']:.0f}%" for p in ch["practice_2025"]))
+        from src.ui.v2 import forms20                        # P20: charging practice for cases like this
+        forms20.charging_block(cid)
         for f in lg.get("flags", []):
             st.markdown(f'<div class="flag">{esc(f.get("message_te") if C.lang() == "te" and f.get("message_te") else f.get("message", f.get("type", "")))}</div>', unsafe_allow_html=True)
 
@@ -510,6 +512,8 @@ def _sec_forms(c: dict) -> None:
     st.caption(t("forms_note"))
     if not forms:
         st.markdown(UI.empty(t("not_found")), unsafe_allow_html=True)
+        from src.ui.v2 import forms20
+        forms20.panel(c)
         return
     cols = st.columns(len(forms))
     for col, f in zip(cols, forms):
@@ -520,6 +524,8 @@ def _sec_forms(c: dict) -> None:
                         f'<span class="v2-note">{esc(t("prefilled", a=cn["filled"], n=cn["fields"]))}</span></div>', unsafe_allow_html=True)
             if st.button(f"{t('preview')} ⧉", key=f"v2_pv_{f}_{cid}", type="primary"):
                 open_form(f, f"{f}_{cid}", case_id=cid)
+    from src.ui.v2 import forms20                            # P20: six more forms, the case file, the checklist
+    forms20.panel(c)
 
 
 def destruction_panel() -> None:
@@ -630,6 +636,14 @@ def _answer_block(q: str, ans: dict) -> None:
             st.markdown(UI.table(df, html_cols=(df.columns[0],)), unsafe_allow_html=True)
             for ln in ans.get("lines", [])[len(items):]:
                 st.caption(ln)
+        elif items and isinstance(items[0], dict) and "passage" in items[0]:          # P20: the rules assistant - the text itself, word for word
+            for x in items:
+                st.markdown(f"**{esc(x['ref'])}**")
+                st.caption(x["label"] + (f" · {x['file']}, page {x['page']}" if x.get("file") else "") + (f" · {x['note']}" if x.get("note") else ""))
+                st.markdown(f'<div class="v2-doc" style="white-space:pre-wrap;max-height:340px;overflow:auto">{esc(x["passage"])}</div>', unsafe_allow_html=True)
+            for ln in ans.get("lines", []):
+                if not ln.endswith("]"):                                # a notice (index not built, nothing found), not a reference
+                    st.caption(ln)
         elif items and isinstance(items[0], dict) and "cases_in_scope" in items[0]:
             df = pd.DataFrame([{t("c_person"): x["name"], t("c_ncases"): len(x["cases_in_scope"]), "ID": x["person_id"]} for x in items[:200]])
             st.markdown(UI.table(df, height=320), unsafe_allow_html=True)
@@ -663,6 +677,9 @@ def page_ask() -> None:
     s = ss()
     st.markdown(f'<div class="v2-h1">{esc(t("nav_ask"))} <span class="v2-scope">{esc(t("ask_scope", s=C.role_label() + " · " + C.scope_label()))}</span></div>', unsafe_allow_html=True)
     st.caption(t("ask_intro"))
+    from src.insights import registry as _reg
+    if _reg.enabled("rules"):
+        st.caption(t("rl_hint"))                       # P20: the rules assistant answers with the text itself
     if s.get("ask_pending"):
         q, s["ask_pending"] = s["ask_pending"], None
         _ask(q)

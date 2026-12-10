@@ -1,0 +1,62 @@
+{
+ "template": "35(3) of BNSS.docx",
+ "form": "notice35",
+ "about": "Notice for appearance. The sample sections typed into the blank form (an earlier draft) are replaced by what the officer charged.",
+ "leftovers": [
+  "u/s.7B r/w. 8A, 8B of AP Prohibition Act, 1995"
+ ],
+ "slots": [
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 0,
+   "t": "FIR No: {n.cr_no}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 1,
+   "t": "Dt: {n.date}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 1,
+   "cp": 0,
+   "t": "Prohibition & Excise Station: {n.station}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 1,
+   "cp": 1,
+   "t": "Notice Issued Date: {n.issue_date}"
+  },
+  {
+   "p": 8,
+   "t": "{n.name}, S/o {n.relative},"
+  },
+  {
+   "p": 9,
+   "t": "Age: {n.age} Years, Caste: {n.caste},"
+  },
+  {
+   "p": 10,
+   "t": "Occupation: {n.occupation}, R/o. {n.address}"
+  },
+  {
+   "p": 11,
+   "t": "Phone/WhatsApp Number: {n.phone}"
+  },
+  {
+   "p": 12,
+   "t": "E-mail ID(if any): {n.email}"
+  },
+  {
+   "p": 13,
+   "t": "In pursuance of sub-section (3) of section 35 of the Bharatiya Nagarik Suraksha Sanhita, 2023, I hereby inform you that during the investigation of FIR / Cr.No. {n.cr_no}, Dt: {n.date}, u/s. {n.sections}, registered at Prohibition & Excise Station {n.station}, it is revealed that there are reasonable grounds to question you to ascertain facts and circumstances from you, in relation to the present investigation. Hence you are directed to appear before me at {n.appear_time} on {n.appear_date} at Prohibition & Excise Station {n.station} with proof of identity & residence."
+  }
+ ]
+}

@@ -23,6 +23,16 @@ FEATURES = {
     "hazard":    (True, "P19", "Hazard words in the description (urea, ammonia ...)"),
     "units":     (True, "P19", "Yield by detecting unit (HQ only; descriptive, not a performance appraisal)"),
     "spikes":    (True, "P19", "Spike alerts per station and offence type"),
+    "charging":  (True, "P20", "Charging practice: what cases like this were charged as (for legal-cell review)"),
+    "rules":     (True, "P20", "Rules assistant: the text of a section, rule or order, word for word"),
+    "form_notice35":     (True, "P20", "Form: notice for appearance, s.35(3) BNSS"),
+    "form_grounds47":    (True, "P20", "Form: information of grounds of arrest, s.47(1) BNSS"),
+    "form_intimation48": (True, "P20", "Form: intimation of arrest, s.48(1) BNSS"),
+    "form_remand":       (True, "P20", "Form: remand report"),
+    "form_advice":       (True, "P20", "Form: letter of advice (forwarding material object to an expert)"),
+    "form_casediary":    (True, "P20", "Form: case diary, part I"),
+    "case_file": (True, "P20", "Case file: every form for a case in one zip (one audit entry)"),
+    "checklist": (True, "P20", "Document checklist for a case"),
 }
 
 

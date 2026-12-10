@@ -1236,3 +1236,192 @@ def generate_form(user: User, form: str, case_id: str | None = None, station: st
     name = f"{form}_{out['object_id'].replace(':', '_')}.docx"
     return {"form": form, "title": out["title"], "object_id": out["object_id"], "counts": c, "layout": doc["layout"], "template": doc["template"],
             "docx": doc["docx"], "filename": name, "audit_seq": seq}
+
+
+# ------------------------------------------------------------------------------------------------ P20: six more forms, the case file, the checklist
+# New functions only. The P16 functions above are unchanged; the forms here use the same builders' rules and the same audit entry.
+def _more_forms_mod():
+    from .forms import more as MF
+    return MF
+
+
+def _form_on(form: str) -> bool:
+    from .insights import registry
+    return registry.enabled("form_" + form)
+
+
+def more_forms(user: User, case_id: str) -> dict:
+    """The P20 forms that can be prepared for this case: {"forms": [{"form", "title", "accused": [{"index", "name"}] or None}]}.
+    Per-accused forms list the accused entries they may be made for (grounds, intimation and remand: entries listed as arrested)."""
+    if not is_register():
+        return {"forms": [], "reason": "Department forms are pre-filled from the test register only"}
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id), user)
+    MF = _more_forms_mod()
+    con = _con()
+    acc = MF.accused_options(con, case_id)
+    con.close()
+    out = []
+    for f in MF.ALL:
+        if not _form_on(f):
+            continue
+        if f in MF.PER_ACCUSED:
+            who = [a for a in acc if a["arrested"] or f not in MF.NEEDS_ARREST]
+            if who:
+                out.append({"form": f, "title": MF.TITLES[f], "accused": [{"index": a["index"], "name": a["name"]} for a in who]})
+        else:
+            out.append({"form": f, "title": MF.TITLES[f], "accused": None})
+    return {"case_id": case_id, "forms": out}
+
+
+def _build_more(user: User, form: str, case_id: str, accused_index: int | None):
+    MF = _more_forms_mod()
+    if not is_register():
+        return {"error": "Department forms are pre-filled from the test register only"}, None
+    if form not in MF.BUILDERS or not _form_on(form):
+        return {"error": f"form must be one of {sorted(k for k in MF.BUILDERS if _form_on(k))}"}, None
+    if not case_id or case_id not in _idx()["cases"]:
+        return {"error": "not found"}, None
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id), user), None
+    con = _con()
+    out = MF.BUILDERS[form](con, case_id, accused_index)
+    con.close()
+    if out is None:
+        return {"error": "this form does not apply to this case or this accused"}, None
+    return out, [station_code_from_case_id(case_id)]
+
+
+def more_form_preview(user: User, form: str, case_id: str, accused_index: int | None = None) -> dict:
+    """Every field with its value (or blank) and its source. Nothing is written or logged."""
+    out, _ = _build_more(user, form, case_id, accused_index)
+    if "fields" in out:
+        from .forms.fields import counts
+        out = out | {"counts": counts(out)}
+    return out
+
+
+def more_generate_form(user: User, form: str, case_id: str, accused_index: int | None = None) -> dict:
+    """The form as .docx. One audit entry: form type, case (and accused entry number), counts only - never any content."""
+    out, scope = _build_more(user, form, case_id, accused_index)
+    if "fields" not in out:
+        return out
+    from .forms.docx_fill import render
+    from .forms.fields import counts
+    doc = render(out, _STORE.get("label", ""))
+    c = counts(out)
+    con = _con()
+    seq = audit.append(con, {"actor_type": "officer", "actor_id": user.user_id, "role": user.role, "jurisdiction": user.jurisdiction,
+                             "event_type": "officer_action", "object_type": "department_form", "object_id": f"{form}:{out['object_id']}", "case_id": case_id,
+                             "scope_stations": scope, "action": "generate", "before": None, "after": {"form": form, "layout": doc["layout"], **c}, "reason": ""})
+    con.close()
+    return {"form": form, "title": out["title"], "object_id": out["object_id"], "counts": c, "layout": doc["layout"], "template": doc["template"],
+            "docx": doc["docx"], "filename": f"{form}_{out['object_id'].replace(':', '_')}.docx", "audit_seq": seq}
+
+
+def _case_file_parts(user: User, case_id: str) -> list[tuple]:
+    """(form, accused_index, form dict) for every form that applies to the case: the P16 case forms, then the P20 forms."""
+    parts = []
+    for f in case_forms(user, case_id).get("forms", []):
+        out, _ = _build_form(user, f, case_id, None, None, None)
+        if "fields" in out:
+            parts.append((f, None, out))
+    for m in more_forms(user, case_id).get("forms", []):
+        for a in (m["accused"] or [None]):
+            out, _ = _build_more(user, m["form"], case_id, a["index"] if a else None)
+            if "fields" in out:
+                parts.append((m["form"], a["index"] if a else None, out))
+    return parts
+
+
+def case_file(user: User, case_id: str) -> dict:
+    """Every form that applies to the case, pre-filled, in one zip. ONE audit entry for the batch: case, number of forms, total counts."""
+    from .insights import registry
+    if not is_register() or not registry.enabled("case_file"):
+        return {"error": "the case file is made from the test register only"}
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id), user)
+    import io
+    import zipfile
+    from .forms.docx_fill import FOOTER, render
+    from .forms.fields import counts
+    parts = _case_file_parts(user, case_id)
+    if not parts:
+        return {"error": "no form applies to this case"}
+    total = {"fields": 0, "filled": 0, "blank": 0, "never": 0}
+    listing, layouts = [], set()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for form, idx, out in parts:
+            doc = render(out, _STORE.get("label", ""))
+            c = counts(out)
+            name = f"{form}_{case_id}" + (f"_A{idx}" if idx is not None else "") + ".docx"         # never a person's name in a file name
+            z.writestr(name, doc["docx"])
+            layouts.add(doc["layout"])
+            for k in total:
+                total[k] += c[k]
+            listing.append(f"{name}\t{out['title']}\tfields {c['fields']}\tpre-filled {c['filled']}\tfor the officer {c['blank']}\tnever pre-filled {c['never']}")
+        z.writestr("CONTENTS.txt", "\n".join([f"Case file for {case_id}: {len(parts)} forms.", "Pre-filled from the register; the officer decides; nothing here is final.",
+                                               FOOTER, ""] + listing) + "\n")
+    con = _con()
+    seq = audit.append(con, {"actor_type": "officer", "actor_id": user.user_id, "role": user.role, "jurisdiction": user.jurisdiction,
+                             "event_type": "officer_action", "object_type": "department_form_batch", "object_id": f"case_file:{case_id}", "case_id": case_id,
+                             "scope_stations": [station_code_from_case_id(case_id)], "action": "generate", "before": None,
+                             "after": {"forms": len(parts), "layouts": sorted(layouts), **total}, "reason": ""})
+    con.close()
+    return {"case_id": case_id, "forms": len(parts), "counts": total, "zip": buf.getvalue(), "filename": f"case_file_{case_id}.zip", "audit_seq": seq,
+            "names": [x.split("\t")[0] for x in listing]}
+
+
+def document_checklist(user: User, case_id: str) -> dict:
+    """The documents u-FIR can prepare for a case: whether each applies, how much the register pre-fills, and the audit entry of an
+    earlier generation if there was one. Reads only; writes nothing. It does not say that a document is legally required."""
+    from .insights import registry
+    if not is_register() or not registry.enabled("checklist"):
+        return {"rows": []}
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id), user)
+    from .forms.fields import FORM_TITLES, counts
+    MF = _more_forms_mod()
+    con = _con()
+    gen = {}
+    for seq, otype, oid in con.execute("SELECT seq, object_type, object_id FROM audit_log WHERE case_id = ? AND object_type IN ('department_form', 'department_form_batch') "
+                                       "ORDER BY seq", (case_id,)):
+        gen[oid] = seq
+    acc = MF.accused_options(con, case_id)
+    veh = (con.execute("SELECT vehicles FROM register_cases WHERE case_id = ?", (case_id,)).fetchone() or [0])[0] or 0
+    con.close()
+    have16 = set(case_forms(user, case_id).get("forms", []))
+    rows = []
+    for f in CASE_FORMS:
+        applies = f in have16
+        why = "" if applies else ("needs a seized vehicle" if f == "vehicle" and not veh else "not available")
+        cn = counts(_build_form(user, f, case_id, None, None, None)[0]) if applies else None
+        rows.append({"form": f, "title": FORM_TITLES[f], "accused_index": None, "accused": None, "applies": applies, "why_not": why, "counts": cn,
+                     "generated_seq": gen.get(f"{f}:{case_id}")})
+    for f in MF.ALL:
+        if not _form_on(f):
+            continue
+        if f in MF.PER_CASE:
+            out, _ = _build_more(user, f, case_id, None)
+            rows.append({"form": f, "title": MF.TITLES[f], "accused_index": None, "accused": None, "applies": "fields" in out, "why_not": "",
+                         "counts": counts(out) if "fields" in out else None, "generated_seq": gen.get(f"{f}:{case_id}")})
+            continue
+        who = [a for a in acc if a["arrested"] or f not in MF.NEEDS_ARREST]
+        if not who:
+            rows.append({"form": f, "title": MF.TITLES[f], "accused_index": None, "accused": None, "applies": False,
+                         "why_not": "needs an accused listed as arrested" if f in MF.NEEDS_ARREST else "needs a named accused", "counts": None, "generated_seq": None})
+        for a in who:
+            out, _ = _build_more(user, f, case_id, a["index"])
+            rows.append({"form": f, "title": MF.TITLES[f], "accused_index": a["index"], "accused": a["name"], "applies": "fields" in out, "why_not": "",
+                         "counts": counts(out) if "fields" in out else None, "generated_seq": gen.get(f"{f}:{case_id}:A{a['index']}")})
+    rows.append({"form": "destruction", "title": FORM_TITLES["destruction"], "accused_index": None, "accused": None, "applies": False,
+                 "why_not": "prepared per station and month, not per case", "counts": None, "generated_seq": None})
+    return {"case_id": case_id, "rows": rows, "case_file_seq": gen.get(f"case_file:{case_id}"),
+            "heading": "documents u-FIR can prepare", "enclosures_note": "The remand report's own list of enclosures is printed on the Department's form."}

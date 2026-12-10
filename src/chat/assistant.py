@@ -102,6 +102,45 @@ REGISTER_LABEL = {
 }
 
 
+# ---- P20: the text of an Act or a Government Order (the rules assistant). Passages are returned word for word; nothing is generated.
+RULE_ASK_RE = re.compile(r"(?i)\b(?:what\s+does\s+(?:section|sec\.?|s\.|rule|the\s+(?:a\.?p\.?\s+)?(?:excise|prohibition|ndps))|text\s+of\s+(?:section|sec\.?|s\.|rule)|"
+                         r"rules?\s+(?:on|for|about)\b|law\s+on\b|provisions?\s+(?:on|for|about)\b)")
+RULE_EXAMPLES = ["what does section 59 of the Excise Act say", "text of section 23 of the Prohibition Act", "rule on compounding an offence under the excise act"]
+LABEL["rule_lookup"] = ("Text of a section, rule or order (word for word)", "సెక్షన్, నియమం లేదా ఉత్తర్వు పాఠ్యం (యథాతథంగా)")
+REGISTER_EXAMPLES["rule_lookup"] = RULE_EXAMPLES
+EXAMPLES["rule_lookup"] = RULE_EXAMPLES
+
+
+def _parse_rules(q: str) -> "Parsed | None":
+    """A rules question: it asks for the text of a numbered section of a named Act, or says "rule on ...". Never a case question."""
+    from ..insights import registry
+    if CASE_RE.search(q) or not registry.enabled("rules"):
+        return None
+    from ..rules import search as RS
+    p = RS.parse(q)
+    if RULE_ASK_RE.search(q) or (p["number"] and p["acts"] and re.search(r"(?i)\b(?:section|sec\.?|rule)\b", q)):
+        return Parsed("rule_lookup", {"number": p["number"], "acts": p["acts"]}, 100)
+    return None
+
+
+def _a_rule_lookup(user, slots, lang, out):
+    """The passages themselves go in out["items"] (shown, not logged); out["lines"] holds only their references (logged)."""
+    from ..rules import search as RS
+    out["title"] = _t(lang, "Text as written — nothing here is generated or summarised", "యథాతథ పాఠ్యం — ఇక్కడ ఏదీ రూపొందించలేదు, సంక్షిప్తం చేయలేదు")
+    r = RS.search(out["question"])
+    if not RS.has_department_index():
+        out["lines"].append(_t(lang, "The Department-supplied index has not been built on this computer (python -m src.rules.build); only the verified index was searched.",
+                               "శాఖ అందించిన సూచిక ఈ కంప్యూటర్‌లో తయారు కాలేదు (python -m src.rules.build); ధృవీకరించిన సూచికలో మాత్రమే వెతికాం."))
+    if not r["passages"]:
+        out["lines"].append(_t(lang, "No passage found. Try the Act and the section number.", "పాఠ్యం దొరకలేదు. చట్టం పేరు, సెక్షన్ సంఖ్యతో ప్రయత్నించండి."))
+        return
+    for e in r["passages"]:
+        ref = f"{e['doc_title']}, " + (f"s.{e['number']} — {e['title']}" if e["kind"] == "section" else e["title"])
+        out["lines"].append(f"{ref} [{e['label'].split(':')[0]}]")
+        out["items"].append({"passage": e["text"], "ref": ref, "label": e["label"], "note": e.get("note") or "", "file": e.get("file"), "page": e.get("page"), "mode": r["mode"]})
+    out["slots"] = {**out["slots"], "mode": r["mode"], "passages": len(r["passages"])}
+
+
 def examples() -> dict:
     """Example questions for the store in use (the dashboard lists these when a question is not recognised)."""
     return REGISTER_EXAMPLES if S.is_register() else EXAMPLES
@@ -237,6 +276,9 @@ def parse(question: str) -> Parsed:
     q = (question or "").strip()
     if not q:
         return Parsed(None)
+    pr = _parse_rules(q)                                      # P20: the text of a section, rule or order
+    if pr:
+        return pr
     if S.is_register():
         pr = _parse_register(q)
         if pr:

@@ -1,0 +1,181 @@
+{
+ "note": "Every 2025 and 2026 case each form applies to; per-accused forms counted once per accused entry they may be made for. Counts only. 'Fields' are the fields as u-FIR lists them for each form; in every form built, each filled value had a source and no caste, age, phone, relative or identification field was filled.",
+ "forms": {
+  "advice": {
+   "2025": {
+    "forms": 3112,
+    "cases": 3112,
+    "fields_per_form": 13.0,
+    "filled_pct": 23.1,
+    "for_officer_pct": 69.2,
+    "never_pct": 7.7
+   },
+   "2026": {
+    "forms": 1986,
+    "cases": 1986,
+    "fields_per_form": 13.0,
+    "filled_pct": 23.1,
+    "for_officer_pct": 69.2,
+    "never_pct": 7.7
+   },
+   "both": {
+    "forms": 5098,
+    "filled_pct": 23.1
+   }
+  },
+  "casediary": {
+   "2025": {
+    "forms": 3112,
+    "cases": 3112,
+    "fields_per_form": 15.0,
+    "filled_pct": 52.7,
+    "for_officer_pct": 40.6,
+    "never_pct": 6.7
+   },
+   "2026": {
+    "forms": 1986,
+    "cases": 1986,
+    "fields_per_form": 15.0,
+    "filled_pct": 53.0,
+    "for_officer_pct": 40.3,
+    "never_pct": 6.7
+   },
+   "both": {
+    "forms": 5098,
+    "filled_pct": 52.8
+   }
+  },
+  "notice35": {
+   "2025": {
+    "forms": 3420,
+    "cases": 2821,
+    "fields_per_form": 15.0,
+    "filled_pct": 40.0,
+    "for_officer_pct": 33.3,
+    "never_pct": 26.7
+   },
+   "2026": {
+    "forms": 2199,
+    "cases": 1887,
+    "fields_per_form": 15.0,
+    "filled_pct": 40.0,
+    "for_officer_pct": 33.3,
+    "never_pct": 26.7
+   },
+   "both": {
+    "forms": 5619,
+    "filled_pct": 40.0
+   }
+  },
+  "grounds47": {
+   "2025": {
+    "forms": 2513,
+    "cases": 2381,
+    "fields_per_form": 12.0,
+    "filled_pct": 58.3,
+    "for_officer_pct": 16.7,
+    "never_pct": 25.0
+   },
+   "2026": {
+    "forms": 1668,
+    "cases": 1602,
+    "fields_per_form": 12.0,
+    "filled_pct": 58.3,
+    "for_officer_pct": 16.7,
+    "never_pct": 25.0
+   },
+   "both": {
+    "forms": 4181,
+    "filled_pct": 58.3
+   }
+  },
+  "intimation48": {
+   "2025": {
+    "forms": 2513,
+    "cases": 2381,
+    "fields_per_form": 23.0,
+    "filled_pct": 26.1,
+    "for_officer_pct": 39.1,
+    "never_pct": 34.8
+   },
+   "2026": {
+    "forms": 1668,
+    "cases": 1602,
+    "fields_per_form": 23.0,
+    "filled_pct": 26.1,
+    "for_officer_pct": 39.1,
+    "never_pct": 34.8
+   },
+   "both": {
+    "forms": 4181,
+    "filled_pct": 26.1
+   }
+  },
+  "remand": {
+   "2025": {
+    "forms": 2513,
+    "cases": 2381,
+    "fields_per_form": 19.0,
+    "filled_pct": 42.1,
+    "for_officer_pct": 36.8,
+    "never_pct": 21.1
+   },
+   "2026": {
+    "forms": 1668,
+    "cases": 1602,
+    "fields_per_form": 19.0,
+    "filled_pct": 42.1,
+    "for_officer_pct": 36.8,
+    "never_pct": 21.1
+   },
+   "both": {
+    "forms": 4181,
+    "filled_pct": 42.1
+   }
+  }
+ },
+ "rendered_check": {
+  "advice": {
+   "rendered": 100,
+   "department_layout": 100,
+   "leftover": 0,
+   "phone_number": 0,
+   "vehicle_number": 0
+  },
+  "casediary": {
+   "rendered": 100,
+   "department_layout": 100,
+   "leftover": 0,
+   "phone_number": 0,
+   "vehicle_number": 0
+  },
+  "notice35": {
+   "rendered": 100,
+   "department_layout": 100,
+   "leftover": 0,
+   "phone_number": 0,
+   "vehicle_number": 0
+  },
+  "grounds47": {
+   "rendered": 100,
+   "department_layout": 100,
+   "leftover": 0,
+   "phone_number": 0,
+   "vehicle_number": 0
+  },
+  "intimation48": {
+   "rendered": 100,
+   "department_layout": 100,
+   "leftover": 0,
+   "phone_number": 0,
+   "vehicle_number": 0
+  },
+  "remand": {
+   "rendered": 100,
+   "department_layout": 100,
+   "leftover": 0,
+   "phone_number": 0,
+   "vehicle_number": 0
+  }
+ }
+}

@@ -564,3 +564,43 @@ V2.update({
                       "2026 పరీక్ష, ఒక్కసారి, మొత్తం 14 స్టేషన్లు: మొదటి 20 {u} తర్వాతి నెల కేసుల్లో {a}% కలిగి ఉన్నాయి, ఇది యాదృచ్ఛికం కంటే సుమారు {x} రెట్లు; ఇది సాధారణ లెక్క, వెయిటెడ్ ర్యాంకింగ్ కూడా దాదాపు అంతే ({b}%); నెలవారీ వ్యత్యాసం {s} పాయింట్లు."),
     "nx_u_village": ("villages", "గ్రామాలు"), "nx_u_cell": ("map cells", "మ్యాప్ గడులు"),
 })
+
+# P20: more Department forms, the case file, the checklist, charging practice, the rules assistant (UI v2 only)
+V2.update({
+    "f20_head": ("More Department forms", "మరిన్ని శాఖ ఫారాలు"),
+    "f20_note": ("Filled in place on the Department's own blank forms, from the register only. Never pre-filled: caste, age, phone numbers, a relative's name, and how the detection was made. "
+                 "You choose the accused a form is for; u-FIR does not decide who is arrested or who gets a notice.",
+                 "శాఖ సొంత ఖాళీ ఫారాల్లోనే, రిజిస్టర్ నుండి మాత్రమే నింపుతాం. ఎప్పుడూ ముందుగా నింపనివి: కులం, వయస్సు, ఫోన్ నంబర్లు, బంధువు పేరు, కేసు ఎలా గుర్తించారన్న వివరణ. "
+                 "ఫారం ఏ నిందితుడికో మీరే ఎంచుకుంటారు; ఎవరిని అరెస్టు చేయాలో, ఎవరికి నోటీసు ఇవ్వాలో u-FIR నిర్ణయించదు."),
+    "form_notice35": ("Notice for appearance (s.35(3) BNSS)", "హాజరు నోటీసు (BNSS సె.35(3))"), "form_grounds47": ("Grounds of arrest (s.47(1) BNSS)", "అరెస్టు కారణాల సమాచారం (BNSS సె.47(1))"),
+    "form_intimation48": ("Intimation of arrest (s.48(1) BNSS)", "అరెస్టు సమాచారం (BNSS సె.48(1))"), "form_remand": ("Remand report", "రిమాండ్ రిపోర్ట్"),
+    "form_advice": ("Letter of advice (to the expert)", "లెటర్ ఆఫ్ అడ్వైస్ (నిపుణుడికి)"), "form_casediary": ("Case diary, part I", "కేసు డైరీ, భాగం I"),
+    "f20_form": ("Form", "ఫారం"), "f20_accused": ("For accused", "ఏ నిందితుడికి"), "f20_open": ("Preview the chosen form", "ఎంచుకున్న ఫారం ముందు వీక్షణ"),
+    "cf_head": ("Case file", "కేసు ఫైల్"),
+    "cf_note": ("Every form that applies to this case, pre-filled, in one zip. Writes one audit entry for the batch (counts only).",
+                "ఈ కేసుకు వర్తించే ప్రతి ఫారం, ముందుగా నింపి, ఒకే జిప్‌లో. మొత్తం బ్యాచ్‌కు ఒకే ఆడిట్ ఎంట్రీ నమోదవుతుంది (లెక్కలు మాత్రమే)."),
+    "cf_make": ("Generate the case file (.zip)", "కేసు ఫైల్ తయారు చేయి (.zip)"), "cf_download": ("Download .zip", ".zip డౌన్‌లోడ్"),
+    "cf_done": ("{n} forms generated and recorded as one audit entry, {s} (counts only, no content).", "{n} ఫారాలు తయారయ్యాయి; ఒకే ఆడిట్ ఎంట్రీ {s}గా నమోదైంది (లెక్కలు మాత్రమే)."),
+    "ckl_head": ("Documents u-FIR can prepare", "u-FIR తయారు చేయగల పత్రాలు"),
+    "ckl_note": ("What the register can pre-fill for each document. This list does not say which documents the law requires. Opening it writes nothing.",
+                 "ప్రతి పత్రంలో రిజిస్టర్ నుండి ముందుగా నింపగలిగేది. చట్టప్రకారం ఏ పత్రాలు అవసరమో ఈ జాబితా చెప్పదు. దీన్ని తెరవడం వల్ల ఏదీ నమోదు కాదు."),
+    "ckl_doc": ("Document", "పత్రం"), "ckl_applies": ("Applies", "వర్తిస్తుంది"), "ckl_filled": ("Pre-filled", "ముందుగా నింపినవి"), "ckl_officer": ("For the officer", "అధికారి నింపాల్సినవి"),
+    "ckl_never": ("Never pre-filled", "ఎప్పుడూ నింపనివి"), "ckl_gen": ("Generated (audit entry)", "తయారైంది (ఆడిట్ ఎంట్రీ)"), "ckl_no": ("No", "కాదు"),
+    "ckl_why_vehicle": ("needs a seized vehicle", "స్వాధీనం చేసుకున్న వాహనం ఉండాలి"), "ckl_why_arrest": ("needs an accused listed as arrested", "అరెస్టయినట్లు నమోదైన నిందితుడు ఉండాలి"),
+    "ckl_why_named": ("needs a named accused", "పేరున్న నిందితుడు ఉండాలి"), "ckl_why_station": ("prepared per station and month, not per case", "స్టేషన్, నెల వారీగా తయారవుతుంది; కేసు వారీగా కాదు"),
+    "ckl_in_file": ("in case file, entry {s}", "కేసు ఫైల్‌లో, ఎంట్రీ {s}"),
+    "cp_head": ("Charging practice for cases like this", "ఇలాంటి కేసుల్లో సెక్షన్ల వాడుక"),
+    "cp_note": ("What officers charged in cases like this one, learned from 2025 cases. Charging practice, for legal-cell review; not a legal opinion.",
+                "ఇలాంటి కేసుల్లో అధికారులు వాడిన సెక్షన్లు, 2025 కేసుల నుండి నేర్చుకున్నవి. ఇది వాడుక వివరణ, లీగల్ సెల్ సమీక్ష కోసం; న్యాయ అభిప్రాయం కాదు."),
+    "cp_across": ("Across stations", "అన్ని స్టేషన్లలో"), "cp_station": ("At this station", "ఈ స్టేషన్‌లో"),
+    "cp_this": ("This case was charged as {c}; cases like it were charged that way {p}% of the time.", "ఈ కేసులో వాడినవి: {c}; ఇలాంటి కేసుల్లో {p}% సందర్భాల్లో ఇలాగే వాడారు."),
+    "ck_charging": ("Charging practice", "సెక్షన్ల వాడుక"),
+    "cp_list_head": ("Cases charged differently from most cases like them: {n} of {m}", "ఇలాంటి చాలా కేసులకు భిన్నంగా సెక్షన్లు వాడిన కేసులు: {m}లో {n}"),
+    "cp_list_note": ("For legal-cell review, not an error. A case is listed when cases like it were charged its way less than {k}% of the time. "
+                     "2026 test, run once: the pattern most often charged was the one actually charged in {a}% of cases, against {b}% for the commonest pattern of the offence type.",
+                     "లీగల్ సెల్ సమీక్ష కోసం; ఇది తప్పు కాదు. ఇలాంటి కేసుల్లో {k}% కంటే తక్కువ సందర్భాల్లో మాత్రమే ఇలా సెక్షన్లు వాడినప్పుడు కేసు జాబితాలో ఉంటుంది. "
+                     "2026 పరీక్ష, ఒక్కసారి: ఎక్కువగా వాడే నమూనా నిజంగా వాడినదే అయిన కేసులు {a}%; నేర రకానికి సాధారణ నమూనాతో ఇది {b}%."),
+    "cp_charged": ("Charged", "వాడిన సెక్షన్లు"), "cp_usual": ("Usual for cases like it", "ఇలాంటి కేసుల్లో సాధారణం"), "cp_share": ("Share charged this way (%)", "ఇలా వాడిన వాటా (%)"),
+    "rl_hint": ("Rules: ask for the text of a section or rule, for example \"what does section 59 of the Excise Act say\". The answer is the text itself, word for word.",
+                "నియమాలు: సెక్షన్ లేదా నియమం పాఠ్యాన్ని అడగండి, ఉదా. \"what does section 59 of the Excise Act say\". సమాధానం యథాతథ పాఠ్యమే."),
+})

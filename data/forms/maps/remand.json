@@ -1,0 +1,87 @@
+{
+ "template": "REMAND REPORT-55 (1)_4275.docx",
+ "form": "remand",
+ "about": "Remand report. The Department's narrative is kept with its own gaps; only the crime number, date, sections, station, accused, address, place and property are put in.",
+ "leftovers": [],
+ "slots": [
+  {
+   "p": 2,
+   "t": "        MAGISTRATE, {r.court_place}"
+  },
+  {
+   "p": 3,
+   "t": "      Crime. No: {r.cr_no}  Dt. {r.date}\t"
+  },
+  {
+   "p": 8,
+   "t": "{r.name}"
+  },
+  {
+   "p": 9,
+   "t": "S/o: {r.relative}"
+  },
+  {
+   "p": 10,
+   "t": "Age: {r.age} Years, Caste: {r.caste}"
+  },
+  {
+   "p": 11,
+   "t": " R/o: {r.address}"
+  },
+  {
+   "p": 14,
+   "t": "REMAND REPORT FILED IN Cr.No. {r.cr_no} UNDER SECTION {r.sections} OF P&E STATION, {r.station}."
+  },
+  {
+   "p": 15,
+   "sub": [
+    [
+     "resident of\\s+The scene",
+     "resident of {r.address}. The scene"
+    ],
+    [
+     "situated at\\s+village of\\s+Mandal",
+     "situated at {r.place}"
+    ],
+    [
+     "P & E Station, within",
+     "P & E Station, {r.station}, within"
+    ]
+   ]
+  },
+  {
+   "p": 16,
+   "sub": [
+    [
+     "^On\\s+at about\\s+A\\.M",
+     "On {r.date} at about {r.time}"
+    ],
+    [
+     "possession and transportation of\\s+which",
+     "possession and transportation of {r.property} which"
+    ],
+    [
+     "Cr\\. No\\s+/ under Sec\\.\\s+\\.",
+     "Cr. No {r.cr_no} under Sec. {r.sections}."
+    ]
+   ]
+  },
+  {
+   "p": 17,
+   "sub": [
+    [
+     "in the\\s*…[….]*\\s*Station,\\s+\\.",
+     "in the {r.station} Station."
+    ]
+   ]
+  },
+  {
+   "p": 18,
+   "t": "Previous History of accused: {r.history}"
+  },
+  {
+   "p": 25,
+   "t": "\t\t\t\t\t\t\t                           \t  {r.station}"
+  }
+ ]
+}

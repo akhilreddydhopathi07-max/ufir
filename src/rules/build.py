@@ -72,7 +72,8 @@ def cut_sections(pages: list[str]) -> tuple[list[dict], int]:
         rx = re.compile(r"(?mi)^\s*(?:\d{1,2}\s*)?[\[(]?\s*" + n + r"(?:\s*[.:]\s*[-–]?\s*|\s+[-–]?\s*)" + tail)
         hit = rx.search(text, cursor) or re.compile(r"(?mi)^\s*(?:\d{1,2}\s*)?[\[(]?\s*" + n + r"\s*[.:]\s*" + re.escape(words[0][:4])).search(text, cursor)
         if hit:
-            found.append((num, title, hit.start()))
+            lead = len(hit.group(0)) - len(hit.group(0).lstrip())       # the match may begin on the blank line before the heading
+            found.append((num, title, hit.start() + lead))
             cursor = hit.end()
     out = []
     for k, (num, title, at) in enumerate(found):

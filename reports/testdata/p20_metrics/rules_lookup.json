@@ -1,0 +1,85 @@
+{
+ "note": "Question set fixed and committed (7347150) before the look-up was run. Not register data: no 2025 / 2026 split.",
+ "first_run": {
+  "number": {
+   "n": 20,
+   "first": 7,
+   "top3": 7
+  },
+  "topic": {
+   "n": 20,
+   "first": 15,
+   "top3": 19
+  },
+  "what_went_wrong": "a bug in reading the section number: in 'section 29 of the ...' the word 'of' was taken as a letter suffix. The number rule was corrected; the questions, the index and the topic search were not changed."
+ },
+ "result": {
+  "number": {
+   "n": 20,
+   "first": 20,
+   "top3": 20
+  },
+  "topic": {
+   "n": 20,
+   "first": 15,
+   "top3": 19
+  }
+ },
+ "bar": "number look-ups 20 of 20 right; topic questions right section in the top 3 for at least 14 of 20",
+ "bar_met": {
+  "number": true,
+  "topic": true
+ },
+ "index": [
+  {
+   "doc": "APEA_1968",
+   "cut": "sections",
+   "pages": 36,
+   "sections_in_arrangement": 81,
+   "sections_found": 81
+  },
+  {
+   "doc": "GO_2024REV_MS210_1_",
+   "cut": "pages",
+   "pages": 29,
+   "pages_indexed": 29
+  },
+  {
+   "doc": "GO_2025REV_37825_MS276_E_4_",
+   "cut": "pages",
+   "pages": 41,
+   "pages_indexed": 41
+  },
+  {
+   "doc": "GO_2026REV_42434_MS387_E",
+   "cut": "pages",
+   "pages": 4,
+   "pages_indexed": 4
+  },
+  {
+   "doc": "GO_2026REV_42435_MS388_E_1_",
+   "cut": "pages",
+   "pages": 4,
+   "pages_indexed": 4
+  },
+  {
+   "doc": "GO_2026REV_MS580_E_1_",
+   "cut": "pages",
+   "pages": 16,
+   "pages_indexed": 16
+  },
+  {
+   "doc": "NDPS_1985",
+   "cut": "pages",
+   "pages": 62,
+   "pages_indexed": 62
+  },
+  {
+   "doc": "APPA_1995",
+   "cut": "sections",
+   "pages": 15,
+   "sections_in_arrangement": 48,
+   "sections_found": 45
+  }
+ ]
+}

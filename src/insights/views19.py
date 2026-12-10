@@ -144,3 +144,40 @@ def groups(user, min_size: int = 3) -> dict:
 
 def group(user, network_id: str) -> dict:
     return S.get_network(user, network_id)
+
+
+# ------------------------------------------------------------------------------------------------ P20: charging practice
+def charging_scores() -> dict:
+    """The 2026 test, run once: model and baselines, top-1 and top-3."""
+    m = _metric("charging_2026.json", "p20_metrics")
+    if not m:
+        return {}
+    return {"model": m["without_station"]["top1_pct"], "model_top3": m["without_station"]["top3_pct"], "baseline": m["baseline_offence_type"]["top1_pct"],
+            "model_station": m["with_station"]["top1_pct"], "baseline_station": m["baseline_offence_type_and_station"]["top1_pct"],
+            "shown": bool(m.get("bar_met_without_station")), "shown_station": bool(m.get("bar_met_with_station"))}
+
+
+def charging_for(user, case_id: str) -> dict:
+    """What cases like this one were charged as (top 3 with shares), and what this case was charged as."""
+    if not user.sees(case_id):
+        return {"restricted": True}
+    con = _con()
+    r = con.execute("SELECT charged, share_charged, top_json, top_station_json, out_of_fold FROM charge_pred WHERE case_id = ?", (case_id,)).fetchone()
+    con.close()
+    if not r:
+        return {}
+    return {"charged": r[0], "share_charged": r[1], "top": json.loads(r[2]), "top_station": json.loads(r[3]), "out_of_fold": bool(r[4])}
+
+
+def charging_unusual(user, station=None, district=None) -> dict:
+    """Cases charged differently from most cases like them (the practice model gives the charged pattern under 5%). For legal-cell review."""
+    from .charging import LOW_SHARE, NOTE
+    cond, args = _scope(user, station, district)
+    con = _con()
+    rows = [{"case_id": r[0], "station_code": r[1], "station": r[2], "district": r[3], "cr_no": r[4], "date": r[5], "nature": r[6], "charged": r[7], "share_charged": r[8],
+             "usual": (json.loads(r[9]) or [["", 0]])[0]}
+            for r in con.execute("SELECT r.case_id, r.station_code, r.station, r.district, r.cr_no, r.date, r.nature, p.charged, p.share_charged, p.top_json FROM charge_pred p "
+                                 f"JOIN case_ref r USING (case_id) WHERE p.share_charged < ? AND {cond} ORDER BY r.date DESC, r.case_id", [LOW_SHARE] + args)]
+    n = con.execute(f"SELECT count(*) FROM charge_pred p JOIN case_ref r USING (case_id) WHERE {cond}", args).fetchone()[0]
+    con.close()
+    return {"rows": rows, "scored": n, "note": NOTE, "threshold_pct": round(100 * LOW_SHARE), "scores": charging_scores()}

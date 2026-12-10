@@ -1,0 +1,120 @@
+{
+ "note": "2026, run once: models and baselines fitted on all of 2025. Counts only.",
+ "train": 3112,
+ "test": 1986,
+ "without_station": {
+  "model": "tree",
+  "param": 8,
+  "n": 1986,
+  "top1": 1616,
+  "top3": 1929,
+  "top1_pct": 81.4,
+  "top3_pct": 97.1
+ },
+ "by_offence_type_without_station": {
+  "Illicitly Distilled - Liquor": {
+   "n": 608,
+   "top1": 532,
+   "top3": 604,
+   "top1_pct": 87.5,
+   "top3_pct": 99.3
+  },
+  "Duty Paid - Liquor": {
+   "n": 596,
+   "top1": 372,
+   "top3": 552,
+   "top1_pct": 62.4,
+   "top3_pct": 92.6
+  },
+  "Fermented Jaggery Wash": {
+   "n": 396,
+   "top1": 384,
+   "top3": 393,
+   "top1_pct": 97.0,
+   "top3_pct": 99.2
+  },
+  "Public Consumption": {
+   "n": 355,
+   "top1": 312,
+   "top3": 352,
+   "top1_pct": 87.9,
+   "top3_pct": 99.2
+  },
+  "Non-Duty Paid - Liquor": {
+   "n": 9,
+   "top1": 4,
+   "top3": 9,
+   "top1_pct": 44.4,
+   "top3_pct": 100.0
+  }
+ },
+ "with_station": {
+  "model": "logreg",
+  "param": 10.0,
+  "n": 1986,
+  "top1": 1604,
+  "top3": 1929,
+  "top1_pct": 80.8,
+  "top3_pct": 97.1
+ },
+ "baseline_offence_type": {
+  "n": 1986,
+  "top1": 1148,
+  "top3": 1880,
+  "top1_pct": 57.8,
+  "top3_pct": 94.7
+ },
+ "by_offence_type_baseline": {
+  "Illicitly Distilled - Liquor": {
+   "n": 608,
+   "top1": 516,
+   "top3": 598,
+   "top1_pct": 84.9,
+   "top3_pct": 98.4
+  },
+  "Duty Paid - Liquor": {
+   "n": 596,
+   "top1": 0,
+   "top3": 521,
+   "top1_pct": 0.0,
+   "top3_pct": 87.4
+  },
+  "Fermented Jaggery Wash": {
+   "n": 396,
+   "top1": 274,
+   "top3": 390,
+   "top1_pct": 69.2,
+   "top3_pct": 98.5
+  },
+  "Public Consumption": {
+   "n": 355,
+   "top1": 349,
+   "top3": 349,
+   "top1_pct": 98.3,
+   "top3_pct": 98.3
+  },
+  "Non-Duty Paid - Liquor": {
+   "n": 9,
+   "top1": 0,
+   "top3": 9,
+   "top1_pct": 0.0,
+   "top3_pct": 100.0
+  }
+ },
+ "baseline_offence_type_and_station": {
+  "n": 1986,
+  "top1": 1387,
+  "top3": 1929,
+  "top1_pct": 69.8,
+  "top3_pct": 97.1
+ },
+ "bar": "shown only if top-1 on 2026 is at least 2 points above the baseline (offence type for the without-station model; offence type and station for the with-station model)",
+ "bar_met_without_station": true,
+ "bar_met_with_station": true,
+ "outside_duty_paid_liquor": {
+  "n": 1390,
+  "model_top1_pct": 89.5,
+  "baseline_top1_pct": 82.6,
+  "note": "computed after the 2026 run, to explain it: no setting was changed"
+ }
+}

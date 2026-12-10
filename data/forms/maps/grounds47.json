@@ -1,0 +1,50 @@
+{
+ "template": "47(1) Grounds of Arres.docx",
+ "form": "grounds47",
+ "about": "Grounds of arrest. The narrative of an earlier case left in the blank form (a weekday, a vehicle, cans) is removed; how the detection was made is for the officer to write.",
+ "leftovers": [
+  "Thursday",
+  "Bajaj Pulsar",
+  "white plastic cans",
+  "vehicular checking"
+ ],
+ "slots": [
+  {
+   "p": 4,
+   "t": "Prohibition & Excise Station: {g.station},"
+  },
+  {
+   "p": 5,
+   "t": "District: {g.district}.\t\t\t\t\t\t\tDate: {g.date}"
+  },
+  {
+   "p": 9,
+   "t": "{g.name}, S / o. {g.relative},"
+  },
+  {
+   "p": 10,
+   "t": "Age: {g.age} yrs, Occupation: {g.occupation},"
+  },
+  {
+   "p": 11,
+   "t": "R/so: {g.address}"
+  },
+  {
+   "p": 13,
+   "t": "In pursuance of sub-section(1) of section 47 of Bharatiy Nagarik Suraksha Sanhita, 2023, I hereby inform you that, on {g.offence_date}, {g.narrative} You are committed the offence of illegal possession, manufacture, transportation and sale of {g.property} which is an offence u/s. {g.sections}, as such, you are being arrested without a warrant."
+  },
+  {
+   "p": 18,
+   "t": "Prohibition & Excise Station {g.station}"
+  },
+  {
+   "p": 21,
+   "sub": [
+    [
+     "Prohibition & Excise Station\\s*…[….]*\\s*$",
+     "Prohibition & Excise Station {g.station}."
+    ]
+   ]
+  }
+ ]
+}

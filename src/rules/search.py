@@ -14,7 +14,8 @@ VERIFIED = ROOT / "data" / "statutes" / "index.json"
 VERIFIED_LABEL = "verified index"
 ACT_WORDS = [("APEA_1968", r"\bexcise\b|\bapea\b"), ("APPA_1995", r"\bprohibition\b|\bappa\b"), ("NDPS_1985", r"\bndps\b|\bnarcotic\w*|\bganja\b"),
              ("BNSS_2023", r"\bbnss\b|nagarik\s+suraksha"), ("BNS_2023", r"\bbns\b|nyaya\s+sanhita"), ("IPC_1860", r"\bipc\b|penal\s+code")]
-NUM_RE = re.compile(r"(?i)\b(?:section|sec\.?|s\.|u/s\.?|rule)\s*(\d{1,3}\s?-?\s?[A-Za-z]{0,2})\b(?:\s*\(\w+\))*")
+# a letter belongs to the number only when attached or hyphenated ("7A", "8-B"), never a following word ("29 of")
+NUM_RE = re.compile(r"(?i)\b(?:section|sec\.?|s\.|u/s\.?|rule)\s*(\d{1,3}(?:\s?-\s?[A-Za-z]{1,2}|[A-Za-z]{1,2})?)\b")
 TOPIC_ON = True          # set False (or UFIR_FEATURES_OFF=rules_topic) if the topic test misses its bar
 
 

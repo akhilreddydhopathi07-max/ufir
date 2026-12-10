@@ -316,3 +316,10 @@ Each feature has a switch in `src/insights/registry.py`; `$env:UFIR_FEATURES_OFF
 ## Patterns (P19, UI v2)
 
 A second page, **Patterns**, built from the same derived file (`python -m src.insights.build`): where next (villages beside map cells), manufacturing belts, movement, co-accused groups, brand and hazard words, yield by detecting unit (HQ only) and spike alerts. The source-word flag failed its hand check and is off; `$env:UFIR_FEATURES_ON = "source"` shows it for one run. Method and results: `reports/testdata/designs/` and `reports/testdata/P19_patterns.md`.
+
+## Forms, rules and charging practice (P20, UI v2)
+
+    python -m src.rules.build             # reads the Department's Act and G.O. PDFs in place; writes data\testdata\dept_rules.json (not committed)
+    python -m src.insights.build          # also scores charging practice
+
+A case's **Department forms** section now offers six more forms filled in place (notice s.35(3), grounds of arrest s.47(1), intimation s.48(1), remand report, letter of advice, case diary), a **case file** (every form in one zip, one audit entry) and a **document checklist**. **Ask u-FIR** answers "what does section 59 of the Excise Act say" with the text itself. A case's **Sections** shows how cases like it were charged. Results: `reports/testdata/P20_forms_rules_charging.md`.
