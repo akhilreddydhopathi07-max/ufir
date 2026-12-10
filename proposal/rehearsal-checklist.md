@@ -9,6 +9,18 @@
 - [ ] Disk: the four stores in `data/testdata/` take about 1.6 GB. Keep at least 1 GB free (each reset rewrites 424 MB).
 - [ ] Laptop check — open every page in a real browser as HQ and as SI Korukonda and note anything broken, slow, unmasked or English-only. **This has not been done yet**: all testing so far was headless.
 
+## UI v2 or v1? (P17)
+
+**Decision rule: present v2 only if it works on the presenting laptop and the full v2 script (`demo-script-v2.md`) has been run twice tonight. Otherwise present v1 (with the P17a speed fixes) and do not show v2.**
+
+- [ ] Start v2 (test data, port 8501): `$env:UFIR_STORE = "demo"; streamlit run src/ui/app_v2.py --server.port 8501`. The synthetic window stays on v1: `streamlit run src/ui/app.py --server.port 8502`.
+- [ ] v2 first look, before the two full runs: the six links are along the top (Overview, Hotspots, Cases, Ask u-FIR, Forms, Audit log); the map draws with Wi-Fi off; clicking the box at the left of a hotspot row shows its cases; clicking a case row opens the case; **Preview** opens a dialog; **Generate** shows a toast; the Telugu switch changes every label.
+- [ ] v2 run 1 of `demo-script-v2.md` from a freshly reset store: entries 148,579 to 148,583 in order. Time: ____
+- [ ] v2 run 2, again from a freshly reset store. Time: ____
+- [ ] Fall back to v1 at any time: stop terminal A, `python -m src.register.demo_store reset`, then `$env:UFIR_STORE = "demo"; streamlit run src/ui/app.py --server.port 8501` and follow `demo-script-testdata.md`.
+- [ ] Last resort: `git checkout demo-safe-p16` (the state before P17), reset the store, start v1.
+- [ ] Optional test-data screenshots of v2 (stay in `data\testdata\screenshots\v2\`): `powershell -ExecutionPolicy Bypass -File tools\p17_screenshots_v2.ps1`.
+
 ## Offline run from a clean store
 
 - [ ] Turn Wi-Fi off.
