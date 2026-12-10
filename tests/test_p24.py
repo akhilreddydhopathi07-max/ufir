@@ -51,3 +51,24 @@ def test_demo2_join_meta_scan_and_practice_line(reg, tmp_path, monkeypatch):  # 
     S._SELECTED.clear()
     S.configure(reg["db"])
     assert S.store_info()["practice_level"] == "pattern"
+
+
+def test_self_check_helpers_and_the_two_laptop_scripts():
+    import pathlib
+    import sys
+    root = pathlib.Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "tools"))
+    import check_demo as CD
+    places = {"narasapuram", "korukonda"}
+    assert CD.name_hits("Seized by the Sub-Inspector, Ramesh at the spot", places) == 1          # a planted name is found
+    assert CD.name_hits("house of K.Suresh near the tank", places) >= 1
+    assert CD.name_hits("T. Narasapuram, Korukonda · 5 lts of I.D. Liquor · Sub-Inspector, Prohibition and Excise · [name masked]", places) == 0
+    assert CD.URL.search('<img src="https://example.org/x.png">') and not CD.URL.search('<a href="http://localhost:8501/?user=hq">')
+    labels = [p[0] for p in CD.pages("X_2026_001", "si_krk")]
+    assert len(labels) == 14 and labels[0] == "HQ overview" and "HQ AI components" in labels and not any("intimation" in x.lower() or "advice" in x.lower() for x in labels)
+    for name in ("run_demo.ps1", "check_demo.ps1"):
+        b = (root / "tools" / name).read_bytes()
+        assert all(c < 128 for c in b) and b.count(b"{") == b.count(b"}") and b"Read-Host" not in b          # plain ASCII, nothing to type
+    run = (root / "tools" / "run_demo.ps1").read_text()
+    assert "demo2 reset" in run and "--server.port 8501" in run and "--server.port 8502" in run and "app_v2.py" in run and "form_intimation48,form_advice" in run
+    assert "ufir_demo.db" not in run and "demo_store" not in run                                  # never the earlier demo stores
