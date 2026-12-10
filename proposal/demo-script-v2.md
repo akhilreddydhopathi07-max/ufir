@@ -40,7 +40,7 @@ Fallback at any moment: stop terminal A and start v1 on the same store: `$env:UF
 | Click | Notice |
 |---|---|
 | The five tiles | 5,098 cases · 761,170 litres · 33,304 kg · 230 vehicles · 4,181 / 1,438. Each tile has a small monthly trend line. |
-| Section **Ranked hotspots** (already open) | "Top 20 of 222 hotspots". The map is offline: point size = cases, colour **and** shape = offence type, numbers = ranks. Hover a point for its details. |
+| Section **Ranked hotspots** (already open) | Say: "222 clusters, ranked; the top 20 shown here each span many distinct locations, and the lower ones are areas for review." On screen: "Top 20 of 222 hotspots". The map is offline: point size = cases, colour **and** shape = offence type, numbers = ranks. Hover a point for its details. |
 | Click **row 1** of the hotspot table (or its point on the map) | Its cases appear under the table: "Hotspot 1 — Illicitly Distilled - Liquor: its 195 cases". Say the caveat line about ranking vs a plain count here. Do not open a case yet. |
 | Section **Cases and seizures** | By station (click a row to go to that station — do not click now), by offence type, cases per month. |
 | Section **Section consistency** | The 2025 practice table and the stations that differ. Leave this tab open on this section: segment 3 returns to it. |

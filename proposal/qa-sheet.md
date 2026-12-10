@@ -13,6 +13,9 @@ No. It is practice, not ground truth. Stations differ: Illicitly Distilled Liquo
 **3. Do your hotspots predict where crime will happen?**
 Not better than counting. Hotspots built from 2025 and ranked by our priority score capture 12.9% of 2026 cases in the top 20; ranking by case count alone captures 12.1%, and at the top 10 the plain count is ahead (10.7% vs 7.9%). We present the ranking as an ordering for review — recent and serious first — not as a forecast. The detection rule itself (5+ cases of one type within 1 km) was fixed in the proposal and not changed.
 
+**3a. How precise are the hotspot locations?**
+As precise as the coordinates in the register. 55% of cases have their own coordinate; the rest share a point with other cases, usually a village point and rarely one premises. The top 20 hotspots we show each span many distinct locations. Further down the list, more than half rest mainly on shared points, so we treat those as areas for review, and we have noted coordinate precision for the Department.
+
 **4. How do you know two cases involve the same person?**
 On this data we do not know; we use a proxy. The register replaces names with "Test Accused-N". We count one person as the same ID in the same village and mandal: 286 such people appear in two or more cases, linked by the register's own pseudonymised IDs, placeholder IDs excluded; only 2 cross stations, none cross districts. Three IDs (4, 7 and 23) appear in 1,920 cases across hundreds of villages; we treat them as placeholders and never link them. How IDs were assigned is one of our questions to the Department. Matching names across spellings and scripts — resolution F1 0.991 in the proposal — was measured on synthetic data only.
 
