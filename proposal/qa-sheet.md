@@ -1,6 +1,7 @@
 # u-FIR — likely jury questions and honest answers (11 Dec 2026)
 
-Every number is from `reports/testdata/P12_validation.md` or `P13_improvements.md`. If a question goes beyond what was measured, say so.
+Every number is from the reports in `reports/testdata/` (P12, P13 and P18 to P22) and was checked against the final figures on 10 Dec. If a question goes beyond what was measured, say so.
+Short list of the answers most likely to be needed: 5 (risk), 10 (is AI used), 13 and 26 (masking), 23 (leads), 24 (pending arrests), 28 (charging), 29 (June 2025), 30 (rules), 31 (incremental import).
 
 ## The numbers most likely to be challenged
 
@@ -19,11 +20,11 @@ As precise as the coordinates in the register. 55% of cases have their own coord
 **4. How do you know two cases involve the same person?**
 On this data we do not know; we use a proxy. The register replaces names with "Test Accused-N". We count one person as the same ID in the same village and mandal: 286 such people appear in two or more cases, linked by the register's own pseudonymised IDs, placeholder IDs excluded; only 2 cross stations, none cross districts. Three IDs (4, 7 and 23) appear in 1,920 cases across hundreds of villages; we treat them as placeholders and never link them. How IDs were assigned is one of our questions to the Department. Matching names across spellings and scripts — resolution F1 0.991 in the proposal — was measured on synthetic data only.
 
-**5. The proposal targets more than 90% accuracy for risk. Where is it?**
-There is no risk score on the test data, deliberately. 9.9% of people (161 of 1,621) reappear within 12 months, so a system that flags no one is 90.1% accurate. Accuracy alone would mislead. Only first cases up to October 2025 have a full year of follow-up, which is too little to train and test honestly. On synthetic data the model ranks better than a prior-cases rule (ROC-AUC 0.82 vs 0.69). In the pilot we would report recall and ROC-AUC next to accuracy.
+**5. The proposal targets more than 90% accuracy for risk. Where is the risk score?**
+There is none on the test data, and we can say exactly why. We wrote the rules before looking: what to predict (accused again within 182 days), how to test it (train on January to June 2025, test once on January to April 2026) and a bar of six conditions for showing any score. It failed five of the six. On 2026, 29 of 373 accused entries (366 people) were followed by another case within 182 days; AUC 0.632 with a range of 0.530 to 0.719; in the top 5% the model found 1 of 19 where a plain count of earlier cases found 4. On 2025 itself the model was no better than chance. The reason is the data, not the method: 24 of the 29 who came back had no earlier case in 22 months of register, so there was nothing to read. It needs the five-year history named in the brief, real person IDs in place of the placeholders, and outcomes beyond new cases. The 0.82 we reported in the proposal was on synthetic data, where we planted the repeat pattern ourselves; it does not carry over, and we never said it did. Also note that 9.9% of people reappear within 12 months, so flagging no one is already 90.1% "accurate": accuracy alone would mislead.
 
 **6. Which sections can u-FIR not handle?**
-Three Act sections cited in the register are not yet in our verified index: Excise Act s.41 (12 cases), s.31 (9) and Prohibition Act s.9 (2). They are recognised and marked "not in the verified index"; we did not add them in time. 153 cases cite rules or orders: the shop and bar licence rules were supplied but are not yet indexed; the IMFL, toddy and in-house rules and the Gur Order were not supplied.
+Three Act sections cited in the register are not yet in our verified index: Excise Act s.41 (12 cases), s.31 (9) and Prohibition Act s.9 (2). They are recognised and marked "not in the verified index"; we did not add them in time. Rules and orders are cited 152 times: 21 resolve to a text we were given (the shop licence rules 2024 and the bar licence rules 2025, now in the rules look-up); the IMFL permit rules, the toddy and in-house licence rules and the Gur Order were not supplied (answer 30).
 
 ## The data and the method
 
@@ -36,8 +37,8 @@ As first run, with no changes: the free-text extractor captured 0 of 5,619 accus
 **9. Did you tune on the data you report?**
 Tuning used 2025 cases only; 2026 cases were scored once. The one tuned parameter, the hotspot recency half-life, made no measurable difference. One exception we disclose: we read the list of distinct section spellings for the whole register before writing the normaliser, so its 2026 result is not a blind test of unseen spellings — although the 9 spellings that occur only in 2026 all parsed.
 
-**10. Is AI actually used? Is an LLM used?**
-Yes: explainable AI. Statistical identity matching, network detection, spatial clustering for the hotspots and retrieval over verified statute text, plus a trained risk model shown on synthetic data. There is no large language model today; an on-premise model is the pilot upgrade, behind the same interface.
+**10. Is AI actually used? Is a language model used?**
+Yes to the first, no to the second. Running on your test data today: text reading of the descriptions by rules (bottle sizes and counts, substances, brand and hazard words); a charging-practice model trained on 2025 cases; lead ranking for cases with no named accused; spike alerts (a statistical test per station and offence type); hotspots (spatial clustering) and manufacturing belts; and retrieval over the verified statute text. Each was tuned on 2025 and tested once on 2026, and the AI components page shows the result of each, including the ones that failed. There is no language model today. An on-premise model is pilot work, behind the same interface and the same audit log; so are scanned FIRs and voice intake.
 
 **11. Can it read scanned or handwritten FIRs?**
 Not today. OCR for scanned Telugu and English FIRs is pilot work. The test data contains no scans.
@@ -48,13 +49,13 @@ Labels and summaries are in Telugu and English on every screen. The data itself 
 ## Privacy and security
 
 **13. What happens to personal details in the register?**
-They are masked before anything is stored. In the "Place of Offence" column: 878 parts with a person cue ("house of", "S/o") in 700 cells. In the "Contraband seized - Description" column: 24 phone numbers in 19 cells, 66 vehicle numbers in 63 cells and one name. In "Place of Offence" we also withhold door and street detail by default (3,918 cells), because a pattern cannot tell a person's name from a street name. A test confirms no 10-digit number, vehicle-number pattern or "S/o" marker remains in documents, facts or the audit log.
+They are masked before anything is stored. In the "Place of Offence" column: 878 parts with a person cue ("house of", "S/o") in 700 cells. In the "Contraband seized - Description" column: 24 phone numbers in 19 cells, 66 vehicle numbers in 63 cells, and names in 139 descriptions (360 maskings). In "Place of Offence" we also withhold door and street detail by default (3,918 cells), because a pattern cannot tell a person's name from a street name. A test confirms no 10-digit number, vehicle-number pattern or "S/o" marker remains in documents, facts or the audit log.
 
 **13a. Has the masking ever missed anything?**
-Yes, once, and our own check found it. While hand-checking 30 descriptions we saw an officer's name inside a long narrative description, where no cue such as "S/o" or "owner" precedes it. We then scanned every description and place cell: no "Sri/Smt", "S/o" or "house of" name remains in either column; 13 of 5,098 descriptions hold initials followed by a name, all in narratives, none at Korukonda and none on a demo screen. The masking rule is fixed and tested, the review lists already use it, and the stored register gets it in the next build. Until then those 13 descriptions are visible only to officers who may open those cases.
+Yes, once, and our own check found it. While hand-checking 30 descriptions we saw an officer's name inside a long narrative description, where no cue such as "S/o" or "owner" precedes it. We added three rules (initials before a name, the words next to an officer's or witness's title, and capitalised words inside a narrative) and rebuilt the store you see today with them. Village names are recognised from the register's own village and mandal columns so that they stay readable; a word next to a title or initials is masked even if it is also a village name. In today's store names are masked in 139 descriptions, and a scan for titles, initials, "Sri/Smt", "S/o", "house of", phone and vehicle patterns finds none left. Masking by rule can still miss a new way of writing a name; that is why the check is part of every build.
 
 **14. Can a Sub-Inspector see another station's cases?**
-No. In 654 out-of-scope checks across 17 sign-ins, every answer was the "restricted" stub. The filter is applied before retrieval, in one service layer shared by the API and the dashboard.
+No. In 654 out-of-scope checks across 17 sign-ins, and in 4,245 more on the newer screens, questions, exports and API (all 14 station officers and both district officers), every answer was the "restricted" stub. The filter is applied before retrieval, in one service layer shared by the API and the dashboard.
 
 **15. Where is the Circle Inspector view?**
 Pending a station → circle list. The register does not say which circle a station belongs to, and we did not invent one.
@@ -74,16 +75,16 @@ Because the register does not hold them, and we do not invent. Measured on every
 No. We do not rewrite the Department's legal wording. Two of your blank forms cite the old Code: the charge sheet's memo of evidence ("41(A) Cr P C") and the remand report ("50(A) of Cr.PC"); the arrest forms already cite the BNSS. On the charge sheet, for a case after 1 July 2024 we keep the wording and print a visible note: "template cites CrPC; BNSS in force from 1 July 2024 — for legal-cell review". We removed only leftovers from earlier drafts, such as another station's name.
 
 **16d. The grounds-of-arrest form cites s.23 and s.59, but your index has s.21 and s.53. Which is right?**
-Both, read from the Acts you supplied. Prohibition Act s.21 and Excise Act s.53 are the power to arrest. Prohibition Act s.23 and Excise Act s.59 say how an arrest is to be made, including that the person be told the grounds, so the form cites the right sections. Our index holds the first pair today; the second pair is added with the arrest forms, after this round. Both s.23 and s.59 still refer to the Code of Criminal Procedure, 1973.
+Both, read from the Acts you supplied. Prohibition Act s.21 and Excise Act s.53 are the power to arrest. Prohibition Act s.23 and Excise Act s.59 say how an arrest is to be made, including that the person be told the grounds, so the form cites the right sections. Our verified index holds the first pair; the second pair can be read word for word in the rules look-up, from the Act texts you supplied. Both s.23 and s.59 still refer to the Code of Criminal Procedure, 1973.
 
 **17. How fast is it?**
-The full build for 5,098 cases takes 132 seconds on a 4-core laptop-class machine; 109 of those are legal suggestions. The slowest dashboard page loads in 2.1 seconds on the 424 MB store. Statewide volumes need PostgreSQL and more workers, as slide 16 says; we have not measured beyond this register.
+The store for 5,098 cases builds in about two minutes on a 4-core laptop-class machine (124 seconds when we built today's store; 104 of those are legal suggestions), and the review lists in a few seconds more. In our self-check the slowest first render of a demo page is 1.1 seconds on the 424 MB store; time it on the presenting laptop. Statewide volumes need PostgreSQL and more workers, as slide 16 says; we have not measured beyond this register.
 
 **18. Why 18 suggestions per case?**
 Eleven of them are procedure sections that apply to almost every case, plus confiscation. The screen now shows the charging sections by default — about three — with the rest behind a switch.
 
-**19. What do you need from us for the pilot?**
-FIR texts and case diaries (Telugu and scanned included); how accused IDs were assigned; a station → circle list; legal-cell validation of the section map; the rule texts cited in the register.
+**19. What do you need from us?**
+Eight things, most important first: the meaning of accused IDs 4, 7 and 23, which fill 1,920 cases; the five-year history named in the brief (the test data covers 22 months); FIR texts and case diaries, Telugu and scanned included; the four missing rule texts (IMFL permit rules 2005, toddy licence rules 2007, in-house licence rules 2005, Gur Order 1968); GPS captured at the scene; confirmation of the June 2025 change in how sections are written; a station → circle list; and the "No." column total (rows sum to 2,369.07, the total row says 2,366). The legal cell's validation of the offence → section map is the first pilot task on our side of the table.
 
 **20. What would you do first in the pilot?**
 Measure baselines in weeks 1–2 on real FIRs — extraction accuracy first, because everything else depends on it — before claiming any time saved.
@@ -106,7 +107,7 @@ Only a person with an earlier case in the register can appear as a lead, and 83%
 In bottled-liquor cases we read the bottle size and count from the description and compare with the litres recorded. Where the description could be read in full (1,215 of 1,540 cases), 60 differ; in 24 of them the litres value is the number of bottles ("180 ml – 12 bottles" recorded as 12 litres), which overstates the seizure. We hand-checked 30 flagged cases: 24 were real differences and 6 were our rule misreading the text, which was the limit we had set for showing the check at all. Each flag is a question for the station, not an error.
 
 **26. You found your own masking miss. What exactly happened?**
-While hand-checking 30 descriptions we saw an officer's name inside a long narrative, where no cue such as "S/o" or "owner" precedes it. We scanned every description and place cell: 13 of 5,098 descriptions hold initials followed by a name; none at Korukonda and none on a demo screen; no place cell is affected. The rule is fixed and tested, the review lists and patterns already use it, and the stored register gets it in the next build. See also answer 13a.
+While hand-checking 30 descriptions we saw an officer's name inside a long narrative, where no cue such as "S/o" or "owner" precedes it. In the earlier store 13 of 5,098 descriptions held initials followed by a name, none at Korukonda and none on a demo screen. The rule is fixed and tested, and the store you see today was rebuilt with it: names are masked in 139 descriptions and the scan finds none left. See answer 13a.
 
 **27. Why is there no "source" flag for liquor from other States?**
 We built one and switched it off. In our hand check 4 of 17 flags were misread (the brand word "Kerala" read as a State, for example), which is above the 20% limit we had set. The register's own offence type already marks non-duty-paid liquor, so nothing is lost.
@@ -119,6 +120,12 @@ The way sections are written did: the old style leaves the first section blank (
 
 **30. Which rules can the rules look-up actually show?**
 The two Acts (Excise Act in full, Prohibition Act 47 of 48 sections; s.27 is omitted in the Act), the shop licence rules 2024 (60 rules) and the bar licence rules 2025 (68 rules), each as first issued, with the three amending orders shown beside them and not merged in. Of the 152 rule citations in the register, 21 resolve to a text; 131 cite rules we were not given (the IMFL permit rules 2005 alone are 108). The text is shown word for word and labelled "Department-supplied, not checked against the official gazette".
+
+**31. Can u-FIR take next month's register without rebuilding everything?**
+There is an incremental import: it reads a newer register file, adds only new or changed cases, keeps cases that are missing from the newer file and reports them, writes a counts-only import report and one audit entry, and refuses to write to a demo store. We tested it on an invented file only (1 new, 1 changed, 1 missing and 9 unchanged cases, all classified correctly; a second run added nothing), because you gave us one register file. One real check: a dry run of your file against the store built from it found 0 new and 0 missing cases.
+
+**32. What did you add since the proposal that we can use tomorrow?**
+Counts and lists, for review: pending arrests, cases with no named accused and their leads, repeat accused, two register checks, manufacturing belts, where next, a station scorecard, a monthly report in Word and a weekly digest. Six more of your own forms pre-filled, a case file and a document checklist. A rules look-up that shows the text word for word. Every list exports as masked Excel or CSV, and each export is one audit entry.
 
 ## If asked about something we did not measure
 

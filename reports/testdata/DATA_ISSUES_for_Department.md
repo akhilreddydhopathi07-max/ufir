@@ -1,6 +1,23 @@
-# Test register — data issues and questions for the Department
+# Test register — requests to the Department, and the data issues behind them
 
 From `TESTDATA.xlsx` (sheet "24-11-2026", 5,098 cases). Counts only; no personal details. Each item is a question, not a criticism: the answer changes how u-FIR should read the register.
+
+## Our requests, most important first
+
+| # | Request | Why it matters | Count | Items below |
+|---|---|---|---|---|
+| 1 | **The meaning of accused IDs 4, 7 and 23.** Are they placeholders for "name not disclosed"? Does one ID always mean one person? | They fill 1,920 cases and 1,186 of the 1,321 cases with an arrest pending. Until we know, we never link them, and a person is named in only 135 pending-arrest cases. | 1,920 cases | 2, 3, 11, 23 |
+| 2 | **The five-year history named in the brief.** | The test data covers 22 months (January 2025 to October 2026). The risk study failed its own bar mainly for this reason: 24 of the 29 people who came back had no earlier case in the data. Repeat-accused counts are also short for the same reason. | 22 of 60 months | — |
+| 3 | **FIR texts and case diaries**, Telugu and scanned included. | The register has one row per case and no narrative. Extraction, summaries and narrative drafts could only be shown on synthetic data. Forms are 23% to 65% pre-filled because the rest is in the FIR. | 0 FIR texts | 10, 19 |
+| 4 | **The four missing rule texts**: IMFL import/export/transport permit rules 2005, toddy licence rules 2007, in-house licence rules 2005, Gur (Regulation of Use) Order 1968. | 21 of 152 rule citations in the register resolve to a text we were given; these four account for 127 of the other 131. | 108 · 12 · 2 · 5 citations | 6, 7, 25 |
+| 5 | **GPS captured at the scene.** | 45% of cases share their coordinates with another case, so hotspots and map cells are areas, not points. | 2,294 of 5,098 cases | 20 |
+| 6 | **Confirmation of the June 2025 change** in how the register writes sections, and whether "PA 8" was the same charge as "PA 7 r/w 8". | The same charge is written two ways before and after; our register checks also flag far fewer rows after it (9.7% to 2.9%, and 6.7% to 0.9%). | all cases to May 2025 | 4, 5, 24, 26 |
+| 7 | **A station → circle list.** | The Circle Inspector view is switched off until we have one; we did not invent it. | 14 stations | 13 |
+| 8 | **The "No." column total.** Is "No." a count, and what do the fractions mean? | The rows sum to 2,369.07; the total row says 2,366. Litres, kg and vehicles match their totals exactly. | 30 rows | 1 |
+
+For the legal cell, not a data request: the offence → section map, the four station–offence pairs that charge differently (item 14), and the CrPC references on two forms (items 15 to 17).
+
+## All findings (item numbers are unchanged; other documents refer to them)
 
 | # | What we found | Count | What we need to know |
 |---|---|---|---|
@@ -10,7 +27,7 @@ From `TESTDATA.xlsx` (sheet "24-11-2026", 5,098 cases). Counts only; no personal
 | 4 | The same charge is written in many ways: 91 different strings reduce to 35 section-level patterns. "7-B r/w 8-B", "7B r/w 8B", "7 (B) r/w 8(B)" and "7(B) r/w 8(B)" are one charge. | 91 strings | Is there a standard way to write sections that stations should follow? |
 | 5 | "8(a)" and "8-A" are different provisions of the Prohibition Act (a clause of section 8, and section 8A). Both are in use; where the spelling is ambiguous we decide from the paired section. | 862 cases | Please confirm the reading: 7B pairs with 8A / 8B; 7 and 7A pair with clauses of section 8. |
 | 6 | Four cells cite a rule number without naming the rules ("41 r/w Rule 29"). | 4 cases | Which rules are meant? |
-| 7 | Rules and orders cited whose text we were not given: IMFL import/export/transport permit rules 2005, toddy licence rules 2007, in-house licence rules 2005, Gur (Regulation of Use) Order 1968. | 108 · 12 · 2 · 5 cases | Please supply the texts. (Shop and bar licence rules were supplied; they are not yet indexed.) |
+| 7 | Rules and orders cited whose text we were not given: IMFL import/export/transport permit rules 2005, toddy licence rules 2007, in-house licence rules 2005, Gur (Regulation of Use) Order 1968. | 108 · 12 · 2 · 5 cases | Please supply the texts. (Shop and bar licence rules were supplied and are in the rules look-up; see item 25.) |
 | 8 | Act sections cited that are not yet in our verified index: Excise Act s.41 and s.31, Prohibition Act s.9, Advertisements Act 1978 s.8. | 12 · 9 · 2 · 1 cases | None needed; we add the first three from the Acts supplied. |
 | 9 | Crime numbers do not follow date order within a station and year. | 2,520 of 5,070 adjacent pairs | Is the crime number assigned at registration or later? We order cases by date. |
 | 10 | The "Crime No, Date & Time" column holds a date and no time. | all rows | Is the time of offence recorded elsewhere? |
@@ -19,7 +36,7 @@ From `TESTDATA.xlsx` (sheet "24-11-2026", 5,098 cases). Counts only; no personal
 | 13 | The register does not say which circle a station belongs to. | 14 stations | A station → circle list, so the Circle Inspector view can be switched on. |
 | 14 | The same offence type is charged differently by some stations: Illicitly Distilled Liquor is charged as 7B r/w 8B by most stations and as 7A r/w 8(e) in 79% of one station's cases. Three smaller differences exist. | 4 station–offence pairs | For legal-cell review. This is not reported as an error. |
 | 15 | The blank charge sheet's memo of evidence cites "41(A) Cr P C". BNSS has been in force since 1 July 2024. We kept the wording and print the note "template cites CrPC; BNSS in force from 1 July 2024 — for legal-cell review" on every charge sheet for a case after that date. | 1 form; every 2025 and 2026 case | For legal-cell review: should the form cite the BNSS provision? |
-| 16 | The blank remand report cites "U/s 50(A) of Cr.PC". The three arrest forms (s.35(3) notice, s.47(1) grounds of arrest, s.48(1) arrest intimation) already cite the BNSS and contain no CrPC reference. We have not filled the remand report or the arrest forms in this round. | 1 form | For legal-cell review, as item 15. |
+| 16 | The blank remand report cites "U/s 50(A) of Cr.PC". The three arrest forms (s.35(3) notice, s.47(1) grounds of arrest, s.48(1) arrest intimation) already cite the BNSS and contain no CrPC reference. The remand report and the arrest forms are now pre-filled (the remand report's CrPC wording is kept, with the same note). | 1 form | For legal-cell review, as item 15. |
 | 17 | Arrest sections, checked against the Act PDFs supplied: Prohibition Act s.21 and Excise Act s.53 give the power to arrest; Prohibition Act s.23 and Excise Act s.59 say how arrest is to be made, including telling the person the grounds. The grounds-of-arrest form cites s.23 / s.59, which is correct. Both s.23 and s.59 themselves still refer to the Code of Criminal Procedure, 1973. | 2 Acts | For awareness; a reference to the 1973 Code inside the State Acts is for the legal cell. |
 | 18 | The blank forms carry leftovers from earlier case drafts: another station's name in the charge sheet; "S/o", "Sub-Inspector" and "(to be arrested)" typed into the FIR; a sample case row and totals in the destruction proposal; a weekday, a vehicle make and a container description in the grounds-of-arrest and arrest-intimation forms. u-FIR removes these when it fills a form. | 5 forms | Clean master copies would help. |
 | 19 | The register lacks what the forms need beyond the basics: time of offence, the detecting officer's name, vehicle type and number, samples drawn, value of property, witnesses, court and C.C. number. | FIR 23% pre-filled, charge sheet 43%, vehicle proposal 52%, destruction proposal 65% | These come from the FIR text and case diary, which are in our pilot data request. |

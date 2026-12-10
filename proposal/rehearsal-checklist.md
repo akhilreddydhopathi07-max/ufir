@@ -1,5 +1,26 @@
 # u-FIR — rehearsal checklist and backup video (11 Dec 2026)
 
+## P24: the presentation build (use this section; the older sections below are the fallback)
+
+**The two commands** (PowerShell, in the repository folder; nothing to type or edit after them):
+
+    powershell -ExecutionPolicy Bypass -File tools\run_demo.ps1
+    powershell -ExecutionPolicy Bypass -File tools\check_demo.ps1
+
+- [ ] `git pull`, then confirm the tag: `git describe --tags` shows `demo-safe-p24`.
+- [ ] **`tools\run_demo.ps1`**: resets the presentation store (audit head 148,594), checks the review lists and the rules index, starts v2 on port 8501 and v1 (synthetic) on port 8502 in two windows, opens the HQ overview. Leave both windows open.
+- [ ] **`tools\check_demo.ps1`**: every line must say PASS. It checks packages, the Department's forms folder, the store and its audit head, every script page, both forms, and that nothing reaches outside the laptop. It does not change the store. **These two scripts have not been run on Windows by us: run both tonight and read every line.**
+- [ ] If a line says FAIL, it also says what to do. The two likely ones: the forms folder is not at `Desktop\Datasets for u-FIR\formats` (forms would be "rebuilt", not filled in place), or the working copy is ahead of the frozen copy (run `run_demo.ps1` again).
+- [ ] **Warm-up**, after `run_demo.ps1` and before the jury arrives: open every page of `demo-script-v3.md` once, in order, as HQ and as SI Korukonda, and the synthetic case on port 8502. Click nothing that is logged (no Generate, no question). The first open of a page can take several seconds; the second is fast.
+- [ ] **Zoom**: 125% (Ctrl and +) on a 1920 × 1080 screen, full screen (F11). The ten page links must still fit on one line along the top; if they do not, use 110%.
+- [ ] **Offline map**: switch Wi-Fi off and reload the HQ overview. The hotspot map and the where-next drawing are drawn in the browser from the data, with no tiles. Leave Wi-Fi off for the demo.
+- [ ] **Stopwatch, twice**, with `demo-script-v3.md`: 12:30 before questions. Write the two times here: ______ / ______. Run `run_demo.ps1` between the two runs (the four logged actions move the audit head to 148,598).
+- [ ] After the last rehearsal: `run_demo.ps1` once more, then `check_demo.ps1`. Do not ask a question or generate a form after that.
+- [ ] Word opens the destruction proposal from the Downloads folder without a "protected view" bar hiding the page (click "Enable editing" once tonight on a test file).
+- [ ] Print: `proposal\u-FIR_results_at_a_glance.pdf` (the handout), `proposal\demo-script-v3.md`, `proposal\qa-sheet.md`, and `data\testdata\DEMO2_CARD.md` (do not hand out the card: it names the demo case).
+- [ ] **Fallback** if the presentation store or v2 fails on the day: the old store with `demo-script-v2-p19.md`. `python -m src.register.demo_store reset`, then `$env:UFIR_STORE = "demo"; python -m src.insights.build; python -m streamlit run src/ui/app_v2.py --server.port 8501`. Entries there are 148,579 to 148,583. Stay on Korukonda. Its numbers on slides 19 to 21 still hold except the audit head.
+- [ ] Not in the demo: the arrest intimation and the letter of advice (switched off by `run_demo.ps1`), the source-word flag, the interactive map.
+
 ## The day before (10 Dec)
 
 - [ ] `git pull` / confirm the laptop is on commit "P14".

@@ -35,7 +35,7 @@ C = [
      ("Fixed rules applied when the register is imported, and again when lists and exports are built.", "రిజిస్టర్ దిగుమతి సమయంలో, జాబితాలు, ఎగుమతులు తయారు చేసేటప్పుడు మళ్లీ వర్తించే స్థిర నియమాలు."),
      ("Place and description cells of the register.", "రిజిస్టర్‌లోని ప్రదేశం, వివరణ గడులు."),
      ("At import, all years: 878 place parts with a person cue, 24 phone numbers and 66 vehicle numbers masked.", "దిగుమతిలో, అన్ని సంవత్సరాలు: వ్యక్తి సూచన ఉన్న 878 ప్రదేశ భాగాలు, 24 ఫోన్ నంబర్లు, 66 వాహన నంబర్లు మాస్క్ చేశాం."),
-     ("Our own check (P18b) found 13 descriptions with a name left. The rule is fixed in the lists; the store gets it in the next build.", "మా సొంత తనిఖీలో (P18b) 13 వివరణల్లో పేరు మిగిలి ఉంది. జాబితాల్లో నియమం సరిచేశాం; స్టోర్‌కు తదుపరి బిల్డ్‌లో వస్తుంది."),
+     ("Our own check (P18b) found 13 descriptions with a name left. The rule was fixed; in the presentation store names are masked in 139 descriptions and a scan finds none left.", "మా సొంత తనిఖీలో (P18b) 13 వివరణల్లో పేరు మిగిలి ఉంది. నియమం సరిచేశాం; ప్రదర్శన స్టోర్‌లో 139 వివరణల్లో పేర్లు మాస్క్ అయ్యాయి, స్కాన్‌లో ఏదీ మిగలలేదు."),
      ("Rules can miss a new way of writing a name. Accused names are the Department's pseudonyms and are shown as given.", "పేరు రాసే కొత్త పద్ధతిని నియమాలు గుర్తించకపోవచ్చు. నిందితుల పేర్లు శాఖ ఇచ్చిన మారుపేర్లు; అలాగే చూపిస్తాం."),
      ("Nothing beyond the cell it masks.", "మాస్క్ చేసే గడి తప్ప మరేదీ వాడదు.")),
     ("persons", "habitual", "shown",

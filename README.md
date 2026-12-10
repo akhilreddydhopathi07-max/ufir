@@ -336,3 +336,12 @@ Two new pages. **Reports**: a station scorecard (counts for one station, no rank
 Every list on the Review lists, Patterns and Reports pages can be exported as masked CSV or Excel (one audit entry per export; routes under 5 entries are never written; HQ-only stays HQ-only). **Ask u-FIR** has 20 more question types (pending arrests, leads, repeat accused, register checks, where next, belts, movement, groups, words, unit yield, spikes, charging, forms for a case, scorecard, digest) in English, Telugu and Telugu typed in English letters; the question set is `data/ask/questions_p22.json`. The **API** has endpoints for all of it (`/docs`). The incremental import adds only new or changed cases from a newer register file, writes a counts-only report, and refuses `data/ufir.db` and any `ufir_demo*.db`; it is tested on an invented file only.
 
 Switches: `scorecard`, `monthly_report`, `digest`, `ask_insights`, `exports`, `incremental_import`, `ai_components`, `next_drawing` in `src/insights/registry.py`. Design and results: `reports/testdata/designs/p22_reports_questions_platform.md`, `reports/testdata/P22_reports_platform.md`.
+
+## Presentation build (P24)
+
+    powershell -ExecutionPolicy Bypass -File tools\run_demo.ps1       # reset the presentation store, start v2 (8501) and v1 synthetic (8502), open the first script page
+    powershell -ExecutionPolicy Bypass -File tools\check_demo.ps1     # self-check: PASS or FAIL per line; does not change the store
+    python -m src.register.demo2 status                                # also: reset, scan
+    python -m src.register.demo2 build --xlsx "<folder>\TESTDATA.xlsx" # build it again from the register (about 3 minutes)
+
+The presentation store is `data/testdata/ufir_demo2.db` (`UFIR_STORE=demo2`), with a frozen copy beside it; the earlier demo stores are untouched and remain the fallback. It is built with the fixed masking and the village list from the register's own village and mandal columns (a word next to a title or initials is masked even if it is also a village name), shows the 2025 practice line at section level, and carries the derived outputs' build log in its main audit trail (audit head 148,594 after a reset). Script: `proposal/demo-script-v3.md`. Handout: `proposal/u-FIR_results_at_a_glance.docx` and `.pdf`. No language model is used; that, scanned FIRs and voice intake are pilot work (roadmap slide 22 of the presentation copy).

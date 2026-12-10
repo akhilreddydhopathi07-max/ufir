@@ -1,0 +1,67 @@
+{
+ "note": "Presentation store (demo2). Counts only. Built in a scratch folder from the Department file read in place, then copied beside the earlier demo stores, which were not opened for writing.",
+ "store": {
+  "cases": 5098,
+  "audit_head_frozen": 148594,
+  "ai_output_entries": 148578,
+  "derived_output_entries_joined": 16,
+  "chain_ok": true,
+  "practice_level": "section",
+  "build_seconds": {
+   "import": 8.1,
+   "persons": 0.72,
+   "legal": 104.41,
+   "hotspots": 0.68,
+   "consistency": 0.45,
+   "audit": 9.87
+  }
+ },
+ "masking_at_import_with_the_village_list": {
+  "descriptions_with_a_name_masked": 139,
+  "name_maskings_in_descriptions": 360,
+  "place_cells_with_a_part_masked": 700,
+  "place_parts_masked": 878,
+  "phones": 24,
+  "vehicle_numbers": 66
+ },
+ "name_scan_of_the_store": {
+  "description": {
+   "sri_smt_mr": 0,
+   "relation": 0,
+   "house_of_then_a_capitalised_word": 0,
+   "initials_then_a_name": 0,
+   "title_then_a_capitalised_word": 0,
+   "ten_digit_number": 0,
+   "vehicle_number": 0
+  },
+  "place_parts_before_the_village": {
+   "all_patterns": 0
+  },
+  "detected_by": {
+   "all_patterns": 0
+  },
+  "place_cells_whose_village_or_mandal_name_is_written_with_an_initial": 203,
+  "note": "village and mandal names are shown by design; those 203 are village names, not persons"
+ },
+ "derived_tables": "all 19 derived tables have the same number of rows as in the earlier store's file: the P18 to P22 figures hold on this store",
+ "dry_run_on_a_copy": {
+  "audit_head_at_start": 148594,
+  "1_destruction_proposal_KRK_Oct_2026": 148595,
+  "2_register_question": 148596,
+  "3_rules_look_up": 148597,
+  "4_restricted_question": 148598,
+  "chain_ok_after": true,
+  "entries_checked": 148598
+ },
+ "self_check_in_the_vm": {
+  "lines": 31,
+  "pass": 31,
+  "fail": 0,
+  "script_pages": 15,
+  "exceptions": 0,
+  "name_patterns_on_pages": 0,
+  "outgoing_connections": 0,
+  "slowest_first_render_seconds": 1.1,
+  "not_verified": "the two PowerShell wrappers were not run on Windows; the Python self-check they call was run in a Linux VM on a copy of the store"
+ }
+}
