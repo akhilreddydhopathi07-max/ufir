@@ -1,0 +1,188 @@
+{
+ "cases": 5098,
+ "distinct_points": 3294,
+ "comma_parts_in_place_cell": {
+  "5": 4869,
+  "6": 205,
+  "7": 24
+ },
+ "decimal_places_recorded(lat and lon values)": {
+  "1": 262,
+  "2": 897,
+  "3": 373,
+  "4": 2178,
+  "5": 1696,
+  "6": 4787,
+  "7": 3
+ },
+ "points_by_cases_per_point": {
+  "1": 2804,
+  "10+": 47,
+  "2-4": 343,
+  "5-9": 100
+ },
+ "cases_by_cases_per_point": {
+  "1": 2804,
+  "10+": 771,
+  "2-4": 858,
+  "5-9": 665
+ },
+ "cases_on_a_point_shared_with_different_place_text": 2254,
+ "cases_with_empty_detail": 465,
+ "threshold_80": {
+  "points_and_cases_by_class": {
+   "single": {
+    "points": 2804,
+    "cases": 2804
+   },
+   "same_premises": {
+    "points": 21,
+    "cases": 61
+   },
+   "village_point": {
+    "points": 203,
+    "cases": 674
+   },
+   "mixed": {
+    "points": 266,
+    "cases": 1559
+   }
+  },
+  "heavy_points(5+ cases)": {
+   "same_premises": {
+    "points": 3,
+    "cases": 23
+   },
+   "village_point": {
+    "points": 36,
+    "cases": 273
+   },
+   "mixed": {
+    "points": 108,
+    "cases": 1140
+   }
+  },
+  "hotspots_all_222": {
+   "hotspots": 222,
+   "mainly_village_points(>=50% of cases)": 24,
+   "mainly_same_premises": 0,
+   "mainly_village_or_mixed": 127,
+   "mainly_unrepeated_points": 101,
+   ">=50%_of_cases_on_one_coordinate": 85,
+   "all_cases_on_one_coordinate": 22,
+   "cases_in_these_hotspots": 2728,
+   "of_which_on_village_points": 395,
+   "on_same_premises_points": 35,
+   "on_mixed_points": 1107,
+   "on_unrepeated_points": 1191,
+   "median_distinct_points_per_hotspot": 5
+  },
+  "hotspots_top_20": {
+   "hotspots": 20,
+   "mainly_village_points(>=50% of cases)": 1,
+   "mainly_same_premises": 0,
+   "mainly_village_or_mixed": 7,
+   "mainly_unrepeated_points": 14,
+   ">=50%_of_cases_on_one_coordinate": 2,
+   "all_cases_on_one_coordinate": 0,
+   "cases_in_these_hotspots": 962,
+   "of_which_on_village_points": 118,
+   "on_same_premises_points": 10,
+   "on_mixed_points": 382,
+   "on_unrepeated_points": 452,
+   "median_distinct_points_per_hotspot": 22
+  }
+ },
+ "threshold_60": {
+  "points_and_cases_by_class": {
+   "single": {
+    "points": 2804,
+    "cases": 2804
+   },
+   "same_premises": {
+    "points": 40,
+    "cases": 143
+   },
+   "village_point": {
+    "points": 193,
+    "cases": 635
+   },
+   "mixed": {
+    "points": 257,
+    "cases": 1516
+   }
+  },
+  "heavy_points(5+ cases)": {
+   "same_premises": {
+    "points": 6,
+    "cases": 55
+   },
+   "village_point": {
+    "points": 34,
+    "cases": 259
+   },
+   "mixed": {
+    "points": 107,
+    "cases": 1122
+   }
+  },
+  "hotspots_all_222": {
+   "hotspots": 222,
+   "mainly_village_points(>=50% of cases)": 23,
+   "mainly_same_premises": 2,
+   "mainly_village_or_mixed": 120,
+   "mainly_unrepeated_points": 101,
+   ">=50%_of_cases_on_one_coordinate": 85,
+   "all_cases_on_one_coordinate": 22,
+   "cases_in_these_hotspots": 2728,
+   "of_which_on_village_points": 370,
+   "on_same_premises_points": 94,
+   "on_mixed_points": 1073,
+   "on_unrepeated_points": 1191,
+   "median_distinct_points_per_hotspot": 5
+  },
+  "hotspots_top_20": {
+   "hotspots": 20,
+   "mainly_village_points(>=50% of cases)": 1,
+   "mainly_same_premises": 0,
+   "mainly_village_or_mixed": 5,
+   "mainly_unrepeated_points": 14,
+   ">=50%_of_cases_on_one_coordinate": 2,
+   "all_cases_on_one_coordinate": 0,
+   "cases_in_these_hotspots": 962,
+   "of_which_on_village_points": 110,
+   "on_same_premises_points": 37,
+   "on_mixed_points": 363,
+   "on_unrepeated_points": 452,
+   "median_distinct_points_per_hotspot": 22
+  }
+ },
+ "check_with_P13_locality_reading(threshold 80)": {
+  "same_premises": {
+   "points": 21,
+   "cases": 61
+  },
+  "village_point": {
+   "points": 191,
+   "cases": 593
+  },
+  "mixed": {
+   "points": 278,
+   "cases": 1640
+  },
+  "mixed_points_by_number_of_distinct_localities": {
+   "2": 164,
+   "3": 56,
+   "4": 20,
+   "5": 12,
+   "6": 26
+  },
+  "mixed_points_spanning_more_than_one_station": 10,
+  "locality_empty_cases": 0,
+  "hotspots_mainly_village_points": 22,
+  "hotspots_mainly_village_or_mixed": 127,
+  "top20_mainly_village_points": 1,
+  "top20_mainly_village_or_mixed": 7
+ },
+ "comma_parts_note": "place cells have 2 to 7 comma parts; the design reads the last two as village and mandal"
+}
