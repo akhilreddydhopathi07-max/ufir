@@ -83,6 +83,11 @@ def test_v2_ask_logs_one_entry_per_question(store, v2):  # noqa: F811
     at, md = v2(user="si_elr", page="ask", ask="how many cases by offence type in 2026")
     assert not at.exception and _head(store) == before + 1
     assert f"audit entry {before + 1:,}" in md and "Illicitly Distilled - Liquor" in md
+    assert "ask" not in at.query_params                              # P17b: the question has left the address ...
+    at.run()
+    assert not at.exception and _head(store) == before + 1           # ... and running the page again logs nothing
+    reload_, _ = v2(**{k: v[0] if isinstance(v, list) else v for k, v in at.query_params.items()})
+    assert not reload_.exception and _head(store) == before + 1      # a reload of the address as it now stands logs nothing either
     at, md = v2(user="si_elr", page="ask", ask=f"sections suggested for {store['ids'][8]}")
     assert _head(store) == before + 2 and "v2-restricted" in md
 

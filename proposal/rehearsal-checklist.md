@@ -19,6 +19,9 @@
 - [ ] v2 run 2, again from a freshly reset store. Time: ____
 - [ ] Fall back to v1 at any time: stop terminal A, `python -m src.register.demo_store reset`, then `$env:UFIR_STORE = "demo"; streamlit run src/ui/app.py --server.port 8501` and follow `demo-script-testdata.md`.
 - [ ] Last resort: `git checkout demo-safe-p16` (the state before P17), reset the store, start v1.
+- [ ] **Warm-up (v1 or v2), after the reset and before the jury arrives:** open every demo page once as HQ and as SI Korukonda — page views only: no questions, no forms generated, no decisions, no example-question or suggestion button. Then `python -m src.register.demo_store status` must show `head_seq` 148578 and "0 audit entries ahead of the frozen copy". Checked on 10 Dec on a fresh copy of the demo store: 52 page views in v1 and 44 in v2 (HQ and SI Korukonda, English and Telugu) left the log at 148,578.
+- [ ] **Projector zoom:** browser zoom **125%** (Ctrl and +) on a 1920 × 1080 screen, full screen (F11); 100% on a 1366 × 768 screen. In v2 the text inside the clickable tables is under 16 px at 100%. Check from the back of the room that a table row can be read.
+- [ ] **`ask=` in the address.** v1: never reload a page whose address contains `ask=` — each load asks the question again and adds an audit entry; type the questions. v2: the question is asked once and then removed from the address, so a reload or the back button does not log it again.
 - [ ] Optional test-data screenshots of v2 (stay in `data\testdata\screenshots\v2\`): `powershell -ExecutionPolicy Bypass -File tools\p17_screenshots_v2.ps1`.
 
 ## Offline run from a clean store

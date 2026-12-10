@@ -666,6 +666,8 @@ def page_ask() -> None:
     if s.get("ask_pending"):
         q, s["ask_pending"] = s["ask_pending"], None
         _ask(q)
+    if "ask" in st.query_params:                       # P17b: once the answer is shown the question leaves the address,
+        del st.query_params["ask"]                     # so a reload or the back button never logs it again
     ex = [e for exs in A.examples().values() for e in exs[:1]][:6]
     chip = None
     if hasattr(st, "pills"):

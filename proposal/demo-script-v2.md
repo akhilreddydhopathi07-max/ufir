@@ -16,8 +16,10 @@ v2 covers the test-data screens: Overview, Hotspots, Cases, Ask u-FIR, Forms, Au
 4. Terminal B (synthetic, **v1**, port 8502), a new PowerShell window:
    `streamlit run src/ui/app.py --server.port 8502`
 5. Tabs, in order: HQ overview (`http://localhost:8501/?user=hq`) · SI Korukonda (`http://localhost:8501/?user=si_krk`) · synthetic case on 8502 · HQ audit log (`http://localhost:8501/?user=hq&page=audit`).
-6. **Do not reload a page whose address contains `ask=`**: each load asks the question again and adds an audit entry. Type the questions instead.
+6. A question in the address (`ask=`) is asked once: after the answer is shown v2 removes it from the address, so a reload or the back button does not log it again. Typing the questions is still the plan.
 7. Everything in v2 works with no internet: the map is drawn in the browser from the data, with no tiles and no outside scripts.
+8. **Warm-up, after the reset and before the jury arrives.** The first page after start-up can take several seconds, so open every demo page once: as HQ — Overview (click its four sections), Hotspots, Cases, Audit log; as SI Korukonda — Overview (each section, including the destruction proposal — **Open the proposal** is a preview and logs nothing), Ask u-FIR (open the page only), Cases, the demo case (each section; a form **Preview** logs nothing). **Page views only: no question, no Generate, no suggestion chip on Ask u-FIR** (a chip asks its question). Also open the three synthetic links in the v1 window on port 8502. Then confirm nothing was logged: `python -m src.register.demo_store status` must show `head_seq` 148578 and "0 audit entries ahead of the frozen copy". If it shows more, reset and warm up again.
+9. Projector: set the browser zoom to **125%** (Ctrl and +) on a 1920 × 1080 screen, full screen (F11). The text inside the clickable tables is Streamlit's grid font, which is under 16 px at 100%; at 125% it is readable and the layout still holds (five KPI cards in a row, map beside the table). After clicking a hotspot row, scroll down a little to its cases. On a 1366 × 768 screen stay at 100%.
 
 Fallback at any moment: stop terminal A and start v1 on the same store: `$env:UFIR_STORE = "demo"; streamlit run src/ui/app.py --server.port 8501` (reset the store first if any question or form was already logged).
 

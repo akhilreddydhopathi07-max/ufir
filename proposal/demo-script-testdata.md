@@ -16,6 +16,9 @@ Footer on every test-data screen and slide: **Department test data: accused pseu
    `streamlit run src/ui/app.py --server.port 8502`
 5. Open the tabs in this order: HQ overview · SI overview (Korukonda) · synthetic case · HQ audit log. Keep the HQ tab open throughout: the legal block in segment 3 switches back to it.
 6. The hotspot map is the **offline map** by default: it needs no internet. The interactive map needs internet (its scripts and background tiles are fetched online); with internet in the room you can switch **Offline map** off on the hotspot tab to show it.
+7. **Warm-up, after the reset and before the jury arrives.** The first page after start-up can take several seconds, so open every demo page once: as HQ — Overview (click its four tabs), Hotspot map, Audit log; as SI Korukonda — Overview, Hotspot map, Ask u-FIR (open the page only), the demo case (click each tab). **Page views only: no question, no form, no decision, and do not press an example-question button.** Then confirm nothing was logged: `python -m src.register.demo_store status` must show `head_seq` 148578 and "0 audit entries ahead of the frozen copy". If it shows more, reset and warm up again.
+8. Projector: set the browser zoom to **125%** (Ctrl and +) on a 1920 × 1080 screen, full screen (F11). On a 1366 × 768 screen stay at 100%.
+9. In v1, never reload a page whose address contains `ask=`: each load asks the question again and adds an audit entry. Type the questions.
 
 ## Presenting path for a 15-minute slot
 
