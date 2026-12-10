@@ -644,6 +644,15 @@ def _answer_block(q: str, ans: dict) -> None:
             for ln in ans.get("lines", []):
                 if not ln.endswith("]"):                                # a notice (index not built, nothing found), not a reference
                     st.caption(ln)
+        elif items and isinstance(items[0], dict) and "table" in items[0]:            # P22: a list answer - count lines, then the rows as on the screen
+            for ln in ans.get("lines", []):
+                st.caption(ln)
+            for x in items:
+                tb = x["table"]
+                cols = [c if c.strip() else " " * (i + 1) for i, c in enumerate(tb["columns"])]
+                st.dataframe(pd.DataFrame(tb["rows"], columns=cols), hide_index=True, width="stretch", height=min(360, 38 * (len(tb["rows"]) + 1) + 4))
+                if tb["total"] > len(tb["rows"]):
+                    st.caption(t("ask_rows", a=len(tb["rows"]), n=f"{tb['total']:,}"))
         elif items and isinstance(items[0], dict) and "cases_in_scope" in items[0]:
             df = pd.DataFrame([{t("c_person"): x["name"], t("c_ncases"): len(x["cases_in_scope"]), "ID": x["person_id"]} for x in items[:200]])
             st.markdown(UI.table(df, height=320), unsafe_allow_html=True)
@@ -681,6 +690,8 @@ def page_ask() -> None:
     from src.insights import registry as _reg
     if _reg.enabled("rules"):
         st.caption(t("rl_hint"))                       # P20: the rules assistant answers with the text itself
+    if _reg.enabled("ask_insights"):
+        st.caption(t("ask_p22_hint"))                  # P22: question types for the review lists, patterns, reports
     if s.get("ask_pending"):
         q, s["ask_pending"] = s["ask_pending"], None
         _ask(q)

@@ -73,6 +73,36 @@ def sec_next() -> None:
     em = (d["scores"].get("emerging") or {})
     if em:
         st.caption(t("nx_risen_note", a=em["flagged"], b=em["busy"]))
+    if registry.enabled("next_drawing"):                    # P22: a drawing of the village table, beside it - not a new ranking
+        ch = _next_chart(d["rows"][:20], C.c_stations(ss()["user_id"], C.store()["path"]))
+        if ch is not None:
+            with st.expander(t("nx_draw"), expanded=True):
+                st.altair_chart(ch, use_container_width=True)
+                st.caption(t("nx_draw_note"))
+
+
+def _next_chart(rows: list[dict], stations: list[dict]):
+    """The first 20 villages of the where-next table at the mean coordinates of their cases; dot size = cases in the last 90 days."""
+    pts = [{"village": r["label"].title(), "rank": r["rank"], "lat": r["lat"], "lon": r["lon"], "last_90_days": r["n_90"], "all_cases": r["n_cases"]} for r in rows if r.get("lat") and r.get("lon")]
+    if not pts:
+        return None
+    lo = lambda k: min(p[k] for p in pts)                   # noqa: E731
+    hi = lambda k: max(p[k] for p in pts)                   # noqa: E731
+    pad = 0.08
+    near = [{"station": s["station"], "lat": s["lat"], "lon": s["lon"]} for s in stations
+            if s.get("lat") and lo("lat") - pad <= s["lat"] <= hi("lat") + pad and lo("lon") - pad <= s["lon"] <= hi("lon") + pad]
+    x = alt.X("lon:Q", scale=alt.Scale(zero=False), axis=alt.Axis(title=None, labels=False, ticks=False, grid=False))
+    y = alt.Y("lat:Q", scale=alt.Scale(zero=False), axis=alt.Axis(title=None, labels=False, ticks=False, grid=False))
+    df = pd.DataFrame(pts)
+    dots = alt.Chart(df).mark_circle(opacity=0.6, color=UI.NAVY).encode(x=x, y=y, size=alt.Size("last_90_days:Q", legend=None, scale=alt.Scale(range=[60, 700])),
+                                                                         tooltip=["rank:Q", "village:N", "last_90_days:Q", "all_cases:Q"])
+    text = alt.Chart(df).mark_text(dy=-12, fontSize=10).encode(x=x, y=y, text="rank:Q")
+    layers = dots + text
+    if near:
+        sd = pd.DataFrame(near)
+        layers = layers + alt.Chart(sd).mark_square(size=70, color="#9a6b00").encode(x=x, y=y, tooltip=["station:N"]) \
+            + alt.Chart(sd).mark_text(dy=13, fontSize=10, color="#9a6b00").encode(x=x, y=y, text="station:N")
+    return layers.properties(height=380).configure_view(stroke=None)
 
 
 # ------------------------------------------------------------------------------------------------ belts
@@ -263,6 +293,9 @@ def _sections() -> None:
     else:
         sec = st.radio(t("nav_patterns"), keys, format_func=lambda k: labels[k], key="v2_pt_sec", horizontal=True, label_visibility="collapsed")
     RENDER[sec]()
+    from src.reports import lists as L                      # P22: masked export of the lists on this page (one audit entry per export)
+    from src.ui.v2 import reports as R
+    R.export_panel("v2_pt_ex", [n for n in L.names() if n not in R.CHECK_LISTS + R.DIGEST_LISTS])
 
 
 def page_patterns() -> None:

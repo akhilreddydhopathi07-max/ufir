@@ -265,6 +265,8 @@ def _sections() -> None:
     else:
         sec = st.radio(t("nav_checks"), keys, format_func=lambda k: labels[k], key="v2_ck_sec", horizontal=True, label_visibility="collapsed")
     RENDER[sec]()
+    from src.ui.v2 import reports as R                      # P22: masked export of the lists on this page (one audit entry per export)
+    R.export_panel("v2_ck_ex", R.CHECK_LISTS)
 
 
 def page_checks() -> None:

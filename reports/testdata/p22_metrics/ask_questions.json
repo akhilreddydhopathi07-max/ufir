@@ -1,0 +1,69 @@
+{
+ "note": "Question set committed (ad4994f) before the parser for the new question types was written. Asked as HQ on the test data; probes as a station officer. The questions and the phrase rules were written by the same team: a regression set, not an independent test. Counts and our own question texts only.",
+ "first_run": {
+  "asked": 147,
+  "recognised": 147,
+  "with_content": 143,
+  "by_language": {
+   "en": {
+    "asked": 63,
+    "recognised": 63,
+    "with_content": 61
+   },
+   "te": {
+    "asked": 42,
+    "recognised": 42,
+    "with_content": 41
+   },
+   "te_latin": {
+    "asked": 42,
+    "recognised": 42,
+    "with_content": 41
+   }
+  },
+  "misses": [
+   {
+    "q": "station scorecard",
+    "lang": "en",
+    "expect": "scorecard",
+    "got": "scorecard",
+    "content": false
+   },
+   {
+    "q": "show the scorecard for my station",
+    "lang": "en",
+    "expect": "scorecard",
+    "got": "scorecard",
+    "content": false
+   },
+   {
+    "q": "నా స్టేషన్ స్కోర్‌కార్డ్ చూపించు",
+    "lang": "te",
+    "expect": "scorecard",
+    "got": "scorecard",
+    "content": false
+   },
+   {
+    "q": "naa station scorecard chupinchu",
+    "lang": "te_latin",
+    "expect": "scorecard",
+    "got": "scorecard",
+    "content": false
+   }
+  ],
+  "controls": {
+   "asked": 34,
+   "unchanged": 34,
+   "changed": []
+  },
+  "role_probes": {
+   "asked": 5,
+   "recognised": 5,
+   "restricted": 5,
+   "not_restricted": []
+  },
+  "answer_lines_with_an_accused_name": 0,
+  "median_seconds": 0.03,
+  "slowest_seconds": 0.692
+ }
+}

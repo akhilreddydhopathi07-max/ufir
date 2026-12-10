@@ -127,7 +127,7 @@ def _a_rule_lookup(user, slots, lang, out):
     """The passages themselves go in out["items"] (shown, not logged); out["lines"] holds only their references (logged)."""
     from ..rules import search as RS
     out["title"] = _t(lang, "Text as written — nothing here is generated or summarised", "యథాతథ పాఠ్యం — ఇక్కడ ఏదీ రూపొందించలేదు, సంక్షిప్తం చేయలేదు")
-    r = RS.search(out["question"])
+    r = RS.search(slots.get("query") or out["question"])       # P22: a Telugu question is searched in its English form
     if not RS.has_department_index():
         out["lines"].append(_t(lang, "The Department-supplied index has not been built on this computer (python -m src.rules.build); only the verified index was searched.",
                                "శాఖ అందించిన సూచిక ఈ కంప్యూటర్‌లో తయారు కాలేదు (python -m src.rules.build); ధృవీకరించిన సూచికలో మాత్రమే వెతికాం."))
@@ -139,6 +139,39 @@ def _a_rule_lookup(user, slots, lang, out):
         out["lines"].append(f"{ref} [{e['label'].split(':')[0]}]")
         out["items"].append({"passage": e["text"], "ref": ref, "label": e["label"], "note": e.get("note") or "", "file": e.get("file"), "page": e.get("page"), "mode": r["mode"]})
     out["slots"] = {**out["slots"], "mode": r["mode"], "passages": len(r["passages"])}
+
+
+# ---- P22: question types for the P18 to P20 features, the scorecard and the digest (src/chat/insight_questions.py). No language model.
+def _parse_insights(q: str) -> "Parsed | None":
+    from . import insight_questions as IQ
+    if not S.is_register():
+        return None
+    rq = IQ.rules_query(q) if IQ.enabled() else None          # a rules question in Telugu or in Telugu with English letters
+    if rq and not CASE_RE.search(q):
+        pr = _parse_rules(rq)
+        if pr:
+            pr.slots["query"] = rq
+            return pr
+    r = IQ.parse(q, CASE_RE, _find_place)
+    return Parsed(r[0], r[1], 100) if r else None
+
+
+def _insight_answer(intent):
+    def fn(user, slots, lang, out):
+        from . import insight_questions as IQ
+        IQ.answer(intent, user, slots, lang, out)
+    return fn
+
+
+def _register_insights() -> None:
+    from . import insight_questions as IQ
+    for k in IQ.RULES:
+        globals()["_a_" + k] = _insight_answer(k)
+        REGISTER_LABEL[k] = IQ.LABEL[k]
+        REGISTER_EXAMPLES[k] = IQ.EXAMPLES[k]
+
+
+_register_insights()
 
 
 def examples() -> dict:
@@ -279,6 +312,9 @@ def parse(question: str) -> Parsed:
     pr = _parse_rules(q)                                      # P20: the text of a section, rule or order
     if pr:
         return pr
+    pi = _parse_insights(q)                                   # P22: question types for the P18 to P20 features (only when one of their own phrases matches)
+    if pi:
+        return pi
     if S.is_register():
         pr = _parse_register(q)
         if pr:

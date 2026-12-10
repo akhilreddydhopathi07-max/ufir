@@ -1426,3 +1426,90 @@ def document_checklist(user: User, case_id: str) -> dict:
                  "why_not": "prepared per station and month, not per case", "counts": None, "generated_seq": None})
     return {"case_id": case_id, "rows": rows, "case_file_seq": gen.get(f"case_file:{case_id}"),
             "heading": "documents u-FIR can prepare", "enclosures_note": "The remand report's own list of enclosures is printed on the Department's form."}
+
+
+# ------------------------------------------------------------------------------------------------ P22: reports, lists, exports
+# New functions only. Each takes the signed-in user; scope comes from the same views as the screens (src/insights/views*.py).
+def insight_list(user: User, name: str, station: str | None = None, district: str | None = None, lang: str = "en") -> dict:
+    """One list of the Review lists or Patterns pages as plain rows (src/reports/lists.py). Reads only; writes nothing."""
+    if not is_register():
+        return {"error": "the lists need the test-data store"}
+    from .reports import lists as L
+    return L.get(user, name, station, district, lang)
+
+
+def insight_list_names() -> list[str]:
+    from .reports import lists as L
+    return L.names() if is_register() else []
+
+
+def export_list(user: User, name: str, fmt: str = "csv", station: str | None = None, district: str | None = None, lang: str = "en") -> dict:
+    """A list as masked CSV or Excel. One audit entry per export: list, format, row and column counts - never any content."""
+    from .insights import registry
+    if not registry.enabled("exports"):
+        return {"error": "exports are switched off"}
+    if fmt not in ("csv", "xlsx"):
+        return {"error": "format must be csv or xlsx"}
+    lst = insight_list(user, name, station, district, lang)
+    if "rows" not in lst or lst.get("restricted"):
+        return lst
+    from .reports import export as X
+    out = X.render(lst, fmt, lang, is_register())
+    jur = _jur()
+    scope = sorted(c for c in user.stations if (not station or c == station) and (not district or (jur.get(c) or {}).get("district", "").lower() == district.lower()))
+    con = _con()
+    seq = audit.append(con, {"actor_type": "officer", "actor_id": user.user_id, "role": user.role, "jurisdiction": user.jurisdiction,
+                             "event_type": "officer_action", "object_type": "export", "object_id": f"{name}:{fmt}", "case_id": None, "scope_stations": scope,
+                             "action": "export", "before": None,
+                             "after": {"list": name, "format": fmt, "rows": out["rows"], "columns": out["columns"], "station": station, "district": district}, "reason": ""})
+    con.close()
+    return {**out, "name": name, "format": fmt, "audit_seq": seq}
+
+
+def scorecard_stations(user: User) -> list[dict]:
+    from .reports import scorecard as SC
+    return SC.stations(user) if is_register() else []
+
+
+def station_scorecard(user: User, station: str) -> dict:
+    """Counts for one station (P22 item 1). No ranking of stations. Reads only; writes nothing."""
+    from .reports import scorecard as SC
+    return SC.scorecard(user, station)
+
+
+def weekly_digest(user: User, station: str | None = None, district: str | None = None) -> dict:
+    """What changed in the latest week of the register (P22 item 3). Reads only; writes nothing."""
+    from .reports import digest as DG
+    return DG.digest(user, station, district)
+
+
+def monthly_report_preview(user: User, month: str, station: str | None = None, district: str | None = None) -> dict:
+    """The counts the monthly report prints. Reads only; writes nothing."""
+    from .reports import monthly as MR
+    return MR.data(user, month, station, district)
+
+
+def monthly_report(user: User, month: str, station: str | None = None, district: str | None = None, lang: str = "en") -> dict:
+    """The monthly review report as .docx (u-FIR's own layout, not a Department form). One audit entry: scope, month and counts only."""
+    from .reports import monthly as MR
+    d = MR.data(user, month, station, district)
+    if "offence" not in d:
+        return d
+    doc = MR.render(d, lang, is_register())
+    jur = _jur()
+    scope = sorted(c for c in user.stations if (not station or c == station) and (not district or (jur.get(c) or {}).get("district", "").lower() == district.lower()))
+    con = _con()
+    seq = audit.append(con, {"actor_type": "officer", "actor_id": user.user_id, "role": user.role, "jurisdiction": user.jurisdiction,
+                             "event_type": "officer_action", "object_type": "ufir_report", "object_id": f"monthly:{d['scope_id']}:{month}", "case_id": None,
+                             "scope_stations": scope, "action": "generate", "before": None,
+                             "after": {"report": "monthly", "month": month, "sections": doc["sections"], "tables": doc["tables"], "cases": int(d["total"]["this"]), "lang": lang},
+                             "reason": ""})
+    con.close()
+    return {"month": month, "scope": d["scope"], "docx": doc["docx"], "filename": f"ufir_monthly_{d['scope_id'].replace(' ', '_')}_{month}.docx", "sections": doc["sections"],
+            "tables": doc["tables"], "cases": int(d["total"]["this"]), "audit_seq": seq}
+
+
+def ai_components() -> dict:
+    """Every analytic component with its method, inputs, measured results, limits and what it never uses (P22 item 9). No store is read."""
+    from .insights import components as CP
+    return CP.components()

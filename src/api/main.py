@@ -241,3 +241,263 @@ def audit_log(limit: int = Query(100, le=1000), offset: int = 0, object_type: st
 @app.get("/audit/verify", tags=["audit"], summary="Recompute every hash in the chain; reports the first broken row if any")
 def audit_verify(user: S.User = Depends(current_user)):
     return S.verify_audit(user)
+
+
+# ================================================================================================ P22: endpoints for the P18 to P22 features
+# Thin wrappers over the same scoped functions the screens use. A station, district or case outside the caller's scope answers 403
+# with the standard stub; HQ-only views answer 403 for other roles. Anything that creates a document is a POST and writes ONE
+# audit entry (counts only), exactly as on the screen. Reads write nothing.
+from fastapi.responses import Response  # noqa: E402
+
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+HQ_ONLY = {"restricted": True, "district": "HQ", "message": "This view is shown to HQ only.", "message_te": "ఈ విభాగం ప్రధాన కార్యాలయానికి మాత్రమే కనిపిస్తుంది."}
+for _t in ("review lists", "patterns", "charging", "rules", "forms", "reports", "exports", "components"):
+    app.openapi_tags.append({"name": _t})
+
+
+def _view(user: S.User, feature: str, fn, station: str | None, district: str | None, *extra, hq_only: bool = False):
+    """Run one scoped view: 400 on the synthetic store, 404 when the feature is switched off, 503 when the lists are not built."""
+    from ..insights import registry
+    from ..insights import views as V
+    from ..reports import lists as L
+    if not S.is_register():
+        raise HTTPException(status_code=400, detail="this endpoint needs the test-data store (UFIR_STORE=demo or testdata)")
+    if not registry.enabled(feature):
+        raise HTTPException(status_code=404, detail=f"the feature '{feature}' is switched off")
+    if not V.status().get("ok"):
+        raise HTTPException(status_code=503, detail="the review lists are not built for this store: python -m src.insights.build")
+    g = L.guard(user, station, district)
+    if g:
+        return JSONResponse(status_code=403, content=g)
+    if hq_only and user.role != "HQ":
+        return JSONResponse(status_code=403, content=HQ_ONLY)
+    return _out(fn(user, station, district, *extra))
+
+
+def _file(r: dict, key: str, mime: str):
+    """A generated document as a download; the audit entry number travels in the X-Audit-Seq header."""
+    r = _out(r)
+    if isinstance(r, JSONResponse):
+        return r
+    return Response(content=r[key], media_type=mime, headers={"Content-Disposition": f'attachment; filename="{r["filename"]}"', "X-Audit-Seq": str(r.get("audit_seq", ""))})
+
+
+def _V():
+    from ..insights import views as V
+    return V
+
+
+def _W():
+    from ..insights import views19 as W
+    return W
+
+
+@app.get("/insights/status", tags=["review lists"], summary="Are the review lists built for the store in use, and which features are switched on")
+def insights_status(user: S.User = Depends(current_user)):
+    from ..insights import registry
+    st = _V().status() if S.is_register() else {"ok": False, "reason": "register_only"}
+    return {"ok": st.get("ok", False), "reason": st.get("reason"), "as_of": st.get("as_of"), "features_on": registry.active(), "lists": S.insight_list_names()}
+
+
+@app.get("/lists", tags=["exports"], summary="Names of the lists that can be read as rows or exported")
+def list_names(user: S.User = Depends(current_user)):
+    return {"lists": S.insight_list_names()}
+
+
+@app.get("/lists/{name}", tags=["exports"], summary="One list as plain rows: the same rows and columns the screen shows")
+def list_rows(name: str, station: str | None = None, district: str | None = None, lang: Literal["en", "te"] = "en", user: S.User = Depends(current_user)):
+    return _out(S.insight_list(user, name, station, district, lang))
+
+
+@app.post("/exports/{name}", tags=["exports"], summary="A list as masked CSV or Excel (routes under 5 entries are never written; HQ-only stays HQ-only). One audit entry")
+def export(name: str, format: Literal["csv", "xlsx"] = "csv", station: str | None = None, district: str | None = None, lang: Literal["en", "te"] = "en",
+           user: S.User = Depends(current_user)):
+    r = _out(S.export_list(user, name, format, station, district, lang))
+    return r if isinstance(r, JSONResponse) else _file(r, "data", r["mime"])
+
+
+# ---- P18: review lists
+@app.get("/review/pending-arrests", tags=["review lists"], summary="Cases with an arrest pending, by age band (as the register row says)")
+def pending_arrests(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "pending", _V().pending, station, district)
+
+
+@app.get("/review/no-accused", tags=["review lists"], summary="Cases with no named accused, each with its number of leads for review")
+def no_accused(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "leads", _V().leads, station, district)
+
+
+@app.get("/cases/{case_id}/leads", tags=["review lists"], summary="Leads for one case with no named accused (lead for review, not evidence)")
+def case_leads(case_id: str, user: S.User = Depends(current_user)):
+    if not user.sees(case_id):
+        return JSONResponse(status_code=403, content=S.restricted(S._district_of_case(case_id), user))
+    return _view(user, "leads", lambda u, s, d: _V().leads_for(u, case_id), None, None)
+
+
+@app.get("/review/repeat-accused", tags=["review lists"], summary="Pseudonymised accused with 3 or more cases within 365 days (for legal-cell review)")
+def repeat_accused(station: str | None = None, district: str | None = None, min_cases: int = Query(3, ge=2, le=10), user: S.User = Depends(current_user)):
+    return _view(user, "habitual", _V().habitual, station, district, min_cases)
+
+
+@app.get("/review/quantity", tags=["review lists"], summary="Bottle count x size against the recorded litres, with the 'litres equal the bottle count' pattern marked")
+def quantity(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "quantity", _V().quantity, station, district)
+
+
+@app.get("/review/substance", tags=["review lists"], summary="Description names a substance that the itemised cell does not list")
+def substance(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "substance", _V().substance, station, district)
+
+
+@app.get("/review/shared-coordinates", tags=["review lists"], summary="Coordinates shared by several cases, for the station to review")
+def shared_coordinates(station: str | None = None, district: str | None = None, heavy_only: bool = False, user: S.User = Depends(current_user)):
+    return _view(user, "coords", _V().shared_points, station, district, heavy_only)
+
+
+@app.get("/review/register-health", tags=["review lists"], summary="Counts of each check per station. Counts only; stations are not ranked")
+def register_health(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "health", _V().health, station, district)
+
+
+# ---- P19: patterns
+@app.get("/patterns/where-next", tags=["patterns"], summary="Areas for review for the month after the register ends (villages or map cells), with the 2026 test figures")
+def where_next(kind: Literal["village", "cell"] = "village", station: str | None = None, district: str | None = None, limit: int = Query(100, le=500),
+               user: S.User = Depends(current_user)):
+    return _view(user, "forecast", _W().where_next, station, district, kind, limit)
+
+
+@app.get("/patterns/belts", tags=["patterns"], summary="Manufacturing belts: mandals and villages with repeated wash or jaggery cases")
+def belts(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "belts", _W().belts, station, district)
+
+
+@app.get("/patterns/movement", tags=["patterns"], summary="Where the accused live against where the case is, mandal to mandal. Routes under 5 entries are never returned")
+def movement(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    def fn(u, s, d):
+        m = _W().movement(u, s, d)
+        return {**m, "flows": [f for f in m["flows"] if f["entries"] >= m["min_flow"]]}
+    return _view(user, "movement", fn, station, district)
+
+
+@app.get("/patterns/groups", tags=["patterns"], summary="Co-accused groups of 3 or more (accused in the same case; not evidence of an organisation)")
+def co_accused_groups(min_size: int = Query(3, ge=2), user: S.User = Depends(current_user)):
+    return _view(user, "groups", lambda u, s, d: _W().groups(u, min_size), None, None)
+
+
+@app.get("/patterns/words/{kind}", tags=["patterns"], summary="Brand or hazard words found in the masked descriptions")
+def words(kind: Literal["brand", "hazard", "source"], station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, kind, lambda u, s, d: _W().word_flags(u, kind, s, d), station, district)
+
+
+@app.get("/patterns/unit-yield", tags=["patterns"], summary="HQ only: cases and seizures by detecting unit (descriptive, not a performance appraisal)")
+def unit_yield(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "units", _W().unit_yield, station, district, hq_only=True)
+
+
+@app.get("/patterns/spikes", tags=["patterns"], summary="Spike alerts per station and offence type: alerts at the end of the register and earlier alert starts")
+def spikes(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "spikes", _W().spike_alerts, station, district)
+
+
+@app.get("/patterns/spikes/cases", tags=["patterns"], summary="The cases behind one alert (that station and offence type in the 28 days to the date)")
+def spike_cases(station: str, nature: str, end: str, user: S.User = Depends(current_user)):
+    return _view(user, "spikes", lambda u, s, d: {"cases": _W().spike_cases(u, station, nature, end)}, station, None)
+
+
+# ---- P20: charging practice, rules, forms
+@app.get("/charging/unusual", tags=["charging"], summary="Cases charged differently from most cases like them, at section level (for legal-cell review, not an error)")
+def charging_unusual(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _view(user, "charging", _W().charging_unusual, station, district)
+
+
+@app.get("/cases/{case_id}/charging", tags=["charging"], summary="What cases like this one were charged as (top 3 with shares), and what this case was charged as")
+def case_charging(case_id: str, user: S.User = Depends(current_user)):
+    if not user.sees(case_id):
+        return JSONResponse(status_code=403, content=S.restricted(S._district_of_case(case_id), user))
+    return _view(user, "charging", lambda u, s, d: {**_W().charging_for(u, case_id), "scores": _W().charging_scores()}, None, None)
+
+
+@app.get("/rules/search", tags=["rules"], summary="The text of a section, rule or order, word for word (nothing is generated). Not register data: no role scope applies")
+def rules_search(q: str, k: int = Query(3, ge=1, le=10), user: S.User = Depends(current_user)):
+    from ..insights import registry
+    if not registry.enabled("rules"):
+        raise HTTPException(status_code=404, detail="the feature 'rules' is switched off")
+    from ..rules import search as RS
+    r = RS.search(q, k)
+    return {"mode": r["mode"], "department_index_built": RS.has_department_index(),
+            "passages": [{k2: e.get(k2) for k2 in ("doc_title", "kind", "number", "title", "label", "note", "file", "page", "text")} for e in r["passages"]]}
+
+
+P16_FORMS = ("fir", "chargesheet", "vehicle")
+
+
+@app.get("/cases/{case_id}/forms", tags=["forms"], summary="The Department forms that can be pre-filled for this case, and for which accused entries")
+def case_forms(case_id: str, user: S.User = Depends(current_user)):
+    a = _out(S.case_forms(user, case_id))
+    if isinstance(a, JSONResponse):
+        return a
+    b = S.more_forms(user, case_id)
+    return {"case_id": case_id, "forms": [{"form": f, "accused": None} for f in a.get("forms", [])] + [{"form": f["form"], "accused": f["accused"]} for f in b.get("forms", [])]}
+
+
+@app.get("/cases/{case_id}/forms/{form}/preview", tags=["forms"], summary="Every field of the form with its value (or blank) and its source column. Writes nothing")
+def form_preview(case_id: str, form: str, accused: int | None = None, user: S.User = Depends(current_user)):
+    r = S.form_preview(user, form, case_id=case_id) if form in P16_FORMS else S.more_form_preview(user, form, case_id, accused)
+    return _out(r)
+
+
+@app.post("/cases/{case_id}/forms/{form}", tags=["forms"], summary="Generate the form as .docx. One audit entry: form, case, counts only")
+def form_generate(case_id: str, form: str, accused: int | None = None, user: S.User = Depends(current_user)):
+    r = S.generate_form(user, form, case_id=case_id) if form in P16_FORMS else S.more_generate_form(user, form, case_id, accused)
+    return _file(r, "docx", DOCX)
+
+
+@app.get("/forms/destruction/preview", tags=["forms"], summary="I.D. liquor destruction proposal for a station and period: fields and counts. Writes nothing")
+def destruction_preview(station: str, start: str, end: str, user: S.User = Depends(current_user)):
+    return _out(S.form_preview(user, "destruction", station=station, start=start, end=end))
+
+
+@app.post("/forms/destruction", tags=["forms"], summary="Generate the destruction proposal as .docx. One audit entry")
+def destruction_generate(station: str, start: str, end: str, user: S.User = Depends(current_user)):
+    return _file(S.generate_form(user, "destruction", station=station, start=start, end=end), "docx", DOCX)
+
+
+@app.post("/cases/{case_id}/case-file", tags=["forms"], summary="Every form that applies to the case in one zip. ONE audit entry for the batch")
+def case_file(case_id: str, user: S.User = Depends(current_user)):
+    return _file(S.case_file(user, case_id), "zip", "application/zip")
+
+
+@app.get("/cases/{case_id}/checklist", tags=["forms"], summary="The documents u-FIR can prepare for a case and how much the register pre-fills. Writes nothing")
+def checklist(case_id: str, user: S.User = Depends(current_user)):
+    return _out(S.document_checklist(user, case_id))
+
+
+# ---- P22: scorecard, monthly report, digest, AI components
+@app.get("/reports/scorecard", tags=["reports"], summary="Stations the caller may open a scorecard for, in name order")
+def scorecard_stations(user: S.User = Depends(current_user)):
+    return {"stations": S.scorecard_stations(user)}
+
+
+@app.get("/reports/scorecard/{station}", tags=["reports"], summary="Station scorecard: counts for one station. No score and no ranking of stations")
+def scorecard(station: str, user: S.User = Depends(current_user)):
+    return _out(S.station_scorecard(user, station))
+
+
+@app.get("/reports/monthly", tags=["reports"], summary="The counts the monthly review report prints, for a station or district and a month (YYYY-MM). Writes nothing")
+def monthly_preview(month: str, station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _out(S.monthly_report_preview(user, month, station, district))
+
+
+@app.post("/reports/monthly", tags=["reports"], summary="Monthly review report as .docx: u-FIR's own layout, marked 'u-FIR report, not a Department form'. One audit entry")
+def monthly_generate(month: str, station: str | None = None, district: str | None = None, lang: Literal["en", "te"] = "en", user: S.User = Depends(current_user)):
+    return _file(S.monthly_report(user, month, station, district, lang), "docx", DOCX)
+
+
+@app.get("/reports/digest", tags=["reports"], summary="What changed in the latest week of the register: spike alerts, where-next entries, repeat-accused cases, pending-arrest marks")
+def digest(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _out(S.weekly_digest(user, station, district))
+
+
+@app.get("/ai-components", tags=["components"], summary="Every analytic component: method, inputs, 2025 and 2026 results, limits, what it never uses, and its status")
+def ai_components(user: S.User = Depends(current_user)):
+    return S.ai_components()

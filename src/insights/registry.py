@@ -33,6 +33,14 @@ FEATURES = {
     "form_casediary":    (True, "P20", "Form: case diary, part I"),
     "case_file": (True, "P20", "Case file: every form for a case in one zip (one audit entry)"),
     "checklist": (True, "P20", "Document checklist for a case"),
+    "scorecard":      (True, "P22", "Station scorecard: counts for one station, no ranking of stations"),
+    "monthly_report": (True, "P22", "Monthly review report (.docx, u-FIR's own layout, not a Department form; one audit entry)"),
+    "digest":         (True, "P22", "Weekly digest: what changed in the latest week of the register"),
+    "ask_insights":   (True, "P22", "Ask u-FIR question types for the P18 to P20 features (English, Telugu, Telugu in English letters)"),
+    "exports":        (True, "P22", "Masked CSV and Excel for every list (one audit entry per export)"),
+    "incremental_import": (True, "P22", "Incremental import of a newer register file (never a demo store)"),
+    "ai_components":  (True, "P22", "AI components page: method, inputs, results, limits and what each component never uses"),
+    "next_drawing":   (True, "P22", "Drawing of the where-next villages beside the table"),
 }
 
 
