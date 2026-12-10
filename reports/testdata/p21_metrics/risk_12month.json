@@ -1,0 +1,127 @@
+{
+ "note": "Secondary 12-month study, for information only: not prospective, same C, not part of the bar.",
+ "C": 1.0,
+ "horizon_days": 365,
+ "train": {
+  "rows": 759,
+  "persons": 743,
+  "positives": 80
+ },
+ "model": {
+  "rows": 957,
+  "persons": 930,
+  "positives": 104,
+  "base_rate_pct": 10.87,
+  "auc": 0.634,
+  "average_precision": 0.189,
+  "top5": {
+   "k": 48,
+   "true_positives": 12,
+   "precision_pct": 25.0,
+   "recall_pct": 11.5
+  },
+  "top10": {
+   "k": 96,
+   "true_positives": 24,
+   "precision_pct": 25.0,
+   "recall_pct": 23.1
+  },
+  "auc_95": [
+   0.573,
+   0.69
+  ]
+ },
+ "earlier_case_count": {
+  "rows": 957,
+  "persons": 930,
+  "positives": 104,
+  "base_rate_pct": 10.87,
+  "auc": 0.564,
+  "average_precision": 0.189,
+  "top5": {
+   "k": 48,
+   "true_positives": 15,
+   "precision_pct": 31.2,
+   "recall_pct": 14.4
+  },
+  "top10": {
+   "k": 96,
+   "true_positives": 22,
+   "precision_pct": 22.9,
+   "recall_pct": 21.2
+  },
+  "auc_95": [
+   0.522,
+   0.607
+  ]
+ },
+ "calibration_5_bands": [
+  {
+   "band": 1,
+   "rows": 191,
+   "predicted_pct": 6.1,
+   "observed_pct": 7.9
+  },
+  {
+   "band": 2,
+   "rows": 191,
+   "predicted_pct": 9.1,
+   "observed_pct": 7.9
+  },
+  {
+   "band": 3,
+   "rows": 192,
+   "predicted_pct": 9.4,
+   "observed_pct": 6.2
+  },
+  {
+   "band": 4,
+   "rows": 191,
+   "predicted_pct": 11.0,
+   "observed_pct": 11.0
+  },
+  {
+   "band": 5,
+   "rows": 192,
+   "predicted_pct": 17.8,
+   "observed_pct": 21.4
+  }
+ ],
+ "by_district": {
+  "East Godavari": {
+   "rows": 472,
+   "positives": 75,
+   "auc": 0.631
+  },
+  "Eluru": {
+   "rows": 485,
+   "positives": 29,
+   "auc": 0.587
+  }
+ },
+ "positives_with_no_earlier_case": 84,
+ "test_rows_with_no_earlier_case": 879,
+ "coefficients_scaled_inputs": {
+  "co_accused": -0.82,
+  "prior_same_type": 0.82,
+  "nature=Non-Duty Paid - Liquor": -0.76,
+  "nature=Fermented Jaggery Wash": 0.7,
+  "arrested": 0.67,
+  "nature=Duty Paid - Beer": 0.64,
+  "no_prior": -0.27,
+  "vehicle": -0.21,
+  "litres_log": 0.2,
+  "nature=A4 Shops - Permitting Consumption of Liquor in the licensed premises": -0.18,
+  "nature=Black Jaggery": -0.18,
+  "nature=Duty Paid - Liquor": -0.14,
+  "days_since_last": -0.14,
+  "nature=A4 Shops - Double Door Exit": -0.1,
+  "nature=A4 Shops - Un-authorized storage of Liquor": -0.1,
+  "nature=Illicitly Distilled - Liquor": 0.08,
+  "prior_365": -0.08,
+  "prior_cases": -0.08,
+  "prior_90": -0.03,
+  "nature=Public Consumption": 0.03,
+  "prior_other_station": 0.0
+ }
+}
