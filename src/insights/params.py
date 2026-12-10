@@ -7,3 +7,9 @@ QTY_FLOOR_L = 0.05          # ... with this absolute floor in litres    (grid: r
 HABITUAL_MIN_CASES = 3      # habitual-offender list: this many cases ...
 HABITUAL_SPAN_DAYS = 365    # ... inside a span of this many days (a fixed rule, not tuned)
 AGE_BANDS = ((0, 90, "0-90"), (91, 180, "91-180"), (181, 365, "181-365"), (366, 10 ** 6, "over 365"))   # pending arrests, days
+
+# ---- P19: chosen on 2025 only, fixed on 10 Dec 2026 before any 2026 result (grids in reports/testdata/p19_metrics/*_2025.json)
+FORECAST_VILLAGE_H = 2      # where next, villages: half-life in months
+FORECAST_CELL_H = 6         # where next, map cells: half-life in months ...
+FORECAST_CELL_KM = 5.0      # ... and cell size. The top-20 hit rate favours large cells; the index is the size-neutral figure.
+SPIKE_ALPHA = 0.01          # spike alerts: Poisson tail probability

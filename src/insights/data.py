@@ -50,6 +50,8 @@ class Case:
     description: str = ""          # as stored: after the P13 masking step
     place: str = ""                # as stored: masked
     accused: list = field(default_factory=list)   # Accused entries
+    detected_by: str = ""          # as stored (numbers masked)
+    vehicles: int = 0
 
     @property
     def year(self) -> int:
@@ -63,6 +65,8 @@ class Accused:
     status: str                    # arrested | to_be_arrested
     placeholder: bool
     name: str = ""                 # pseudonymised name as written in the register
+    village: str = ""              # the accused's village and mandal (R/o), as written
+    mandal: str = ""
 
 
 def _labelled(text: str, labels: list[str]) -> dict:
@@ -104,6 +108,9 @@ def load(store_path, remask: bool = True) -> list[Case]:
             cells = _labelled(text, labels)
             cases[cid].description = cells.get(HEAD["description"], "")
             cases[cid].place = cells.get(HEAD["place"], "")
+            cases[cid].detected_by = cells.get(HEAD["detected_by"], "")
+    for cid, veh in con.execute("SELECT case_id, vehicles FROM register_cases"):
+        cases[cid].vehicles = int(veh or 0)
     link = {fid: (pid, method) for fid, pid, method in con.execute("SELECT fact_id, person_id, method FROM mention_links")}
     for fid, cid, vj in con.execute("SELECT fact_id, case_id, value_json FROM facts WHERE field = 'person' ORDER BY fact_id"):
         v = json.loads(vj)
@@ -111,7 +118,8 @@ def load(store_path, remask: bool = True) -> list[Case]:
             continue
         pid, method = link.get(fid, (None, PLACEHOLDER_METHOD))
         ph = bool(v.get("placeholder_id")) or not v.get("pseudonymised_id") or method == PLACEHOLDER_METHOD
-        cases[cid].accused.append(Accused(cid, None if ph else pid, v.get("arrest_status") or "", ph, v.get("name_as_written") or ""))
+        cases[cid].accused.append(Accused(cid, None if ph else pid, v.get("arrest_status") or "", ph, v.get("name_as_written") or "",
+                                          v.get("village") or "", v.get("mandal") or ""))
     con.close()
     if remask:
         from ..register.mask import mask_description

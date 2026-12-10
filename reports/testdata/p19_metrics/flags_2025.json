@@ -1,0 +1,70 @@
+{
+ "note": "2025 cases; lists built from 2025 descriptions and frozen. Counts only.",
+ "result": {
+  "cases": 3112,
+  "brand": {
+   "cases_flagged": 1000,
+   "by_name": {
+    "Old Admiral": 224,
+    "Kerala Malted": 213,
+    "Bangalore Whisky": 161,
+    "Shot Whisky": 129,
+    "McDowell's No.1": 61,
+    "Classic Blue": 59,
+    "Sentini Special Deluxe": 56,
+    "Binnie's Super Fine": 53,
+    "Officer's Choice": 48,
+    "Mansion House": 45,
+    "Sumo Classic": 44,
+    "Royal Lancer": 43,
+    "Tropicana": 39,
+    "Imperial Blue": 33,
+    "Choice Elegant": 33,
+    "Good Friends": 32,
+    "Silver Stripes": 16
+   }
+  },
+  "source": {
+   "cases_flagged": 12,
+   "by_name": {
+    "another State named with the liquor": 9,
+    "non-duty-paid wording": 8
+   }
+  },
+  "hazard": {
+   "cases_flagged": 5,
+   "by_name": {
+    "ammonia / ammonium": 4,
+    "urea": 1
+   }
+  }
+ },
+ "hand_check": {
+  "sample": "50 flag rows from 2025, seed 20261210: all 22 source and hazard rows, then 28 brand rows; read from the masked descriptions",
+  "source": {
+   "read": 17,
+   "right": 13,
+   "misread": 4,
+   "misreads": {
+    "the brand word Kerala (misspelt, or without 'malted') read as a State": 3,
+    "'for sale in Andhra Pradesh only' read as another State": 1
+   },
+   "non_duty_paid_wording_alone": {
+    "read": 8,
+    "right": 8
+   }
+  },
+  "hazard": {
+   "read": 5,
+   "right": 5,
+   "misread": 0
+  },
+  "brand": {
+   "read": 28,
+   "right": 28,
+   "misread": 0
+  },
+  "bar": "more than 10 of 50 misread (20%) switches that kind of flag off by default",
+  "result": "4 of 50 misread overall. All 4 are source flags: 4 of 17 (24%) is above the 20% line for that kind, so the source flag is OFF by default; brand and hazard stay on. No list was changed after the check."
+ }
+}

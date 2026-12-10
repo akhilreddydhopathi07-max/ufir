@@ -1,0 +1,16 @@
+{
+ "note": "Belts found from 2025 cases alone (fixed rule). Counts only.",
+ "result": {
+  "belts_2025": 8,
+  "mandals_with_a_manufacturing_case_2025": 29,
+  "y2025": {
+   "manufacturing_cases": 669,
+   "in_2025_belts": 515,
+   "wash_litres": 468160.5,
+   "wash_litres_in_2025_belts": 390830.0,
+   "cases_pct": 77.0,
+   "litres_pct": 83.5
+  }
+ },
+ "belt_mandals": 8
+}

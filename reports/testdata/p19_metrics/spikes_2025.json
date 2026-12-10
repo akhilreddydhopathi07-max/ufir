@@ -1,0 +1,38 @@
+{
+ "note": "2025 only: Mondays from July 2025, history from January 2025. Counts only.",
+ "grid": [
+  {
+   "alpha": 0.01,
+   "mondays": 26,
+   "alert_starts": 17,
+   "stations": 14,
+   "starts_per_station_per_quarter": 0.61,
+   "station_type_pairs_with_a_start": 14,
+   "starts_with_28_days_of_follow_up": 16,
+   "of_those_next_28_days_stayed_above_expected": 8
+  },
+  {
+   "alpha": 0.005,
+   "mondays": 26,
+   "alert_starts": 12,
+   "stations": 14,
+   "starts_per_station_per_quarter": 0.43,
+   "station_type_pairs_with_a_start": 11,
+   "starts_with_28_days_of_follow_up": 11,
+   "of_those_next_28_days_stayed_above_expected": 6
+  },
+  {
+   "alpha": 0.001,
+   "mondays": 26,
+   "alert_starts": 9,
+   "stations": 14,
+   "starts_per_station_per_quarter": 0.32,
+   "station_type_pairs_with_a_start": 8,
+   "starts_with_28_days_of_follow_up": 9,
+   "of_those_next_28_days_stayed_above_expected": 5
+  }
+ ],
+ "chosen": {
+  "alpha": 0.01
+ }
+}
