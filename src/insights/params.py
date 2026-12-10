@@ -13,3 +13,7 @@ FORECAST_VILLAGE_H = 2      # where next, villages: half-life in months
 FORECAST_CELL_H = 6         # where next, map cells: half-life in months ...
 FORECAST_CELL_KM = 5.0      # ... and cell size. The top-20 hit rate favours large cells; the index is the size-neutral figure.
 SPIKE_ALPHA = 0.01          # spike alerts: Poisson tail probability
+
+# ---- P20: chosen on 2025 only (Jan-Sep against Oct-Dec), fixed on 10 Dec 2026 before any 2026 result (reports/testdata/p20_metrics/charging_2025.json)
+CHARGING_NO_STATION = ("tree", 8)        # charging practice across stations: decision tree, depth 8
+CHARGING_WITH_STATION = ("logreg", 10.0)  # charging practice with station and district: logistic regression, C = 10

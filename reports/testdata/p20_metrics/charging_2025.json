@@ -1,0 +1,156 @@
+{
+ "note": "2025 only: trained January to September, compared on October to December. Counts only.",
+ "train": 2569,
+ "validate": 543,
+ "classes": 17,
+ "without_station": {
+  "grid": [
+   {
+    "kind": "tree",
+    "param": 3,
+    "with_station": false,
+    "n": 543,
+    "top1": 260,
+    "top3": 517,
+    "top1_pct": 47.9,
+    "top3_pct": 95.2
+   },
+   {
+    "kind": "tree",
+    "param": 5,
+    "with_station": false,
+    "n": 543,
+    "top1": 264,
+    "top3": 514,
+    "top1_pct": 48.6,
+    "top3_pct": 94.7
+   },
+   {
+    "kind": "tree",
+    "param": 8,
+    "with_station": false,
+    "n": 543,
+    "top1": 278,
+    "top3": 499,
+    "top1_pct": 51.2,
+    "top3_pct": 91.9
+   },
+   {
+    "kind": "logreg",
+    "param": 0.1,
+    "with_station": false,
+    "n": 543,
+    "top1": 250,
+    "top3": 522,
+    "top1_pct": 46.0,
+    "top3_pct": 96.1
+   },
+   {
+    "kind": "logreg",
+    "param": 1.0,
+    "with_station": false,
+    "n": 543,
+    "top1": 258,
+    "top3": 513,
+    "top1_pct": 47.5,
+    "top3_pct": 94.5
+   },
+   {
+    "kind": "logreg",
+    "param": 10.0,
+    "with_station": false,
+    "n": 543,
+    "top1": 254,
+    "top3": 506,
+    "top1_pct": 46.8,
+    "top3_pct": 93.2
+   }
+  ],
+  "chosen": {
+   "kind": "tree",
+   "param": 8
+  }
+ },
+ "with_station": {
+  "grid": [
+   {
+    "kind": "tree",
+    "param": 3,
+    "with_station": true,
+    "n": 543,
+    "top1": 290,
+    "top3": 519,
+    "top1_pct": 53.4,
+    "top3_pct": 95.6
+   },
+   {
+    "kind": "tree",
+    "param": 5,
+    "with_station": true,
+    "n": 543,
+    "top1": 271,
+    "top3": 539,
+    "top1_pct": 49.9,
+    "top3_pct": 99.3
+   },
+   {
+    "kind": "tree",
+    "param": 8,
+    "with_station": true,
+    "n": 543,
+    "top1": 291,
+    "top3": 528,
+    "top1_pct": 53.6,
+    "top3_pct": 97.2
+   },
+   {
+    "kind": "logreg",
+    "param": 0.1,
+    "with_station": true,
+    "n": 543,
+    "top1": 291,
+    "top3": 527,
+    "top1_pct": 53.6,
+    "top3_pct": 97.1
+   },
+   {
+    "kind": "logreg",
+    "param": 1.0,
+    "with_station": true,
+    "n": 543,
+    "top1": 314,
+    "top3": 527,
+    "top1_pct": 57.8,
+    "top3_pct": 97.1
+   },
+   {
+    "kind": "logreg",
+    "param": 10.0,
+    "with_station": true,
+    "n": 543,
+    "top1": 316,
+    "top3": 523,
+    "top1_pct": 58.2,
+    "top3_pct": 96.3
+   }
+  ],
+  "chosen": {
+   "kind": "logreg",
+   "param": 10.0
+  }
+ },
+ "baseline_type": {
+  "n": 543,
+  "top1": 221,
+  "top3": 519,
+  "top1_pct": 40.7,
+  "top3_pct": 95.6
+ },
+ "baseline_type+station": {
+  "n": 543,
+  "top1": 286,
+  "top3": 529,
+  "top1_pct": 52.7,
+  "top3_pct": 97.4
+ }
+}
