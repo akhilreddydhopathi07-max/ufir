@@ -88,6 +88,29 @@ FIR texts and case diaries (Telugu and scanned included); how accused IDs were a
 **20. What would you do first in the pilot?**
 Measure baselines in weeks 1–2 on real FIRs — extraction accuracy first, because everything else depends on it — before claiming any time saved.
 
+## New since the proposal (review lists and patterns)
+
+**21. You say eight mandals are "manufacturing belts". How do you know that holds?**
+We found them from 2025 cases alone, with a fixed rule: a mandal where three or more villages each have three or more wash or black-jaggery cases in 12 months. Then we counted 2026 once: those eight mandals held 81.0% of 2026's 401 manufacturing cases and 87.0% of the wash litres (77.0% and 83.5% in 2025). It shows where detection keeps happening; it follows where raids were made, and it says nothing about any person.
+
+**22. Can you tell us where the next cases will be?**
+Only roughly, and we say how roughly. On 2026, tested once: the top 20 villages hold 14.2% of next month's cases, about 8 times chance; a plain count does nearly as well (13.7%); the monthly spread is 4.9 points. For 5 km map cells the plain count of the last three months is what we show (34.5%), because cells are large and 45% of coordinates are shared points. "Recently risen" areas were no more likely than other busy areas to have a case the next month (43.1% against 47.0%), so we show that as a description, not a prediction. All of it follows where raids were made.
+
+**23. Your "leads" for cases with no named accused: how often are they right?**
+Only a person with an earlier case in the register can appear as a lead, and 83% of 2026 accused had none. Tested once on 2026 by hiding known accused: the person was in the top 10 leads for 6.3% of accused, against 2.2% for a list of the station's most frequent accused; among those who could be found at all, 37.0% against 13.0%. It is a lead for review, not evidence, and the screen says so. Of the 390 cases with no named accused, 111 have at least one lead.
+
+**24. How many arrests are pending?**
+1,321 cases have an entry under "to be arrested". 1,186 of them carry placeholder IDs only (Test Accused-4, -7, -23), so a person is named in 135. This is as recorded in the register; it has no arrest date or status, so later arrests may not be recorded. 705 of the 1,321 are older than a year.
+
+**25. What is the "litres equal the bottle count" pattern?**
+In bottled-liquor cases we read the bottle size and count from the description and compare with the litres recorded. Where the description could be read in full (1,215 of 1,540 cases), 60 differ; in 24 of them the litres value is the number of bottles ("180 ml – 12 bottles" recorded as 12 litres), which overstates the seizure. We hand-checked 30 flagged cases: 24 were real differences and 6 were our rule misreading the text, which was the limit we had set for showing the check at all. Each flag is a question for the station, not an error.
+
+**26. You found your own masking miss. What exactly happened?**
+While hand-checking 30 descriptions we saw an officer's name inside a long narrative, where no cue such as "S/o" or "owner" precedes it. We scanned every description and place cell: 13 of 5,098 descriptions hold initials followed by a name; none at Korukonda and none on a demo screen; no place cell is affected. The rule is fixed and tested, the review lists and patterns already use it, and the stored register gets it in the next build. See also answer 13a.
+
+**27. Why is there no "source" flag for liquor from other States?**
+We built one and switched it off. In our hand check 4 of 17 flags were misread (the brand word "Kerala" read as a State, for example), which is above the 20% limit we had set. The register's own offence type already marks non-duty-paid liquor, so nothing is lost.
+
 ## If asked about something we did not measure
 
 Say: "We have not measured that on your data." Do not quote a synthetic number as if it applied to the register.

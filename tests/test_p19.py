@@ -70,16 +70,25 @@ def _with_home(c, mandal, n=1, placeholder=False):
     return c
 
 
-def test_movement_counts_entries_from_another_mandal_and_hides_small_flows():
-    cs = [_with_home(case("AAA_1", D(2026, 1, 1)), "Samplemandal"), _with_home(case("AAA_2", D(2026, 1, 2)), "Other Mandal", n=2),
-          _with_home(case("AAA_3", D(2026, 1, 3)), "OTHER-MANDAL", placeholder=True), _with_home(case("AAA_4", D(2026, 1, 4)), "Thirdmandal")]
+def test_movement_counts_entries_from_another_mandal_and_hides_routes_under_five():
+    cs = [_with_home(case("AAA_1", D(2026, 1, 1)), "Samplemandal"), _with_home(case("AAA_2", D(2026, 1, 2)), "Other Mandal", n=3),
+          _with_home(case("AAA_3", D(2026, 1, 3)), "OTHER-MANDAL", n=2, placeholder=True), _with_home(case("AAA_4", D(2026, 1, 4)), "Thirdmandal", n=4)]
     rows = movement.entries(cs)
-    assert len(rows) == 5 and sum(r["moved"] for r in rows) == 4
+    assert len(rows) == 10 and sum(r["moved"] for r in rows) == 9
+    assert movement.MIN_FLOW == 5
     fl = movement.flows(rows)
-    assert len(fl) == 1 and fl[0]["entries"] == 3 and fl[0]["cases"] == ["AAA_2", "AAA_3"] and fl[0]["to"] == "Samplemandal"     # spelling variants fold; 1-entry flow hidden
+    assert len(fl) == 1 and fl[0]["entries"] == 5 and fl[0]["cases"] == ["AAA_2", "AAA_3"] and fl[0]["to"] == "Samplemandal"     # spelling variants fold; the 4-entry route is hidden
     t = movement.tally(cs)["all"]
-    assert t["different_mandal"] == 4 and t["same_mandal"] == 1 and t["residence_mandal_has_no_case_in_register"] == 4
+    assert t["different_mandal"] == 9 and t["same_mandal"] == 1 and t["flows_of_5_or_more"] == 1 and t["entries_in_those_flows"] == 5
     assert "samplemandal" in movement.mandal_points(cs)
+
+
+def test_where_next_wording_does_not_claim_the_score_beats_a_count():
+    from src.ui.i18n import V2
+    for k in ("nx_test", "nx_test_count", "nx_m_decay", "nx_m_last3", "nx_m_all"):
+        en = V2[k][0].lower()
+        assert not re.search(r"\bbeat|better than|outperform|did not beat", en), k
+    assert "a plain count does nearly as well" in V2["nx_test"][0] and "times chance" in V2["nx_test"][0] and "monthly spread" in V2["nx_test"][0]
 
 
 # ------------------------------------------------------------------------------------------------ belts

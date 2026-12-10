@@ -14,3 +14,5 @@ Written and committed on 10 Dec 2026, before any result for this feature was com
 **2026, once.** Counts per kind with the frozen lists.
 
 **Limits.** A flag says a word is in the description. It is not a laboratory result.
+
+**Outcome (P19b).** In the hand check 4 of 17 source flags were misread (24%, above the 20% line): the brand word "Kerala" read as a State (3) and "for sale in Andhra Pradesh only" read as another State (1). The source flag is off and stays off: the register's offence type already marks non-duty-paid liquor, so the flag adds little and its list was not changed after the check.

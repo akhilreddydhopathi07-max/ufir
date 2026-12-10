@@ -18,7 +18,8 @@ FEATURES = {
     "belts":     (True, "P19", "Manufacturing belts: villages and mandals with repeated wash or jaggery cases"),
     "groups":    (True, "P19", "Co-accused groups: a table and one drawing"),
     "brand":     (True, "P19", "Brand words in the description"),
-    "source":    (False, "P19", "Source words (NDPL, another State). OFF: 4 of 17 hand-checked flags were misread (above the 20% bar)"),
+    "source":    (False, "P19", "Source words (NDPL, another State). OFF and staying off (P19b): 4 of 17 hand-checked flags were misread, above the 20% bar, "
+                         "and the register's offence type already marks non-duty-paid liquor"),
     "hazard":    (True, "P19", "Hazard words in the description (urea, ammonia ...)"),
     "units":     (True, "P19", "Yield by detecting unit (HQ only; descriptive, not a performance appraisal)"),
     "spikes":    (True, "P19", "Spike alerts per station and offence type"),

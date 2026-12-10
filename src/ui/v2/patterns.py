@@ -46,7 +46,10 @@ def _next_table(kind: str) -> None:
     st.markdown("**" + (t("nx_village") if kind == "village" else t("nx_cell", k=f"{d['size_km']:g}")) + "**")
     st.caption(t("nx_m_" + d["method"], h=d["h"]) if d["method"] == "decay" else t("nx_m_" + d["method"]))
     if sc.get("score"):
-        st.caption(t("nx_test", n=f"{sc['areas']:,}", a=sc["score"]["hit"], b=sc["last3"]["hit"], c=sc["all"]["hit"], r=sc["random"], i=sc[{"decay": "score", "last3": "last3", "all": "all"}[d["method"]]]["index"]))
+        shown = sc[{"decay": "score", "last3": "last3", "all": "all"}[d["method"]]]
+        other = max(sc["last3"]["hit"], sc["all"]["hit"]) if d["method"] == "decay" else sc["score"]["hit"]       # the best plain count, or the weighted ranking
+        st.caption(t("nx_test" if d["method"] == "decay" else "nx_test_count", u=t("nx_u_" + kind), a=shown["hit"], x=round(shown["hit"] / sc["random"]) if sc["random"] else "—",
+                     b=other, s=shown["sd"]))
     only = st.checkbox(t("nx_risen_only", n=d["recently_risen"]), key=f"v2_nx_only_{kind}")
     rows = [r for r in d["rows"] if r["emerging"] or not only][:100]
     df = pd.DataFrame([{t("c_rank"): r["rank"], t("nx_area"): r["label"].title(), t("nx_score"): r["score"], t("nx_90"): r["n_90"], t("nx_prev90"): r["n_prior_90"],

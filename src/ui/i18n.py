@@ -553,3 +553,14 @@ V2.update({
     "sp_obs": ("Cases in 28 days", "28 రోజుల్లో కేసులు"), "sp_exp": ("Expected", "ఊహించినవి"), "sp_next": ("Next 28 days", "తర్వాతి 28 రోజులు"), "sp_week": ("Week of", "వారం"),
     "sp_cases": ("Cases behind this alert", "ఈ హెచ్చరిక వెనుక ఉన్న కేసులు"),
 })
+
+# P19b: wording of the "where next" test. It states what the top 20 hold and that a plain count does nearly as well.
+V2.update({
+    "nx_m_last3": ("Ranking: a plain count of cases in the last 3 months.", "ర్యాంకింగ్: గత 3 నెలల కేసుల సాధారణ లెక్క."),
+    "nx_m_all": ("Ranking: a plain count of all earlier cases.", "ర్యాంకింగ్: మునుపటి అన్ని కేసుల సాధారణ లెక్క."),
+    "nx_test": ("2026 test, run once, all 14 stations: the top 20 {u} hold {a}% of next month's cases, about {x} times chance; a plain count does nearly as well ({b}%); monthly spread {s} points.",
+                "2026 పరీక్ష, ఒక్కసారి, మొత్తం 14 స్టేషన్లు: మొదటి 20 {u} తర్వాతి నెల కేసుల్లో {a}% కలిగి ఉన్నాయి, ఇది యాదృచ్ఛికం కంటే సుమారు {x} రెట్లు; సాధారణ లెక్క కూడా దాదాపు అంతే ({b}%); నెలవారీ వ్యత్యాసం {s} పాయింట్లు."),
+    "nx_test_count": ("2026 test, run once, all 14 stations: the top 20 {u} hold {a}% of next month's cases, about {x} times chance; this is a plain count, and the weighted ranking does about the same ({b}%); monthly spread {s} points.",
+                      "2026 పరీక్ష, ఒక్కసారి, మొత్తం 14 స్టేషన్లు: మొదటి 20 {u} తర్వాతి నెల కేసుల్లో {a}% కలిగి ఉన్నాయి, ఇది యాదృచ్ఛికం కంటే సుమారు {x} రెట్లు; ఇది సాధారణ లెక్క, వెయిటెడ్ ర్యాంకింగ్ కూడా దాదాపు అంతే ({b}%); నెలవారీ వ్యత్యాసం {s} పాయింట్లు."),
+    "nx_u_village": ("villages", "గ్రామాలు"), "nx_u_cell": ("map cells", "మ్యాప్ గడులు"),
+})

@@ -35,11 +35,12 @@ Chosen on 2025 (forecast months Apr–Dec): villages half-life 2 months; map cel
 | Month-to-month spread of the hit rate (s.d.) | 4.9 points | 7.6 points |
 | Top 5% of areas: share of cases / index | 26.5% (69 villages) / 5.3 | 34.8% (22 cells) / 6.8 |
 
-- **Bar.** Villages: met (14.2% against 12.2% and 13.7%); the weighted ranking is shown. Map cells: **missed** by 0.4 points against the
-  last-3-months count; the screen shows the last-3-months count for cells and says why. No re-tuning.
+- **Read it this way (P19b wording).** The top 20 villages hold 14.2% of next month's cases, about 8 times chance; a plain count does
+  nearly as well (13.7%); monthly spread 4.9 points. For map cells the plain last-3-months count is what the screen shows (34.5%; the
+  weighted ranking gave 34.1%). Nothing here says a weighted score is better than a count. No re-tuning.
 - **Which is more reliable.** On the three numbers named in the design: cells have the higher top-20 hit rate, villages the higher
   index and the smaller month-to-month spread. A 5 km cell is about 25 km² and holds several villages, which is why 20 of them catch
-  more cases; per area listed, villages do better, and only the village ranking beat its baselines. Villages do not depend on the
+  more cases; per area listed, villages do better. Villages do not depend on the
   coordinates (45% shared points). We lead with villages and show cells beside them.
 - The 2025 rule picked the largest cell because a top-20 hit rate favours large cells. That is how the rule was written; the index is
   the size-neutral figure and is shown with it.
@@ -51,8 +52,8 @@ Chosen on 2025 (forecast months Apr–Dec): villages half-life 2 months; map cel
 
 ## 2. Movement
 
-5,619 accused entries have both mandals. 763 (13.6%) are from a different mandal (13.5% in 2025, 13.7% in 2026). 60 flows have 3 or
-more entries. For 104 entries the residence mandal has no case of its own in the register. Placeholder-ID entries are included because
+5,619 accused entries have both mandals. 763 (13.6%) are from a different mandal (13.5% in 2025, 13.7% in 2026). Routes with fewer
+than 5 entries are hidden on every screen and export (P19b): 33 routes with 5 or more entries are shown, holding 470 entries. For 104 entries the residence mandal has no case of its own in the register. Placeholder-ID entries are included because
 the village is recorded for the entry. It says where accused came from, not how liquor moved.
 
 ## 3. Manufacturing belts
@@ -77,8 +78,7 @@ draws the chosen one, through the service's existing scoped functions. Label: "a
 
 4 of 50 were misread overall, all in the source flag: the brand word "Kerala" read as a State (3) and "for sale in Andhra Pradesh
 only" read as another State (1). 4 of 17 is above the 20% line for that kind, so **the source flag is off by default**; nothing was
-changed after the check. The "NDPL / non-duty-paid" wording alone was right in all 8 rows read. Decision for you: turn on a source
-flag limited to that wording (a rule change after the check, so it needs your say), or leave it off.
+changed after the check. **Decision (P19b): it stays off.** The register's offence type already marks non-duty-paid liquor, so the flag adds little.
 
 ## 6. Yield by detecting unit (HQ only)
 
@@ -95,7 +95,7 @@ real, so there is no accuracy figure. 2 alerts stand at the end of the register.
 
 ## What missed, what was skipped, what to know
 
-- **Missed its bar:** the weighted score for map cells (the simpler count is shown instead); the source flag (off).
+- **Missed its bar:** the weighted score for map cells (the plain count is shown instead); the source flag (off, and staying off).
 - **Did not hold up:** "recently risen" areas are no more likely than other busy areas to have a case next month.
 - **Slightly over its tuning level:** spike alerts in 2026 (1.04 against 1.0 per station per quarter).
 - **Defined by me from the plan summary, so please check the definitions:** movement (residence mandal → offence mandal), belts (the

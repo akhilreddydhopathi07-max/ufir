@@ -8,7 +8,7 @@ from collections import defaultdict
 
 from .data import Case
 
-MIN_FLOW = 3
+MIN_FLOW = 5            # P19b: a route with fewer than 5 accused entries is never shown, on any screen or export
 
 
 def norm(s: str) -> str:
@@ -65,6 +65,6 @@ def tally(cases: list[Case]) -> dict:
         out[label] = {"entries_with_both_mandals": len(rs), "same_mandal": len(rs) - len(moved), "different_mandal": len(moved),
                       "different_pct": round(100 * len(moved) / len(rs), 1) if rs else None,
                       "residence_mandal_has_no_case_in_register": sum(1 for r in moved if r["from_key"] not in pts),
-                      "flows_of_3_or_more": len(flows(rs)), "entries_in_those_flows": sum(f["entries"] for f in flows(rs))}
+                      "flows_of_5_or_more": len(flows(rs)), "entries_in_those_flows": sum(f["entries"] for f in flows(rs))}
     out["accused_entries_total"] = sum(len(c.accused) for c in cases)
     return out

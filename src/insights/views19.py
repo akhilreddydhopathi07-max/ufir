@@ -45,7 +45,7 @@ def forecast_scores() -> dict:
     out = {}
     for r in _metric("forecast_2026.json", "p19_metrics").get("results", []):
         pick = lambda x: {"hit": round(100 * x["top20_hit_rate"], 1), "index": round(x["top20_index"], 1), "sd": round(100 * x["top20_hit_rate_sd"], 1)}
-        out[r["kind"]] = {"score": pick(r["score"]), "last3": pick(r["last_3_months"]), "all": pick(r["all_history"]), "shown": r["shown_ranking"], "bar_met": r["bar_met"],
+        out[r["kind"]] = {"score": pick(r["score"]), "last3": pick(r["last_3_months"]), "all": pick(r["all_history"]), "shown": r["shown_ranking"],
                           "areas": r["score"]["areas_last_month"], "random": round(100 * r["score"]["random_top20_hit_rate"], 1)}
     for e in _metric("forecast_2026.json", "p19_metrics").get("emerging", []):
         out.setdefault(e["kind"], {})["emerging"] = {"flagged": e["flagged_with_a_case_next_month_pct"], "busy": e["those_with_a_case_next_month_pct"]}

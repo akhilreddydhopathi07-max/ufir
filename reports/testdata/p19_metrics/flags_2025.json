@@ -65,6 +65,7 @@
    "misread": 0
   },
   "bar": "more than 10 of 50 misread (20%) switches that kind of flag off by default",
-  "result": "4 of 50 misread overall. All 4 are source flags: 4 of 17 (24%) is above the 20% line for that kind, so the source flag is OFF by default; brand and hazard stay on. No list was changed after the check."
+  "result": "4 of 50 misread overall. All 4 are source flags: 4 of 17 (24%) is above the 20% line for that kind, so the source flag is OFF by default; brand and hazard stay on. No list was changed after the check.",
+  "decision_p19b": "The source flag stays off. 4 of 17 hand-checked source flags were misread (24%, above the 20% line), and the register's offence type already marks non-duty-paid liquor."
  }
 }

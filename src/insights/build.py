@@ -144,7 +144,7 @@ def build(store_path, out_path=None, features: list[str] | None = None) -> dict:
         rows = movement.entries(cases)
         con.executemany("INSERT INTO move_entries VALUES (:case_id,:station_code,:district,:date,:nature,:from_key,:to_key,:from_name,:to_name,:moved)", rows)
         con.executemany("INSERT INTO mandal_points VALUES (?,?,?,?)", [(k, v[0], v[1], v[2]) for k, v in movement.mandal_points(cases).items()])
-        counts["movement"] = {"entries": len(rows), "different_mandal": sum(r["moved"] for r in rows), "flows_of_3_or_more": len(movement.flows(rows))}
+        counts["movement"] = {"entries": len(rows), "different_mandal": sum(r["moved"] for r in rows), "flows_of_5_or_more": len(movement.flows(rows))}
     kinds = [k for k in ("brand", "source", "hazard") if k in feats]
     if kinds:
         rows = [r for r in flags.build(cases) if r["kind"] in kinds]

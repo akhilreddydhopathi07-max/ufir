@@ -1,5 +1,5 @@
 {
- "note": "Description, no tuning. Counts only.",
+ "note": "Description, no tuning. Routes with fewer than 5 accused entries are not shown (P19b). Counts only.",
  "result": {
   "all": {
    "entries_with_both_mandals": 5619,
@@ -7,8 +7,8 @@
    "different_mandal": 763,
    "different_pct": 13.6,
    "residence_mandal_has_no_case_in_register": 104,
-   "flows_of_3_or_more": 60,
-   "entries_in_those_flows": 561
+   "flows_of_5_or_more": 33,
+   "entries_in_those_flows": 470
   },
   "2025": {
    "entries_with_both_mandals": 3420,
@@ -16,8 +16,8 @@
    "different_mandal": 461,
    "different_pct": 13.5,
    "residence_mandal_has_no_case_in_register": 62,
-   "flows_of_3_or_more": 39,
-   "entries_in_those_flows": 311
+   "flows_of_5_or_more": 19,
+   "entries_in_those_flows": 247
   },
   "2026": {
    "entries_with_both_mandals": 2199,
@@ -25,8 +25,8 @@
    "different_mandal": 302,
    "different_pct": 13.7,
    "residence_mandal_has_no_case_in_register": 42,
-   "flows_of_3_or_more": 27,
-   "entries_in_those_flows": 191
+   "flows_of_5_or_more": 14,
+   "entries_in_those_flows": 144
   },
   "accused_entries_total": 5619
  }
