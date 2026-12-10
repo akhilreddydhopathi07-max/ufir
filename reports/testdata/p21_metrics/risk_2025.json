@@ -1,0 +1,38 @@
+{
+ "note": "2025 only. Training rows: index cases 1 Jan to 30 Jun 2025, outcome within 182 days (complete by 31 Dec 2025). 5-fold cross-validation grouped by person. Counts and rates only.",
+ "train": {
+  "rows": 1113,
+  "persons": 1070,
+  "positives": 74,
+  "base_rate_pct": 6.65
+ },
+ "grid": [
+  {
+   "C": 0.03,
+   "average_precision": 0.0593,
+   "auc": 0.451
+  },
+  {
+   "C": 0.1,
+   "average_precision": 0.0686,
+   "auc": 0.4841
+  },
+  {
+   "C": 0.3,
+   "average_precision": 0.0729,
+   "auc": 0.4971
+  },
+  {
+   "C": 1.0,
+   "average_precision": 0.0777,
+   "auc": 0.5157
+  }
+ ],
+ "chosen": {
+  "C": 1.0
+ },
+ "earlier_case_count_on_training_rows": {
+  "auc": 0.517,
+  "average_precision": 0.078
+ }
+}
