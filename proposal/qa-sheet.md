@@ -14,7 +14,7 @@ No. It is practice, not ground truth. Stations differ: Illicitly Distilled Liquo
 Not better than counting. Hotspots built from 2025 and ranked by our priority score capture 12.9% of 2026 cases in the top 20; ranking by case count alone captures 12.1%, and at the top 10 the plain count is ahead (10.7% vs 7.9%). We present the ranking as an ordering for review — recent and serious first — not as a forecast. The detection rule itself (5+ cases of one type within 1 km) was fixed in the proposal and not changed.
 
 **4. How do you know two cases involve the same person?**
-On this data we do not know; we use a proxy. The register replaces names with "Test Accused-N". We count one person as the same ID in the same village and mandal: 286 such people appear in two or more cases, 2 across stations, none across districts. Three IDs (4, 7 and 23) appear in 1,920 cases across hundreds of villages; we treat them as placeholders and never link them. How IDs were assigned is one of our questions to the Department. Matching names across spellings and scripts — resolution F1 0.991 in the proposal — was measured on synthetic data only.
+On this data we do not know; we use a proxy. The register replaces names with "Test Accused-N". We count one person as the same ID in the same village and mandal: 286 such people appear in two or more cases, linked by the register's own pseudonymised IDs, placeholder IDs excluded; only 2 cross stations, none cross districts. Three IDs (4, 7 and 23) appear in 1,920 cases across hundreds of villages; we treat them as placeholders and never link them. How IDs were assigned is one of our questions to the Department. Matching names across spellings and scripts — resolution F1 0.991 in the proposal — was measured on synthetic data only.
 
 **5. The proposal targets more than 90% accuracy for risk. Where is it?**
 There is no risk score on the test data, deliberately. 9.9% of people (161 of 1,621) reappear within 12 months, so a system that flags no one is 90.1% accurate. Accuracy alone would mislead. Only first cases up to October 2025 have a full year of follow-up, which is too little to train and test honestly. On synthetic data the model ranks better than a prior-cases rule (ROC-AUC 0.82 vs 0.69). In the pilot we would report recall and ROC-AUC next to accuracy.
@@ -33,8 +33,8 @@ As first run, with no changes: the free-text extractor captured 0 of 5,619 accus
 **9. Did you tune on the data you report?**
 Tuning used 2025 cases only; 2026 cases were scored once. The one tuned parameter, the hotspot recency half-life, made no measurable difference. One exception we disclose: we read the list of distinct section spellings for the whole register before writing the normaliser, so its 2026 result is not a blind test of unseen spellings — although the 9 spellings that occur only in 2026 all parsed.
 
-**10. Is an LLM used?**
-No. Today every component is deterministic and explainable. An on-premise open-weight model is the pilot upgrade for free-form text and questions, behind the same interface.
+**10. Is AI actually used? Is an LLM used?**
+Yes: explainable AI. Statistical identity matching, network detection, spatial clustering for the hotspots and retrieval over verified statute text, plus a trained risk model shown on synthetic data. There is no large language model today; an on-premise model is the pilot upgrade, behind the same interface.
 
 **11. Can it read scanned or handwritten FIRs?**
 Not today. OCR for scanned Telugu and English FIRs is pilot work. The test data contains no scans.
@@ -45,7 +45,7 @@ Labels and summaries are in Telugu and English on every screen. The data itself 
 ## Privacy and security
 
 **13. What happens to personal details in the register?**
-They are masked before anything is stored: 878 place parts with a person cue, 24 phone numbers, 66 vehicle numbers. In place cells we also withhold door and street detail by default (3,918 cells), because a pattern cannot tell a person's name from a street name. A test confirms no 10-digit number, vehicle-number pattern or "S/o" marker remains in documents, facts or the audit log.
+They are masked before anything is stored. In the "Place of Offence" column: 878 parts with a person cue ("house of", "S/o") in 700 cells. In the "Contraband seized - Description" column: 24 phone numbers in 19 cells, 66 vehicle numbers in 63 cells and one name. In "Place of Offence" we also withhold door and street detail by default (3,918 cells), because a pattern cannot tell a person's name from a street name. A test confirms no 10-digit number, vehicle-number pattern or "S/o" marker remains in documents, facts or the audit log.
 
 **14. Can a Sub-Inspector see another station's cases?**
 No. In 654 out-of-scope checks across 17 sign-ins, every answer was the "restricted" stub. The filter is applied before retrieval, in one service layer shared by the API and the dashboard.
@@ -54,7 +54,7 @@ No. In 654 out-of-scope checks across 17 sign-ins, every answer was the "restric
 Pending a station → circle list. The register does not say which circle a station belongs to, and we did not invent one.
 
 **16. Did our data leave the laptop?**
-The register is read in place, is not in the code repository, and reports hold counts only. The store built from it sits in a git-ignored folder on the laptop.
+The application runs entirely on this laptop and sends nothing anywhere. The data is not in the code repository, and reports hold counts only. During development, a few sample rows were shown to our AI development assistant to understand the format; the full dataset was never uploaded.
 
 ## Scale and pilot
 
