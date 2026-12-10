@@ -25,6 +25,8 @@ v2 covers the test-data screens: Overview, Hotspots, Cases, Ask u-FIR, Forms, Re
 
 Fallback at any moment: stop terminal A and start v1 on the same store: `$env:UFIR_STORE = "demo"; streamlit run src/ui/app.py --server.port 8501` (reset the store first if any question or form was already logged).
 
+**Not in this script:** the P20 forms. In particular do not show the arrest intimation (s.48(1)) or the letter of advice (they pre-fill little), and do not generate a P20 form or a case file on the demo store (each adds an audit entry after 148,583).
+
 ## Timing (unchanged in total; segment 2 is re-split)
 
 | # | Segment | Where | Minutes |

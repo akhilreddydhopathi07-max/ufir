@@ -13,7 +13,18 @@ TITLES = {"notice35": "Notice for appearance (s.35(3) BNSS)", "grounds47": "Info
           "intimation48": "Intimation of arrest (s.48(1) BNSS)", "remand": "Remand report", "advice": "Letter of advice — forwarding material object to an expert",
           "casediary": "Case diary, part I"}
 PER_ACCUSED = ("notice35", "grounds47", "intimation48", "remand")
-NEEDS_ARREST = ("grounds47", "intimation48", "remand")          # offered only for an accused the register lists as arrested
+NEEDS_ARREST = ("grounds47", "intimation48", "remand")          # offered only for an accused in the register's "arrested" column
+NEEDS_TO_ARREST = ("notice35",)                                  # P20b: the notice only for an accused in the "to be arrested" column
+DRAFT_MARK = "[draft, officer to complete]"                      # printed after every narrative sentence u-FIR puts register values into
+
+
+def offered(form: str, status: str | None) -> bool:
+    """May this per-accused form be made for an accused entry with this status ("Arrested" / "To be arrested")?"""
+    if form in NEEDS_ARREST:
+        return status == "Arrested"
+    if form in NEEDS_TO_ARREST:
+        return status == "To be arrested"
+    return True
 PER_CASE = ("advice", "casediary")
 ALL = PER_CASE + PER_ACCUSED
 ARREST_SECTIONS_NOTE = ("the form's heading cites s.23 Prohibition Act / s.59 Excise Act (how an arrest is to be made); both still refer to the CrPC — "
@@ -28,7 +39,7 @@ def _accused(case: dict, index: int | None) -> dict | None:
 def accused_options(con: sqlite3.Connection, case_id: str) -> list[dict]:
     """The accused entries of a case, as the register writes them: [{"index", "name", "arrested"}]."""
     case = load_case(con, case_id)
-    return [{"index": r["index"], "name": r["name"], "arrested": r["status"] == "Arrested"} for r in accused_rows(case)] if case else []
+    return [{"index": r["index"], "name": r["name"], "arrested": r["status"] == "Arrested", "status": r["status"]} for r in accused_rows(case)] if case else []
 
 
 def _address(a: dict) -> tuple[str | None, str | None]:
@@ -45,7 +56,8 @@ def _base(con, case_id):
     sec, sec_src = sections_text(case)
     prop, p_src = _property_line(seizure_rows(case))
     pl = _one(case, "place")
-    return {"case": case, "reg": reg, "sec": sec, "sec_src": sec_src, "prop": prop, "p_src": p_src, "place": pl and pl["value"].get("name"), "place_src": pl and _src(pl),
+    nat = _one(case, "offence_type")
+    return {"case": case, "reg": reg, "offence": reg["nature"], "offence_src": _src(nat) if nat else _src(col="nature"), "sec": sec, "sec_src": sec_src, "prop": prop, "p_src": p_src, "place": pl and pl["value"].get("name"), "place_src": pl and _src(pl),
             "st": _one(case, "station"), "d": _one(case, "district"), "cr": _one(case, "cr_no"), "dt": _one(case, "date")}
 
 
@@ -57,7 +69,7 @@ def _form(form: str, case_id: str, fields: list, notes: list, accused_index: int
 def build_notice35(con: sqlite3.Connection, case_id: str, accused_index: int | None = None) -> dict | None:
     b = _base(con, case_id)
     a = b and _accused(b["case"], accused_index)
-    if not a:
+    if not a or not offered("notice35", a["status"]):
         return None
     reg, addr = b["reg"], _address(a)
     F = [_f("n.cr_no", "FIR / Cr. No.", reg["cr_no"], _src(b["cr"])), _f("n.date", "FIR date", _date(reg["date"]), _src(b["dt"])),
@@ -80,6 +92,7 @@ def build_grounds47(con: sqlite3.Connection, case_id: str, accused_index: int | 
          _f("g.age", "Arrestee — age", never=True), _f("g.occupation", "Arrestee — occupation"), _f("g.address", "Arrestee — R/o", *addr),
          _f("g.offence_date", "Date of the offence", _date(reg["date"]), _src(b["dt"])),
          _f("g.narrative", "How the detection was made (time, officer, place, manner) — the officer writes this", never=True),
+         _f("g.offence", "Offence — the register's offence type", b["offence"], b["offence_src"]),
          _f("g.property", "Contraband — as itemised in the register", b["prop"], b["p_src"]), _f("g.sections", "Sections — as charged by the officer", b["sec"], b["sec_src"])]
     return _form("grounds47", case_id, F, [ARREST_SECTIONS_NOTE], a["index"])
 
@@ -96,6 +109,7 @@ def build_intimation48(con: sqlite3.Connection, case_id: str, accused_index: int
          _f("i.name", "Arrested person — name (as written in the register)", a["name"], _src(a["fact"])), _f("i.relative", "Arrested person — S/o", never=True),
          _f("i.age", "Arrested person — age", never=True), _f("i.caste", "Arrested person — caste", never=True), _f("i.occupation", "Arrested person — occupation"),
          _f("i.address", "Arrested person — R/o", *addr), _f("i.arrest_date", "Date of arrest"), _f("i.arrest_time", "Time of arrest"), _f("i.arrest_place", "Place of arrest"),
+         _f("i.offence", "Offence — the register's offence type", b["offence"], b["offence_src"]),
          _f("i.property", "Contraband — as itemised in the register", b["prop"], b["p_src"]), _f("i.sections", "Sections — as charged by the officer", b["sec"], b["sec_src"]),
          _f("i.relationship", "Relationship of the person intimated to the arrested person"), _f("i.phone", "Phone number called", never=True),
          _f("i.station", "Prohibition & Excise Station", reg["station"], _src(b["st"])), _f("i.district", "District", reg["district"], _src(b["d"]))]

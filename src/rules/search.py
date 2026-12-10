@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 VERIFIED = ROOT / "data" / "statutes" / "index.json"
 VERIFIED_LABEL = "verified index"
 ACT_WORDS = [("APEA_1968", r"\bexcise\b|\bapea\b"), ("APPA_1995", r"\bprohibition\b|\bappa\b"), ("NDPS_1985", r"\bndps\b|\bnarcotic\w*|\bganja\b"),
-             ("BNSS_2023", r"\bbnss\b|nagarik\s+suraksha"), ("BNS_2023", r"\bbns\b|nyaya\s+sanhita"), ("IPC_1860", r"\bipc\b|penal\s+code")]
+             ("BNSS_2023", r"\bbnss\b|nagarik\s+suraksha"), ("BNS_2023", r"\bbns\b|nyaya\s+sanhita"), ("IPC_1860", r"\bipc\b|penal\s+code"),
+             ("GO_MS210_2024", r"\bshop\s+(?:licen[cs]e\s+)?rules?\b|selling\s+by\s+shop|g\.?o\.?\s*ms\.?\s*(?:no\.?\s*)?210\b"),
+             ("GO_MS276_2025", r"\bbar\s+(?:licen[cs]e\s+)?rules?\b|selling\s+by\s+bar|g\.?o\.?\s*ms\.?\s*(?:no\.?\s*)?276\b")]
 # a letter belongs to the number only when attached or hyphenated ("7A", "8-B"), never a following word ("29 of")
 NUM_RE = re.compile(r"(?i)\b(?:section|sec\.?|s\.|u/s\.?|rule)\s*(\d{1,3}(?:\s?-\s?[A-Za-z]{1,2}|[A-Za-z]{1,2})?)\b")
 TOPIC_ON = True          # set False (or UFIR_FEATURES_OFF=rules_topic) if the topic test misses its bar
@@ -33,7 +35,7 @@ def _load(dept_path: str, dept_mtime: float, ver_mtime: float) -> tuple:
     p = Path(dept_path)
     if p.exists():
         for e in json.loads(p.read_text(encoding="utf-8")).get("entries", []):
-            entries.append({**e, "number": _num(e["number"]) if e["kind"] == "section" else e["number"], "label": LABEL})
+            entries.append({**e, "number": _num(e["number"]) if e["kind"] in ("section", "rule") else e["number"], "label": LABEL})
     return tuple(entries)
 
 
@@ -49,6 +51,8 @@ def has_department_index(dept_path: Path | None = None) -> bool:
 def parse(question: str) -> dict:
     q = question or ""
     acts = [a for a, rx in ACT_WORDS if re.search(rx, q, re.I)]
+    if any(a.startswith("GO_") for a in acts):               # "rule 40 of the shop licence rules made under the Excise Act": the rules are meant
+        acts = [a for a in acts if a.startswith("GO_")]
     m = NUM_RE.search(q)
     return {"acts": acts, "number": _num(m.group(1)) if m else None}
 
@@ -67,7 +71,9 @@ def search(question: str, k: int = 3, dept_path: Path | None = None) -> dict:
     ents = entries(dept_path)
     p = parse(question)
     if p["number"]:
-        hits = [e for e in ents if e["kind"] == "section" and e["number"] == p["number"] and (not p["acts"] or e["doc"] in p["acts"])]
+        hits = [e for e in ents if e["kind"] in ("section", "rule") and e["number"] == p["number"] and (not p["acts"] or e["doc"] in p["acts"])]
+        if not p["acts"]:                                    # no Act or rules named: sections of the Acts, not rules of a licence
+            hits = [e for e in hits if e["kind"] == "section"] or hits
         hits.sort(key=lambda e: (e["label"] != VERIFIED_LABEL, not e["doc"].startswith("AP"), e["doc"]))      # verified text first, then the State Acts
         if hits:
             return {"mode": "number", "passages": [{**e, "score": 1.0} for e in hits[:k]], "parsed": p}
@@ -89,6 +95,18 @@ def search(question: str, k: int = 3, dept_path: Path | None = None) -> dict:
         if len(out) == k:
             break
     return {"mode": "topic" if out else "none", "passages": out, "parsed": p}
+
+
+RULE_FAMILY_DOC = {"Shop licence rules, 2024 (G.O.Ms 210)": "GO_MS210_2024", "Bar licence rules (G.O.Ms 276)": "GO_MS276_2025"}
+
+
+def resolve_citation(family: str, rules: list, dept_path: Path | None = None) -> list:
+    """A rule citation of the register (its family and rule numbers, P13) -> the index entries it resolves to, if the rules were supplied."""
+    doc = RULE_FAMILY_DOC.get(family)
+    if not doc:
+        return []
+    want = {re.match(r"\d+", str(r)).group(0) for r in rules or [] if re.match(r"\d+", str(r))}
+    return [e for e in entries(dept_path) if e["doc"] == doc and e["kind"] == "rule" and e["number"] in want]
 
 
 def evaluate(questions: list[dict], dept_path: Path | None = None) -> dict:

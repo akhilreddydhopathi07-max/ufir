@@ -53,6 +53,15 @@ def test_charging_classes_baseline_and_model():
     assert sel["chosen"]["kind"] in ("tree", "logreg") and len(sel["grid"]) == 6
     assert charging.share_of_charged([("a", 0.9), ("b", 0.1)], "b") == 0.1 and charging.share_of_charged([("a", 1.0)], "z") == 0.0
     assert "not a legal opinion" in charging.NOTE
+    for c in cs:                                             # P20b: two ways of writing one charge are one practice at section level
+        c.charge_base = "EA 34" if c.charge_pattern.startswith("EA") else c.charge_pattern
+    cs[45].charge_pattern = "EA 34(a) r/w 34(1)(i)"
+    bases = charging.base_map(cs)
+    assert bases["EA 34(a)"] == bases["EA 34(a) r/w 34(1)(i)"] == "EA 34"
+    core = charging.to_core([("EA 34(a)", 0.45), ("EA 34(a) r/w 34(1)(i)", 0.40), ("PA 7B r/w 8B", 0.15)], bases)
+    assert [k for k, _ in core] == ["EA 34", "PA 7B r/w 8B"] and core[0][1] == pytest.approx(0.85)
+    assert charging.core_accuracy([[("EA 34(a)", 1.0)]], [cs[45]], bases)["top1"] == 1 and charging.accuracy([[("EA 34(a)", 1.0)]], ["EA 34(a) r/w 34(1)(i)"])["top1"] == 0
+    assert not any(k.startswith(("date", "month", "year")) for k in charging.features(cs[0], True))       # the model has no date input
     f = charging.features(cs[0], with_station=True)
     assert "station=AAA" in f and "nature=" + IDL in f and "station=AAA" not in charging.features(cs[0], with_station=False)
 
@@ -136,9 +145,9 @@ def test_six_forms_fill_only_what_the_register_holds(reg):  # noqa: F811
     from src.forms.fields import NEVER_PLACEHOLDER, PLACEHOLDER, counts
     con = sqlite3.connect(reg["db"])
     cid, todo = reg["ids"][1], reg["ids"][8]                                     # an arrested accused; an accused still to be arrested
-    assert MF.accused_options(con, cid) == [{"index": 1, "name": "Test Accused-900", "arrested": True}]
+    assert MF.accused_options(con, cid) == [{"index": 1, "name": "Test Accused-900", "arrested": True, "status": "Arrested"}]
     for form, build in MF.BUILDERS.items():
-        f = build(con, cid, 1)
+        f = build(con, todo if form == "notice35" else cid, 1)                  # the notice is for an accused still to be arrested
         c = counts(f)
         assert c["filled"] >= 3 and c["fields"] == c["filled"] + c["blank"] + c["never"], form
         for x in f["fields"]:
@@ -148,13 +157,19 @@ def test_six_forms_fill_only_what_the_register_holds(reg):  # noqa: F811
                 assert x["status"] == "never", (form, x["label"])
         doc = DF.render(f, "TEST")
         text = DF.docx_text(doc["docx"])
-        assert doc["layout"] in ("department", "rebuilt") and "Test Accused-900" in text or form == "advice"
+        assert doc["layout"] in ("department", "rebuilt") and ("Test Accused-900" in text or "Test Accused-904" in text) or form == "advice"
+        assert "illegal possession, manufacture, transportation and sale" not in text          # P20b: never the form's blanket list of offences
+        if doc["layout"] == "department" and form in ("grounds47", "intimation48", "remand"):
+            assert MF.DRAFT_MARK in text and (form == "remand" or "the offence recorded as Illicitly Distilled - Liquor" in text)
         assert PLACEHOLDER in text and (NEVER_PLACEHOLDER in text or c["never"] == 0 or doc["layout"] == "department")
         spec = json.load(open(DF.MAPS / f"{form}.json", encoding="utf-8"))
         assert not [w for w in spec["leftovers"] if w in text], form             # nothing left from an earlier case draft
         assert not re.search(r"\b[6-9]\d{9}\b", text)
-    assert MF.build_notice35(con, todo, 1) is not None                           # a notice may be made for any named accused ...
-    assert MF.build_grounds47(con, todo, 1) is None and MF.build_remand(con, todo, 1) is None and MF.build_intimation48(con, todo, 1) is None   # ... arrest forms only for one listed as arrested
+    assert MF.build_notice35(con, todo, 1) is not None and MF.build_notice35(con, cid, 1) is None      # the notice only for "to be arrested" (P20b) ...
+    assert MF.build_grounds47(con, todo, 1) is None and MF.build_remand(con, todo, 1) is None and MF.build_intimation48(con, todo, 1) is None   # ... arrest forms only for "arrested"
+    assert MF.offered("notice35", "To be arrested") and not MF.offered("notice35", "Arrested") and MF.offered("remand", "Arrested") and not MF.offered("remand", "To be arrested")
+    off = {x["key"]: x for x in MF.build_grounds47(con, cid, 1)["fields"]}["g.offence"]
+    assert off["value"] == "Illicitly Distilled - Liquor" and "register column" in off["source"]       # the offence wording is the register's offence type
     assert MF.build_grounds47(con, reg["ids"][4], None) is None                  # no accused at all
     g = MF.build_grounds47(con, cid, 1)
     assert "s.23" in g["notes"][0] and g["object_id"].endswith(":A1")
@@ -168,7 +183,7 @@ def test_generate_one_form_case_file_and_checklist(reg, monkeypatch):  # noqa: F
     head = lambda: con.execute("SELECT MAX(seq) FROM audit_log").fetchone()[0]  # noqa: E731
     h0 = head()
     forms = {m["form"]: m for m in S.more_forms(si, cid)["forms"]}
-    assert set(forms) == {"advice", "casediary", "notice35", "grounds47", "intimation48", "remand"} and forms["remand"]["accused"] == [{"index": 1, "name": "Test Accused-900"}]
+    assert set(forms) == {"advice", "casediary", "grounds47", "intimation48", "remand"} and forms["remand"]["accused"] == [{"index": 1, "name": "Test Accused-900"}]
     assert [m["form"] for m in S.more_forms(si, reg["ids"][8])["forms"]] == ["advice", "casediary", "notice35"]
     assert S.more_forms(nzd, cid).get("restricted") and S.more_form_preview(nzd, "remand", cid, 1).get("restricted") and S.case_file(nzd, cid).get("restricted")
     pv = S.more_form_preview(si, "remand", cid, 1)
@@ -176,18 +191,19 @@ def test_generate_one_form_case_file_and_checklist(reg, monkeypatch):  # noqa: F
     assert pv["counts"]["filled"] >= 5 and len(ck["rows"]) == 10 and ck["heading"] == "documents u-FIR can prepare"
     assert head() == h0                                                          # previews and the checklist write nothing
     by = {r["form"]: r for r in ck["rows"]}
+    assert by["notice35"]["applies"] is False and by["notice35"]["why_not"] == "needs an accused listed as to be arrested"
     assert by["vehicle"]["applies"] is False and by["vehicle"]["why_not"] == "needs a seized vehicle" and by["destruction"]["why_not"].startswith("prepared per station")
     g = S.more_generate_form(si, "remand", cid, 1)
     assert g["audit_seq"] == h0 + 1 and g["filename"] == f"remand_{cid}_A1.docx" and g["docx"][:2] == b"PK"
     cf = S.case_file(si, cid)
-    assert cf["audit_seq"] == h0 + 2 and head() == h0 + 2 and cf["forms"] == 8                      # ONE entry for the whole batch
+    assert cf["audit_seq"] == h0 + 2 and head() == h0 + 2 and cf["forms"] == 7                      # ONE entry for the whole batch
     z = zipfile.ZipFile(io.BytesIO(cf["zip"]))
     names = z.namelist()
-    assert "CONTENTS.txt" in names and len(names) == 9 and not any("Accused" in n for n in names)   # never a person's name in a file name
+    assert "CONTENTS.txt" in names and len(names) == 8 and not any("Accused" in n for n in names)   # never a person's name in a file name
     assert "the officer decides" in z.read("CONTENTS.txt").decode()
     rows = con.execute("SELECT object_type, object_id, after_json FROM audit_log WHERE seq > ? ORDER BY seq", (h0,)).fetchall()
     assert [r[0] for r in rows] == ["department_form", "department_form_batch"] and rows[1][1] == f"case_file:{cid}"
-    assert not re.search("Test Accused|Sampleveedhi", rows[0][2] + rows[1][2]) and json.loads(rows[1][2])["forms"] == 8          # counts only
+    assert not re.search("Test Accused|Sampleveedhi", rows[0][2] + rows[1][2]) and json.loads(rows[1][2])["forms"] == 7          # counts only
     ck2 = S.document_checklist(si, cid)
     assert {r["form"]: r["generated_seq"] for r in ck2["rows"]}["remand"] == h0 + 1 and ck2["case_file_seq"] == h0 + 2
     monkeypatch.setenv("UFIR_FEATURES_OFF", "form_remand,case_file")
@@ -219,7 +235,7 @@ def test_p20_screens_in_both_languages_log_nothing(reg, monkeypatch):  # noqa: F
                 text = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
                 te = lang == "te"
                 if qp.get("tab") == "draft" and qp["user"] == "si_elr":
-                    assert V2["f20_head"][te] in text and V2["cf_head"][te] in text and V2["ckl_head"][te] in text and V2["f20_note"][te] in text
+                    assert V2["f20_head"][te] in text and V2["cf_head"][te] in text and V2["ckl_head"][te] in text and V2["f20_note2"][te] in text
                 if qp.get("tab") == "draft" and qp["user"] == "si_nzd":
                     assert V2["f20_head"][te] not in text                        # another station's case: nothing offered
                 if qp["page"] == "ask":
@@ -229,11 +245,24 @@ def test_p20_screens_in_both_languages_log_nothing(reg, monkeypatch):  # noqa: F
         st.cache_resource.clear(); st.cache_data.clear(); reg["S"]._SELECTED.clear()
 
 
+def test_rules_of_a_government_order_are_cut_in_sequence_and_amendments_stay_separate():
+    from src.rules import build as B
+    pages = ["GOVERNMENT OF SAMPLE\nRead the following:\n1. G.O.Ms.No.1, dated 01-01-2020.\n2. From the Director.\nNOTIFICATION\n1. Short title, extent and commencement:\n(1) These rules may be called the Sample Rules.\n",
+             "2. Definitions: - (1) In these rules:\n1. \"shop\" means a sample shop.\n3. Maximum Retail Price:- No licensee shall sell above the price.\nFORM A-1\n1. Name of the applicant\n"]
+    rules = B.cut_rules(pages)
+    assert [(r["number"], r["title"]) for r in rules] == [("1", "Short title, extent and commencement"), ("2", "Definitions"), ("3", "Maximum Retail Price")]
+    assert "Name of the applicant" not in rules[-1]["text"] and rules[2]["page"] == 2 and "sample shop" in rules[1]["text"]       # the appended forms are not part of the last rule
+    assert B.AMENDED_BY["GO_MS210_2024"] == ["GO_MS387_2026", "GO_MS580_2026"] and "not consolidated" in B.NOT_CONSOLIDATED and "does not merge" in B.AMENDMENT_NOTE
+    from src.rules import search as RS
+    assert RS.parse("rule 40 of the shop licence rules under the excise act") == {"acts": ["GO_MS210_2024"], "number": "40"}
+    assert RS.resolve_citation("Toddy licence rules, 2007", ["27(1)"]) == []                 # rules that were not supplied resolve to nothing
+
+
 def test_p20_switches_and_telugu():
     from src.ui.i18n import V2
     for k in ("charging", "rules", "form_notice35", "form_grounds47", "form_intimation48", "form_remand", "form_advice", "form_casediary", "case_file", "checklist"):
         assert registry.enabled(k), k
-    new = [k for k in V2 if k.startswith(("f20_", "cf_", "ckl_", "cp_", "rl_")) or k in ("form_notice35", "form_grounds47", "form_intimation48", "form_remand", "form_advice", "form_casediary", "ck_charging")]
+    new = [k for k in V2 if k.startswith(("f20_", "cf_", "ckl_", "cp_", "rl_")) or k in ("form_notice35", "form_grounds47", "form_intimation48", "form_remand", "form_advice", "form_casediary", "ck_charging", "ask_logged_rules", "never_officer")]
     assert len(new) >= 40
     for k in new:
         en, te = V2[k]

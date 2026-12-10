@@ -660,7 +660,8 @@ def _answer_block(q: str, ans: dict) -> None:
                 C.open_case(pick, t("nav_ask"))
                 go("cases")
         if ans.get("audit_seq"):
-            st.markdown(f'<div class="v2-audit">{esc(t("ask_logged", n=format(ans["audit_seq"], ",")))}</div>', unsafe_allow_html=True)
+            key = "ask_logged_rules" if ans.get("intent") == "rule_lookup" else "ask_logged"      # P20b: a rules answer is not "from the register"
+            st.markdown(f'<div class="v2-audit">{esc(t(key, n=format(ans["audit_seq"], ",")))}</div>', unsafe_allow_html=True)
 
 
 def _ask(q: str) -> None:

@@ -111,6 +111,15 @@ While hand-checking 30 descriptions we saw an officer's name inside a long narra
 **27. Why is there no "source" flag for liquor from other States?**
 We built one and switched it off. In our hand check 4 of 17 flags were misread (the brand word "Kerala" read as a State, for example), which is above the 20% limit we had set. The register's own offence type already marks non-duty-paid liquor, so nothing is lost.
 
+**28. You show "how cases like this were charged". How good is that?**
+Compared at section level, on 2026 cases, tested once: the sections most often charged for cases like it were the ones actually charged in 92.3% of cases, against 87.8% for simply taking the commonest sections of the offence type in 2025, and 89.0% for a plain count of recent cases at the station; outside duty-paid liquor it is 89.5% against 82.6%. So it is a few points better than a plain count, not more. We compare at section level because the register changed how it writes sections in June 2025 (the same charge is written two ways), and a comparison of the exact wording would flatter the model. The model has no date or month among its inputs. It describes what officers charged, for legal-cell review; it is not a legal opinion. The section-level comparison and the recent-count baseline were worked out after the 2026 run and are marked so in the report.
+
+**29. Did something change in the register in June 2025?**
+The way sections are written did: the old style leaves the first section blank ("u/s - r/w 34 (a)") in every case to May 2025 and in none from July; the new style writes both. The differences our register checks flag fall at the same point: bottle count against litres from 9.7% of readable cases to 2.9%, and substances not itemised from 6.7% to 0.9%. That looks like a change in how the register is filled in, not necessarily in what was charged or seized. We have put it to the Department to confirm (data-issues item 24).
+
+**30. Which rules can the rules look-up actually show?**
+The two Acts (Excise Act in full, Prohibition Act 47 of 48 sections; s.27 is omitted in the Act), the shop licence rules 2024 (60 rules) and the bar licence rules 2025 (68 rules), each as first issued, with the three amending orders shown beside them and not merged in. Of the 152 rule citations in the register, 21 resolve to a text; 131 cite rules we were not given (the IMFL permit rules 2005 alone are 108). The text is shown word for word and labelled "Department-supplied, not checked against the official gazette".
+
 ## If asked about something we did not measure
 
 Say: "We have not measured that on your data." Do not quote a synthetic number as if it applied to the register.

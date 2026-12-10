@@ -95,3 +95,7 @@ section outside the verified index, 131 citing a rule whose text was not supplie
 - **Quantity check** names the pattern "litres equal the bottle count": 24 cases.
 - **Leads** screen states that only people with an earlier case can appear, with both pairs of numbers.
 - **Audit**: agreed — the derived build log joins the main trail in the P24 demo store.
+
+## P20b note (10 Dec 2026): flags by month
+
+The register changed how it is filled in in June 2025 (data-issues item 24). Quantity flags: 34 of 350 readable cases (9.7%) from January to May 2025, 24 of 826 (2.9%) from July 2025; 19 of the 24 "litres equal the bottle count" cases are before June 2025. Substance flags: 106 of 1,580 (6.7%) before, 25 of 2,896 (0.9%) after. Counts by month: `p18_metrics/flags_by_month.json`.

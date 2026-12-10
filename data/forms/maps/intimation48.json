@@ -1,10 +1,11 @@
 {
  "template": "48(1) Arrest Intimation.docx",
  "form": "intimation48",
- "about": "Intimation of arrest to a relative or friend. The sample narrative left in the blank form (two cans) is removed. The acknowledgement at the foot is left for the person who signs it.",
+ "about": "Intimation of arrest to a relative or friend. The sample narrative left in the blank form (two cans) is removed. The acknowledgement at the foot is left for the person who signs it. P20b: the offence is worded from the register's offence type and charged sections, not from the form's blanket list; each sentence with register values ends with the mark \"[draft, officer to complete]\".",
  "leftovers": [
   "two white plastic cans",
-  "each can contains"
+  "each can contains",
+  "illegal possession, manufacture, transportation and sale"
  ],
  "slots": [
   {
@@ -29,7 +30,7 @@
   },
   {
    "p": 12,
-   "t": "In pursuance of sub-section(1) of section 48 of the Bharatiya Nagarik Suraksha Sanhita, 2023, I hereby inform you that {i.name}, S/o. {i.relative}, Age: {i.age} Years, Caste: {i.caste}, Occupation: {i.occupation}, R/o. {i.address} has been arrested on {i.arrest_date} at {i.arrest_time} at {i.arrest_place} for illegal possession, manufacture, transportation and sale of {i.property} which is an offence u/s. {i.sections}."
+   "t": "In pursuance of sub-section(1) of section 48 of the Bharatiya Nagarik Suraksha Sanhita, 2023, I hereby inform you that {i.name}, S/o. {i.relative}, Age: {i.age} Years, Caste: {i.caste}, Occupation: {i.occupation}, R/o. {i.address} has been arrested on {i.arrest_date} at {i.arrest_time} at {i.arrest_place} for the offence recorded as {i.offence} ({i.property}) which is an offence u/s. {i.sections}. [draft, officer to complete]"
   },
   {
    "p": 13,

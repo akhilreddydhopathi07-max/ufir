@@ -117,3 +117,30 @@ def out_of_fold(cases: list[Case], classes: set, kind: str, param, with_station:
 
 def share_of_charged(pred: list[tuple], charged: str) -> float:
     return next((s for k, s in pred if k == charged), 0.0)
+
+
+# ---- P20b: section level. The register changed how it writes sections in June 2025 ("u/s - r/w 34 (a)" became
+# "u/s 34(a) r/w 34(1)(i)"), so two patterns can be one practice. Shares are added up over patterns with the same section-level
+# form (the P13 "charge_base": clauses, penalty sub-clauses and rules dropped) before anything is shown or compared.
+def base_map(cases: list[Case]) -> dict:
+    """pattern -> its section-level form, as the register's own normalisation gives it."""
+    seen = defaultdict(Counter)
+    for c in cases:
+        if c.charge_pattern:
+            seen[c.charge_pattern][c.charge_base or c.charge_pattern] += 1
+    return {p: n.most_common(1)[0][0] for p, n in seen.items()}
+
+
+def to_core(pred: list[tuple], bases: dict) -> list[tuple]:
+    """[(pattern, share)] -> [(section-level form, share)], shares of patterns with the same form added, largest first."""
+    agg = defaultdict(float)
+    for p, s in pred:
+        agg[bases.get(p, p)] += s
+    return sorted(agg.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+def core_accuracy(preds: list[list[tuple]], cases: list[Case], bases: dict) -> dict:
+    """Agreement at section level: the case's own section-level form against the prediction's."""
+    core = [to_core(p, bases) for p in preds]
+    truth = [c.charge_base or c.charge_pattern for c in cases]
+    return accuracy(core, truth)

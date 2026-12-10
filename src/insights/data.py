@@ -53,6 +53,7 @@ class Case:
     detected_by: str = ""          # as stored (numbers masked)
     vehicles: int = 0
     charge_pattern: str = ""       # the normalised charge pattern (P13): what the officer charged
+    charge_base: str = ""          # the same at section level (P13): clauses, penalty sub-clauses and rules dropped
 
     @property
     def year(self) -> int:
@@ -110,9 +111,10 @@ def load(store_path, remask: bool = True) -> list[Case]:
             cases[cid].description = cells.get(HEAD["description"], "")
             cases[cid].place = cells.get(HEAD["place"], "")
             cases[cid].detected_by = cells.get(HEAD["detected_by"], "")
-    for cid, veh, cp in con.execute("SELECT case_id, vehicles, charge_pattern FROM register_cases"):
+    for cid, veh, cp, cb in con.execute("SELECT case_id, vehicles, charge_pattern, charge_base FROM register_cases"):
         cases[cid].vehicles = int(veh or 0)
         cases[cid].charge_pattern = cp or ""
+        cases[cid].charge_base = cb or ""
     link = {fid: (pid, method) for fid, pid, method in con.execute("SELECT fact_id, person_id, method FROM mention_links")}
     for fid, cid, vj in con.execute("SELECT fact_id, case_id, value_json FROM facts WHERE field = 'person' ORDER BY fact_id"):
         v = json.loads(vj)

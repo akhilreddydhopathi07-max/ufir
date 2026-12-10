@@ -1268,7 +1268,7 @@ def more_forms(user: User, case_id: str) -> dict:
         if not _form_on(f):
             continue
         if f in MF.PER_ACCUSED:
-            who = [a for a in acc if a["arrested"] or f not in MF.NEEDS_ARREST]
+            who = [a for a in acc if MF.offered(f, a["status"])]
             if who:
                 out.append({"form": f, "title": MF.TITLES[f], "accused": [{"index": a["index"], "name": a["name"]} for a in who]})
         else:
@@ -1413,10 +1413,11 @@ def document_checklist(user: User, case_id: str) -> dict:
             rows.append({"form": f, "title": MF.TITLES[f], "accused_index": None, "accused": None, "applies": "fields" in out, "why_not": "",
                          "counts": counts(out) if "fields" in out else None, "generated_seq": gen.get(f"{f}:{case_id}")})
             continue
-        who = [a for a in acc if a["arrested"] or f not in MF.NEEDS_ARREST]
+        who = [a for a in acc if MF.offered(f, a["status"])]
         if not who:
             rows.append({"form": f, "title": MF.TITLES[f], "accused_index": None, "accused": None, "applies": False,
-                         "why_not": "needs an accused listed as arrested" if f in MF.NEEDS_ARREST else "needs a named accused", "counts": None, "generated_seq": None})
+                         "why_not": "needs an accused listed as arrested" if f in MF.NEEDS_ARREST else "needs an accused listed as to be arrested", "counts": None,
+                         "generated_seq": None})
         for a in who:
             out, _ = _build_more(user, f, case_id, a["index"])
             rows.append({"form": f, "title": MF.TITLES[f], "accused_index": a["index"], "accused": a["name"], "applies": "fields" in out, "why_not": "",

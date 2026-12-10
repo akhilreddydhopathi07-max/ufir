@@ -1,12 +1,13 @@
 {
  "template": "47(1) Grounds of Arres.docx",
  "form": "grounds47",
- "about": "Grounds of arrest. The narrative of an earlier case left in the blank form (a weekday, a vehicle, cans) is removed; how the detection was made is for the officer to write.",
+ "about": "Grounds of arrest. The narrative of an earlier case left in the blank form (a weekday, a vehicle, cans) is removed; how the detection was made is for the officer to write. P20b: the offence is worded from the register's offence type and charged sections, not from the form's blanket list; each sentence with register values ends with the mark \"[draft, officer to complete]\".",
  "leftovers": [
   "Thursday",
   "Bajaj Pulsar",
   "white plastic cans",
-  "vehicular checking"
+  "vehicular checking",
+  "illegal possession, manufacture, transportation and sale"
  ],
  "slots": [
   {
@@ -31,7 +32,7 @@
   },
   {
    "p": 13,
-   "t": "In pursuance of sub-section(1) of section 47 of Bharatiy Nagarik Suraksha Sanhita, 2023, I hereby inform you that, on {g.offence_date}, {g.narrative} You are committed the offence of illegal possession, manufacture, transportation and sale of {g.property} which is an offence u/s. {g.sections}, as such, you are being arrested without a warrant."
+   "t": "In pursuance of sub-section(1) of section 47 of Bharatiy Nagarik Suraksha Sanhita, 2023, I hereby inform you that, on {g.offence_date}, {g.narrative} You are committed the offence recorded as {g.offence} ({g.property}) which is an offence u/s. {g.sections}, as such, you are being arrested without a warrant. [draft, officer to complete]"
   },
   {
    "p": 18,

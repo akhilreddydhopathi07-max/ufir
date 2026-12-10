@@ -39,47 +39,142 @@
    "sections_found": 81
   },
   {
-   "doc": "GO_2024REV_MS210_1_",
-   "cut": "pages",
+   "doc": "GO_MS210_2024",
+   "cut": "rules",
    "pages": 29,
-   "pages_indexed": 29
+   "rules_found": 60,
+   "amended_by": [
+    "GO_MS387_2026",
+    "GO_MS580_2026"
+   ]
   },
   {
-   "doc": "GO_2025REV_37825_MS276_E_4_",
-   "cut": "pages",
+   "doc": "GO_MS276_2025",
+   "cut": "rules",
    "pages": 41,
-   "pages_indexed": 41
+   "rules_found": 68,
+   "amended_by": [
+    "GO_MS388_2026"
+   ]
   },
   {
-   "doc": "GO_2026REV_42434_MS387_E",
+   "doc": "GO_MS387_2026",
    "cut": "pages",
    "pages": 4,
-   "pages_indexed": 4
+   "pages_indexed": 4,
+   "amends": "GO_MS210_2024"
   },
   {
-   "doc": "GO_2026REV_42435_MS388_E_1_",
+   "doc": "GO_MS388_2026",
    "cut": "pages",
    "pages": 4,
-   "pages_indexed": 4
+   "pages_indexed": 4,
+   "amends": "GO_MS276_2025"
   },
   {
-   "doc": "GO_2026REV_MS580_E_1_",
+   "doc": "GO_MS580_2026",
    "cut": "pages",
    "pages": 16,
-   "pages_indexed": 16
+   "pages_indexed": 16,
+   "amends": "GO_MS210_2024"
   },
   {
    "doc": "NDPS_1985",
    "cut": "pages",
    "pages": 62,
-   "pages_indexed": 62
+   "pages_indexed": 62,
+   "amends": null
   },
   {
    "doc": "APPA_1995",
    "cut": "sections",
    "pages": 15,
    "sections_in_arrangement": 48,
-   "sections_found": 45
+   "sections_found": 47
   }
- ]
+ ],
+ "result_after_p20b_index_changes": {
+  "number": {
+   "n": 20,
+   "first": 20,
+   "top3": 20
+  },
+  "topic": {
+   "n": 20,
+   "first": 15,
+   "top3": 19
+  }
+ },
+ "p20b": {
+  "government_orders": {
+   "GO_MS210_2024": {
+    "rules": 60,
+    "pages": 29,
+    "amended_by": [
+     "G.O.Ms.No.387 (27-06-2026), 4 pages",
+     "G.O.Ms.No.580 (11-09-2026), 16 pages"
+    ]
+   },
+   "GO_MS276_2025": {
+    "rules": 68,
+    "pages": 41,
+    "amended_by": [
+     "G.O.Ms.No.388 (27-06-2026), 4 pages"
+    ]
+   }
+  },
+  "how_amendments_are_shown": "Each amending order is its own set of entries, page by page, titled with its number and date and the note that it must be read with the rules as first issued. Each rule of the parent rules carries the note 'text as first issued, not consolidated: amended later by ...'. u-FIR does not merge an amendment into a rule. The forms appended to the rules are not indexed.",
+  "register_rule_citations": {
+   "total": 152,
+   "resolve_to_a_text": 21,
+   "share_pct": 13.8,
+   "by_family": {
+    "Rule cited without naming the rules": {
+     "citations": 4,
+     "resolved": 0
+    },
+    "Shop licence rules, 2024 (G.O.Ms 210)": {
+     "citations": 18,
+     "resolved": 18
+    },
+    "Bar licence rules (G.O.Ms 276)": {
+     "citations": 3,
+     "resolved": 3
+    },
+    "Gur (Regulation of Use) Order, 1968": {
+     "citations": 5,
+     "resolved": 0
+    },
+    "Toddy licence rules, 2007": {
+     "citations": 12,
+     "resolved": 0
+    },
+    "IMFL import, export and transport permit rules, 2005": {
+     "citations": 108,
+     "resolved": 0
+    },
+    "In-house licence rules, 2005": {
+     "citations": 2,
+     "resolved": 0
+    }
+   }
+  },
+  "rules_not_supplied": [
+   "A.P. Excise (Import, Export and Transport of IMFL ...) permit rules, 2005 \u2014 108 citations",
+   "Toddy licence rules, 2007 \u2014 12 citations",
+   "Gur (Regulation of Use) Order, 1968 \u2014 5 citations",
+   "In-house licence rules, 2005 \u2014 2 citations",
+   "a rule cited without naming the rules \u2014 4 citations"
+  ],
+  "prohibition_act_sections": {
+   "in_arrangement": 48,
+   "found": 47,
+   "p20_found": 45,
+   "were_missing_in_p20": {
+    "7B": "its heading begins with a footnote mark and an opening quotation mark; the reader now allows that",
+    "25": "a footnote mark stands between the number and the heading, and the arrangement misspells the heading; the reader now allows that",
+    "27": "omitted in the Act itself (the file shows '27. [xxxx]'); there is no text to index"
+   }
+  }
+ }
 }

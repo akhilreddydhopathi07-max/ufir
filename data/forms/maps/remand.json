@@ -1,7 +1,7 @@
 {
  "template": "REMAND REPORT-55 (1)_4275.docx",
  "form": "remand",
- "about": "Remand report. The Department's narrative is kept with its own gaps; only the crime number, date, sections, station, accused, address, place and property are put in.",
+ "about": "Remand report. The Department's narrative is kept with its own gaps; only the crime number, date, sections, station, accused, address, place and property are put in. P20b: the offence is worded from the register's offence type and charged sections, not from the form's blanket list; each sentence with register values ends with the mark \"[draft, officer to complete]\". The sentences about grounds explained, relatives informed and medical examination are left exactly as the blank form has them, with their gaps.",
  "leftovers": [],
  "slots": [
   {
@@ -46,6 +46,10 @@
     [
      "P & E Station, within",
      "P & E Station, {r.station}, within"
+    ],
+    [
+     "Hon’ble Court\\.\\s*$",
+     "Hon’ble Court. [draft, officer to complete]"
     ]
    ]
   },
@@ -57,21 +61,8 @@
      "On {r.date} at about {r.time}"
     ],
     [
-     "possession and transportation of\\s+which",
-     "possession and transportation of {r.property} which"
-    ],
-    [
-     "Cr\\. No\\s+/ under Sec\\.\\s+\\.",
-     "Cr. No {r.cr_no} under Sec. {r.sections}."
-    ]
-   ]
-  },
-  {
-   "p": 17,
-   "sub": [
-    [
-     "in the\\s*…[….]*\\s*Station,\\s+\\.",
-     "in the {r.station} Station."
+     "Cr\\. No\\s+/ under Sec\\.\\s+\\.\\s*$",
+     "Cr. No {r.cr_no} under Sec. {r.sections}. [draft, officer to complete]"
     ]
    ]
   },

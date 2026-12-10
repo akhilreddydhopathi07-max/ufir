@@ -135,7 +135,7 @@ def _a_rule_lookup(user, slots, lang, out):
         out["lines"].append(_t(lang, "No passage found. Try the Act and the section number.", "పాఠ్యం దొరకలేదు. చట్టం పేరు, సెక్షన్ సంఖ్యతో ప్రయత్నించండి."))
         return
     for e in r["passages"]:
-        ref = f"{e['doc_title']}, " + (f"s.{e['number']} — {e['title']}" if e["kind"] == "section" else e["title"])
+        ref = f"{e['doc_title']}, " + (f"s.{e['number']} — {e['title']}" if e["kind"] == "section" else f"rule {e['number']} — {e['title']}" if e["kind"] == "rule" else e["title"])
         out["lines"].append(f"{ref} [{e['label'].split(':')[0]}]")
         out["items"].append({"passage": e["text"], "ref": ref, "label": e["label"], "note": e.get("note") or "", "file": e.get("file"), "page": e.get("page"), "mode": r["mode"]})
     out["slots"] = {**out["slots"], "mode": r["mode"], "passages": len(r["passages"])}

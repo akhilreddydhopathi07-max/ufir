@@ -14,6 +14,7 @@ from src.ui.v2 import core as C
 t, ss, esc = C.t, C.ss, C.esc
 DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 WHY = {"needs a seized vehicle": "ckl_why_vehicle", "needs an accused listed as arrested": "ckl_why_arrest", "needs a named accused": "ckl_why_named",
+       "needs an accused listed as to be arrested": "ckl_why_toarrest",
        "prepared per station and month, not per case": "ckl_why_station"}
 
 
@@ -47,8 +48,10 @@ def _body(form: str, cid: str, idx: int | None) -> None:
     if out and out.get("docx"):
         b.download_button(t("download"), out["docx"], file_name=out["filename"], mime=DOCX_MIME, key=skey + "_d", width="stretch")
         st.success(t("generated_line", n=f"{out['audit_seq']:,}") + " " + t("layout_dept" if out["layout"] == "department" else "layout_rebuilt"))
-    pill = {"blank": f'<span class="pill">{esc(t("blank"))}</span>', "never": f'<span class="pill">{esc(t("never"))}</span>'}
-    df = pd.DataFrame([{t("f_field"): f["label"], t("f_value"): (f'<span title="{esc(f["source"])}">{esc(f["value"])}</span>' if f["status"] == "filled" else pill[f["status"]]),
+    pill = {"blank": f'<span class="pill">{esc(t("blank"))}</span>', "never": f'<span class="pill">{esc(t("never"))}</span>',
+            "write": f'<span class="pill">{esc(t("never_officer"))}</span>'}          # P20b: a narrative the officer writes is not "sensitive"
+    kind = lambda f: "write" if f["status"] == "never" and "officer writes this" in f["label"] else f["status"]  # noqa: E731
+    df = pd.DataFrame([{t("f_field"): f["label"], t("f_value"): (f'<span title="{esc(f["source"])}">{esc(f["value"])}</span>' if f["status"] == "filled" else pill[kind(f)]),
                         t("f_source"): f["source"] or "—"} for f in pv["fields"]])
     st.markdown('<div class="v2-src">' + UI.table(df, html_cols=(t("f_value"),), height=400) + "</div>", unsafe_allow_html=True)
 
@@ -67,7 +70,7 @@ def panel(c: dict) -> None:
     if mf:
         st.divider()
         st.markdown(f"**{esc(t('f20_head'))}**", unsafe_allow_html=True)
-        st.caption(t("f20_note"))
+        st.caption(t("f20_note2"))
         a, b, d = st.columns([3, 3, 2])
         form = a.selectbox(t("f20_form"), [m["form"] for m in mf], format_func=_title, key=f"v2_f20_form_{cid}")
         m = next(x for x in mf if x["form"] == form)
@@ -130,4 +133,4 @@ def charging_block(cid: str) -> None:
     st.markdown(f'<div class="v2-note">{esc(t("cp_across"))}: {esc(line(r["top"]))}</div>', unsafe_allow_html=True)
     if sc.get("shown_station") and r.get("top_station"):
         st.markdown(f'<div class="v2-note">{esc(t("cp_station"))}: {esc(line(r["top_station"]))}</div>', unsafe_allow_html=True)
-    st.caption(t("cp_this", c=r["charged"], p=f"{100 * r['share_charged']:.0f}") + " " + t("cp_note"))
+    st.caption(t("cp_this", c=r["charged"], p=f"{100 * r['share_charged']:.0f}") + " " + t("cp_note2"))

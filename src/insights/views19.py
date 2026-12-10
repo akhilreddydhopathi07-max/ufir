@@ -148,13 +148,19 @@ def group(user, network_id: str) -> dict:
 
 # ------------------------------------------------------------------------------------------------ P20: charging practice
 def charging_scores() -> dict:
-    """The 2026 test, run once: model and baselines, top-1 and top-3."""
+    """The 2026 test, run once. P20b: the figures shown are at section level (analysis done after the run; the pattern-level
+    figures of the original run stay in charging_2026.json and are returned too, never as the lead)."""
     m = _metric("charging_2026.json", "p20_metrics")
+    core = (_metric("charging_2026_core.json", "p20_metrics").get("results") or {})
     if not m:
         return {}
-    return {"model": m["without_station"]["top1_pct"], "model_top3": m["without_station"]["top3_pct"], "baseline": m["baseline_offence_type"]["top1_pct"],
-            "model_station": m["with_station"]["top1_pct"], "baseline_station": m["baseline_offence_type_and_station"]["top1_pct"],
-            "shown": bool(m.get("bar_met_without_station")), "shown_station": bool(m.get("bar_met_with_station"))}
+    g = lambda name, scope, key: ((core.get(name) or {}).get(scope) or {}).get(key)  # noqa: E731
+    return {"shown": bool(m.get("bar_met_without_station")), "shown_station": bool(m.get("bar_met_with_station")),
+            "core_model": g("model_without_station", "all_2026", "core_top1_pct"), "core_baseline": g("baseline_offence_type_2025", "all_2026", "core_top1_pct"),
+            "core_recent_station": g("recency_baseline_offence_type_and_station_jul_dec_2025", "all_2026", "core_top1_pct"),
+            "outside_dp_model": g("model_without_station", "outside_duty_paid_liquor", "pattern_top1_pct"),
+            "outside_dp_baseline": g("baseline_offence_type_2025", "outside_duty_paid_liquor", "pattern_top1_pct"),
+            "pattern_model": m["without_station"]["top1_pct"], "pattern_baseline": m["baseline_offence_type"]["top1_pct"]}
 
 
 def charging_for(user, case_id: str) -> dict:

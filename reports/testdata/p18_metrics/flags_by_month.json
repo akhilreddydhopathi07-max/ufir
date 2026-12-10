@@ -1,0 +1,211 @@
+{
+ "note": "P20b: quantity and substance flags by month of the case. Counts only. The register changed how it writes sections in June 2025; this shows whether the checks change at the same point.",
+ "by_month": {
+  "2025-01": {
+   "quantity_in_scope": 103,
+   "quantity_readable": 85,
+   "quantity_flags": 13,
+   "litres_equal_bottle_count": 7,
+   "substance_judged": 352,
+   "substance_flags": 14
+  },
+  "2025-02": {
+   "quantity_in_scope": 91,
+   "quantity_readable": 80,
+   "quantity_flags": 5,
+   "litres_equal_bottle_count": 5,
+   "substance_judged": 270,
+   "substance_flags": 10
+  },
+  "2025-03": {
+   "quantity_in_scope": 107,
+   "quantity_readable": 91,
+   "quantity_flags": 3,
+   "litres_equal_bottle_count": 3,
+   "substance_judged": 382,
+   "substance_flags": 26
+  },
+  "2025-04": {
+   "quantity_in_scope": 61,
+   "quantity_readable": 49,
+   "quantity_flags": 8,
+   "litres_equal_bottle_count": 3,
+   "substance_judged": 309,
+   "substance_flags": 29
+  },
+  "2025-05": {
+   "quantity_in_scope": 48,
+   "quantity_readable": 45,
+   "quantity_flags": 5,
+   "litres_equal_bottle_count": 1,
+   "substance_judged": 267,
+   "substance_flags": 27
+  },
+  "2025-06": {
+   "quantity_in_scope": 67,
+   "quantity_readable": 39,
+   "quantity_flags": 2,
+   "litres_equal_bottle_count": 1,
+   "substance_judged": 261,
+   "substance_flags": 5
+  },
+  "2025-07": {
+   "quantity_in_scope": 71,
+   "quantity_readable": 56,
+   "quantity_flags": 3,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 214,
+   "substance_flags": 8
+  },
+  "2025-08": {
+   "quantity_in_scope": 65,
+   "quantity_readable": 55,
+   "quantity_flags": 3,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 152,
+   "substance_flags": 1
+  },
+  "2025-09": {
+   "quantity_in_scope": 71,
+   "quantity_readable": 61,
+   "quantity_flags": 5,
+   "litres_equal_bottle_count": 2,
+   "substance_judged": 168,
+   "substance_flags": 4
+  },
+  "2025-10": {
+   "quantity_in_scope": 94,
+   "quantity_readable": 66,
+   "quantity_flags": 4,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 151,
+   "substance_flags": 1
+  },
+  "2025-11": {
+   "quantity_in_scope": 104,
+   "quantity_readable": 82,
+   "quantity_flags": 3,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 180,
+   "substance_flags": 0
+  },
+  "2025-12": {
+   "quantity_in_scope": 44,
+   "quantity_readable": 36,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 176,
+   "substance_flags": 0
+  },
+  "2026-01": {
+   "quantity_in_scope": 64,
+   "quantity_readable": 44,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 154,
+   "substance_flags": 2
+  },
+  "2026-02": {
+   "quantity_in_scope": 33,
+   "quantity_readable": 26,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 121,
+   "substance_flags": 2
+  },
+  "2026-03": {
+   "quantity_in_scope": 28,
+   "quantity_readable": 24,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 128,
+   "substance_flags": 0
+  },
+  "2026-04": {
+   "quantity_in_scope": 44,
+   "quantity_readable": 32,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 138,
+   "substance_flags": 0
+  },
+  "2026-05": {
+   "quantity_in_scope": 42,
+   "quantity_readable": 35,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 141,
+   "substance_flags": 0
+  },
+  "2026-06": {
+   "quantity_in_scope": 82,
+   "quantity_readable": 67,
+   "quantity_flags": 4,
+   "litres_equal_bottle_count": 2,
+   "substance_judged": 384,
+   "substance_flags": 1
+  },
+  "2026-07": {
+   "quantity_in_scope": 46,
+   "quantity_readable": 36,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 189,
+   "substance_flags": 2
+  },
+  "2026-08": {
+   "quantity_in_scope": 68,
+   "quantity_readable": 50,
+   "quantity_flags": 0,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 205,
+   "substance_flags": 4
+  },
+  "2026-09": {
+   "quantity_in_scope": 104,
+   "quantity_readable": 78,
+   "quantity_flags": 1,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 190,
+   "substance_flags": 0
+  },
+  "2026-10": {
+   "quantity_in_scope": 103,
+   "quantity_readable": 78,
+   "quantity_flags": 1,
+   "litres_equal_bottle_count": 0,
+   "substance_judged": 205,
+   "substance_flags": 0
+  }
+ },
+ "january_to_may_2025": {
+  "quantity_in_scope": 410,
+  "quantity_readable": 350,
+  "quantity_flags": 34,
+  "litres_equal_bottle_count": 19,
+  "substance_judged": 1580,
+  "substance_flags": 106,
+  "quantity_flag_pct_of_readable": 9.7,
+  "substance_flag_pct_of_judged": 6.7
+ },
+ "june_2025": {
+  "quantity_in_scope": 67,
+  "quantity_readable": 39,
+  "quantity_flags": 2,
+  "litres_equal_bottle_count": 1,
+  "substance_judged": 261,
+  "substance_flags": 5,
+  "quantity_flag_pct_of_readable": 5.1,
+  "substance_flag_pct_of_judged": 1.9
+ },
+ "july_2025_to_october_2026": {
+  "quantity_in_scope": 1063,
+  "quantity_readable": 826,
+  "quantity_flags": 24,
+  "litres_equal_bottle_count": 4,
+  "substance_judged": 2896,
+  "substance_flags": 25,
+  "quantity_flag_pct_of_readable": 2.9,
+  "substance_flag_pct_of_judged": 0.9
+ }
+}

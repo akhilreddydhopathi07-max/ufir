@@ -231,7 +231,7 @@ def sec_charging() -> None:
         st.info(t("not_found"))
         return
     st.markdown("**" + t("cp_list_head", n=f"{len(d['rows']):,}", m=f"{d['scored']:,}") + "**")
-    st.caption(t("cp_list_note", k=d["threshold_pct"], a=sc["model"], b=sc["baseline"]))
+    st.caption(t("cp_list_note2", k=d["threshold_pct"], a=sc["core_model"], b=sc["core_baseline"], r=sc["core_recent_station"], c=sc["outside_dp_model"], d=sc["outside_dp_baseline"]))
     rows = d["rows"][:1000]
     df = _case_df(rows, {t("cp_charged"): lambda r: r["charged"], t("cp_usual"): lambda r: r["usual"][0], t("cp_share"): lambda r: round(100 * r["share_charged"], 1)})
     st.caption(t("open_case_hint"))

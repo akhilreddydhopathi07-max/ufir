@@ -604,3 +604,27 @@ V2.update({
     "rl_hint": ("Rules: ask for the text of a section or rule, for example \"what does section 59 of the Excise Act say\". The answer is the text itself, word for word.",
                 "నియమాలు: సెక్షన్ లేదా నియమం పాఠ్యాన్ని అడగండి, ఉదా. \"what does section 59 of the Excise Act say\". సమాధానం యథాతథ పాఠ్యమే."),
 })
+
+# P20b: new strings (no existing string is changed)
+V2.update({
+    "ask_logged_rules": ("Answered from the Department's Act and rule texts · audit entry {n}", "శాఖ చట్టం, నియమాల పాఠ్యం నుండి సమాధానం · ఆడిట్ ఎంట్రీ {n}"),
+    "never_officer": ("not pre-filled: officer to write", "ముందుగా నింపబడదు: అధికారి రాయాలి"),
+    "ckl_why_toarrest": ("needs an accused listed as to be arrested", "అరెస్టు చేయాల్సినవారిగా నమోదైన నిందితుడు ఉండాలి"),
+    "f20_note2": ("Filled in place on the Department's own blank forms, from the register only. Never pre-filled: caste, age, phone numbers, a relative's name, and how the detection was made. "
+                  "Sentences that carry register values end with \"[draft, officer to complete]\". Arrest forms are offered only for an accused in the register's \"arrested\" column, "
+                  "the s.35(3) notice only for one \"to be arrested\"; u-FIR does not decide either.",
+                  "శాఖ సొంత ఖాళీ ఫారాల్లోనే, రిజిస్టర్ నుండి మాత్రమే నింపుతాం. ఎప్పుడూ ముందుగా నింపనివి: కులం, వయస్సు, ఫోన్ నంబర్లు, బంధువు పేరు, కేసు ఎలా గుర్తించారన్న వివరణ. "
+                  "రిజిస్టర్ విలువలున్న వాక్యాల చివర \"[draft, officer to complete]\" అని ఉంటుంది. అరెస్టు ఫారాలు రిజిస్టర్‌లో \"అరెస్టయినవారు\" గడిలో ఉన్న నిందితుడికి మాత్రమే, "
+                  "సె.35(3) నోటీసు \"అరెస్టు చేయాల్సినవారు\" గడిలో ఉన్నవారికి మాత్రమే; ఈ రెండింటినీ u-FIR నిర్ణయించదు."),
+    "cp_note2": ("What officers charged in cases like this one, learned from 2025 cases and shown at section level, because the register changed how it writes sections in June 2025. "
+                 "Charging practice, for legal-cell review; not a legal opinion.",
+                 "ఇలాంటి కేసుల్లో అధికారులు వాడిన సెక్షన్లు, 2025 కేసుల నుండి నేర్చుకున్నవి; జూన్ 2025లో రిజిస్టర్‌లో సెక్షన్లు రాసే పద్ధతి మారినందున సెక్షన్ స్థాయిలో చూపిస్తున్నాం. "
+                 "ఇది వాడుక వివరణ, లీగల్ సెల్ సమీక్ష కోసం; న్యాయ అభిప్రాయం కాదు."),
+    "cp_list_note2": ("For legal-cell review, not an error. A case is listed when cases like it were charged its way, at section level, less than {k}% of the time. "
+                      "2026 test, run once, compared at section level: the sections most often charged were the ones actually charged in {a}% of cases, against {b}% for the commonest "
+                      "sections of the offence type in 2025 and {r}% for a plain count of recent cases at the station; outside duty-paid liquor {c}% against {d}%. "
+                      "A plain recent count does about as well as the model.",
+                      "లీగల్ సెల్ సమీక్ష కోసం; ఇది తప్పు కాదు. ఇలాంటి కేసుల్లో సెక్షన్ స్థాయిలో {k}% కంటే తక్కువ సందర్భాల్లో మాత్రమే ఇలా వాడినప్పుడు కేసు జాబితాలో ఉంటుంది. "
+                      "2026 పరీక్ష, ఒక్కసారి, సెక్షన్ స్థాయిలో పోలిక: ఎక్కువగా వాడే సెక్షన్లే నిజంగా వాడినవి అయిన కేసులు {a}%; 2025లో నేర రకానికి సాధారణ సెక్షన్లతో {b}%, "
+                      "స్టేషన్‌లో ఇటీవలి కేసుల సాధారణ లెక్కతో {r}%; డ్యూటీ పెయిడ్ మద్యం మినహా {c}%, పోలికగా {d}%. ఇటీవలి కేసుల సాధారణ లెక్క కూడా మోడల్‌తో దాదాపు సమానం."),
+})
