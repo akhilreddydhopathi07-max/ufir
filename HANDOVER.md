@@ -34,7 +34,7 @@ Read this first; it points to everything else. Numbers here are counts only. Say
 | The demo cards | `data\testdata\DEMO2_CARD.md`, `DEMO_CARD.md` | Name the demo case. Do not hand out. |
 | The rules index | `data\testdata\dept_rules.json` | Built from the Department's PDFs; not committed. |
 
-If the lead presents from a **different laptop**: copy the three folders above to the same paths under that user's home folder, install Python and `pip install -r requirements.txt` (plus `openpyxl`), then run the self-check.
+**The lead presents from a different laptop.** The exact steps are in `SETUP_NEW_LAPTOP.md` (Word copy: `proposal/u-FIR_setup_new_laptop.docx`): copy three folders, install Python 3.12 and the packages, run the two scripts. Those steps have not been run on a Windows laptop yet.
 
 ## 4. Running the demo
 
