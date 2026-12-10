@@ -54,7 +54,7 @@ No. In 654 out-of-scope checks across 17 sign-ins, every answer was the "restric
 Pending a station → circle list. The register does not say which circle a station belongs to, and we did not invent one.
 
 **16. Did our data leave the laptop?**
-The application runs entirely on this laptop and sends nothing anywhere. The data is not in the code repository, and reports hold counts only. During development, a few sample rows were shown to our AI development assistant to understand the format; the full dataset was never uploaded.
+The application runs entirely on this laptop and sends nothing anywhere. The data is not in the code repository, and reports hold counts only. During development, our AI development assistant was shown some rows and cell values to understand the format; the full dataset was never uploaded or copied off the laptop.
 
 ## Scale and pilot
 
