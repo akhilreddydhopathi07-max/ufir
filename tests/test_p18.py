@@ -27,7 +27,7 @@ def case(cid, date, nature=IDL, persons=(), todo=(), placeholder=0, lat=16.5, lo
 
 # ------------------------------------------------------------------------------------------------ registry
 def test_each_feature_has_a_switch(monkeypatch):
-    assert set(registry.active()) == {"pending", "leads", "habitual", "quantity", "substance", "coords", "health"}
+    assert {"pending", "leads", "habitual", "quantity", "substance", "coords", "health"} <= set(registry.active())          # P19 adds more
     monkeypatch.setenv("UFIR_FEATURES_OFF", "leads, quantity")
     assert not registry.enabled("leads") and not registry.enabled("quantity") and registry.enabled("pending")
     assert not registry.enabled("no_such_feature")
@@ -222,7 +222,7 @@ def test_build_writes_a_separate_file_and_never_the_store(reg):
     con = sqlite3.connect(out)
     log = con.execute("SELECT output_type, counts_json, prev_hash, hash FROM build_log ORDER BY seq").fetchall()
     con.close()
-    assert {r[0] for r in log} == {"pending", "leads", "habitual", "quantity", "substance", "coords", "health"}
+    assert {"pending", "leads", "habitual", "quantity", "substance", "coords", "health"} <= {r[0] for r in log}        # P19 adds more
     assert all(log[i][2] == log[i - 1][3] for i in range(1, len(log)))                       # chained
     assert not re.search(r"Test Accused|Sample", " ".join(r[1] for r in log))                # counts only, no content
     c = reg["build"]["counts"]

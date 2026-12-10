@@ -17,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import coords, habitual, leads, params, pending, quantity, registry, substance
+from . import belts, coords, flags, forecast, habitual, leads, movement, params, pending, quantity, registry, spikes, substance, units
 from .data import connect_ro, derived_path, load
 
 SCHEMA = """
@@ -34,6 +34,13 @@ CREATE TABLE point_cases (point_id INTEGER, case_id TEXT, station_code TEXT, PRI
 CREATE INDEX idx_point_cases_case ON point_cases(case_id);
 CREATE TABLE case_text (case_id TEXT PRIMARY KEY, description TEXT);   -- flagged cases only: the description as masked by the current rules
 CREATE TABLE register_notes (case_id TEXT, kind TEXT, PRIMARY KEY (case_id, kind));
+CREATE TABLE case_feat (case_id TEXT PRIMARY KEY, station_code TEXT, district TEXT, date TEXT, nature TEXT, lat REAL, lon REAL, locality TEXT, litres REAL,
+                        wash_litres REAL, manufacturing INTEGER, unit TEXT, vehicles INTEGER, has_accused INTEGER, has_arrest INTEGER);
+CREATE TABLE move_entries (case_id TEXT, station_code TEXT, district TEXT, date TEXT, nature TEXT, from_key TEXT, to_key TEXT, from_name TEXT, to_name TEXT, moved INTEGER);
+CREATE TABLE mandal_points (mandal_key TEXT PRIMARY KEY, lat REAL, lon REAL, n INTEGER);
+CREATE TABLE word_flags (case_id TEXT, kind TEXT, name TEXT, spans_json TEXT, PRIMARY KEY (case_id, kind, name));
+CREATE TABLE spike_starts (station_code TEXT, nature TEXT, date TEXT, observed INTEGER, expected REAL, next_28_days INTEGER, stayed_above INTEGER);
+CREATE TABLE spike_current (station_code TEXT, nature TEXT, as_of TEXT, observed INTEGER, expected REAL);
 CREATE TABLE build_log (seq INTEGER PRIMARY KEY, ts TEXT, output_type TEXT, counts_json TEXT, prev_hash TEXT, hash TEXT);
 """
 
@@ -121,7 +128,49 @@ def build(store_path, out_path=None, features: list[str] | None = None) -> dict:
                           json.dumps(p["localities"])) for p in pts])
         con.executemany("INSERT INTO point_cases VALUES (:point_id,:case_id,:station_code)", mem)
         counts["coords"] = {"shared_points": len(pts), "cases_on_shared_points": len(mem), "heavy_points": sum(p["heavy"] for p in pts)}
+    last = max(c.date for c in cases) if cases else None
+    if any(f in feats for f in ("forecast", "belts", "units", "spikes")):
+        con.executemany("INSERT INTO case_feat VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [(c.case_id, c.station_code, c.district, c.date.isoformat(), c.nature, c.lat, c.lon, c.locality, c.litres, belts.wash_litres(c),
+                          int(belts.is_manufacturing(c)), units.unit_kind(c.detected_by), c.vehicles, int(bool(c.accused)),
+                          int(any(a.status == "arrested" for a in c.accused))) for c in cases])
+    if "forecast" in feats and cases:
+        v = forecast.build(cases, "village", "decay", params.FORECAST_VILLAGE_H, 1.0)
+        counts["forecast"] = {"villages_ranked": len(v), "villages_recently_risen": sum(r["emerging"] for r in v), "village_half_life_months": params.FORECAST_VILLAGE_H,
+                              "cell_km": params.FORECAST_CELL_KM}
+    if "belts" in feats and cases:
+        counts["belts"] = {"manufacturing_cases": sum(1 for c in cases if belts.is_manufacturing(c)), "belts_12_months_to_register_end": len(belts.belts(cases, last))}
+    if "movement" in feats:
+        rows = movement.entries(cases)
+        con.executemany("INSERT INTO move_entries VALUES (:case_id,:station_code,:district,:date,:nature,:from_key,:to_key,:from_name,:to_name,:moved)", rows)
+        con.executemany("INSERT INTO mandal_points VALUES (?,?,?,?)", [(k, v[0], v[1], v[2]) for k, v in movement.mandal_points(cases).items()])
+        counts["movement"] = {"entries": len(rows), "different_mandal": sum(r["moved"] for r in rows), "flows_of_3_or_more": len(movement.flows(rows))}
+    kinds = [k for k in ("brand", "source", "hazard") if k in feats]
+    if kinds:
+        rows = [r for r in flags.build(cases) if r["kind"] in kinds]
+        con.executemany("INSERT INTO word_flags VALUES (?,?,?,?)", [(r["case_id"], r["kind"], r["name"], json.dumps(r["spans"])) for r in rows])
+        for k in kinds:
+            counts[k] = {"cases_flagged": len({r["case_id"] for r in rows if r["kind"] == k})}
+    if "units" in feats:
+        counts["units"] = {"cases": len(cases), "unit_kinds": len({units.unit_kind(c.detected_by) for c in cases})}
+    if "spikes" in feats and cases:
+        import datetime as _dt
+        first = min(c.date for c in cases) + _dt.timedelta(days=spikes.BASE)
+        st = spikes.starts(cases, spikes.mondays(first, last), params.SPIKE_ALPHA)
+        cur = spikes.current(cases, last + _dt.timedelta(days=1), params.SPIKE_ALPHA)
+        con.executemany("INSERT INTO spike_starts VALUES (:station_code,:nature,:date,:observed,:expected,:next_28_days,:stayed_above)", st)
+        con.executemany("INSERT INTO spike_current VALUES (:station_code,:nature,:as_of,:observed,:expected)", cur)
+        counts["spikes"] = {"alert_starts": len(st), "alerts_at_register_end": len(cur), "alpha": params.SPIKE_ALPHA}
+    if "groups" in feats:
+        try:
+            src = connect_ro(store_path)
+            sizes = [r[0] for r in src.execute("SELECT size FROM networks")]
+            src.close()
+            counts["groups"] = {"groups": len(sizes), "groups_of_3_or_more": sum(1 for x in sizes if x >= 3)}
+        except sqlite3.Error:
+            counts["groups"] = {"groups": 0}
     shown = {r[0] for t in ("quantity_flags", "substance_flags") for r in con.execute(f"SELECT case_id FROM {t}")}
+    shown |= {r[0] for r in con.execute("SELECT case_id FROM word_flags WHERE kind IN ('source', 'hazard')")}
     con.executemany("INSERT INTO case_text VALUES (?,?)", [(c.case_id, c.description) for c in cases if c.case_id in shown])
     if "health" in feats:                                    # P13 findings already reported to the Department, per case
         notes = register_notes(store_path)

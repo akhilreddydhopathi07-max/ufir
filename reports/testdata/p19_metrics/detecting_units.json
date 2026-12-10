@@ -1,0 +1,107 @@
+{
+ "note": "Descriptive, not a performance appraisal. Counts and medians only.",
+ "result": {
+  "2025": {
+   "SHO": {
+    "cases": 1928,
+    "median_litres": 4.0,
+    "with_arrest_pct": 80.0,
+    "with_vehicle_pct": 3.0,
+    "no_accused_pct": 9.2
+   },
+   "ESTF": {
+    "cases": 450,
+    "median_litres": 10.0,
+    "with_arrest_pct": 69.1,
+    "with_vehicle_pct": 6.2,
+    "no_accused_pct": 13.1
+   },
+   "ENF": {
+    "cases": 616,
+    "median_litres": 10.0,
+    "with_arrest_pct": 71.3,
+    "with_vehicle_pct": 6.0,
+    "no_accused_pct": 7.8
+   },
+   "AC ENF": {
+    "cases": 16,
+    "median_litres": 51.0,
+    "with_arrest_pct": 62.5,
+    "with_vehicle_pct": 6.2,
+    "no_accused_pct": 6.2
+   },
+   "STF": {
+    "cases": 49,
+    "median_litres": 10.0,
+    "with_arrest_pct": 89.8,
+    "with_vehicle_pct": 10.2,
+    "no_accused_pct": 2.0
+   },
+   "DPEO": {
+    "cases": 38,
+    "median_litres": 20.0,
+    "with_arrest_pct": 60.5,
+    "with_vehicle_pct": 7.9,
+    "no_accused_pct": 10.5
+   },
+   "AC": {
+    "cases": 15,
+    "median_litres": 12.5,
+    "with_arrest_pct": 73.3,
+    "with_vehicle_pct": 13.3,
+    "no_accused_pct": 6.7
+   }
+  },
+  "2026": {
+   "SHO": {
+    "cases": 1292,
+    "median_litres": 1.44,
+    "with_arrest_pct": 84.1,
+    "with_vehicle_pct": 4.1,
+    "no_accused_pct": 4.3
+   },
+   "ESTF": {
+    "cases": 240,
+    "median_litres": 5.0,
+    "with_arrest_pct": 72.5,
+    "with_vehicle_pct": 2.9,
+    "no_accused_pct": 10.8
+   },
+   "ENF": {
+    "cases": 382,
+    "median_litres": 5.0,
+    "with_arrest_pct": 76.2,
+    "with_vehicle_pct": 5.2,
+    "no_accused_pct": 3.1
+   },
+   "AC ENF": {
+    "cases": 25,
+    "median_litres": 35.0,
+    "with_arrest_pct": 60.0,
+    "with_vehicle_pct": 8.0,
+    "no_accused_pct": 4.0
+   },
+   "STF": {
+    "cases": 7,
+    "median_litres": 6.2,
+    "with_arrest_pct": 100.0,
+    "with_vehicle_pct": 14.3,
+    "no_accused_pct": 0.0
+   },
+   "DPEO": {
+    "cases": 22,
+    "median_litres": 8.0,
+    "with_arrest_pct": 59.1,
+    "with_vehicle_pct": 0.0,
+    "no_accused_pct": 18.2
+   },
+   "AC": {
+    "cases": 18,
+    "median_litres": 7.5,
+    "with_arrest_pct": 88.9,
+    "with_vehicle_pct": 16.7,
+    "no_accused_pct": 0.0
+   }
+  }
+ }
+}

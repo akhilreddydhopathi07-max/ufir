@@ -21,6 +21,7 @@ from src.ui import style as UI  # noqa: E402
 from src.ui.v2 import core as C  # noqa: E402
 from src.ui.v2 import insights as I  # noqa: E402
 from src.ui.v2 import pages as P  # noqa: E402
+from src.ui.v2 import patterns as PT  # noqa: E402
 
 st.set_page_config(page_title="u-FIR", page_icon="📘", layout="wide", initial_sidebar_state="collapsed")
 STORE = C.store()
@@ -39,12 +40,13 @@ pages = {"overview": _page(P.page_overview, "overview", t("nav_overview"), ":mat
          "ask": _page(P.page_ask, "ask", t("nav_ask"), ":material/forum:"),
          "forms": _page(P.page_forms, "forms", t("nav_forms"), ":material/description:"),
          "checks": _page(I.page_checks, "checks", t("nav_checks"), ":material/fact_check:"),
+         "patterns": _page(PT.page_patterns, "patterns", t("nav_patterns"), ":material/insights:"),
          "audit": _page(P.page_audit, "audit", t("nav_audit"), ":material/verified_user:")}
 P.PAGES.clear()
 P.PAGES.update(pages)
 # Along the top, in the order of the three groups: Overview, Hotspots | Cases, Ask u-FIR, Forms | Audit log. A flat list keeps every
 # screen one click away (named groups would fold into drop-down menus in the top bar).
-order = [pages[k] for k in ("overview", "hotspots", "cases", "ask", "forms", "checks", "audit")]
+order = [pages[k] for k in ("overview", "hotspots", "cases", "ask", "forms", "checks", "patterns", "audit")]
 top = True
 try:
     nav = st.navigation(order, position="top")

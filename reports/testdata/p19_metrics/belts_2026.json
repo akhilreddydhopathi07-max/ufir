@@ -1,0 +1,13 @@
+{
+ "note": "2026 against the belts found from 2025 alone, counted once. Counts only.",
+ "result": {
+  "manufacturing_cases": 401,
+  "in_2025_belts": 325,
+  "cases_pct": 81.0,
+  "wash_litres": 222020.0,
+  "wash_litres_in_2025_belts": 193260.0,
+  "litres_pct": 87.0,
+  "belts_12_months_to_register_end": 6,
+  "of_which_also_2025_belts": 5
+ }
+}

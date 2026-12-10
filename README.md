@@ -312,3 +312,7 @@ Seven review lists on the Department test data, under **Review lists** in UI v2:
     streamlit run src/ui/app_v2.py --server.port 8501
 
 Each feature has a switch in `src/insights/registry.py`; `$env:UFIR_FEATURES_OFF = "leads,quantity"` hides features for one run. Method, parameters and results: `reports/testdata/designs/` and `reports/testdata/P18_review_lists.md`.
+
+## Patterns (P19, UI v2)
+
+A second page, **Patterns**, built from the same derived file (`python -m src.insights.build`): where next (villages beside map cells), manufacturing belts, movement, co-accused groups, brand and hazard words, yield by detecting unit (HQ only) and spike alerts. The source-word flag failed its hand check and is off; `$env:UFIR_FEATURES_ON = "source"` shows it for one run. Method and results: `reports/testdata/designs/` and `reports/testdata/P19_patterns.md`.

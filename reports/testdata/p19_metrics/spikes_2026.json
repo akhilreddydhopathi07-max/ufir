@@ -1,0 +1,13 @@
+{
+ "note": "2026, run once with the 2025 alpha; history includes 2025. Counts only.",
+ "result": {
+  "alpha": 0.01,
+  "mondays": 43,
+  "alert_starts": 48,
+  "stations": 14,
+  "starts_per_station_per_quarter": 1.04,
+  "station_type_pairs_with_a_start": 38,
+  "starts_with_28_days_of_follow_up": 46,
+  "of_those_next_28_days_stayed_above_expected": 39
+ }
+}

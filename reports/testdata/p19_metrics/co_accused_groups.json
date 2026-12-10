@@ -1,0 +1,14 @@
+{
+ "note": "Co-accused groups as stored (P13). Counts only.",
+ "groups": 158,
+ "by_size": {
+  "2": 132,
+  "3": 16,
+  "4": 6,
+  "5": 3,
+  "6": 1
+ },
+ "groups_of_3_or_more": 26,
+ "largest": 7,
+ "spanning_more_than_one_station": 1
+}

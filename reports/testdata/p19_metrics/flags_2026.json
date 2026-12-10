@@ -1,0 +1,39 @@
+{
+ "note": "2026, counted once with the frozen lists. Counts only.",
+ "result": {
+  "cases": 1986,
+  "brand": {
+   "cases_flagged": 715,
+   "by_name": {
+    "Old Admiral": 166,
+    "Shot Whisky": 110,
+    "Kerala Malted": 100,
+    "Sentini Special Deluxe": 67,
+    "Binnie's Super Fine": 65,
+    "Mansion House": 44,
+    "Tropicana": 43,
+    "Royal Lancer": 32,
+    "Sumo Classic": 30,
+    "McDowell's No.1": 27,
+    "Officer's Choice": 23,
+    "Bangalore Whisky": 22,
+    "Classic Blue": 20,
+    "Good Friends": 19,
+    "Imperial Blue": 15,
+    "Choice Elegant": 14,
+    "Silver Stripes": 4
+   }
+  },
+  "source": {
+   "cases_flagged": 12,
+   "by_name": {
+    "non-duty-paid wording": 12,
+    "another State named with the liquor": 11
+   }
+  },
+  "hazard": {
+   "cases_flagged": 0,
+   "by_name": {}
+  }
+ }
+}

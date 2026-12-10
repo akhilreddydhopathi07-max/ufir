@@ -479,3 +479,77 @@ V2.update({
                  "స్టేషన్‌లో తరచుగా వచ్చే నిందితుల జాబితాతో ఇది {b}%; అసలు కనుగొనగలిగిన వారిలో (ముందే కేసు ఉన్నవారు) {c}%, పోలికగా {d}%."),
     "sb_check": ("A check of 30 flagged 2025 cases found {r} real differences and {m} misreadings.", "ఫ్లాగ్ అయిన 30 (2025) కేసుల తనిఖీలో {r} నిజమైన తేడాలు, {m} తప్పుగా చదివినవి కనిపించాయి."),
 })
+
+# P19: patterns (UI v2 only)
+V2.update({
+    "nav_patterns": ("Patterns", "నమూనాలు"),
+    "pt_title": ("Patterns in the register", "రిజిస్టర్‌లోని నమూనాలు"),
+    "pt_intro": ("Areas and lists for review, never conclusions. Every figure follows where cases were detected. Viewing these screens is not logged.",
+                 "ఇవి సమీక్ష కోసం ప్రాంతాలు, జాబితాలు మాత్రమే; నిర్ధారణలు కావు. ప్రతి సంఖ్యా కేసులు గుర్తించిన చోట్లను అనుసరిస్తుంది. ఈ స్క్రీన్‌లను చూడటం లాగ్‌లో నమోదు కాదు."),
+    "pt_next": ("Where next", "తదుపరి ఎక్కడ"), "pt_belts": ("Manufacturing belts", "తయారీ ప్రాంతాలు"), "pt_movement": ("Movement", "రాకపోకలు"),
+    "pt_groups": ("Co-accused groups", "సహ నిందితుల సమూహాలు"), "pt_words": ("Brand and hazard words", "బ్రాండ్, ప్రమాదకర పదాలు"),
+    "pt_units": ("Detecting units", "గుర్తించిన యూనిట్లు"), "pt_spikes": ("Spike alerts", "పెరుగుదల హెచ్చరికలు"),
+    "nx_note": ("Areas for review for the month after {d}, ranked from earlier cases. It follows where raids were made; it is not a forecast of offending. "
+                "Villages come from the place text; map cells come from the recorded coordinates, of which 45% are shared points.",
+                "{d} తర్వాతి నెలకు సమీక్షించాల్సిన ప్రాంతాలు, మునుపటి కేసుల ఆధారంగా ర్యాంకు చేశాం. ఇది దాడులు జరిగిన చోట్లను అనుసరిస్తుంది; నేరాల అంచనా కాదు. "
+                "గ్రామాలు స్థల వివరణ నుండి, మ్యాప్ గడులు నమోదైన కోఆర్డినేట్‌ల నుండి వచ్చాయి; వాటిలో 45% ఉమ్మడి పాయింట్లు."),
+    "nx_village": ("Villages (from the place text)", "గ్రామాలు (స్థల వివరణ నుండి)"), "nx_cell": ("Map cells of {k} km (from coordinates)", "{k} కి.మీ. మ్యాప్ గడులు (కోఆర్డినేట్‌ల నుండి)"),
+    "nx_m_decay": ("Ranking: recent cases count more (half-life {h} months).", "ర్యాంకింగ్: ఇటీవలి కేసులకు ఎక్కువ విలువ (అర్ధ జీవితకాలం {h} నెలలు)."),
+    "nx_m_last3": ("Ranking: cases in the last 3 months. The weighted score did not beat this simple count on 2026, so the simple count is shown.",
+                   "ర్యాంకింగ్: గత 3 నెలల కేసులు. 2026 పరీక్షలో వెయిటెడ్ స్కోర్ ఈ సాధారణ లెక్కను మించలేదు; అందుకే సాధారణ లెక్కనే చూపిస్తున్నాం."),
+    "nx_m_all": ("Ranking: all earlier cases. The weighted score did not beat this simple count on 2026, so the simple count is shown.",
+                 "ర్యాంకింగ్: మునుపటి అన్ని కేసులు. 2026 పరీక్షలో వెయిటెడ్ స్కోర్ ఈ సాధారణ లెక్కను మించలేదు; అందుకే సాధారణ లెక్కనే చూపిస్తున్నాం."),
+    "nx_test": ("2026 test, run once, all 14 stations: the top 20 of {n} areas held {a}% of the next month's cases (last 3 months: {b}%; all history: {c}%; 20 areas at random: {r}%). "
+                "Index {i}: hit rate divided by the share of areas listed.",
+                "2026 పరీక్ష, ఒక్కసారి, మొత్తం 14 స్టేషన్లు: {n} ప్రాంతాల్లో మొదటి 20 ప్రాంతాల్లో తర్వాతి నెల కేసుల్లో {a}% ఉన్నాయి (గత 3 నెలలు: {b}%; మొత్తం చరిత్ర: {c}%; యాదృచ్ఛికంగా 20 ప్రాంతాలు: {r}%). "
+                "సూచిక {i}: హిట్ రేటును జాబితాలోని ప్రాంతాల వాటాతో భాగించగా వచ్చినది."),
+    "nx_risen": ("Recently risen", "ఇటీవల పెరిగినవి"), "nx_risen_only": ("Only areas where cases have recently risen ({n})", "ఇటీవల కేసులు పెరిగిన ప్రాంతాలు మాత్రమే ({n})"),
+    "nx_risen_note": ("Recently risen = 3 or more cases in the last 90 days and at least twice the 90 days before. On 2026 such areas were no more likely than other busy areas "
+                      "to have a case the next month ({a}% against {b}%): read it as a description of the recent past.",
+                      "ఇటీవల పెరిగినవి = గత 90 రోజుల్లో 3 లేదా అంతకంటే ఎక్కువ కేసులు, అంతకు ముందు 90 రోజుల కంటే కనీసం రెట్టింపు. 2026లో ఇలాంటి ప్రాంతాల్లో తర్వాతి నెల కేసు వచ్చే అవకాశం "
+                      "ఇతర రద్దీ ప్రాంతాల కంటే ఎక్కువ కాదు ({a}%, పోలికగా {b}%): దీన్ని ఇటీవలి గతం వివరణగా మాత్రమే చదవండి."),
+    "nx_area": ("Area", "ప్రాంతం"), "nx_score": ("Score", "స్కోర్"), "nx_90": ("Last 90 days", "గత 90 రోజులు"), "nx_prev90": ("90 days before", "అంతకు ముందు 90 రోజులు"),
+    "nx_all": ("All cases", "మొత్తం కేసులు"), "nx_last": ("Latest case", "తాజా కేసు"), "nx_main": ("Main offence type", "ప్రధాన నేర రకం"), "nx_nv": ("Villages in cell", "గడిలోని గ్రామాలు"),
+    "nx_cases_in": ("Cases in {a}", "{a} లోని కేసులు"),
+    "bl_note": ("A belt is a mandal where, in the 12 months to {d}, 3 or more villages each have 3 or more wash or black-jaggery cases. Village names are used, not coordinates. "
+                "An area for review, not a finding about any person.",
+                "{d} వరకు 12 నెలల్లో, 3 లేదా అంతకంటే ఎక్కువ గ్రామాల్లో ఒక్కొక్కదానిలో 3 లేదా అంతకంటే ఎక్కువ ఊట లేదా నల్ల బెల్లం కేసులున్న మండలాన్ని తయారీ ప్రాంతంగా చూపుతున్నాం. "
+                "గ్రామాల పేర్లు వాడాం, కోఆర్డినేట్‌లు కాదు. ఇది సమీక్షించాల్సిన ప్రాంతం; ఏ వ్యక్తి గురించిన నిర్ధారణ కాదు."),
+    "bl_persist": ("Check, all 14 stations: the mandals that were belts in 2025 held {a}% of 2025 manufacturing cases and {b}% of 2026 cases ({c}% and {d}% of the wash litres).",
+                   "తనిఖీ, మొత్తం 14 స్టేషన్లు: 2025లో తయారీ ప్రాంతాలుగా ఉన్న మండలాల్లో 2025 తయారీ కేసుల్లో {a}%, 2026 కేసుల్లో {b}% ఉన్నాయి (ఊట లీటర్లలో {c}%, {d}%)."),
+    "bl_belts": ("Belts: {n}", "తయారీ ప్రాంతాలు: {n}"), "bl_mandal": ("Mandal", "మండలం"), "bl_v3": ("Villages with 3+ cases", "3+ కేసులున్న గ్రామాలు"), "bl_v": ("Villages", "గ్రామాలు"),
+    "bl_cases": ("Manufacturing cases", "తయారీ కేసులు"), "bl_litres": ("Wash (litres)", "ఊట (లీటర్లు)"), "bl_village": ("Village", "గ్రామం"),
+    "bl_noacc": ("No named accused", "నిందితుడి పేరు లేనివి"), "bl_villages": ("Villages, 12 months to {d}", "గ్రామాలు, {d} వరకు 12 నెలలు"),
+    "mv_note": ("One count per accused entry: the mandal the accused is recorded as living in, and the mandal of the place of offence. It says where accused came from, not how liquor moved. "
+                "Residence is as written in the register, not verified. Flows of fewer than {k} entries are not shown.",
+                "ప్రతి నిందితుడి నమోదుకు ఒక లెక్క: నిందితుడి నివాస మండలం, నేర స్థల మండలం. ఇది నిందితులు ఎక్కడి నుండి వచ్చారో చెబుతుంది; మద్యం ఎలా తరలిందో కాదు. "
+                "నివాసం రిజిస్టర్‌లో రాసినట్లుగానే తీసుకున్నాం, ధృవీకరించలేదు. {k} కంటే తక్కువ నమోదులున్న ప్రవాహాలు చూపడం లేదు."),
+    "mv_head": ("{m} of {n} accused entries ({p}%) are from a different mandal; {f} flows shown", "{n} నిందితుల నమోదుల్లో {m} ({p}%) వేరే మండలం వారు; చూపిన ప్రవాహాలు: {f}"),
+    "mv_from": ("Lives in (mandal)", "నివాస మండలం"), "mv_to": ("Case in (mandal)", "కేసు మండలం"), "mv_n": ("Accused entries", "నిందితుల నమోదులు"),
+    "mv_draw": ("Flows where both mandals have a point (a mandal's point is the average of its cases' coordinates). Thicker = more entries.",
+                "రెండు మండలాలకూ పాయింట్ ఉన్న ప్రవాహాలు (మండలం పాయింట్ = దాని కేసుల కోఆర్డినేట్‌ల సగటు). మందంగా ఉంటే ఎక్కువ నమోదులు."),
+    "gp_note": ("Accused in the same case; not evidence of an organisation. Pseudonymised records; placeholder IDs are never linked. You see a group only through cases in your scope.",
+                "ఒకే కేసులో నిందితులు; ఇది వ్యవస్థీకృత ముఠాకు సాక్ష్యం కాదు. మారుపేర్లతో ఉన్న రికార్డులు; ప్లేస్‌హోల్డర్ IDలను ఎప్పుడూ కలపలేదు. మీ పరిధిలోని కేసుల ద్వారా మాత్రమే సమూహం కనిపిస్తుంది."),
+    "gp_head": ("Groups of 3 or more: {n}", "3 లేదా అంతకంటే ఎక్కువ మంది సమూహాలు: {n}"), "gp_id": ("Group", "సమూహం"), "gp_size": ("Persons", "వ్యక్తులు"),
+    "gp_vis": ("In your scope", "మీ పరిధిలో"), "gp_members": ("Members (first four)", "సభ్యులు (మొదటి నలుగురు)"),
+    "gp_draw": ("A line joins two accused named in the same case; the number is how many cases.", "ఒకే కేసులో ఉన్న ఇద్దరు నిందితులను గీత కలుపుతుంది; సంఖ్య కేసుల సంఖ్యను సూచిస్తుంది."),
+    "gp_hidden": ("{n} member(s) outside your scope are not shown.", "మీ పరిధి వెలుపల ఉన్న {n} సభ్యు(ల)ను చూపడం లేదు."),
+    "wd_note": ("Words found in the masked description; a flag is not a laboratory result. Lists fixed on 2025 cases. Hand check of 50 flag rows: brand {b} of {bn} right, hazard {h} of {hn} right.",
+                "మాస్క్ చేసిన వివరణలో కనిపించిన పదాలు; ఫ్లాగ్ అంటే ప్రయోగశాల ఫలితం కాదు. జాబితాలు 2025 కేసులపై నిర్ణయించాం. 50 ఫ్లాగ్ వరుసల తనిఖీ: బ్రాండ్ {bn}లో {b} సరైనవి, ప్రమాదకరం {hn}లో {h} సరైనవి."),
+    "wd_source_off": ("Source words (NDPL, another State) are switched off: 4 of 17 hand-checked flags were misread.", "మూల పదాలు (NDPL, వేరే రాష్ట్రం) ఆపివేశాం: తనిఖీ చేసిన 17 ఫ్లాగ్‌లలో 4 తప్పుగా చదివినవి."),
+    "wd_brand": ("Brand", "బ్రాండ్"), "wd_hazard": ("Hazard", "ప్రమాదకరం"), "wd_source": ("Source", "మూలం"), "wd_kind": ("Kind of word", "పద రకం"),
+    "wd_name": ("Word", "పదం"), "wd_st": ("Stations", "స్టేషన్లు"),
+    "wd_cases": ("Cases with a {k} word: {n}", "{k} పదం ఉన్న కేసులు: {n}"), "wd_cases_of": ("Cases naming {w}", "{w} పేర్కొన్న కేసులు"),
+    "un_note": ("Descriptive, not a performance appraisal. Units take different kinds of case; a difference between units is not a difference in performance. HQ only.",
+                "ఇది వివరణ మాత్రమే, పనితీరు మదింపు కాదు. యూనిట్లు వేర్వేరు రకాల కేసులు చేపడతాయి; యూనిట్ల మధ్య తేడా పనితీరులో తేడా కాదు. HQకు మాత్రమే."),
+    "un_hq": ("This section is shown to HQ only.", "ఈ విభాగం HQకు మాత్రమే కనిపిస్తుంది."),
+    "un_unit": ("Detecting unit", "గుర్తించిన యూనిట్"), "un_med": ("Median litres per case", "కేసుకు మధ్యస్థ లీటర్లు"), "un_arrest": ("With an arrest (%)", "అరెస్టు ఉన్నవి (%)"),
+    "un_veh": ("With a vehicle (%)", "వాహనం ఉన్నవి (%)"), "un_noacc": ("No named accused (%)", "నిందితుడి పేరు లేనివి (%)"), "un_alltypes": ("All offence types only", "అన్ని నేర రకాలు కలిపి మాత్రమే"),
+    "sp_note": ("An alert means a station recorded more cases of one offence type in {w} days than its previous {b} days would lead one to expect. "
+                "More cases were recorded than usual; this may be a drive, a backlog entered late, or a real rise. There is no record of which rises were real, so there is no accuracy figure.",
+                "హెచ్చరిక అంటే ఒక స్టేషన్‌లో ఒక నేర రకం కేసులు {w} రోజుల్లో, అంతకు ముందు {b} రోజుల ఆధారంగా ఊహించిన దానికంటే ఎక్కువగా నమోదయ్యాయి. "
+                "సాధారణం కంటే ఎక్కువ కేసులు నమోదయ్యాయి; ఇది ప్రత్యేక డ్రైవ్ కావచ్చు, ఆలస్యంగా నమోదు చేసిన బకాయి కావచ్చు, లేదా నిజమైన పెరుగుదల కావచ్చు. ఏవి నిజమైన పెరుగుదలలో రికార్డు లేదు కాబట్టి ఖచ్చితత్వ సంఖ్య లేదు."),
+    "sp_now": ("Alerts at the end of the register ({d}): {n}", "రిజిస్టర్ చివరి తేదీన ({d}) హెచ్చరికలు: {n}"), "sp_hist": ("Earlier alert starts: {n}", "మునుపటి హెచ్చరికల ప్రారంభాలు: {n}"),
+    "sp_obs": ("Cases in 28 days", "28 రోజుల్లో కేసులు"), "sp_exp": ("Expected", "ఊహించినవి"), "sp_next": ("Next 28 days", "తర్వాతి 28 రోజులు"), "sp_week": ("Week of", "వారం"),
+    "sp_cases": ("Cases behind this alert", "ఈ హెచ్చరిక వెనుక ఉన్న కేసులు"),
+})

@@ -96,10 +96,10 @@ def leads(user, station=None, district=None) -> dict:
     return {"rows": targets, "with_lead": sum(1 for t in targets if t["n_leads"]), "d_km": LEADS_D_KM, "t_days": LEADS_T_DAYS, "label": LABEL}
 
 
-def _metric(name: str) -> dict:
-    """A committed counts-only metrics file (reports/testdata/p18_metrics/); {} when it is not there."""
+def _metric(name: str, folder: str = "p18_metrics") -> dict:
+    """A committed counts-only metrics file (reports/testdata/p18_metrics/ or p19_metrics/); {} when it is not there."""
     try:
-        return json.loads((Path(__file__).resolve().parents[2] / "reports" / "testdata" / "p18_metrics" / name).read_text(encoding="utf-8"))
+        return json.loads((Path(__file__).resolve().parents[2] / "reports" / "testdata" / folder / name).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 

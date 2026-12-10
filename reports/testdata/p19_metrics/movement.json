@@ -1,0 +1,33 @@
+{
+ "note": "Description, no tuning. Counts only.",
+ "result": {
+  "all": {
+   "entries_with_both_mandals": 5619,
+   "same_mandal": 4856,
+   "different_mandal": 763,
+   "different_pct": 13.6,
+   "residence_mandal_has_no_case_in_register": 104,
+   "flows_of_3_or_more": 60,
+   "entries_in_those_flows": 561
+  },
+  "2025": {
+   "entries_with_both_mandals": 3420,
+   "same_mandal": 2959,
+   "different_mandal": 461,
+   "different_pct": 13.5,
+   "residence_mandal_has_no_case_in_register": 62,
+   "flows_of_3_or_more": 39,
+   "entries_in_those_flows": 311
+  },
+  "2026": {
+   "entries_with_both_mandals": 2199,
+   "same_mandal": 1897,
+   "different_mandal": 302,
+   "different_pct": 13.7,
+   "residence_mandal_has_no_case_in_register": 42,
+   "flows_of_3_or_more": 27,
+   "entries_in_those_flows": 191
+  },
+  "accused_entries_total": 5619
+ }
+}
