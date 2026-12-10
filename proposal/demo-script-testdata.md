@@ -1,6 +1,6 @@
 # u-FIR — live demo script on the Department's test data (11 Dec 2026)
 
-Planned for a 15-minute slot: 2 minutes of slides, 10:15 of live demo, 2 minutes of slides, 0:45 for questions (P16 added a 45-second forms step to segment 3; it comes out of question time). The older `demo-video-script.md` (synthetic data, 3 minutes) is unchanged and is still the source for segment 4.
+Planned for a 15-minute slot: 2 minutes of slides, 9:45 of live demo, 2 minutes of slides, 1:15 for questions. P16 added a 45-second forms step to segment 3 and removed the 30-second synthetic charge-sheet draft from segment 4. The older `demo-video-script.md` (synthetic data, 3 minutes) is unchanged and is still the source for segment 4.
 
 Footer on every test-data screen and slide: **Department test data: accused pseudonymised, personal details masked.** Synthetic screens keep "prototype on synthetic data — no real case records used".
 
@@ -26,15 +26,15 @@ Six slides from `u-FIR_CittaAI_Presentation_11Dec.pptx`, around the live demo. T
 | 0:00 | Open | Slide 1 — title | 0:20 |
 | 0:20 | The problem, in the brief's words | Slide 3 | 0:40 |
 | 1:00 | What we ran on your data, and the measured numbers | Slide 19 | 1:00 |
-| 2:00 | **Live demo**: HQ view → SI view and legal block → beyond the register (synthetic) → trust | Segments 2–5 below | 10:15 |
-| 12:15 | What works on the register, what stays synthetic | Slide 20 | 0:45 |
-| 13:00 | What the register showed us; what we ask for the pilot | Slide 21 | 0:45 |
-| 13:45 | The 60-day pilot | Slide 16 | 0:30 |
-| 14:15 | Questions | Q&A sheet; backup slides | 0:45 |
+| 2:00 | **Live demo**: HQ view → SI view and legal block → beyond the register (synthetic) → trust | Segments 2–5 below | 9:45 |
+| 11:45 | What works on the register, what stays synthetic | Slide 20 | 0:45 |
+| 12:30 | What the register showed us; what we ask for the pilot | Slide 21 | 0:45 |
+| 13:15 | The 60-day pilot | Slide 16 | 0:30 |
+| 13:45 | Questions | Q&A sheet; backup slides | 1:15 |
 
 Backup slides for questions: 6 (every promise and its synthetic result) · 9 (legal sections) · 11 (roles, hotspots) · 12 (risk) · 14 (privacy) · 15 (how we measured) · 18 (assumptions) · 22–23 (architecture, source of every number).
 
-If the slot is shorter than 15 minutes, drop slide 16 first, then segment 4's draft tab, then the "Cases and seizures" tab.
+If the slot is shorter than 15 minutes, drop slide 16 first, then the FIR half of the forms step (keep the destruction proposal), then the "Cases and seizures" tab.
 
 ## Timing
 
@@ -43,12 +43,12 @@ If the slot is shorter than 15 minutes, drop slide 16 first, then segment 4's dr
 | 1 | The problem, and what the Department gave us (slides 1, 3, 19) | slides | 2:00 |
 | 2 | HQ view | test data | 2:30 |
 | 3 | SI view: questions, the Department's forms, then the legal block | test data | 4:15 |
-| 4 | Beyond the register | synthetic, labelled | 2:00 |
+| 4 | Beyond the register | synthetic, labelled | 1:30 |
 | 5 | Trust | test data | 1:30 |
 | 6 | What works, data requests, the pilot (slides 20, 21, 16) | slides | 2:00 |
-| | **Total before questions** | | **14:15** |
+| | **Total before questions** | | **13:45** |
 
-Segments 2–5 are the live demo: 10:15.
+Segments 2–5 are the live demo: 9:45.
 
 ## 1. The problem and what the Department gave us (2:00) — slides 1, 3 and 19
 
@@ -79,8 +79,8 @@ Link: SI overview (`?user=si_krk&page=overview`). Why Korukonda: it has illicit-
 | Page **Ask u-FIR**, type: `how many cases by offence type in 2026` | "Questions are answered from the register, inside the SI's scope." | Illicitly Distilled Liquor 132, Fermented Jaggery Wash 114. Bottom line: "logged as audit entry 148,579". |
 | Type: `repeat offenders in my jurisdiction` | "Repeat accused in this station. These are pseudonymised records: your data replaces names with 'Test Accused' numbers, so a person here means the same ID in the same village." | Entry 148,580. |
 | Type in Ask: `sections suggested for <a case of another station>` *(the exact question is on the demo card)* | "Another station's case: the SI learns only that a record exists." | The "restricted" box; no case content. Entry 148,581. |
-| **Your own forms (0:45).** SI overview, tab **I.D. liquor destruction proposal**; the period shown is October 2026. Click **Generate the form (.docx)** | "These are your Department's own forms, pre-filled from your own register. Korukonda, October 2026: 19 illicit-liquor cases, 245 litres. The total is the sum of the rows. Samples drawn and remaining quantity are yellow: the register does not hold them, so the officer fills them. Nothing is invented." | Line above the table: "19 I.D. liquor cases · 245.000 litres in total". Green line: "recorded as audit entry 148,582 … the Department's own form, filled in place". Open the download only if time allows. |
-| Open the demo case (link on the demo card) and click the tab **Draft**; under "Department forms" choose **FIR (s.173 BNSS)**, click **Generate the form (.docx)** | "The same for the FIR: 62 fields, 15 filled from the register, each with its source. Date of birth, religion, caste, passport and identification marks are never filled. The sections are the ones the officer charged, not u-FIR's suggestions." | Caption: "62 fields · 15 pre-filled · 40 for the officer · 7 never pre-filled (sensitive)". Entry 148,583. |
+| **Your own forms (0:45).** SI overview, tab **I.D. liquor destruction proposal**; the period shown is October 2026. Click **Generate the form (.docx)**, then **Download .docx** and open it in Word | "These are your Department's own forms, pre-filled from your own register. Korukonda, October 2026: 19 illicit-liquor cases, 245 litres. This is your form, your wording, your table. The total is the sum of the rows. Samples drawn and remaining quantity are yellow: the register does not hold them, so the officer fills them. Nothing is invented." | Line above the table: "19 I.D. liquor cases · 245.000 litres in total". Green line: "recorded as audit entry 148,582 … the Department's own form, filled in place". In Word: the statement table with 19 rows. Close Word before the next step. |
+| Open the demo case (link on the demo card) and click the tab **Draft**; under "Department forms" choose **FIR (s.173 BNSS)**. Stay on the on-screen preview; click **Generate the form (.docx)** but do **not** open it in Word | "The same for the FIR, shown here field by field: 62 fields, 15 filled from the register, each with its source on the right. Date of birth, religion, caste, passport and identification marks are never filled. The sections are the ones the officer charged, not u-FIR's suggestions." | Caption: "62 fields · 15 pre-filled · 40 for the officer · 7 never pre-filled (sensitive)". Scroll the preview table once. Green line: entry 148,583. (The Word FIR prints its blanks in small type; it is not for the projector.) |
 | **Legal block, step 1 — how Korukonda charges.** SI overview, tab **Section consistency**, the table "How KRK charged each offence type" | "Start with practice, not with the machine. This is how Korukonda charged each offence type. Illicitly Distilled Liquor: 7B read with 8B in 97% of its 322 cases." | Four rows, one per offence type. Korukonda's Public Consumption row is the one that differs from other stations. |
 | **Step 2 — across stations.** Switch to the HQ tab left open on **Section consistency** | "Now the same question across the 14 stations in the test data. Illicitly Distilled Liquor is charged 7B with 8B in 66% of 2025 cases. Chintalapudi charges 7A with 8(e) in 79% of its 365 cases. We show this for the legal cell to review. We do not call it an error." | The table of four differing station–offence pairs. |
 | **Step 3 — u-FIR's suggestion.** Back to the SI tab; open the demo case, **Legal** tab (link on the demo card) | "One case, chosen by rule, not by hand: the commonest offence type, charged the commonest way, with the median seizure of 5 litres. On the right, what the officer charged: 7B with 8B. On the left, what u-FIR suggests, each with the statute text it rests on: 7A with 8(e), and Excise 34(a)." | Three charging suggestions; 15 procedural and confiscation sections behind the switch. Each card shows the statute passage and its source. |
@@ -88,20 +88,19 @@ Link: SI overview (`?user=si_krk&page=overview`). Why Korukonda: it has illicit-
 
 **Why this case** (say it if asked): it is picked by `pick_demo_case` in `src/register/demo_store.py` — Illicitly Distilled Liquor (the largest offence type), charged PA 7B r/w 8B (66% of 2025 cases), 2026, one named and arrested accused who is not a placeholder ID and has other cases in the station, seizure equal to the median, inside the station's top hotspot, nothing masked in the row. It shows the typical disagreement between the engine and practice, not a flattering exception.
 
-## 4. Beyond the register — synthetic data, clearly labelled (2:00)
+## 4. Beyond the register — synthetic data, clearly labelled (1:30)
 
-**Say first:** "A register row has no narrative. To show what u-FIR does with the FIR itself, the next two minutes are on synthetic data. The footer says so."
+**Say first:** "A register row has no narrative. To show what u-FIR does with the FIR itself, the next ninety seconds are on synthetic data. The footer says so."
 
-Port 8502. Links are in `demo-video-script.md`; the four to use:
+Port 8502. Links are in `demo-video-script.md`; the three to use (the synthetic charge-sheet draft is no longer shown: drafting is now shown on the Department's own forms in segment 3):
 
 | Click | Say | Notice |
 |---|---|---|
 | `?user=si_mtm&page=case&case=MTM_2021_002&lang=te` | "A Telugu FIR, read as written. Every highlight is an extracted fact with its source text." | Footer: synthetic data. |
 | Summary, toggle English / తెలుగు | "The summary in both languages; every sentence lists the facts behind it." | |
 | `…&tab=legal` | "Section suggestions with the statute text and where it was fetched from." | |
-| `…&tab=draft` | "A charge-sheet draft that leaves blanks instead of guessing." | Yellow blanks: "to be filled by officer". |
 
-**Say last:** "On the synthetic data these score well — person F1 0.994, 95% of knowable charge-sheet facts pre-filled. On your register we could not test them, because the register has no FIR text. We did test our extractor on the register's free-text cells and it was weak; we do not use it there."
+**Say last:** "On the synthetic data these score well — person F1 0.994. On your register we could not test them, because the register has no FIR text. We did test our extractor on the register's free-text cells and it was weak; we do not use it there."
 
 ## 5. Trust (1:30) — back to port 8501
 

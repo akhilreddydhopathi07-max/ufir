@@ -17,7 +17,9 @@
 - [ ] Terminal B (new window): `streamlit run src/ui/app.py --server.port 8502` → the banner badge says "SYNTHETIC DATA" and the footer says "Prototype on synthetic data — no real case records used".
 - [ ] Port 8501: the banner badge says "DEPARTMENT TEST DATA — accused pseudonymised · personal details masked" and the footer says "Department test data: accused pseudonymised, personal details masked".
 - [ ] Run the whole script in `demo-script-testdata.md`, slides included (presenting path: slides 1, 3, 19 → demo → 20, 21, 16). The three questions in segment 3 must be entries 148,579, 148,580 and 148,581; the destruction proposal must be 148,582 and the demo case's FIR 148,583, in that order.
-- [ ] **Department forms:** `pip install python-docx` done. The blank forms are found (the green line after generating says "the Department's own form, filled in place", not "rebuilt"). They are looked for under `Downloads\Datasets for u-FIR\Formats`, `Desktop\Datasets for u-FIR\formats` and one or two folders below; set `$env:UFIR_FORMS_DIR` to point elsewhere. Open one FIR and one destruction proposal in Word and check the layout: the FIR's lines are narrow, and it has only been viewed in LibreOffice.
+- [ ] **Department forms — before running:** `pip install python-docx`.
+- [ ] **Department forms — the formats folder is on the presenting laptop** (and on the backup laptop): `Desktop\Datasets for u-FIR\formats`, or set `$env:UFIR_FORMS_DIR` to where it is. Check: after **Generate the form**, the green line says "the Department's own form, filled in place", not "rebuilt".
+- [ ] **Department forms — during the laptop check, open one generated FIR and one destruction proposal in Word** and look at the layout. In the demo only the destruction proposal is opened in Word; the FIR is shown through the in-app preview, because its blanks print in 7 pt type.
 - [ ] Legal block order: Korukonda's own charging → the HQ consistency tab → the demo case's suggestion with statute text → "the officer decides; the offence-to-section map awaits the legal cell's validation".
 - [ ] **Map:** the interactive map needs internet — with Wi-Fi off it does not draw at all (its scripts are fetched online, not only the background). The **offline map** is the default on both stores and draws the same ranked hotspots with no network; switch it off only if the room has internet (`UFIR_OFFLINE_MAP=0` starts on the interactive map). Slide 19 carries the same picture (`proposal/assets/testdata_ranked_hotspots_top20.png`). Decide now which one you will show.
 - [ ] Synthetic segment: the Telugu FIR renders in Telugu script (font present on this laptop).
@@ -30,12 +32,12 @@
 | 1 Slides 1, 3, 19 | 2:00 | | |
 | 2 HQ view | 2:30 | | |
 | 3 SI view: questions, Department forms, legal block | 4:15 | | |
-| 4 Beyond the register (synthetic) | 2:00 | | |
+| 4 Beyond the register (synthetic, no draft step) | 1:30 | | |
 | 5 Trust | 1:30 | | |
 | 6 Slides 20, 21, 16 | 2:00 | | |
-| Total before questions | 14:15 | | |
+| Total before questions | 13:45 | | |
 
-If over 14:15, cut in this order: the FIR half of the forms step (keep the destruction proposal); slide 16; the draft tab in segment 4; the "Cases and seizures" tab in segment 2.
+If over 13:45, cut in this order: the FIR half of the forms step (keep the destruction proposal); slide 16; the "Cases and seizures" tab in segment 2.
 
 ## Reset between rehearsals
 

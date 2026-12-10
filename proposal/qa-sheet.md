@@ -25,7 +25,7 @@ Three Act sections cited in the register are not yet in our verified index: Exci
 ## The data and the method
 
 **7. Does the demo run on our data?**
-Yes for segments 2, 3 and 5: all 5,098 register cases. Segment 4 (Telugu FIR, summary of a narrative, charge-sheet draft) is on synthetic data and labelled so, because the register has no FIR text.
+Yes for segments 2, 3 and 5: all 5,098 register cases. That now includes drafting: your own forms are pre-filled from your register. Segment 4 (a Telugu FIR, the summary of a narrative, section suggestions with statute text) is on synthetic data and labelled so, because the register has no FIR text.
 
 **8. What did not work on our data?**
 As first run, with no changes: the free-text extractor captured 0 of 5,619 accused and found 32% of sections on 2026 cases; no user could see a test case; no hotspot formed. We report this in full. The fix was to read the register's own columns rather than re-extract them; the extractor stays in use for FIR text.
