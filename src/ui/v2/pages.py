@@ -435,7 +435,7 @@ def _sec_legal(c: dict) -> None:
         if ch:
             st.markdown(f'<div class="v2-charged">{esc(ch["charged"])}<small>{UI.offence_chip(ch["offence_type"])}</small></div>', unsafe_allow_html=True)
             if ch.get("practice_2025"):
-                st.caption(t("practice_case") + " " + "; ".join(f"{p['pattern']} — {100 * p['share_2025']:.0f}%" for p in ch["practice_2025"]))
+                st.caption(t("practice_case_section" if ch.get("level") == "section" else "practice_case") + " " + "; ".join(f"{p['pattern']} — {100 * p['share_2025']:.0f}%" for p in ch["practice_2025"]))
         from src.ui.v2 import forms20                        # P20: charging practice for cases like this
         forms20.charging_block(cid)
         for f in lg.get("flags", []):

@@ -164,7 +164,8 @@ def mask_description(cell: str, places: set | None = None) -> tuple[str, dict]:
     """Phones and vehicle numbers everywhere; names after an explicit person cue (owner / belongs to / S/o ...).
 
     P18b adds three rules for names that carry no such cue. `places` is an optional set of lower-case words that are known village,
-    mandal or station names; they are left alone. Masking too much is accepted; a bottle size or count is never touched.
+    mandal or station names; rule 3 leaves them alone. Rules 1 and 2 do not (P24): a word next to initials or a title is masked even
+    when it is also a village name. Masking too much is accepted; a bottle size or count is never touched.
       1. initials followed by a capitalised word ("X.Y.Zzzz"), unless it is trade wording such as "I.D. Liquor" or "F.J. Wash";
       2. the capitalised words right after, or right before, an officer's or witness's title ("Sub-Inspector, ...", "... (L.W.)");
       3. in a narrative (250 characters or more, with a raid verb or a title), every capitalised word inside a sentence that is not
@@ -180,7 +181,7 @@ def mask_description(cell: str, places: set | None = None) -> tuple[str, dict]:
                   r"sri|smt|mr\.?|mrs\.?)\s+((?:[A-Z][A-Za-z.'’]*\s*){1,4})", nm, text)
 
     def initials(m):
-        if m.group(2).lower() in _LIQUOR_AFTER_INITIALS or m.group(2).lower() in places:
+        if m.group(2).lower() in _LIQUOR_AFTER_INITIALS:          # P24: masked even when the word is also a village name
             return m.group(0)
         n["description_names_masked"] += 1
         return NAME
@@ -188,14 +189,14 @@ def mask_description(cell: str, places: set | None = None) -> tuple[str, dict]:
 
     def after(m):
         run = m.group(1)
-        if _all_safe(run, places):
+        if _all_safe(run, set()):                                 # P24: next to a title, a village name does not protect a word
             return m.group(0)
         n["description_names_masked"] += 1
         return m.group(0)[:m.start(1) - m.start(0)] + NAME + (" " if run.endswith(" ") else "")
     text = AFTER_TITLE_RE.sub(after, text)
 
     def before(m):
-        if _all_safe(m.group(1), places):
+        if _all_safe(m.group(1), set()):
             return m.group(0)
         n["description_names_masked"] += 1
         return NAME + (" " if m.group(1).endswith(" ") else "")

@@ -49,6 +49,7 @@ CREATE INDEX IF NOT EXISTS idx_dec_obj ON officer_decisions(object_type, object_
 SYNTHETIC_LABEL = "prototype on synthetic data — no real case records used"
 REGISTER_DB = Path(DB_PATH).parent / "testdata" / "ufir_register.db"      # built by `python3 -m src.register.build`
 DEMO_DB = Path(DB_PATH).parent / "testdata" / "ufir_demo.db"               # P14: working copy of the frozen demo store (src/register/demo_store.py)
+DEMO2_DB = Path(DB_PATH).parent / "testdata" / "ufir_demo2.db"             # P24: working copy of the presentation store (src/register/demo2.py); UFIR_STORE=demo2
 _STORE = {"kind": "synthetic", "label": SYNTHETIC_LABEL}
 _SYNTHETIC_DEMO_USERS: dict = {}
 
@@ -78,7 +79,7 @@ def configure(db_path: Path | str) -> None:
         _SYNTHETIC_DEMO_USERS.update(DEMO_USERS)
     if meta.get("kind") == "register":
         _jurisdiction.set_active(_jurisdiction.TESTDATA_JURISDICTIONS)
-        _STORE.update(kind="register", label=meta.get("label") or "Department test data")
+        _STORE.update(kind="register", label=meta.get("label") or "Department test data", practice_level=meta.get("practice_level") or "pattern")
         users = load_jurisdictions()["meta"].get("demo_users") or {}
         DEMO_USERS.clear(); DEMO_USERS.update({k: tuple(v) for k, v in users.items()})
     else:
@@ -116,7 +117,8 @@ def select_store() -> dict:
     working copy of the frozen demo store, reset with `python3 -m src.register.demo_store reset`); anything else = a path."""
     choice = os.environ.get("UFIR_STORE", "").strip()
     if choice and choice.lower() != "synthetic":
-        path = REGISTER_DB if choice.lower() in ("testdata", "register") else DEMO_DB if choice.lower() == "demo" else Path(choice)
+        path = (REGISTER_DB if choice.lower() in ("testdata", "register") else DEMO_DB if choice.lower() == "demo"
+                else DEMO2_DB if choice.lower() == "demo2" else Path(choice))
         if not path.exists():
             raise FileNotFoundError(f"UFIR_STORE={choice}: store not found at {path} — build it with: python3 -m src.register.build --xlsx <TESTDATA.xlsx>")
         if Path(_DB["path"]) != path or _SELECTED.get("path") != str(path):      # P17a: select once per process - the dashboard calls this on
@@ -693,6 +695,13 @@ def _charged_and_practice(case_id: str) -> dict:
     if not r:
         con.close()
         return {}
+    if _STORE.get("practice_level") == "section":             # P24 store: at section level, so one practice is not shown as several because of
+        rows = con.execute("SELECT charge_base, count(*) FROM register_cases WHERE nature=? AND date BETWEEN '2025-01-01' AND '2025-12-31' "   # how the cell was written
+                           "AND charge_base != '' GROUP BY 1 ORDER BY 2 DESC, 1", (r[0],)).fetchall()
+        tot = sum(n for _, n in rows) or 1
+        con.close()
+        return {"offence_type": r[0], "charged": r[1], "charged_section_level": r[2], "level": "section",
+                "practice_2025": [{"pattern": p, "cases_2025": n, "share_2025": n / tot} for p, n in rows[:3]]}
     practice = [{"pattern": p, "cases_2025": n, "share_2025": sh} for p, n, sh in con.execute(
         "SELECT pattern, n_ref, share_ref FROM charge_practice WHERE nature=? AND n_ref>0 ORDER BY n_ref DESC LIMIT 3", (r[0],))]
     con.close()

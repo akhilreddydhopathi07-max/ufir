@@ -19,16 +19,23 @@ def test_names_in_a_narrative_are_masked_and_quantities_survive():
     for name in ("Ramesh", "K.L.M", "Ravi", "Kumar", "Suresh", "Babu"):
         assert name not in out
     assert n["description_names_masked"] >= 3 and NAME in out
-    for keep in ("650 ml –10 bottles", "180ml-03 Nips", "13 bottles (7.04 Lts)", "Otherpalli", "Samplepuram", "Prohibition and Excise", "Sub-Inspector"):
+    for keep in ("650 ml –10 bottles", "180ml-03 Nips", "13 bottles (7.04 Lts)", "Samplepuram", "Prohibition and Excise", "Sub-Inspector"):
         assert keep in out
+    assert "Otherpalli" not in out                                    # P24: right after a title a word is masked even if it is also a village name
     assert mask_description(out, PLACES)[0] == out                    # applying the rules again changes nothing
 
 
 @pytest.mark.parametrize("text", ["Sample Whisky 180 ml - 12 bottles", "5 lts of I.D. Liquor and 200 lts of F.J. Wash destroyed", "BANGALORE WHISKY 180 ML SIZE 12 BOTLES",
                                   "1) Old Sample Fine VSOP Brandy 180 ml size- 03 bottles.(Rs.130/-) TOTAL 11 bottles.",
-                                  "Prohibition and Excise Sub-Inspector, Korukonda along with staff raided and seized 10 lts"])
+                                  "Prohibition and Excise staff of Korukonda raided and seized 10 lts"])
 def test_ordinary_descriptions_are_left_alone(text):
     assert mask_description(text, PLACES)[0] == text
+
+
+def test_a_village_name_right_after_a_title_is_masked():
+    """P24 decision: a name next to a title or initials is masked even if it matches a village name."""
+    out = mask_description("Prohibition and Excise Sub-Inspector, Korukonda along with staff raided and seized 10 lts", PLACES)[0]
+    assert out == "Prohibition and Excise Sub-Inspector, " + NAME + " along with staff raided and seized 10 lts"
 
 
 @pytest.mark.parametrize("text, gone", [("seized from X.Y.Zzzzz at the spot", "Zzzzz"), ("handed over to the Sub-Inspector, Ravi Kumar for custody", "Ravi"),

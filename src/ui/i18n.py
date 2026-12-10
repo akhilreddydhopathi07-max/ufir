@@ -711,3 +711,9 @@ V2.update({
                      "పెరుగుదల హెచ్చరికలు, ఒక కేసుకు ఛార్జింగ్, ఒక కేసుకు ఫారాలు, స్టేషన్ స్కోర్‌కార్డ్, లేదా ఈ వారం ఏమి మారింది."),
     "ask_rows": ("Showing {a} of {n} rows.", "{n} వరుసల్లో {a} చూపిస్తున్నాం."),
 })
+
+# ---- P24: the presentation store shows the 2025 practice line at section level (new key only)
+V2.update({
+    "practice_case_section": ("How this offence type was charged in 2025, at section level (what officers charged — for legal-cell review):",
+                              "2025లో ఈ నేర రకానికి పెట్టిన సెక్షన్లు, సెక్షన్ స్థాయిలో (అధికారులు పెట్టినవి — న్యాయ విభాగం సమీక్ష కోసం):"),
+})

@@ -30,7 +30,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.extract.store import save_case  # noqa: E402
-from src.register.importer import build_case  # noqa: E402
+from src.register.importer import build_case, place_words  # noqa: E402
 from src.testdata.register import read_rows  # noqa: E402
 
 NOT_COMPARED = ("s_no", "split")            # the row number moves when rows are added; the dev/test split is ours
@@ -81,8 +81,9 @@ def plan(xlsx: Path, db: Path) -> dict:
         con.close()
     out = {"new": [], "changed": [], "unchanged": [], "missing": [], "built": {}, "columns": Counter(), "sheet": meta["sheet"]}
     seen = set()
+    places = place_words(rows)                               # the same village list the full import uses
     for r in rows:
-        ce, docs, reg, _ = build_case(r)
+        ce, docs, reg, _ = build_case(r, places)
         seen.add(r.case_id)
         h = _digest(reg, [d.text for d in docs])
         if r.case_id not in have:

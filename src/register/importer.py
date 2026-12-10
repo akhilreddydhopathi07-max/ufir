@@ -59,14 +59,25 @@ CREATE TABLE IF NOT EXISTS store_meta (key TEXT PRIMARY KEY, value TEXT);
 """
 
 
-def masked_cells(row) -> tuple[dict, Counter]:
+def place_words(rows) -> set:
+    """P24: lower-case words of every village and mandal in the register's own columns (the place cell's last two parts and the
+    accused entries' village and mandal), plus station and district names. Used only so that a village name inside a narrative
+    is not masked as if it were a person's name; a word next to a title or initials is masked whatever it is."""
+    out = set()
+    for r in rows:
+        parts = [M.locality(_s(r.raw["place"])), r.station, r.district] + [f"{a['village']} {a['mandal']}" for a in r.accused]
+        out.update(w.lower() for w in re.findall(r"[A-Za-z]+", " ".join(parts)) if len(w) > 2)
+    return out
+
+
+def masked_cells(row, places: set | None = None) -> tuple[dict, Counter]:
     cells, n = {}, Counter()
     for c in TEXT_COLS + CELL_COLS:
         raw = _s(row.raw[c])
         if c == "place":
             cells[c], k = M.mask_place(raw)
         elif c == "description":
-            cells[c], k = M.mask_description(raw)
+            cells[c], k = M.mask_description(raw, places)
         elif c in ("section", "station_district", "crime_no_date", "arrested", "to_arrest", "nature", "itemised"):
             cells[c], k = raw, {}
         elif c == "detected_by":
@@ -79,8 +90,8 @@ def masked_cells(row) -> tuple[dict, Counter]:
     return cells, n
 
 
-def build_case(row) -> tuple[CaseExtraction, list[Document], dict, Counter]:
-    cells, nmask = masked_cells(row)
+def build_case(row, places: set | None = None) -> tuple[CaseExtraction, list[Document], dict, Counter]:
+    cells, nmask = masked_cells(row, places)
     spans, docs = {}, []
     for name, cols in (("register_text.txt", TEXT_COLS), ("register_cells.txt", CELL_COLS)):
         parts, pos, doc_id = [], 0, f"{row.case_id}/{name}"
@@ -159,8 +170,9 @@ def import_register(xlsx: Path, db: Path = REGISTER_DB, limit: int | None = None
     con.executescript(SCHEMA + REGISTER_SCHEMA)
     con.execute("DELETE FROM register_cases")
     by_field, masks = Counter(), Counter()
+    places = place_words(rows)                               # P24: village and mandal names from the register's own columns
     for r in rows:
-        ce, docs, reg, nm = build_case(r)
+        ce, docs, reg, nm = build_case(r, places)
         save_case(con, ce, docs, provider="register")
         con.execute("UPDATE cases SET station=?, district=?, cr_no=?, fir_date=? WHERE case_id=?", (reg["station"], reg["district"], reg["cr_no"], reg["date"], r.case_id))
         con.execute("INSERT OR REPLACE INTO register_cases VALUES (" + ",".join("?" * len(reg)) + ")", list(reg.values()))
