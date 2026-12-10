@@ -72,6 +72,7 @@ def configure(db_path: Path | str) -> None:
     14 test stations and the sign-in list to HQ, the two districts and one SI per station; any other store switches back."""
     _DB["path"] = Path(db_path)
     _cache_key.cache_clear()
+    _SIG.clear()
     meta = _store_meta(Path(db_path))
     if not _SYNTHETIC_DEMO_USERS:
         _SYNTHETIC_DEMO_USERS.update(DEMO_USERS)
@@ -240,8 +241,34 @@ def _stubs(case_ids, user: "User | None" = None) -> list[dict]:
 
 
 # ------------------------------------------------------------------------------------------------ cached indexes
+_SIG: dict = {}                            # P18a: last (path, file id, mtime) checked -> signature of the tables the index reads
+_INDEX_TABLES = ("facts", "mention_links", "resolved_persons", "cases")
+
+
+def _index_signature(path: str) -> tuple:
+    """P18a: what the name index depends on — the file's identity and the row count and last row id of the four tables it reads.
+
+    The audit trail, officer decisions and drafts live in the same file, so the file's modification time changes on every logged
+    action; keying the index on it forced a rebuild (about a second on the test register) after each one. Nothing in the service
+    writes to these four tables, and a rebuilt store is a new file or goes through configure(), which clears the cache."""
+    p = Path(path)
+    st = p.stat()
+    stamp = (str(p), st.st_ino, st.st_mtime)
+    if _SIG.get("stamp") == stamp:
+        return _SIG["sig"]
+    con = _connect(path)
+    try:
+        parts = [st.st_ino]
+        for t in _INDEX_TABLES:
+            parts.extend(con.execute(f"SELECT count(*), coalesce(max(rowid), 0) FROM {t}").fetchone())
+    finally:
+        con.close()
+    _SIG.update(stamp=stamp, sig=tuple(parts))
+    return _SIG["sig"]
+
+
 @lru_cache(maxsize=4)
-def _cache_key(path: str, mtime: float) -> dict:
+def _cache_key(path: str, sig: tuple) -> dict:
     con = _connect(path)
     con.executescript(DECISION_SCHEMA)
     from .resolve.normalise import normalise_name
@@ -265,8 +292,8 @@ def _cache_key(path: str, mtime: float) -> dict:
 
 
 def _idx() -> dict:
-    p = Path(_DB["path"])
-    return _cache_key(str(p), p.stat().st_mtime)
+    p = str(Path(_DB["path"]))
+    return _cache_key(p, _index_signature(p))
 
 
 def _person_cases(pid: str) -> set[str]:
