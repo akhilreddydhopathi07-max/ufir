@@ -1,0 +1,15 @@
+{
+ "note": "2025 cases; word list built from 2025 descriptions only and frozen. No hand check: precision unknown. Counts only.",
+ "result": {
+  "cases": 3112,
+  "judged_one_class_itemised": 2882,
+  "flagged": 126,
+  "flagged_pct_of_judged": 4.4,
+  "by_pair": {
+   "illicit listed, wash also named": 110,
+   "wash listed, illicit also named": 13,
+   "illicit listed, jaggery also named": 7,
+   "wash listed, jaggery also named": 2
+  }
+ }
+}

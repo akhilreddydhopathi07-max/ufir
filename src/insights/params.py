@@ -1,0 +1,9 @@
+"""Parameters chosen on 2025 cases only, by the rules in reports/testdata/designs/, and fixed here on 10 Dec 2026 before any
+2026 result was computed. Do not change them after looking at 2026."""
+LEADS_D_KM = 2.0            # leads: earlier cases within this distance ...
+LEADS_T_DAYS = 365          # ... and this many days before the case   (grid: reports/testdata/p18_metrics/leads_2025.json)
+QTY_REL = 0.01              # quantity check: relative tolerance ...
+QTY_FLOOR_L = 0.05          # ... with this absolute floor in litres    (grid: reports/testdata/p18_metrics/quantity_2025.json)
+HABITUAL_MIN_CASES = 3      # habitual-offender list: this many cases ...
+HABITUAL_SPAN_DAYS = 365    # ... inside a span of this many days (a fixed rule, not tuned)
+AGE_BANDS = ((0, 90, "0-90"), (91, 180, "91-180"), (181, 365, "181-365"), (366, 10 ** 6, "over 365"))   # pending arrests, days

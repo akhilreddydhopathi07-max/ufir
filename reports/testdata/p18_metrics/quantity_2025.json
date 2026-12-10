@@ -1,0 +1,255 @@
+{
+ "note": "2025 bottled-liquor and beer cases; description read after the P13 masking step. Counts only.",
+ "sizes_ml": [
+  90,
+  180,
+  375,
+  650,
+  750
+ ],
+ "grid": [
+  {
+   "rel": 0.01,
+   "floor_l": 0.05,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 691,
+   "differ": 54,
+   "agree_pct": 92.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.01,
+   "floor_l": 0.1,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 698,
+   "differ": 47,
+   "agree_pct": 93.7,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.01,
+   "floor_l": 0.2,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 699,
+   "differ": 46,
+   "agree_pct": 93.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.02,
+   "floor_l": 0.05,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 691,
+   "differ": 54,
+   "agree_pct": 92.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.02,
+   "floor_l": 0.1,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 698,
+   "differ": 47,
+   "agree_pct": 93.7,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.02,
+   "floor_l": 0.2,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 699,
+   "differ": 46,
+   "agree_pct": 93.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.05,
+   "floor_l": 0.05,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 697,
+   "differ": 48,
+   "agree_pct": 93.6,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.05,
+   "floor_l": 0.1,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 698,
+   "differ": 47,
+   "agree_pct": 93.7,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.05,
+   "floor_l": 0.2,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 699,
+   "differ": 46,
+   "agree_pct": 93.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.1,
+   "floor_l": 0.05,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 699,
+   "differ": 46,
+   "agree_pct": 93.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.1,
+   "floor_l": 0.1,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 699,
+   "differ": 46,
+   "agree_pct": 93.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  },
+  {
+   "rel": 0.1,
+   "floor_l": 0.2,
+   "in_scope": 926,
+   "readable": 745,
+   "readable_pct": 80.5,
+   "agree": 699,
+   "differ": 46,
+   "agree_pct": 93.8,
+   "readable_but_no_litres_recorded": 0,
+   "not_readable": {
+    "no size and count found": 137,
+    "a size with no count": 13,
+    "a bottle count with no size": 27,
+    "a bottle size outside the common sizes": 4
+   }
+  }
+ ],
+ "chosen": {
+  "rel": 0.01,
+  "floor_l": 0.05
+ },
+ "chosen_result": {
+  "rel": 0.01,
+  "floor_l": 0.05,
+  "in_scope": 926,
+  "readable": 745,
+  "readable_pct": 80.5,
+  "agree": 691,
+  "differ": 54,
+  "agree_pct": 92.8,
+  "readable_but_no_litres_recorded": 0,
+  "not_readable": {
+   "no size and count found": 137,
+   "a size with no count": 13,
+   "a bottle count with no size": 27,
+   "a bottle size outside the common sizes": 4
+  }
+ },
+ "hand_check": {
+  "sample": "30 of the 54 flagged 2025 cases, random, seed 20261210, read from the masked descriptions",
+  "reading_error": 6,
+  "entry_difference": 24,
+  "reading_errors_by_kind": {
+   "a bracketed summary line counted again": 3,
+   "a per-box count not multiplied by the number of boxes": 1,
+   "loose liquor in litres in the same case not counted": 1,
+   "description cut off in the cell": 1
+  },
+  "entry_differences_by_kind": {
+   "the bottle count is in the litres column": 12,
+   "small rounding (under 0.1 L)": 3,
+   "other difference between the text and the litres recorded": 9
+  },
+  "bar": "shown as a flag unless more than 6 of 30 are reading errors",
+  "result": "6 of 30: at the limit, not over it; the flag is shown"
+ }
+}
