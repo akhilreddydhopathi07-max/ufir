@@ -64,6 +64,8 @@
   },
   "answer_lines_with_an_accused_name": 0,
   "median_seconds": 0.03,
-  "slowest_seconds": 0.692
- }
+  "slowest_seconds": 0.692,
+  "without_content_explained": "The 4 recognised questions without content are 'my station' scorecard questions asked as HQ, which has no single station: the reply asks for a station name. Not changed."
+ },
+ "after_first_run": "No change was made to the phrase rules or the parser after the first run. Two display changes only: the scorecard and digest answers no longer repeat their count lines as a table, and the digest names the station instead of its code."
 }

@@ -1,0 +1,16 @@
+{
+ "note": "Run on a scratch copy of the test-data store. Counts and names of checks only.",
+ "users": 16,
+ "accused_names_scanned_for": 2764,
+ "checks": 4245,
+ "leaks": 0,
+ "leak_list": [],
+ "files_scanned": {
+  "exports": 800,
+  "reports": 20,
+  "with_phone": 0,
+  "with_vehicle": 0,
+  "reports_with_accused_name": 0
+ },
+ "features_on": 33
+}

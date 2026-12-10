@@ -1,0 +1,26 @@
+{
+ "note": "Streamlit AppTest on a scratch copy of the test-data store, in this VM. Server-side render time; a browser adds drawing time.",
+ "pages": [
+  "reports/scorecard",
+  "reports/monthly",
+  "reports/digest",
+  "components",
+  "patterns/where next (with drawing)",
+  "checks/pending (with export panel)",
+  "ask",
+  "overview",
+  "case forms"
+ ],
+ "users": [
+  "hq",
+  "si_krk",
+  "ds_eluru"
+ ],
+ "runs": 34,
+ "exceptions": 0,
+ "warm_seconds_max": 0.35,
+ "first_seconds_max": 1.43,
+ "audit_head_before": 150922,
+ "audit_head_after": 150922,
+ "page_views_wrote": 0
+}

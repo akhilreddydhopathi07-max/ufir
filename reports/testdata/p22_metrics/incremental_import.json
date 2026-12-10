@@ -1,0 +1,39 @@
+{
+ "note": "Counts only. The incremental import is tested on an invented register file (tests/test_p22.py): 1 new, 1 changed, 1 missing, 9 unchanged; a second run adds nothing; demo stores and data/ufir.db are refused. It has not been run on a second Department file because there is only one.",
+ "invented_file_test": {
+  "new": 1,
+  "changed": 1,
+  "unchanged": 9,
+  "missing": 1,
+  "second_run": {
+   "new": 0,
+   "changed": 0
+  },
+  "refused": [
+   "ufir_demo.db",
+   "ufir_demo_frozen.db",
+   "UFIR_DEMO2.db",
+   "data/ufir.db"
+  ]
+ },
+ "dry_run_same_department_file_against_a_scratch_copy_of_the_store": {
+  "what": "A dry run (nothing written) comparing the one Department file with a scratch copy of the store built from it. Not a test of new data.",
+  "new": 0,
+  "changed": 139,
+  "unchanged": 4959,
+  "missing": 0,
+  "changed_columns": {
+   "masked text only": 139
+  },
+  "changed_by_station": {
+   "NZD": 128,
+   "KVU": 3,
+   "CTP": 3,
+   "ELR": 2,
+   "RJYN": 2,
+   "DVP": 1
+  },
+  "why": "All 139 are descriptions that the masking rules added in P18b now mask further (every changed line carries more masks than before; none carries fewer). The store was built before P18b. The importer applies the rule without the village list that the review lists use (88 descriptions change with the list), so it also masks village names inside narratives."
+ },
+ "demo_store_refused_on_this_computer": true
+}

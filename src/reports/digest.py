@@ -53,7 +53,7 @@ def digest(user, station: str | None = None, district: str | None = None) -> dic
         return {"error": "the review lists are not built for this store (python -m src.insights.build)"}
     as_of = W._as_of()                                        # the day after the register's last date
     last, week_start = as_of - dt.timedelta(days=1), as_of - dt.timedelta(days=DAYS)
-    out = {"week": {"from": week_start.isoformat(), "to": last.isoformat()}, "scope": station or district or user.jurisdiction,
+    out = {"week": {"from": week_start.isoformat(), "to": last.isoformat()}, "scope": (S._jur()[station]["station"] if station else None) or district or user.jurisdiction,
            "spikes": None, "entered": None, "repeat": None, "pending": None}
     if registry.enabled("spikes"):
         out["spikes"] = [r for r in W.spike_alerts(user, station, district)["starts"] if week_start.isoformat() <= r["date"] <= last.isoformat()]

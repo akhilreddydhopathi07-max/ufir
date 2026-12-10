@@ -323,3 +323,16 @@ A second page, **Patterns**, built from the same derived file (`python -m src.in
     python -m src.insights.build          # also scores charging practice
 
 A case's **Department forms** section now offers six more forms filled in place (notice s.35(3), grounds of arrest s.47(1), intimation s.48(1), remand report, letter of advice, case diary), a **case file** (every form in one zip, one audit entry) and a **document checklist**. **Ask u-FIR** answers "what does section 59 of the Excise Act say" with the text itself. A case's **Sections** shows how cases like it were charged. Results: `reports/testdata/P20_forms_rules_charging.md`.
+
+## Reports, questions and platform (P22, UI v2)
+
+    python -m src.insights.build                                   # as before; the new pages read the same derived file
+    python -m src.register.incremental --xlsx <newer file> --db <working store> [--dry-run] [--rebuild]
+    python tools/p22_scope_check.py <scratch copy of a store>      # out-of-scope and masking checks; writes audit entries, so use a copy
+    python tools/telugu_sheet.py                                   # reports/telugu_proofreading_sheet.csv
+
+Two new pages. **Reports**: a station scorecard (counts for one station, no ranking of stations), a monthly review report as a Word file in u-FIR's own layout (marked "u-FIR report, not a Department form"; counts only; one audit entry) and a weekly digest of what changed in the latest week of the register. **AI components**: for every analytic component its method, inputs, 2025 and 2026 results, limits and what it never uses, including what failed or is switched off (risk study, hotspot weighting, map-cell weighting, "recently risen", source flag). No language model is used today; scanned FIRs are not processed today.
+
+Every list on the Review lists, Patterns and Reports pages can be exported as masked CSV or Excel (one audit entry per export; routes under 5 entries are never written; HQ-only stays HQ-only). **Ask u-FIR** has 20 more question types (pending arrests, leads, repeat accused, register checks, where next, belts, movement, groups, words, unit yield, spikes, charging, forms for a case, scorecard, digest) in English, Telugu and Telugu typed in English letters; the question set is `data/ask/questions_p22.json`. The **API** has endpoints for all of it (`/docs`). The incremental import adds only new or changed cases from a newer register file, writes a counts-only report, and refuses `data/ufir.db` and any `ufir_demo*.db`; it is tested on an invented file only.
+
+Switches: `scorecard`, `monthly_report`, `digest`, `ask_insights`, `exports`, `incremental_import`, `ai_components`, `next_drawing` in `src/insights/registry.py`. Design and results: `reports/testdata/designs/p22_reports_questions_platform.md`, `reports/testdata/P22_reports_platform.md`.

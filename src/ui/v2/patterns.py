@@ -83,7 +83,7 @@ def sec_next() -> None:
 
 def _next_chart(rows: list[dict], stations: list[dict]):
     """The first 20 villages of the where-next table at the mean coordinates of their cases; dot size = cases in the last 90 days."""
-    pts = [{"village": r["label"].title(), "rank": r["rank"], "lat": r["lat"], "lon": r["lon"], "last_90_days": r["n_90"], "all_cases": r["n_cases"]} for r in rows if r.get("lat") and r.get("lon")]
+    pts = [{"village": r["label"].title(), "rank": r["rank"], "name": f"{r['rank']}. {r['label'].split(',')[0].title()}", "lat": r["lat"], "lon": r["lon"], "last_90_days": r["n_90"], "all_cases": r["n_cases"]} for r in rows if r.get("lat") and r.get("lon")]
     if not pts:
         return None
     lo = lambda k: min(p[k] for p in pts)                   # noqa: E731
@@ -96,7 +96,7 @@ def _next_chart(rows: list[dict], stations: list[dict]):
     df = pd.DataFrame(pts)
     dots = alt.Chart(df).mark_circle(opacity=0.6, color=UI.NAVY).encode(x=x, y=y, size=alt.Size("last_90_days:Q", legend=None, scale=alt.Scale(range=[60, 700])),
                                                                          tooltip=["rank:Q", "village:N", "last_90_days:Q", "all_cases:Q"])
-    text = alt.Chart(df).mark_text(dy=-12, fontSize=10).encode(x=x, y=y, text="rank:Q")
+    text = alt.Chart(df).mark_text(align="left", dx=15, fontSize=11).encode(x=x, y=y, text="name:N")
     layers = dots + text
     if near:
         sd = pd.DataFrame(near)

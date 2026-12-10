@@ -270,7 +270,7 @@ def test_scope_sweep_finds_no_leak_and_can_find_one(reg):  # noqa: F811
     import p22_scope_check as SC
     S = reg["S"]
     out = SC.run(S)
-    assert out["users"] == 3 and out["checks"] > 400 and out["leaks"] == 0, out["leak_list"][:5]
+    assert out["users"] == 3 and out["checks"] > 400 and out["leaks"] == 0 and out["accused_names_scanned_for"] >= 5, out["leak_list"][:5]
     f = out["files_scanned"]
     assert f["exports"] > 50 and f["reports"] >= 5 and f["with_phone"] == 0 and f["with_vehicle"] == 0 and f["reports_with_accused_name"] == 0
     nzd = reg["nzd"]                                                                 # the checker itself must notice a leak

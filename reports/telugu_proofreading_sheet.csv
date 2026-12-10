@@ -503,6 +503,8 @@ src/reports/monthly.py,not_1,"It counts what the register records. It does not j
 src/reports/monthly.py,not_2,"Stations differ in size and offence mix, so counts are not compared between stations.","స్టేషన్ల పరిమాణం, నేరాల రకాలు వేరు కాబట్టి స్టేషన్ల మధ్య లెక్కలను పోల్చలేదు.",,
 src/reports/monthly.py,not_3,"Lists and checks are for review. A difference in sections is for legal-cell review, not an error.","జాబితాలు, తనిఖీలు సమీక్ష కోసం. సెక్షన్లలో తేడా న్యాయ విభాగం సమీక్ష కోసం, పొరపాటు కాదు.",,
 src/reports/monthly.py,not_4,No person is named and no risk score is used.,ఏ వ్యక్తి పేరూ లేదు; రిస్క్ స్కోరు వాడలేదు.,,
+src/reports/export.py,review,For review. A list is never a conclusion.,సమీక్ష కోసం. జాబితా ఎప్పుడూ నిర్ధారణ కాదు.,,
+src/reports/export.py,scope,Scope: ,పరిధి: ,,
 src/reports/lists.py,This view is shown to HQ only.,This view is shown to HQ only.,ఈ విభాగం ప్రధాన కార్యాలయానికి మాత్రమే కనిపిస్తుంది.,,
 src/insights/components.py,"Caste, religion, age, family details, phone or vehicle numbe","Caste, religion, age, family details, phone or vehicle numbers.","కులం, మతం, వయసు, కుటుంబ వివరాలు, ఫోన్ లేదా వాహన నంబర్లు.",,
 src/insights/components.py,"Any person's details. It works on places, dates and counts o","Any person's details. It works on places, dates and counts only.","ఏ వ్యక్తి వివరాలూ వాడదు. ప్రదేశాలు, తేదీలు, లెక్కలపై మాత్రమే పనిచేస్తుంది.",,

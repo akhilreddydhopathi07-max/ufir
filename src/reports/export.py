@@ -14,8 +14,8 @@ from ..register.mask import mask_free_text
 
 FOOTER = "Department test data: accused pseudonymised, personal details masked"
 FOOTER_TE = "శాఖ పరీక్షా డేటా: నిందితుల పేర్లు మారుపేర్లతో, వ్యక్తిగత వివరాలు దాచబడ్డాయి"
-REVIEW = "For review. A list is never a conclusion."
-REVIEW_TE = "సమీక్ష కోసం. జాబితా ఎప్పుడూ నిర్ధారణ కాదు."
+PAIRS = {"review": ("For review. A list is never a conclusion.", "సమీక్ష కోసం. జాబితా ఎప్పుడూ నిర్ధారణ కాదు."), "scope": ("Scope: ", "పరిధి: ")}
+REVIEW, REVIEW_TE = PAIRS["review"]
 XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 _BAD = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
@@ -33,7 +33,7 @@ def clean(v):
 
 
 def table(lst: dict, lang: str = "en", register: bool = True) -> list[list]:
-    head = [[lst["title"]], [("పరిధి: " if lang == "te" else "Scope: ") + str(lst.get("scope") or "") + (f" · {lst['as_of']}" if lst.get("as_of") else "")]]
+    head = [[lst["title"]], [PAIRS["scope"][lang == "te"] + str(lst.get("scope") or "") + (f" · {lst['as_of']}" if lst.get("as_of") else "")]]
     if register:
         head.append([FOOTER_TE if lang == "te" else FOOTER])
     head.append([(REVIEW_TE if lang == "te" else REVIEW) + (" " + lst["note"] if lst.get("note") else "")])

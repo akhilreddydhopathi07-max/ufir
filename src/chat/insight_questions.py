@@ -417,7 +417,6 @@ def a_scorecard(user, slots, lang, out):
     out["lines"] += [f"{a}: {b}" for a, b in L_]
     out["lines"].append(_t(lang, "Counts for review. Stations differ in size and offence mix; this is not a comparison of stations.",
                            "సమీక్ష కోసం లెక్కలు. స్టేషన్ల పరిమాణం, నేరాల రకాలు వేరు; ఇది స్టేషన్ల పోలిక కాదు."))
-    _table(out, [" ", " "], [[a, b] for a, b in L_])
     out["slots"] = {**out["slots"], "station": st}
 
 
@@ -437,7 +436,6 @@ def a_digest(user, slots, lang, out):
             (_t(lang, "Pending arrests that passed 90, 180 or 365 days", "90, 180 లేదా 365 రోజులు దాటిన పెండింగ్ అరెస్టులు"), c["pending_crossed"])]
     out["lines"] += [f"{a}: {b}" for a, b in rows]
     out["lines"].append(_t(lang, "A description of the latest week in the register. Nothing here is a forecast.", "రిజిస్టర్ చివరి వారం వివరణ. ఇక్కడ ఏదీ అంచనా కాదు."))
-    _table(out, [" ", " "], [[a, b] for a, b in rows])
     out["sources"]["cases"] += [x["case_id"] for x in ((r.get("pending") or {}).get("rows") or [])[:100]] + [x["case_id"] for x in ((r.get("repeat") or {}).get("rows") or [])]
     out["slots"] = {**out["slots"], **c}
 

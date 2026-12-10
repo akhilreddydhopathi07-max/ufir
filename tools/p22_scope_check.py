@@ -88,7 +88,7 @@ def run(S, with_api: bool = True, max_users: int | None = None) -> dict:
     con = S._con()
     last_case = dict(con.execute("SELECT station_code, max(case_id) FROM register_cases GROUP BY 1"))
     month = con.execute("SELECT max(substr(date, 1, 7)) FROM register_cases").fetchone()[0]
-    accused = {r[0] for r in con.execute("SELECT DISTINCT json_extract(value_json, '$.name') FROM facts WHERE field = 'person'") if r[0]}
+    accused = {r[0] for r in con.execute("SELECT DISTINCT json_extract(value_json, '$.name_as_written') FROM facts WHERE field = 'person'") if r[0]}
     con.close()
     districts = sorted({s["district"] for s in jur.values()})
     users = [S.make_user("SI", c) for c in sorted(jur)] + [S.make_user("DS", d) for d in districts]
@@ -231,7 +231,7 @@ def run(S, with_api: bool = True, max_users: int | None = None) -> dict:
                 scan(r["docx"], "reports")
     mv = S.insight_list(hq, "movement")
     check(all(r[2] >= 5 for r in mv.get("rows", [])), "list movement: no route under 5 entries", hq)
-    return {"users": len(users), "checks": checks, "leaks": len(leaks), "leak_list": leaks, "files_scanned": files, "features_on": len(registry.active())}
+    return {"users": len(users), "accused_names_scanned_for": len(accused), "checks": checks, "leaks": len(leaks), "leak_list": leaks, "files_scanned": files, "features_on": len(registry.active())}
 
 
 if __name__ == "__main__":
