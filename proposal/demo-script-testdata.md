@@ -1,6 +1,6 @@
 # u-FIR — live demo script on the Department's test data (11 Dec 2026)
 
-Planned for a 15-minute slot: 2 minutes of slides, 9:30 of live demo, 2 minutes of slides, 1:30 for questions. The older `demo-video-script.md` (synthetic data, 3 minutes) is unchanged and is still the source for segment 4.
+Planned for a 15-minute slot: 2 minutes of slides, 10:15 of live demo, 2 minutes of slides, 0:45 for questions (P16 added a 45-second forms step to segment 3; it comes out of question time). The older `demo-video-script.md` (synthetic data, 3 minutes) is unchanged and is still the source for segment 4.
 
 Footer on every test-data screen and slide: **Department test data: accused pseudonymised, personal details masked.** Synthetic screens keep "prototype on synthetic data — no real case records used".
 
@@ -26,11 +26,11 @@ Six slides from `u-FIR_CittaAI_Presentation_11Dec.pptx`, around the live demo. T
 | 0:00 | Open | Slide 1 — title | 0:20 |
 | 0:20 | The problem, in the brief's words | Slide 3 | 0:40 |
 | 1:00 | What we ran on your data, and the measured numbers | Slide 19 | 1:00 |
-| 2:00 | **Live demo**: HQ view → SI view and legal block → beyond the register (synthetic) → trust | Segments 2–5 below | 9:30 |
-| 11:30 | What works on the register, what stays synthetic | Slide 20 | 0:45 |
-| 12:15 | What the register showed us; what we ask for the pilot | Slide 21 | 0:45 |
-| 13:00 | The 60-day pilot | Slide 16 | 0:30 |
-| 13:30 | Questions | Q&A sheet; backup slides | 1:30 |
+| 2:00 | **Live demo**: HQ view → SI view and legal block → beyond the register (synthetic) → trust | Segments 2–5 below | 10:15 |
+| 12:15 | What works on the register, what stays synthetic | Slide 20 | 0:45 |
+| 13:00 | What the register showed us; what we ask for the pilot | Slide 21 | 0:45 |
+| 13:45 | The 60-day pilot | Slide 16 | 0:30 |
+| 14:15 | Questions | Q&A sheet; backup slides | 0:45 |
 
 Backup slides for questions: 6 (every promise and its synthetic result) · 9 (legal sections) · 11 (roles, hotspots) · 12 (risk) · 14 (privacy) · 15 (how we measured) · 18 (assumptions) · 22–23 (architecture, source of every number).
 
@@ -42,13 +42,13 @@ If the slot is shorter than 15 minutes, drop slide 16 first, then segment 4's dr
 |---|---|---|---|
 | 1 | The problem, and what the Department gave us (slides 1, 3, 19) | slides | 2:00 |
 | 2 | HQ view | test data | 2:30 |
-| 3 | SI view, ending with the legal block | test data | 3:30 |
+| 3 | SI view: questions, the Department's forms, then the legal block | test data | 4:15 |
 | 4 | Beyond the register | synthetic, labelled | 2:00 |
 | 5 | Trust | test data | 1:30 |
 | 6 | What works, data requests, the pilot (slides 20, 21, 16) | slides | 2:00 |
-| | **Total before questions** | | **13:30** |
+| | **Total before questions** | | **14:15** |
 
-Segments 2–5 are the live demo: 9:30.
+Segments 2–5 are the live demo: 10:15.
 
 ## 1. The problem and what the Department gave us (2:00) — slides 1, 3 and 19
 
@@ -68,7 +68,7 @@ Link: HQ overview (`?user=hq&page=overview`).
 | Tab **Cases and seizures** | "The same register by station and by offence type." | Rajamahendravaram (South), Chintalapudi and Korukonda lead on cases. |
 | Tab **Section consistency** | "The same section is written 91 different ways in this register. After normalising them there are 35 patterns, so stations can be compared. Four station–offence pairs differ from the common practice. We come back to this table in a minute, from a station's side." | Leave this tab open: segment 3 returns to it. |
 
-## 3. SI view on the test data (3:30)
+## 3. SI view on the test data (4:15)
 
 Link: SI overview (`?user=si_krk&page=overview`). Why Korukonda: it has illicit-liquor cases, 29 hotspots wholly inside the station and 64 repeat accused, so every part of the SI view has something to show.
 
@@ -79,6 +79,8 @@ Link: SI overview (`?user=si_krk&page=overview`). Why Korukonda: it has illicit-
 | Page **Ask u-FIR**, type: `how many cases by offence type in 2026` | "Questions are answered from the register, inside the SI's scope." | Illicitly Distilled Liquor 132, Fermented Jaggery Wash 114. Bottom line: "logged as audit entry 148,579". |
 | Type: `repeat offenders in my jurisdiction` | "Repeat accused in this station. These are pseudonymised records: your data replaces names with 'Test Accused' numbers, so a person here means the same ID in the same village." | Entry 148,580. |
 | Type in Ask: `sections suggested for <a case of another station>` *(the exact question is on the demo card)* | "Another station's case: the SI learns only that a record exists." | The "restricted" box; no case content. Entry 148,581. |
+| **Your own forms (0:45).** SI overview, tab **I.D. liquor destruction proposal**; the period shown is October 2026. Click **Generate the form (.docx)** | "These are your Department's own forms, pre-filled from your own register. Korukonda, October 2026: 19 illicit-liquor cases, 245 litres. The total is the sum of the rows. Samples drawn and remaining quantity are yellow: the register does not hold them, so the officer fills them. Nothing is invented." | Line above the table: "19 I.D. liquor cases · 245.000 litres in total". Green line: "recorded as audit entry 148,582 … the Department's own form, filled in place". Open the download only if time allows. |
+| Open the demo case (link on the demo card) and click the tab **Draft**; under "Department forms" choose **FIR (s.173 BNSS)**, click **Generate the form (.docx)** | "The same for the FIR: 62 fields, 15 filled from the register, each with its source. Date of birth, religion, caste, passport and identification marks are never filled. The sections are the ones the officer charged, not u-FIR's suggestions." | Caption: "62 fields · 15 pre-filled · 40 for the officer · 7 never pre-filled (sensitive)". Entry 148,583. |
 | **Legal block, step 1 — how Korukonda charges.** SI overview, tab **Section consistency**, the table "How KRK charged each offence type" | "Start with practice, not with the machine. This is how Korukonda charged each offence type. Illicitly Distilled Liquor: 7B read with 8B in 97% of its 322 cases." | Four rows, one per offence type. Korukonda's Public Consumption row is the one that differs from other stations. |
 | **Step 2 — across stations.** Switch to the HQ tab left open on **Section consistency** | "Now the same question across the 14 stations in the test data. Illicitly Distilled Liquor is charged 7B with 8B in 66% of 2025 cases. Chintalapudi charges 7A with 8(e) in 79% of its 365 cases. We show this for the legal cell to review. We do not call it an error." | The table of four differing station–offence pairs. |
 | **Step 3 — u-FIR's suggestion.** Back to the SI tab; open the demo case, **Legal** tab (link on the demo card) | "One case, chosen by rule, not by hand: the commonest offence type, charged the commonest way, with the median seizure of 5 litres. On the right, what the officer charged: 7B with 8B. On the left, what u-FIR suggests, each with the statute text it rests on: 7A with 8(e), and Excise 34(a)." | Three charging suggestions; 15 procedural and confiscation sections behind the switch. Each card shows the statute passage and its source. |
@@ -105,7 +107,7 @@ Port 8502. Links are in `demo-video-script.md`; the four to use:
 
 | Click | Say | Notice |
 |---|---|---|
-| HQ, page **Audit log** | "Every output and every question is on a hash-chained log: 148,578 entries before this demo, and the three we just added." | Top rows: entries 148,579–148,581, actor `si_krk`. |
+| HQ, page **Audit log** | "Every output and every question is on a hash-chained log: 148,578 entries before this demo, and the five we just added: three questions and two forms. A form's entry holds counts only, never its content." | Top rows: entries 148,579–148,583, actor `si_krk`; 148,582 and 148,583 are `department_form`. |
 | **Verify chain** | "Any change to any row breaks the chain." | "ok", rows checked. |
 | Any case, **Document** view | "Personal details are masked before anything is stored: third-party names in place cells, phone numbers, vehicle numbers. In place cells we also withhold street-level detail, because a pattern cannot tell a person's name from a street name." | "[name masked]", "[detail withheld]". |
 | HQ overview, tab **Repeat accused and risk** | "On risk we show one number and no score. 9.9% of people reappear within twelve months. So a system that flags nobody is 90.1% accurate — the 'above 90%' target can be met by doing nothing. Risk must be reported with recall and ROC-AUC, and only cases up to October 2025 have a full year of follow-up." | The yellow guardrail box. |
@@ -119,6 +121,7 @@ Port 8502. Links are in `demo-video-script.md`; the four to use:
 | Problem | Do this |
 |---|---|
 | Map is blank or does not load | The interactive map needs internet. Switch **Offline map** back on (it is the default). Or show slide 19, which carries the saved map. |
-| Entry numbers do not match | Someone asked a question since the reset. Say "the next entry", not the number. Reset before the real run. |
+| A form says "Layout: rebuilt" | The Department's blank forms were not found on this laptop. Say "the same values, in a plain layout" and move on; fix the folder before the real run (see the rehearsal checklist). |
+| Entry numbers do not match | Someone asked a question or generated a form since the reset. Say "the next entry", not the number. Reset before the real run. |
 | Dashboard will not start on test data | Check `$env:UFIR_STORE`; run `python -m src.register.demo_store status`. |
 | Laptop fails | Backup laptop with the same reset store, or the backup video (see `rehearsal-checklist.md`). |

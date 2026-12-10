@@ -1,0 +1,176 @@
+{
+ "template": "CHARGE SHEET_5009.docx",
+ "form": "chargesheet",
+ "about": "Positions in the Department's charge sheet. \"sub\" keeps the Department's wording and puts values into its gaps; the leftover station name from an earlier draft is replaced by the case's own station.",
+ "slots": [
+  {
+   "p": 1,
+   "t": "PROHIBITION & EXCISE OFFENCES :  {cs.court_place}"
+  },
+  {
+   "p": 3,
+   "sub": [
+    [
+     "CC NO:\\s",
+     "CC NO: {cs.cc_no} "
+    ],
+    [
+     "Cr\\.NO:\\s*$",
+     "Cr.NO:  {cs.cr_no}"
+    ]
+   ]
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 0,
+   "cp": 2,
+   "sub": [
+    [
+     "P&E Station,",
+     "P&E Station, {cs.station}"
+    ]
+   ]
+  },
+  {
+   "tbl": 1,
+   "r": 0,
+   "c": 0,
+   "cp": 0,
+   "sub": [
+    [
+     "^\\s*\\.",
+     "{cs.accused}."
+    ]
+   ]
+  },
+  {
+   "p": 10,
+   "t": "CHARGE SHEET FILED IN Cr.NO. {cs.cr_no} U/S {cs.sections} OF PROHIBITION & EXCISE STATION, {cs.station}"
+  },
+  {
+   "p": 12,
+   "sub": [
+    [
+     "The accused\\s+\\.",
+     "The accused {cs.accused}."
+    ],
+    [
+     "is\\s+…+\\s+which",
+     "is {cs.place} which"
+    ],
+    [
+     "Excise Station, Machilipatnam",
+     "Excise Station, {cs.station}"
+    ]
+   ]
+  },
+  {
+   "p": 14,
+   "sub": [
+    [
+     "Inspector of\\s+Station",
+     "Inspector of {cs.station} Station"
+    ],
+    [
+     "Excise\\s+Station\\s+along",
+     "Excise Station {cs.station} along"
+    ]
+   ]
+  },
+  {
+   "p": 15,
+   "sub": [
+    [
+     "Cr\\.No\\.\\s+U/s\\s+\\.",
+     "Cr.No. {cs.cr_no} U/s {cs.sections}. "
+    ],
+    [
+     "Excise Court,\\s+for",
+     "Excise Court, {cs.court_place} for"
+    ]
+   ]
+  },
+  {
+   "p": 16,
+   "sub": [
+    [
+     "Examiner,\\s+,",
+     "Examiner, {cs.examiner},"
+    ],
+    [
+     "S\\.L\\.NO:\\s+is",
+     "S.L.NO: {cs.examiner} is"
+    ]
+   ],
+   "dots": "cs.examiner"
+  },
+  {
+   "p": 18,
+   "dots": "cs.destruction"
+  },
+  {
+   "p": 20,
+   "sub": [
+    [
+     "u/s\\s+,",
+     "u/s {cs.liable},"
+    ],
+    [
+     "…+\\.*\\s*bottles\\s+of\\s+\\.",
+     "{cs.property}."
+    ]
+   ]
+  },
+  {
+   "p": 24,
+   "sub": [
+    [
+     "P&E Station,\\s*$",
+     "P&E Station, {cs.station}"
+    ]
+   ]
+  },
+  {
+   "p": 35,
+   "dots": "cs.material"
+  },
+  {
+   "p": 40,
+   "sub": [
+    [
+     "P&E Station, …+\\.*",
+     "P&E Station, {cs.station}"
+    ]
+   ]
+  },
+  {
+   "tbl": 2,
+   "r": 1,
+   "c": 1,
+   "cp": 0,
+   "t": "{cs.witness[1]}"
+  },
+  {
+   "tbl": 2,
+   "r": 2,
+   "c": 1,
+   "cp": 0,
+   "t": "{cs.witness[2]}"
+  },
+  {
+   "tbl": 2,
+   "r": 3,
+   "c": 1,
+   "cp": 0,
+   "t": "{cs.witness[3]}"
+  },
+  {
+   "tbl": 2,
+   "r": 4,
+   "c": 1,
+   "cp": 0,
+   "t": "{cs.witness[4]}"
+  }
+ ]
+}

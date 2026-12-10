@@ -435,6 +435,9 @@ def page_case():
                             st.rerun()
 
     with tabs["draft"]:
+        if IS_REGISTER:                                                     # P16: the Department's own forms, from the register
+            RP.case_forms_panel(S, user, cid, ss.lang)
+            st.divider()
         draft_tab(cid)
 
     with tabs["persons"]:

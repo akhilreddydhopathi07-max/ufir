@@ -61,6 +61,15 @@ The register is read in place, is not in the code repository, and reports hold c
 **16a. Does the demo need internet?**
 No. Every screen in the demo runs with no connection, and the hotspot map shown by default is drawn offline. One optional view, the interactive map, needs internet for its scripts and background tiles; it is behind a switch.
 
+**16b. Why do so many fields on the pre-filled forms stay blank?**
+Because the register does not hold them, and we do not invent. Measured on every 2025 and 2026 case: the FIR is 23% pre-filled, the charge sheet 43%, the vehicle confiscation proposal 52%, the I.D. liquor destruction proposal 65%. Each filled value shows the register column it came from. Caste, religion, date of birth, passport, Aadhaar and identification marks are never pre-filled, even if a value were available: those are for the officer to record. The sections on a form are the ones the officer charged, never u-FIR's suggestions.
+
+**16c. Your forms still cite the CrPC. Did you change them?**
+No. We do not rewrite the Department's legal wording. Two of your blank forms cite the old Code: the charge sheet's memo of evidence ("41(A) Cr P C") and the remand report ("50(A) of Cr.PC"); the arrest forms already cite the BNSS. On the charge sheet, for a case after 1 July 2024 we keep the wording and print a visible note: "template cites CrPC; BNSS in force from 1 July 2024 — for legal-cell review". We removed only leftovers from earlier drafts, such as another station's name.
+
+**16d. The grounds-of-arrest form cites s.23 and s.59, but your index has s.21 and s.53. Which is right?**
+Both, read from the Acts you supplied. Prohibition Act s.21 and Excise Act s.53 are the power to arrest. Prohibition Act s.23 and Excise Act s.59 say how an arrest is to be made, including that the person be told the grounds, so the form cites the right sections. Our index holds the first pair today; the second pair is added with the arrest forms, after this round. Both s.23 and s.59 still refer to the Code of Criminal Procedure, 1973.
+
 **17. How fast is it?**
 The full build for 5,098 cases takes 132 seconds on a 4-core laptop-class machine; 109 of those are legal suggestions. The slowest dashboard page loads in 2.1 seconds on the 424 MB store. Statewide volumes need PostgreSQL and more workers, as slide 16 says; we have not measured beyond this register.
 

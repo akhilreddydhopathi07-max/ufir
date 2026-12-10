@@ -70,6 +70,28 @@ T = {
     "c_share": ("Share 2025", "2025 వాటా"), "c_all": ("Cases, all dates", "మొత్తం కేసులు"), "c_st_mostly": ("Station mostly charges", "స్టేషన్ ఎక్కువగా నమోదు చేసేది"),
     "c_sh": ("Share", "వాటా"), "c_most": ("Most stations charge", "ఎక్కువ స్టేషన్లు నమోదు చేసేది"), "c_st_share": ("Station's share of that", "దానిలో స్టేషన్ వాటా"),
     "last90": ("in the last 90 days", "గత 90 రోజుల్లో"),
+    # P16: the Department's own forms, pre-filled from the register
+    "f_head": ("Department forms — pre-filled from the register", "శాఖ ఫారాలు — రిజిస్టర్ నుండి ముందుగా నింపబడినవి"),
+    "f_note": ("Only what the register holds is filled, each value with its source. Everything else is left for the officer. Sections are the ones the officer charged.",
+               "రిజిస్టర్‌లో ఉన్నవి మాత్రమే నింపబడతాయి; ప్రతి విలువకు మూలం చూపబడుతుంది. మిగతావి అధికారి నింపాలి. సెక్షన్లు అధికారి నమోదు చేసినవే."),
+    "f_pick": ("Form", "ఫారం"),
+    "f_fir": ("FIR (s.173 BNSS)", "ఎఫ్‌ఐఆర్ (సె.173 బీఎన్‌ఎస్‌ఎస్)"), "f_chargesheet": ("Charge sheet", "ఛార్జ్ షీట్"),
+    "f_vehicle": ("Vehicle confiscation proposal", "వాహన జప్తు ప్రతిపాదన"),
+    "f_destruction": ("I.D. liquor destruction proposal", "నాటు సారా ధ్వంస ప్రతిపాదన"),
+    "f_tab": ("I.D. liquor destruction proposal", "నాటు సారా ధ్వంస ప్రతిపాదన"),
+    "f_from": ("Period — from", "కాలం — నుండి"), "f_to": ("Period — to", "కాలం — వరకు"),
+    "f_counts": ("{n} fields · {a} pre-filled · {b} for the officer · {c} never pre-filled (sensitive)",
+                 "{n} ఫీల్డులు · {a} ముందుగా నింపినవి · {b} అధికారి నింపాల్సినవి · {c} ఎప్పుడూ నింపనివి (సున్నితమైనవి)"),
+    "f_generate": ("Generate the form (.docx)", "ఫారం తయారు చేయి (.docx)"), "f_download": ("Download .docx", ".docx డౌన్‌లోడ్"),
+    "f_logged": ("Generated and recorded as audit entry {n} (counts only, no content).", "తయారైంది; ఆడిట్ ఎంట్రీ {n}గా నమోదైంది (సంఖ్యలు మాత్రమే, విషయం కాదు)."),
+    "f_layout_dept": ("Layout: the Department's own form, filled in place.", "రూపం: శాఖ సొంత ఫారం, అందులోనే నింపబడింది."),
+    "f_layout_rebuilt": ("Layout: rebuilt with the form's items in order (the Department's blank form is not on this computer).",
+                         "రూపం: ఫారంలోని అంశాల క్రమంలో తిరిగి నిర్మించబడింది (శాఖ ఖాళీ ఫారం ఈ కంప్యూటర్‌లో లేదు)."),
+    "f_field": ("Field", "ఫీల్డ్"), "f_value": ("Value", "విలువ"), "f_source": ("Source", "మూలం"),
+    "f_blank": ("to be filled by officer", "అధికారి నింపాలి"), "f_never": ("not pre-filled: sensitive", "ముందుగా నింపబడదు: సున్నితం"),
+    "f_none": ("No I.D. liquor case of this station falls in this period.", "ఈ కాలంలో ఈ స్టేషన్‌కు నాటు సారా కేసులు లేవు."),
+    "f_rows": ("{n} I.D. liquor cases · {l} litres in total (the sum of the rows)", "{n} నాటు సారా కేసులు · మొత్తం {l} లీటర్లు (వరుసల మొత్తం)"),
+    "f_period_bad": ("Choose a period: the start date must not be after the end date.", "కాలాన్ని ఎంచుకోండి: ప్రారంభ తేదీ ముగింపు తేదీ తర్వాత ఉండకూడదు."),
 }
 
 
@@ -155,7 +177,11 @@ def page_overview(S, user, store_path: str, lang: str = "en", scope_label: str |
     c.metric(L("kg", lang), f"{t['kgs']:,.0f}")
     d.metric(L("vehicles", lang), f"{t['vehicles']:,.0f}")
     e.metric(L("arrested", lang), f"{t['arrested']:,.0f} / {t['to_be_arrested']:,.0f}")
-    tab_h, tab_s, tab_c, tab_p = st.tabs([L("tab_h", lang), L("tab_s", lang), L("tab_c", lang), L("tab_p", lang)])
+    si = user.role == "SI"                                              # P16: an SI also gets the destruction proposal for the own station
+    tab_h, tab_s, tab_c, tab_p, *tab_f = st.tabs([L("tab_h", lang), L("tab_s", lang), L("tab_c", lang), L("tab_p", lang)] + ([L("f_tab", lang)] if si else []))
+    if si:
+        with tab_f[0]:
+            destruction_panel(S, user, [x["key"] for x in o["by_month"]], lang)
     with tab_h:
         h = o["hotspots"]
         st.markdown("**" + L("top_of", lang, a=len(h["clusters"]), b=h["total"], d=h["as_of"] or "—") + "**")
@@ -239,3 +265,62 @@ def page_hotspots(S, user, store_path: str, lang: str = "en", scope_label: str |
         _map(S, user, shown, lang, height=540, key="hs")
     if shown:
         right.markdown(_hotspot_table(shown, lang), unsafe_allow_html=True)      # eleven columns: scrolls sideways inside its frame
+
+
+# ------------------------------------------------------------------------------------------------ P16: Department forms
+DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+
+def _form_panel(S, user, lang: str, form: str, key: str, **kw):
+    """Preview (every field, its value or blank, its source) and the .docx. Generating writes one audit entry; the preview none."""
+    pv = S.form_preview(user, form, **kw)
+    if pv.get("restricted") or pv.get("error") or "fields" not in pv:
+        st.markdown(UI.empty(str(pv.get("error") or pv.get("message") or L("f_none", lang))), unsafe_allow_html=True)
+        return
+    c = pv["counts"]
+    if form == "destruction":
+        if not pv["n_rows"]:
+            st.markdown(UI.empty(L("f_none", lang)), unsafe_allow_html=True)
+            return
+        total = next(f["value"] for f in pv["fields"] if f["key"] == "total.litres")
+        st.markdown("**" + L("f_rows", lang, n=pv["n_rows"], l=total) + "**")
+    st.caption(L("f_counts", lang, n=c["fields"], a=c["filled"], b=c["blank"], c=c["never"]))
+    a, b = st.columns([1, 3])
+    skey = f"form_{key}"
+    if a.button(L("f_generate", lang), key=f"fg_{key}", type="primary", width="stretch"):
+        st.session_state[skey] = S.generate_form(user, form, **kw)
+    out = st.session_state.get(skey)
+    if out and out.get("docx"):
+        a.download_button(L("f_download", lang), out["docx"], file_name=out["filename"], mime=DOCX_MIME, key=f"fd_{key}", width="stretch")
+        b.success(L("f_logged", lang, n=f"{out['audit_seq']:,}") + " " + L("f_layout_dept" if out["layout"] == "department" else "f_layout_rebuilt", lang))
+    pill = {"blank": f'<span class="pill">{html.escape(L("f_blank", lang))}</span>', "never": f'<span class="pill">{html.escape(L("f_never", lang))}</span>'}
+    df = pd.DataFrame([{L("f_field", lang): f["label"], L("f_value", lang): html.escape(f["value"]) if f["status"] == "filled" else pill[f["status"]],
+                        L("f_source", lang): f["source"] or "—"} for f in pv["fields"]])
+    st.markdown(UI.table(df, html_cols=(L("f_value", lang),), height=520), unsafe_allow_html=True)
+
+
+def case_forms_panel(S, user, case_id: str, lang: str = "en"):
+    """Case page: FIR, charge sheet, and vehicle confiscation when the case has a vehicle."""
+    forms = S.case_forms(user, case_id).get("forms") or []
+    if not forms:
+        return
+    st.markdown(UI.section(L("f_head", lang)), unsafe_allow_html=True)
+    st.caption(L("f_note", lang))
+    form = st.radio(L("f_pick", lang), forms, horizontal=True, format_func=lambda k: L("f_" + k, lang), key=f"fp_{case_id}") if len(forms) > 1 else forms[0]
+    _form_panel(S, user, lang, form, f"{form}_{case_id}", case_id=case_id)
+
+
+def destruction_panel(S, user, months: list[str], lang: str = "en"):
+    """SI overview: the I.D. liquor destruction proposal for the SI's own station and a chosen period."""
+    import calendar
+    import datetime as dt
+    st.caption(L("f_note", lang))
+    last = max(months) if months else dt.date.today().strftime("%Y-%m")
+    y, m = int(last[:4]), int(last[5:7])
+    a, b, _ = st.columns([1, 1, 2])
+    start = a.date_input(L("f_from", lang), dt.date(y, m, 1), key="fd_from", format="DD-MM-YYYY")
+    end = b.date_input(L("f_to", lang), dt.date(y, m, calendar.monthrange(y, m)[1]), key="fd_to", format="DD-MM-YYYY")
+    if start > end:
+        st.markdown(UI.empty(L("f_period_bad", lang)), unsafe_allow_html=True)
+        return
+    _form_panel(S, user, lang, "destruction", f"destruction_{user.station}_{start}_{end}", station=user.station, start=start.isoformat(), end=end.isoformat())

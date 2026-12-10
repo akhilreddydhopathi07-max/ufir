@@ -1123,3 +1123,84 @@ def overview(user: User) -> dict:
             "by_year": register_summary(user, "year")["rows"], "hotspots": ranked_hotspots(user, limit=10),
             "consistency": consistency_view(user), "accused_entries": persons_named[0] or 0, "cases_with_placeholder_id": persons_named[1] or 0,
             "repeat_accused_in_scope": scoped_rep, "base_rate": base_rate() if user.role == "HQ" else {}, "persons_label": PSEUDONYMISED_LABEL}
+
+
+# ------------------------------------------------------------------------------------------------ P16: the Department's own forms
+CASE_FORMS = ("fir", "chargesheet", "vehicle")        # per case; "destruction" is per station and period
+
+
+def _form_builders() -> dict:
+    from .forms import fields as FF
+    return {k: getattr(FF, f"build_{k}") for k in ("fir", "chargesheet", "destruction", "vehicle") if hasattr(FF, f"build_{k}")}
+
+
+def case_forms(user: User, case_id: str) -> dict:
+    """Which Department forms can be pre-filled for this case (register store only). The vehicle form needs a vehicle."""
+    if not is_register():
+        return {"forms": [], "reason": "Department forms are pre-filled from the test register only"}
+    if case_id not in _idx()["cases"]:
+        return {"error": "not found"}
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id), user)
+    con = _con()
+    r = con.execute("SELECT vehicles FROM register_cases WHERE case_id=?", (case_id,)).fetchone()
+    con.close()
+    have = _form_builders()
+    return {"case_id": case_id, "forms": [k for k in CASE_FORMS if k in have and (k != "vehicle" or (r and (r[0] or 0) > 0))]}
+
+
+def _build_form(user: User, form: str, case_id: str | None, station: str | None, start: str | None, end: str | None):
+    if not is_register():
+        return {"error": "Department forms are pre-filled from the test register only"}, None
+    have = _form_builders()
+    if form not in have:
+        return {"error": f"form must be one of {sorted(have)}"}, None
+    if form == "destruction":
+        if not station or station not in user.stations:
+            return restricted(_jur().get(station or "", {}).get("district"), user), None
+        if not (start and end) or start > end:
+            return {"error": "choose a period: start and end dates"}, None
+        con = _con()
+        out = have[form](con, station, start, end)
+        con.close()
+        return out, [station]
+    if not case_id or case_id not in _idx()["cases"]:
+        return {"error": "not found"}, None
+    if not user.sees(case_id):
+        return restricted(_district_of_case(case_id), user), None
+    if form not in case_forms(user, case_id).get("forms", []):
+        return {"error": "this form does not apply to this case"}, None
+    con = _con()
+    out = have[form](con, case_id)
+    con.close()
+    return out, [station_code_from_case_id(case_id)]
+
+
+def form_preview(user: User, form: str, case_id: str | None = None, station: str | None = None, start: str | None = None, end: str | None = None) -> dict:
+    """Every field of the form with its value (or blank) and its source. Nothing is written or logged."""
+    out, _ = _build_form(user, form, case_id, station, start, end)
+    if "fields" in out:
+        from .forms.fields import counts
+        out = out | {"counts": counts(out)}
+    return out
+
+
+def generate_form(user: User, form: str, case_id: str | None = None, station: str | None = None, start: str | None = None, end: str | None = None) -> dict:
+    """The form as .docx. One audit entry per generation: form type, case or station-period, counts only - never any content."""
+    out, scope = _build_form(user, form, case_id, station, start, end)
+    if "fields" not in out:
+        return out
+    from .forms.docx_fill import render
+    from .forms.fields import counts
+    doc = render(out, _STORE.get("label", ""))
+    c = counts(out)
+    after = {"form": form, "layout": doc["layout"], **c} | ({"cases": out["n_rows"]} if form == "destruction" else {})
+    con = _con()
+    seq = audit.append(con, {"actor_type": "officer", "actor_id": user.user_id, "role": user.role, "jurisdiction": user.jurisdiction,
+                             "event_type": "officer_action", "object_type": "department_form", "object_id": f"{form}:{out['object_id']}",
+                             "case_id": case_id if form != "destruction" else None, "scope_stations": scope, "action": "generate",
+                             "before": None, "after": after, "reason": ""})
+    con.close()
+    name = f"{form}_{out['object_id'].replace(':', '_')}.docx"
+    return {"form": form, "title": out["title"], "object_id": out["object_id"], "counts": c, "layout": doc["layout"], "template": doc["template"],
+            "docx": doc["docx"], "filename": name, "audit_seq": seq}

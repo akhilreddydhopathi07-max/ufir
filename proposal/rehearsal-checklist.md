@@ -16,7 +16,8 @@
 - [ ] Terminal A: `$env:UFIR_STORE = "demo"; streamlit run src/ui/app.py --server.port 8501` (the offline map is the default; nothing to set)
 - [ ] Terminal B (new window): `streamlit run src/ui/app.py --server.port 8502` → the banner badge says "SYNTHETIC DATA" and the footer says "Prototype on synthetic data — no real case records used".
 - [ ] Port 8501: the banner badge says "DEPARTMENT TEST DATA — accused pseudonymised · personal details masked" and the footer says "Department test data: accused pseudonymised, personal details masked".
-- [ ] Run the whole script in `demo-script-testdata.md`, slides included (presenting path: slides 1, 3, 19 → demo → 20, 21, 16). The three questions in segment 3 must be entries 148,579, 148,580 and 148,581.
+- [ ] Run the whole script in `demo-script-testdata.md`, slides included (presenting path: slides 1, 3, 19 → demo → 20, 21, 16). The three questions in segment 3 must be entries 148,579, 148,580 and 148,581; the destruction proposal must be 148,582 and the demo case's FIR 148,583, in that order.
+- [ ] **Department forms:** `pip install python-docx` done. The blank forms are found (the green line after generating says "the Department's own form, filled in place", not "rebuilt"). They are looked for under `Downloads\Datasets for u-FIR\Formats`, `Desktop\Datasets for u-FIR\formats` and one or two folders below; set `$env:UFIR_FORMS_DIR` to point elsewhere. Open one FIR and one destruction proposal in Word and check the layout: the FIR's lines are narrow, and it has only been viewed in LibreOffice.
 - [ ] Legal block order: Korukonda's own charging → the HQ consistency tab → the demo case's suggestion with statute text → "the officer decides; the offence-to-section map awaits the legal cell's validation".
 - [ ] **Map:** the interactive map needs internet — with Wi-Fi off it does not draw at all (its scripts are fetched online, not only the background). The **offline map** is the default on both stores and draws the same ranked hotspots with no network; switch it off only if the room has internet (`UFIR_OFFLINE_MAP=0` starts on the interactive map). Slide 19 carries the same picture (`proposal/assets/testdata_ranked_hotspots_top20.png`). Decide now which one you will show.
 - [ ] Synthetic segment: the Telugu FIR renders in Telugu script (font present on this laptop).
@@ -28,13 +29,13 @@
 |---|---|---|---|
 | 1 Slides 1, 3, 19 | 2:00 | | |
 | 2 HQ view | 2:30 | | |
-| 3 SI view, ending with the legal block | 3:30 | | |
+| 3 SI view: questions, Department forms, legal block | 4:15 | | |
 | 4 Beyond the register (synthetic) | 2:00 | | |
 | 5 Trust | 1:30 | | |
 | 6 Slides 20, 21, 16 | 2:00 | | |
-| Total before questions | 13:30 | | |
+| Total before questions | 14:15 | | |
 
-If over 13:30, cut in this order: slide 16; the draft tab in segment 4; the "Cases and seizures" tab in segment 2.
+If over 14:15, cut in this order: the FIR half of the forms step (keep the destruction proposal); slide 16; the draft tab in segment 4; the "Cases and seizures" tab in segment 2.
 
 ## Reset between rehearsals
 
@@ -69,6 +70,6 @@ Record it after a clean rehearsal, from a freshly reset store, so the entry numb
 3. Before recording, check the screen: no other tabs, no notifications, no file explorer showing the Downloads folder or the register's file name.
 4. Follow `demo-script-testdata.md` exactly, with narration. Pause two seconds after each click.
 5. Stop with **Win + Alt + R**. The file is in `Videos\Captures`.
-6. Watch it once end to end. Check: footers readable; no unmasked name, phone or vehicle number on any frame; entry numbers 148,579–148,581 visible.
+6. Watch it once end to end. Check: footers readable; no unmasked name, phone or vehicle number on any frame; entry numbers 148,579–148,583 visible.
 7. Keep the file on the two laptops and a USB stick only. It shows the Department's test data: do not upload it or commit it.
 8. Reset the store again after recording.

@@ -1,0 +1,128 @@
+{
+ "template": "vehicle confiscation proposal and letter to DC_6422.docx",
+ "form": "vehicle",
+ "about": "Positions in the Department's vehicle confiscation proposal: the proposal and report items 1-10. The check list, certificate and letter to the DC that follow in the same file are left as the Department's blanks.",
+ "slots": [
+  {
+   "p": 4,
+   "t": "{v.district} DISTRICT"
+  },
+  {
+   "p": 5,
+   "t": "(UNDER SECTION {v.conf_section})."
+  },
+  {
+   "p": 10,
+   "sub": [
+    [
+     "^\\s*\\.",
+     "{v.station} Station."
+    ]
+   ]
+  },
+  {
+   "p": 15,
+   "sub": [
+    [
+     "^\\s+…",
+     "{v.accused}   …"
+    ]
+   ]
+  },
+  {
+   "p": 18,
+   "t": "CONFISCATION PROPOSALS IN CR.NO. {v.cr_no} OF PROHIBITION & EXCISE STATION {v.station} U/S. {v.sections}"
+  },
+  {
+   "p": 21,
+   "sub": [
+    [
+     "on\\s+&\\s+Time\\s+AM",
+     "on {v.date} & Time {v.time}"
+    ],
+    [
+     "The\\s+Inspector ,+",
+     "The {v.detected_by}"
+    ],
+    [
+     "possession of …+\\.*,",
+     "possession of {v.property},"
+    ],
+    [
+     "One\\s+…+\\.*\\s*colored\\s*…+\\.*\\s*vehicle with Reg No\\s*…+\\.*",
+     "{v.n_vehicles} vehicle(s): {v.vehicle_details}"
+    ]
+   ]
+  },
+  {
+   "p": 23,
+   "sub": [
+    [
+     ",…+District",
+     ", {v.district} District"
+    ]
+   ]
+  },
+  {
+   "p": 58,
+   "t": "REPORT UNDER SECTION {v.conf_section}"
+  },
+  {
+   "p": 60,
+   "t": "1.  Reference No. & Section of law\t\t:  Cr.No. {v.cr_no} U/s {v.sections}."
+  },
+  {
+   "p": 62,
+   "append": "{v.date}"
+  },
+  {
+   "p": 64,
+   "append": "{v.submitted}"
+  },
+  {
+   "p": 65,
+   "append": "{v.detected_by}"
+  },
+  {
+   "p": 69,
+   "append": "{v.io}"
+  },
+  {
+   "p": 72,
+   "append": "{v.accused}"
+  },
+  {
+   "p": 74,
+   "append": ":  {v.property}   (approximate value: {v.value})"
+  },
+  {
+   "p": 76,
+   "append": ":  {v.n_vehicles} — {v.vehicle_details}"
+  },
+  {
+   "p": 78,
+   "append": "{v.kept}"
+  },
+  {
+   "p": 79,
+   "append": "{v.records}"
+  },
+  {
+   "p": 80,
+   "append": ":  {v.witness}"
+  },
+  {
+   "p": 84,
+   "append": "{v.brief}"
+  },
+  {
+   "p": 93,
+   "sub": [
+    [
+     "P&E Station,\\s+\\.",
+     "P&E Station, {v.station}."
+    ]
+   ]
+  }
+ ]
+}

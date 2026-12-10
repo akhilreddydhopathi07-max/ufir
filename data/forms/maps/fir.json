@@ -1,0 +1,452 @@
+{
+ "template": "FIR_BLANK_7477.docx",
+ "form": "fir",
+ "about": "Paragraph and table positions in the Department's blank FIR (s.173 BNSS). Positions only - no text of the form is stored here beyond the labels needed to rewrite a line.",
+ "slots": [
+  {
+   "p": 11,
+   "t": ":  {1.district}"
+  },
+  {
+   "p": 15,
+   "t": "FIR No :  {1.fir_no}"
+  },
+  {
+   "p": 16,
+   "t": ":  {1.ps}"
+  },
+  {
+   "p": 19,
+   "t": ":  {1.fir_no}"
+  },
+  {
+   "p": 20,
+   "t": "Date & Time\t:  {1.date}  {1.time}"
+  },
+  {
+   "p": 22,
+   "t": "Acts & Sections\t:  {2.acts_sections}"
+  },
+  {
+   "p": 24,
+   "t": "a) Occurrence of offence Day :  {3.day}"
+  },
+  {
+   "p": 27,
+   "t": ":  {3.date_from}"
+  },
+  {
+   "p": 28,
+   "t": "Date & Time to\t:  {3.date_to}"
+  },
+  {
+   "p": 31,
+   "t": "GD Entry Ref.No\t:  {3.gd}"
+  },
+  {
+   "p": 33,
+   "t": ":  {3.info_received}"
+  },
+  {
+   "p": 34,
+   "t": ":  {3.gd_time}"
+  },
+  {
+   "p": 38,
+   "t": ":  {4.type}"
+  },
+  {
+   "p": 40,
+   "t": "Direction and Distance from P&E Station :  {5.direction}"
+  },
+  {
+   "p": 42,
+   "t": "{5.place}"
+  },
+  {
+   "p": 45,
+   "t": "P&E Station Name :  {5.outside}"
+  },
+  {
+   "p": 47,
+   "t": "District\t:  {5.outside_district}"
+  },
+  {
+   "p": 54,
+   "t": ":  {6.name}"
+  },
+  {
+   "p": 55,
+   "t": ":  {6.guardian}"
+  },
+  {
+   "p": 56,
+   "t": ":  {6.dob}"
+  },
+  {
+   "p": 57,
+   "t": ":  {6.nationality}"
+  },
+  {
+   "p": 58,
+   "t": ":  {6.passport}"
+  },
+  {
+   "p": 68,
+   "t": ":  {6.gender}"
+  },
+  {
+   "p": 69,
+   "t": ":  {6.religion}"
+  },
+  {
+   "p": 75,
+   "t": ":  {6.unit}"
+  },
+  {
+   "p": 76,
+   "t": ":  {6.address}"
+  },
+  {
+   "p": 78,
+   "t": ":  {6.jurisdiction}"
+  },
+  {
+   "p": 79,
+   "t": ":  {6.mobile}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 1,
+   "cp": 0,
+   "t": ":  {7.accused[1].sno}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 1,
+   "cp": 1,
+   "t": ":  {7.accused[1].name}"
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 1,
+   "t": ":  {7.accused[1].alias}"
+  },
+  {
+   "tbl": 0,
+   "r": 2,
+   "c": 1,
+   "t": ":  {7.accused[1].guardian}"
+  },
+  {
+   "tbl": 0,
+   "r": 2,
+   "c": 3,
+   "t": ":  {7.accused[1].gender}"
+  },
+  {
+   "tbl": 0,
+   "r": 3,
+   "c": 1,
+   "t": ":  {7.accused[1].dob}"
+  },
+  {
+   "tbl": 0,
+   "r": 3,
+   "c": 3,
+   "t": ":  {7.accused[1].age}"
+  },
+  {
+   "tbl": 0,
+   "r": 4,
+   "c": 1,
+   "t": ":  {7.accused[1].nationality}"
+  },
+  {
+   "tbl": 0,
+   "r": 4,
+   "c": 3,
+   "t": ":  {7.accused[1].religion}"
+  },
+  {
+   "tbl": 0,
+   "r": 5,
+   "c": 1,
+   "t": ":  {7.accused[1].caste}"
+  },
+  {
+   "tbl": 0,
+   "r": 5,
+   "c": 3,
+   "t": ":  {7.accused[1].qualification}"
+  },
+  {
+   "tbl": 0,
+   "r": 6,
+   "c": 1,
+   "t": ":  {7.accused[1].occupation}"
+  },
+  {
+   "p": 87,
+   "t": ":  {7.accused[1].idmarks}"
+  },
+  {
+   "p": 92,
+   "t": ":  {7.accused[1].door}"
+  },
+  {
+   "p": 93,
+   "t": "Street Name\t:  {7.accused[1].street}"
+  },
+  {
+   "p": 97,
+   "t": "Location\t:  {7.accused[1].location}"
+  },
+  {
+   "p": 99,
+   "t": ":  {7.accused[1].village}"
+  },
+  {
+   "tbl": 1,
+   "r": 0,
+   "c": 1,
+   "t": ":  {7.accused[1].mandal}"
+  },
+  {
+   "tbl": 1,
+   "r": 0,
+   "c": 3,
+   "t": ":  {7.accused[1].district}"
+  },
+  {
+   "tbl": 1,
+   "r": 1,
+   "c": 1,
+   "t": ":  {7.accused[1].state}"
+  },
+  {
+   "tbl": 1,
+   "r": 1,
+   "c": 3,
+   "t": ":  {7.accused[1].pin}"
+  },
+  {
+   "tbl": 1,
+   "r": 2,
+   "c": 1,
+   "t": ":  {7.accused[1].phone_off}"
+  },
+  {
+   "tbl": 1,
+   "r": 2,
+   "c": 3,
+   "t": ":  {7.accused[1].phone_res}"
+  },
+  {
+   "tbl": 1,
+   "r": 3,
+   "c": 1,
+   "t": ":  {7.accused[1].mobile}"
+  },
+  {
+   "tbl": 1,
+   "r": 3,
+   "c": 3,
+   "t": ":  {7.accused[1].email}"
+  },
+  {
+   "tbl": 1,
+   "r": 4,
+   "c": 1,
+   "t": ":  {7.accused[2].sno}"
+  },
+  {
+   "tbl": 1,
+   "r": 5,
+   "c": 1,
+   "t": ":  {7.accused[2].name}"
+  },
+  {
+   "tbl": 1,
+   "r": 6,
+   "c": 1,
+   "t": ":  {7.accused[2].alias}"
+  },
+  {
+   "tbl": 1,
+   "r": 7,
+   "c": 1,
+   "t": ":  {7.accused[2].guardian}"
+  },
+  {
+   "tbl": 1,
+   "r": 7,
+   "c": 3,
+   "t": ":  {7.accused[2].gender}"
+  },
+  {
+   "tbl": 1,
+   "r": 8,
+   "c": 1,
+   "t": ":  {7.accused[2].dob}"
+  },
+  {
+   "tbl": 1,
+   "r": 8,
+   "c": 3,
+   "t": ":  {7.accused[2].age}"
+  },
+  {
+   "tbl": 1,
+   "r": 9,
+   "c": 1,
+   "t": ":  {7.accused[2].nationality}"
+  },
+  {
+   "tbl": 1,
+   "r": 9,
+   "c": 3,
+   "t": ":  {7.accused[2].religion}"
+  },
+  {
+   "tbl": 1,
+   "r": 10,
+   "c": 1,
+   "t": ":  {7.accused[2].caste}"
+  },
+  {
+   "tbl": 1,
+   "r": 10,
+   "c": 3,
+   "t": ":  {7.accused[2].qualification}"
+  },
+  {
+   "tbl": 1,
+   "r": 11,
+   "c": 1,
+   "t": ":  {7.accused[2].occupation}"
+  },
+  {
+   "tbl": 1,
+   "r": 12,
+   "c": 1,
+   "t": ":  {7.accused[2].idmarks}"
+  },
+  {
+   "tbl": 1,
+   "r": 13,
+   "c": 1,
+   "t": ":  {7.accused[2].door}"
+  },
+  {
+   "tbl": 1,
+   "r": 13,
+   "c": 3,
+   "t": ":  {7.accused[2].street}"
+  },
+  {
+   "tbl": 1,
+   "r": 14,
+   "c": 1,
+   "t": ":  {7.accused[2].location}"
+  },
+  {
+   "tbl": 1,
+   "r": 14,
+   "c": 3,
+   "t": ":  {7.accused[2].village}"
+  },
+  {
+   "tbl": 1,
+   "r": 15,
+   "c": 1,
+   "t": ":  {7.accused[2].mandal}"
+  },
+  {
+   "tbl": 1,
+   "r": 15,
+   "c": 3,
+   "t": ":  {7.accused[2].district}"
+  },
+  {
+   "tbl": 1,
+   "r": 16,
+   "c": 1,
+   "t": ":  {7.accused[2].state}"
+  },
+  {
+   "tbl": 1,
+   "r": 16,
+   "c": 3,
+   "t": ":  {7.accused[2].pin}"
+  },
+  {
+   "tbl": 1,
+   "r": 17,
+   "c": 1,
+   "t": ":  {7.accused[2].phone_off}"
+  },
+  {
+   "tbl": 1,
+   "r": 17,
+   "c": 3,
+   "t": ":  {7.accused[2].phone_res}"
+  },
+  {
+   "tbl": 1,
+   "r": 18,
+   "c": 1,
+   "t": ":  {7.accused[2].mobile}"
+  },
+  {
+   "tbl": 1,
+   "r": 18,
+   "c": 3,
+   "t": ":  {7.accused[2].email}"
+  },
+  {
+   "p": 102,
+   "t": "Reasons for delay in reporting, if any  :  {8.delay}"
+  },
+  {
+   "p": 104,
+   "t": "{9.properties}"
+  },
+  {
+   "p": 106,
+   "t": "{9.vehicles}"
+  },
+  {
+   "p": 113,
+   "t": "₹\t {10.value}"
+  },
+  {
+   "p": 114,
+   "t": "₹\t {10.value_liquor}"
+  },
+  {
+   "p": 115,
+   "t": "₹\t {10.value_vehicles}"
+  },
+  {
+   "p": 117,
+   "t": "Inquest Report / U.D. Case No., if any  :  {11.inquest}"
+  },
+  {
+   "p": 119,
+   "t": "{12.contents}"
+  },
+  {
+   "p": 131,
+   "t": "Proh. & Excise Station -  {1.ps}"
+  },
+  {
+   "p": 134,
+   "t": "Date and time of dispatch to the court  :  {15.dispatch}"
+  }
+ ],
+ "placeholder_pt": 7
+}

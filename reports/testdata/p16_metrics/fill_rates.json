@@ -1,0 +1,132 @@
+{
+ "store": "ufir_demo_frozen.db",
+ "unit": {
+  "fir": "per case",
+  "chargesheet": "per case",
+  "vehicle": "per case with at least one vehicle",
+  "destruction": "per station and calendar month with at least one I.D. liquor case"
+ },
+ "fill": {
+  "fir": {
+   "2025": {
+    "forms": 3112,
+    "fields": 205840,
+    "filled": 48045,
+    "blank": 134011,
+    "never": 23784,
+    "pct_prefilled": 23.3
+   },
+   "2026": {
+    "forms": 1986,
+    "fields": 130260,
+    "filled": 30728,
+    "blank": 84510,
+    "never": 15022,
+    "pct_prefilled": 23.6
+   }
+  },
+  "chargesheet": {
+   "2025": {
+    "forms": 3112,
+    "fields": 49792,
+    "filled": 21493,
+    "blank": 28299,
+    "never": 0,
+    "pct_prefilled": 43.2
+   },
+   "2026": {
+    "forms": 1986,
+    "fields": 31776,
+    "filled": 13803,
+    "blank": 17973,
+    "never": 0,
+    "pct_prefilled": 43.4
+   }
+  },
+  "vehicle": {
+   "2025": {
+    "forms": 133,
+    "fields": 2527,
+    "filled": 1325,
+    "blank": 1202,
+    "never": 0,
+    "pct_prefilled": 52.4
+   },
+   "2026": {
+    "forms": 86,
+    "fields": 1634,
+    "filled": 857,
+    "blank": 777,
+    "never": 0,
+    "pct_prefilled": 52.4
+   }
+  },
+  "destruction": {
+   "2025": {
+    "forms": 109,
+    "fields": 8346,
+    "filled": 5455,
+    "blank": 2891,
+    "never": 0,
+    "pct_prefilled": 65.4
+   },
+   "2026": {
+    "forms": 91,
+    "fields": 4740,
+    "filled": 3069,
+    "blank": 1671,
+    "never": 0,
+    "pct_prefilled": 64.7
+   }
+  }
+ },
+ "destruction_totals": {
+  "2025": {
+   "proposals_checked": 109,
+   "total_equals_row_sum": 109
+  },
+  "2026": {
+   "proposals_checked": 91,
+   "total_equals_row_sum": 91
+  }
+ },
+ "render_checks": {
+  "fir": {
+   "rendered": 121,
+   "leftover": 0,
+   "phone_or_vehicle_number": 0,
+   "relation_marker": 0,
+   "sensitive_filled": 0,
+   "filled_without_source": 0,
+   "layout_department": 121
+  },
+  "chargesheet": {
+   "rendered": 121,
+   "leftover": 0,
+   "phone_or_vehicle_number": 0,
+   "relation_marker": 0,
+   "sensitive_filled": 0,
+   "filled_without_source": 0,
+   "layout_department": 121
+  },
+  "vehicle": {
+   "rendered": 66,
+   "leftover": 0,
+   "phone_or_vehicle_number": 0,
+   "relation_marker": 0,
+   "sensitive_filled": 0,
+   "filled_without_source": 0,
+   "layout_department": 66
+  },
+  "destruction": {
+   "rendered": 60,
+   "leftover": 0,
+   "phone_or_vehicle_number": 0,
+   "relation_marker": 0,
+   "sensitive_filled": 0,
+   "filled_without_source": 0,
+   "layout_department": 60
+  }
+ },
+ "placeholder": "[to be filled by officer]"
+}

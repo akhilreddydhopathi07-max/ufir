@@ -1,0 +1,104 @@
+{
+ "template": "(I.D) DESTRUCTION PROPOSALS_6606.docx",
+ "form": "destruction",
+ "about": "Positions in the Department's I.D. liquor destruction proposal: covering letter, statement table, certificate.",
+ "slots": [
+  {
+   "p": 4,
+   "t": "{letter.station} Station\t\t\t\t\t\t\t{letter.to}"
+  },
+  {
+   "tbl": 0,
+   "r": 0,
+   "c": 1,
+   "cp": 0,
+   "t": "PROHIBITION & EXCISE – {letter.district} DISTRICT – {letter.station} Station - Illicit Distilled Liquor Cases – Confiscation Proposals of I.D.Liquor in ({letter.n_cases}) Cases for the period from {letter.period_from} to {letter.period_to} – Certain Proposals submitted – Request for issue Confiscation and Destruction Orders -  Reg."
+  },
+  {
+   "tbl": 0,
+   "r": 1,
+   "c": 1,
+   "cp": 0,
+   "t": "{letter.ref}"
+  },
+  {
+   "p": 8,
+   "t": "\tI invite kind attention to the subject and references cited. I submit that ({letter.n_cases}) I.D. Liquor Cases were booked in this Station limits for the period from {letter.period_from} to {letter.period_to}. I submit herewith the Confiscation Proposals for the above said I.D.Liquor Cases along with Connected Case files. In this connection, I herewith submit a separate statement regarding the particulars of case wise contraband (I.D.Liquor) seized in chargeable cases involved in ({letter.n_cases}) Cases and the total Seized Contraband is ({letter.total_litres} Ltrs) of I.D.Liquor."
+  },
+  {
+   "p": 9,
+   "t": "Hence, I request the Deputy Commissioner, Prohibition & Excise, {letter.to}, to confiscate the above seized property and destructions orders may please be issued."
+  },
+  {
+   "p": 16,
+   "t": "Copy submitted to the DPEO, {letter.dpeo} for information."
+  },
+  {
+   "tbl": 1,
+   "r": 0,
+   "c": 0,
+   "cp": 0,
+   "t": "Statement Showing the Particulars of I.D.Liquor seized in PROHIBITION & EXCISE {letter.station} Station for the Period from {letter.period_from} to {letter.period_to}"
+  },
+  {
+   "tbl": 1,
+   "r": 3,
+   "c": 1,
+   "cp": 0,
+   "t": "{total.litres} Ltrs"
+  },
+  {
+   "tbl": 1,
+   "r": 3,
+   "c": 2,
+   "cp": 0,
+   "t": "{total.samples}"
+  },
+  {
+   "tbl": 1,
+   "r": 3,
+   "c": 3,
+   "cp": 0,
+   "t": "{total.remaining}"
+  },
+  {
+   "p": 28,
+   "t": "Total I.D.Liquor Seized   \t:     {total.litres} Ltrs"
+  },
+  {
+   "p": 29,
+   "t": "Samples drawn\t\t:   {total.samples}"
+  },
+  {
+   "p": 30,
+   "t": "Remaining I.D.Liquor\t:  {total.remaining}"
+  },
+  {
+   "p": 36,
+   "t": "Certified that the Property in the above cases have not been produced before any Court by me earlier, and now produced before the Deputy Commissioner of Prohibition & Excise, {letter.to}"
+  },
+  {
+   "p": 40,
+   "t": "\t\t\t\t\t\t                       {letter.station} Station"
+  },
+  {
+   "p": 44,
+   "t": "        The Property / Contraband produced before me for Confiscation is herewith returned to the SHO, {letter.station} P& E Station for Safe custody till final disposal of the same."
+  }
+ ],
+ "rows": [
+  {
+   "tbl": 1,
+   "template_row": 2,
+   "prefix": "row",
+   "cols": [
+    "sl",
+    "cr_no_date",
+    "section",
+    "litres",
+    "samples",
+    "remaining"
+   ]
+  }
+ ]
+}
