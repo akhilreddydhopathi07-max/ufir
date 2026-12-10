@@ -102,6 +102,9 @@ def default_user() -> str:
     return next((u for u, v in DEMO_USERS.items() if v[0] == "SI"), next(iter(DEMO_USERS)))
 
 
+_SELECTED: dict = {}          # P17a: the UFIR_STORE path configure() was last called for by select_store()
+
+
 def select_store() -> dict:
     """data/ufir.db when it exists (the full local pipeline). Otherwise — a fresh clone or the hosted demo — a working copy
     of the prebuilt demo/ufir_demo.db.gz in the temp folder, refreshed every 24 h (src/demo_db.py). UFIR_DEMO=1 forces the
@@ -115,7 +118,9 @@ def select_store() -> dict:
         path = REGISTER_DB if choice.lower() in ("testdata", "register") else DEMO_DB if choice.lower() == "demo" else Path(choice)
         if not path.exists():
             raise FileNotFoundError(f"UFIR_STORE={choice}: store not found at {path} — build it with: python3 -m src.register.build --xlsx <TESTDATA.xlsx>")
-        configure(path)
+        if Path(_DB["path"]) != path or _SELECTED.get("path") != str(path):      # P17a: select once per process - the dashboard calls this on
+            configure(path)                                                       # every run, and configure() clears the cached indexes
+            _SELECTED["path"] = str(path)
         return {"mode": _STORE["kind"], "path": path}
     if os.environ.get("UFIR_DEMO", "") != "1" and Path(DB_PATH).exists():
         info = {"mode": "local", "path": Path(DB_PATH)}

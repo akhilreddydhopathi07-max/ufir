@@ -111,6 +111,19 @@ def offline_figure(clusters: list[dict], stations: list[dict] | None = None, tit
     return UI.offline_map(clusters, stations, None, title, figsize=(14, 5.6) if wide else (7.6, 5.8), fs=1.2 if wide else 1.25)
 
 
+@st.cache_data(show_spinner=False, ttl=600, max_entries=64)
+def _offline_png(clusters: list[dict], stations: list[dict], wide: bool) -> bytes:
+    """P17a: the offline map as a PNG, cached on what it draws. Same figure and same rendering as st.pyplot used (dpi 200, tight box)."""
+    import io
+
+    import matplotlib.pyplot as plt
+    fig = offline_figure(clusters, stations, wide=wide)
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    return buf.getvalue()
+
+
 def _stations_in_scope(S, user) -> list[dict]:
     return [{"station": v["station"], "lat": v["lat"], "lon": v["lon"]} for k, v in S._jur().items() if k in user.stations]
 
@@ -123,7 +136,7 @@ def _map(S, user, clusters: list[dict], lang: str, height: int = 480, key: str =
     # P15: the offline map is the default; the interactive map needs internet (its scripts and tiles are fetched online)
     offline = st.toggle(L("offline", lang), value=os.environ.get("UFIR_OFFLINE_MAP", "1") != "0", key=f"off_{key}")
     if offline:
-        st.pyplot(offline_figure(clusters, _stations_in_scope(S, user), wide=wide), width="stretch")
+        st.image(_offline_png(clusters, _stations_in_scope(S, user), wide), width="stretch")      # P17a: drawn once, then served from the cache
         return
     import folium
     lat = sum(c["lat"] for c in clusters) / len(clusters)

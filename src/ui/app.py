@@ -812,6 +812,13 @@ def page_review():
                         st.rerun()
 
 
+@st.cache_data(show_spinner=False, ttl=60, max_entries=32)
+def _audit_rows(user_id: str, store: str, mtime: float, ot, ev):
+    """P17a: the audit-log read, cached on the signed-in user, the store file's modification time and the two filters -
+    any new entry changes the file time, so the list is never stale."""
+    return S.audit_log(S.demo_user(user_id), limit=300, object_type=ot, event_type=ev)
+
+
 def page_audit():
     st.subheader(tr("p_audit"))
     st.caption(tr("audit_note"))
@@ -829,7 +836,7 @@ def page_audit():
     ot = b.selectbox(tr("object_type"), [None, "fact", "identity_merge", "identity_review_card", "network", "legal_suggestion", "consistency_flag",
                                          "risk_score", "draft", "query"],
                      format_func=lambda x: tr("ev_all") if x is None else pick(OBJECT_TEXT[x]))
-    r = S.audit_log(user, limit=300, object_type=ot, event_type=ev)
+    r = _audit_rows(ss.user_id, str(STORE["path"]), os.path.getmtime(STORE["path"]), ot, ev)
     st.caption(tr("visible_rows", v=f"{r['total_visible']:,}", h=f"{r['not_in_your_jurisdiction']:,}"))
     show_table(pd.DataFrame([{tr("col_seq"): x["seq"], tr("col_time"): x["ts"][:19].replace("T", " "), tr("col_actor"): x["actor_id"],
                                 tr("col_role"): x["role"] or "", tr("col_kind"): tr("ev_" + x["event_type"]) if ("ev_" + x["event_type"]) in T else x["event_type"],
