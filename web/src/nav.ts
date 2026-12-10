@@ -1,0 +1,52 @@
+// The sidebar. An item is hidden when its role may not use it or when its feature is switched off in src/insights/registry.py
+// (read from /insights/status). `stage` is the UI v3 stage that builds the screen; until then the item opens a short notice.
+export type NavItem = { key: string; label: string; path: string; icon: string; features?: string[]; roles?: string[]; stage: number };
+export type NavGroup = { key: string; label: string; items: NavItem[] };
+
+export const HOME: NavItem = { key: "home", label: "nav_home", path: "/", icon: "home", stage: 1 };
+
+export const GROUPS: NavGroup[] = [
+  { key: "case", label: "grp_case", items: [
+    { key: "cases", label: "nav_cases", path: "/cases", icon: "folder", stage: 2 },
+    { key: "forms", label: "nav_dept_forms", path: "/forms", icon: "doc", stage: 4 },
+    { key: "ask", label: "nav_ask", path: "/ask", icon: "chat", stage: 4 },
+  ] },
+  { key: "review", label: "grp_review", items: [
+    { key: "pending", label: "ck_pending", path: "/review/pending-arrests", icon: "clock", features: ["pending"], stage: 3 },
+    { key: "leads", label: "nav_no_accused", path: "/review/no-named-accused", icon: "userq", features: ["leads"], stage: 3 },
+    { key: "habitual", label: "nav_repeat", path: "/review/repeat-accused", icon: "repeat", features: ["habitual"], stage: 3 },
+    { key: "quantity", label: "ck_quantity", path: "/review/quantity-check", icon: "scale", features: ["quantity"], stage: 3 },
+    { key: "substance", label: "ck_substance", path: "/review/substance-check", icon: "flask", features: ["substance"], stage: 3 },
+    { key: "coords", label: "ck_coords", path: "/review/shared-coordinates", icon: "pin", features: ["coords"], stage: 3 },
+    { key: "charging", label: "ck_charging", path: "/review/charging-practice", icon: "book", features: ["charging"], stage: 3 },
+    { key: "health", label: "ck_health", path: "/review/register-health", icon: "pulse", features: ["health"], stage: 3 },
+  ] },
+  { key: "patterns", label: "grp_patterns", items: [
+    { key: "hotspots", label: "nav_hotspots", path: "/patterns/hotspots", icon: "target", stage: 3 },
+    { key: "next", label: "pt_next", path: "/patterns/where-next", icon: "compass", features: ["forecast"], stage: 3 },
+    { key: "belts", label: "pt_belts", path: "/patterns/manufacturing-belts", icon: "layers", features: ["belts"], stage: 3 },
+    { key: "movement", label: "pt_movement", path: "/patterns/movement", icon: "route", features: ["movement"], stage: 3 },
+    { key: "groups", label: "pt_groups", path: "/patterns/co-accused-groups", icon: "group", features: ["groups"], stage: 3 },
+    { key: "words", label: "pt_words", path: "/patterns/brand-and-hazard-words", icon: "tag", features: ["brand", "hazard"], stage: 3 },
+    { key: "units", label: "pt_units", path: "/patterns/detecting-units", icon: "badge", features: ["units"], roles: ["HQ"], stage: 3 },
+    { key: "spikes", label: "pt_spikes", path: "/patterns/spike-alerts", icon: "bell", features: ["spikes"], stage: 3 },
+  ] },
+  { key: "reports", label: "grp_reports", items: [
+    { key: "scorecard", label: "rp_scorecard", path: "/reports/station-scorecard", icon: "card", features: ["scorecard"], stage: 4 },
+    { key: "monthly", label: "rp_monthly", path: "/reports/monthly-report", icon: "calendar", features: ["monthly_report"], stage: 4 },
+    { key: "digest", label: "rp_digest", path: "/reports/weekly-digest", icon: "list", features: ["digest"], stage: 4 },
+  ] },
+  { key: "trust", label: "grp_trust", items: [
+    { key: "components", label: "nav_ai", path: "/trust/ai-components", icon: "chip", features: ["ai_components"], stage: 5 },
+    { key: "audit", label: "nav_audit", path: "/trust/audit-log", icon: "shield", stage: 5 },
+  ] },
+];
+
+/** Visible when the role may use it and at least one of its features is on. Until the switches are known, feature items stay hidden. */
+export function visible(item: NavItem, role: string, featuresOn: string[] | null): boolean {
+  if (item.roles && !item.roles.includes(role)) return false;
+  if (!item.features) return true;
+  return !!featuresOn && item.features.some((f) => featuresOn.includes(f));
+}
+
+export const ALL_ITEMS: NavItem[] = [HOME, ...GROUPS.flatMap((g) => g.items)];

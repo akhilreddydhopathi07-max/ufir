@@ -501,3 +501,49 @@ def digest(station: str | None = None, district: str | None = None, user: S.User
 @app.get("/ai-components", tags=["components"], summary="Every analytic component: method, inputs, 2025 and 2026 results, limits, what it never uses, and its status")
 def ai_components(user: S.User = Depends(current_user)):
     return S.ai_components()
+
+
+# ================================================================================================ UI v3 (web/): read-only endpoints and the built app
+# Three thin reads for the single-page app in web/, and the committed production build served under /app. Nothing here writes:
+# the caller is built from the same three headers and every figure comes from the same service function the dashboards call.
+from pathlib import Path  # noqa: E402
+
+from fastapi.responses import FileResponse  # noqa: E402
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+
+app.openapi_tags.append({"name": "ui"})
+
+
+@app.get("/session/demo-users", tags=["session"], summary="The demo sign-in list (id, title, role, jurisdiction) and the store's kind and label. No passwords exist; writes nothing")
+def session_demo_users():
+    info = S.store_info()
+    return {"store": {"kind": info["kind"], "label": info["label"]},
+            "users": [{"user_id": k, "title": v[2], "role": v[0], "jurisdiction": v[1]} for k, v in S.DEMO_USERS.items()]}
+
+
+@app.get("/overview", tags=["cases"], summary="Totals, cases by station, offence type, month and year within the caller's scope (test-data store). Writes nothing")
+def overview(user: S.User = Depends(current_user)):
+    return _out(S.overview(user))
+
+
+@app.get("/register/summary", tags=["cases"], summary="Cases and seizures from the register's structured columns, grouped; a station outside the caller's scope answers 403 with the stub only")
+def register_summary(group_by: Literal["station", "offence", "month", "year", "district"] = "station", station: str | None = None, district: str | None = None,
+                     nature: str | None = None, start: str | None = None, end: str | None = None, user: S.User = Depends(current_user)):
+    r = S.register_summary(user, group_by, station=station, nature=nature, start=start, end=end, district=district)
+    if r.get("restricted"):
+        return JSONResponse(status_code=403, content={k: v for k, v in r.items() if k != "rows"})
+    return _out(r)
+
+
+WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
+if (WEB_DIST / "index.html").exists():
+    app.mount("/app/assets", StaticFiles(directory=WEB_DIST / "assets"), name="ui-v3-assets")
+
+    @app.get("/app", include_in_schema=False)
+    @app.get("/app/{path:path}", include_in_schema=False)
+    def ui_v3(path: str = ""):
+        """The single-page app: a real file in the build if one is asked for, otherwise index.html (so deep links load)."""
+        f = (WEB_DIST / path).resolve()
+        if path and f.is_file() and WEB_DIST in f.parents:
+            return FileResponse(f)
+        return FileResponse(WEB_DIST / "index.html", headers={"Cache-Control": "no-cache"})

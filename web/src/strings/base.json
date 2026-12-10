@@ -1,0 +1,2976 @@
+{
+ "ACTION_TEXT": {
+  "accept": [
+   "accepted",
+   "ఆమోదించారు"
+  ],
+  "accept_edited": [
+   "accepted after editing",
+   "సవరించి ఆమోదించారు"
+  ],
+  "acknowledge": [
+   "acknowledged",
+   "గమనించారు"
+  ],
+  "auto_accepted": [
+   "auto-accepted",
+   "స్వయంచాలకంగా ఆమోదం"
+  ],
+  "auto_merged": [
+   "merged automatically",
+   "స్వయంచాలకంగా కలిపారు"
+  ],
+  "cases_against": [
+   "cases against a person",
+   "వ్యక్తిపై కేసులు"
+  ],
+  "cases_in_place": [
+   "cases in a place",
+   "ప్రదేశంలో కేసులు"
+  ],
+  "corrected": [
+   "corrected in the record",
+   "రికార్డులో సరిదిద్దారు"
+  ],
+  "detected": [
+   "detected",
+   "గుర్తించారు"
+  ],
+  "different_people": [
+   "different people",
+   "వేర్వేరు వ్యక్తులు"
+  ],
+  "dismiss": [
+   "dismissed",
+   "తోసిపుచ్చారు"
+  ],
+  "edit": [
+   "edited",
+   "సవరించారు"
+  ],
+  "flagged_for_review": [
+   "flagged for review",
+   "సమీక్షకు ఫ్లాగ్"
+  ],
+  "linked_to": [
+   "linked to a number",
+   "నంబరుతో అనుసంధానం"
+  ],
+  "my_pending": [
+   "pending items",
+   "పెండింగ్ అంశాలు"
+  ],
+  "network_of": [
+   "network of a person",
+   "వ్యక్తి నెట్‌వర్క్"
+  ],
+  "queued_for_review": [
+   "queued for review",
+   "సమీక్షకు పంపారు"
+  ],
+  "reject": [
+   "rejected",
+   "తిరస్కరించారు"
+  ],
+  "repeat_offenders": [
+   "repeat offenders",
+   "పునరావృత నేరస్థులు"
+  ],
+  "same_person": [
+   "same person",
+   "ఒకే వ్యక్తి"
+  ],
+  "scored": [
+   "scored",
+   "స్కోరు ఇచ్చారు"
+  ],
+  "sections_for_case": [
+   "sections for a case",
+   "కేసు సెక్షన్లు"
+  ],
+  "suggested": [
+   "suggested",
+   "సూచించారు"
+  ],
+  "unrecognised": [
+   "not recognised",
+   "అర్థం కాలేదు"
+  ],
+  "unsure": [
+   "unsure",
+   "ఖచ్చితంగా తెలియదు"
+  ]
+ },
+ "EDGE_TEXT": {
+  "co_accused": [
+   "co-accused",
+   "సహ నిందితులు"
+  ],
+  "disclosed_associate": [
+   "named in a disclosure",
+   "వెల్లడిలో పేరు"
+  ],
+  "shared_phone": [
+   "same phone",
+   "ఒకే ఫోన్"
+  ],
+  "shared_vehicle": [
+   "same vehicle",
+   "ఒకే వాహనం"
+  ]
+ },
+ "FIELD_TE": {
+  "cr_no": [
+   "cr_no",
+   "క్రైమ్ నం."
+  ],
+  "date": [
+   "date",
+   "తేదీ"
+  ],
+  "district": [
+   "district",
+   "జిల్లా"
+  ],
+  "event": [
+   "event",
+   "ఘటన"
+  ],
+  "person": [
+   "person",
+   "వ్యక్తి"
+  ],
+  "phone": [
+   "phone",
+   "ఫోన్"
+  ],
+  "place": [
+   "place",
+   "ప్రదేశం"
+  ],
+  "section": [
+   "section",
+   "సెక్షన్"
+  ],
+  "seizure": [
+   "seizure",
+   "స్వాధీనం"
+  ],
+  "station": [
+   "station",
+   "స్టేషన్"
+  ],
+  "vehicle": [
+   "vehicle",
+   "వాహనం"
+  ]
+ },
+ "LEGAL_ROLE_TE": {
+  "confiscation": [
+   "confiscation",
+   "జప్తు"
+  ],
+  "general": [
+   "general",
+   "సాధారణ"
+  ],
+  "penalty": [
+   "penalty",
+   "శిక్ష"
+  ],
+  "procedural": [
+   "procedural",
+   "ప్రక్రియ"
+  ],
+  "prohibition": [
+   "prohibition",
+   "నిషేధం"
+  ]
+ },
+ "OBJECT_TEXT": {
+  "consistency_flag": [
+   "consistency flag",
+   "సమన్వయ ఫ్లాగ్"
+  ],
+  "draft": [
+   "draft",
+   "ముసాయిదా"
+  ],
+  "fact": [
+   "fact",
+   "వాస్తవం"
+  ],
+  "identity_merge": [
+   "identity merge",
+   "గుర్తింపు కలయిక"
+  ],
+  "identity_review_card": [
+   "identity card",
+   "గుర్తింపు కార్డు"
+  ],
+  "legal_suggestion": [
+   "section suggestion",
+   "సెక్షన్ సూచన"
+  ],
+  "network": [
+   "network",
+   "నెట్‌వర్క్"
+  ],
+  "query": [
+   "question",
+   "ప్రశ్న"
+  ],
+  "risk_score": [
+   "risk score",
+   "రిస్క్ స్కోరు"
+  ]
+ },
+ "ROLE_LABEL": {
+  "CI": [
+   "Circle Inspector",
+   "సర్కిల్ ఇన్‌స్పెక్టర్"
+  ],
+  "DS": [
+   "District Superintendent",
+   "జిల్లా సూపరింటెండెంట్"
+  ],
+  "HQ": [
+   "Commissioner (HQ)",
+   "కమిషనర్ (ప్రధాన కార్యాలయం)"
+  ],
+  "SI": [
+   "Sub-Inspector",
+   "సబ్-ఇన్‌స్పెక్టర్"
+  ]
+ },
+ "ROLE_TE": {
+  "accused": [
+   "accused",
+   "నిందితుడు"
+  ],
+  "complainant": [
+   "complainant",
+   "ఫిర్యాదుదారు"
+  ],
+  "disclosed_associate": [
+   "disclosed_associate",
+   "వెల్లడించిన సహచరుడు"
+  ],
+  "officer": [
+   "officer",
+   "అధికారి"
+  ],
+  "witness": [
+   "witness",
+   "సాక్షి"
+  ]
+ },
+ "SUBSTANCE_TE": {
+  "arrack": [
+   "arrack",
+   "నాటుసారా"
+  ],
+  "ganja": [
+   "ganja",
+   "గంజాయి"
+  ],
+  "imfl": [
+   "imfl",
+   "IMFL"
+  ],
+  "liquor": [
+   "liquor",
+   "మద్యం"
+  ],
+  "toddy": [
+   "toddy",
+   "కల్లు"
+  ],
+  "wash": [
+   "wash",
+   "బెల్లం ఊట"
+  ]
+ },
+ "T": {
+  "accept": [
+   "Accept",
+   "ఆమోదించండి"
+  ],
+  "acknowledge": [
+   "Acknowledge",
+   "గమనించాను"
+  ],
+  "action": [
+   "Decision",
+   "నిర్ణయం"
+  ],
+  "all_types": [
+   "All types (clustered separately)",
+   "అన్ని రకాలు (విడివిడిగా)"
+  ],
+  "all_years": [
+   "All years",
+   "అన్ని సంవత్సరాలు"
+  ],
+  "app_title": [
+   "u-FIR — Unified First Information Report",
+   "u-FIR — ఏకీకృత ప్రథమ సమాచార నివేదిక"
+  ],
+  "as_of": [
+   "as of",
+   "తేదీ నాటికి"
+  ],
+  "ask_box": [
+   "Your question",
+   "మీ ప్రశ్న"
+  ],
+  "ask_btn": [
+   "Ask",
+   "అడగండి"
+  ],
+  "ask_cases": [
+   "cases",
+   "కేసులు"
+  ],
+  "ask_examples": [
+   "Questions u-FIR understands — click one to ask it",
+   "u-FIR అర్థం చేసుకునే ప్రశ్నలు — ఒకదాన్ని నొక్కి అడగండి"
+  ],
+  "ask_facts": [
+   "facts",
+   "వాస్తవాలు"
+  ],
+  "ask_footer": [
+   "u-FIR answers seven kinds of question without a language model, so every answer is predictable and checkable. Free-form questions are the upgrade path for the pilot: an on-premise language model would phrase answers from exactly what these same role-filtered calls return.",
+   "u-FIR భాషా మోడల్ లేకుండా ఏడు రకాల ప్రశ్నలకు జవాబిస్తుంది — అందుకే ప్రతి జవాబు ఊహించదగినది, తనిఖీ చేయదగినది. స్వేచ్ఛా ప్రశ్నలు పైలట్‌లో చేర్చే అప్‌గ్రేడ్: ఇదే హోదా-ఫిల్టర్ ఇచ్చిన సమాచారంతోనే ఆన్-ప్రెమిస్ భాషా మోడల్ జవాబు రాస్తుంది."
+  ],
+  "ask_intro": [
+   "Ask in English or Telugu (script or typed in English letters). Answers use only what your role may see, list the cases they used, and are recorded in the audit log.",
+   "ఇంగ్లీష్ లేదా తెలుగులో (లిపిలో లేదా ఇంగ్లీష్ అక్షరాల్లో) అడగండి. జవాబులు మీ హోదాకు కనిపించే వాటినే వాడతాయి, వాడిన కేసులను చూపుతాయి, ఆడిట్ లాగ్‌లో నమోదవుతాయి."
+  ],
+  "ask_logged": [
+   "Question and answer recorded in the audit log (entry #{seq}).",
+   "ప్రశ్న, జవాబు ఆడిట్ లాగ్‌లో నమోదయ్యాయి (ఎంట్రీ #{seq})."
+  ],
+  "ask_sources": [
+   "Sources used",
+   "వాడిన మూలాలు"
+  ],
+  "attr_age": [
+   "age",
+   "వయస్సు"
+  ],
+  "attr_alias": [
+   "alias",
+   "మారుపేరు"
+  ],
+  "attr_relation": [
+   "father / husband",
+   "తండ్రి / భర్త"
+  ],
+  "attr_vehicle": [
+   "vehicle",
+   "వాహనం"
+  ],
+  "attr_village": [
+   "village",
+   "గ్రామం"
+  ],
+  "attributes": [
+   "Recorded details",
+   "నమోదైన వివరాలు"
+  ],
+  "audit_note": [
+   "Append-only: every AI output and every officer decision is one row holding the hash of the row before it. Changing, inserting or deleting any row breaks the chain.",
+   "మార్చలేని లాగ్: ప్రతి AI ఫలితం, ప్రతి అధికారి నిర్ణయం ఒక వరుస; ప్రతి వరుస ముందు వరుస హ్యాష్‌ను కలిగి ఉంటుంది. ఏ వరుసను మార్చినా, చేర్చినా, తొలగించినా చైన్ విరుగుతుంది."
+  ],
+  "auto_accepted": [
+   "auto-accepted",
+   "స్వయంచాలకంగా ఆమోదం"
+  ],
+  "badge_register": [
+   "DEPARTMENT TEST DATA",
+   "శాఖ పరీక్షా డేటా"
+  ],
+  "badge_register_sub": [
+   "accused pseudonymised · personal details masked",
+   "నిందితుల పేర్లు మారుపేర్లతో · వ్యక్తిగత వివరాలు మరుగుపరచబడ్డాయి"
+  ],
+  "badge_synthetic": [
+   "SYNTHETIC DATA",
+   "కృత్రిమ డేటా"
+  ],
+  "badge_synthetic_sub": [
+   "prototype · no real case records used",
+   "నమూనా · నిజమైన కేసు రికార్డులు వాడలేదు"
+  ],
+  "based_on": [
+   "Based on",
+   "ఆధారం"
+  ],
+  "blanks_left": [
+   "{n} blank(s) left",
+   "{n} ఖాళీలు మిగిలాయి"
+  ],
+  "cannot_decide": [
+   "Part of this card lies outside your jurisdiction — the District office decides it.",
+   "ఈ కార్డులో కొంత భాగం మీ పరిధి వెలుపల ఉంది — జిల్లా కార్యాలయం నిర్ణయిస్తుంది."
+  ],
+  "card_compare": [
+   "What the records say",
+   "రికార్డులు ఏం చెబుతున్నాయి"
+  ],
+  "card_no": [
+   "Card",
+   "కార్డు"
+  ],
+  "card_q": [
+   "Are these {n} records the same person?",
+   "ఈ {n} రికార్డులు ఒకే వ్యక్తివా?"
+  ],
+  "card_vs": [
+   "{a} vs {b}",
+   "{a} / {b}"
+  ],
+  "card_why": [
+   "Why it needs a person",
+   "ఎందుకు మనిషి నిర్ణయం అవసరం"
+  ],
+  "cards_open": [
+   "{n} open cards in your jurisdiction",
+   "మీ పరిధిలో {n} తెరిచి ఉన్న కార్డులు"
+  ],
+  "case_choose": [
+   "Choose a case",
+   "కేసును ఎంచుకోండి"
+  ],
+  "case_pick": [
+   "Case in your jurisdiction",
+   "మీ పరిధిలోని కేసు"
+  ],
+  "case_type": [
+   "…or type a case ID",
+   "…లేదా కేసు ID టైప్ చేయండి"
+  ],
+  "case_typed_head": [
+   "Case {c}",
+   "కేసు {c}"
+  ],
+  "cases": [
+   "Cases",
+   "కేసులు"
+  ],
+  "cases_by_district": [
+   "Cases by district",
+   "జిల్లాల వారీగా కేసులు"
+  ],
+  "cases_pick": [
+   "Cases in your jurisdiction",
+   "మీ పరిధిలోని కేసులు"
+  ],
+  "chain_bad": [
+   "Chain broken at entry #{seq}: {reason}",
+   "ఎంట్రీ #{seq} వద్ద చైన్ విరిగింది: {reason}"
+  ],
+  "chain_ok": [
+   "Chain intact — {n} entries re-hashed and linked. Head hash {h}…",
+   "చైన్ సురక్షితం — {n} ఎంట్రీలు ధృవీకరించబడ్డాయి. హెడ్ హ్యాష్ {h}…"
+  ],
+  "charged_practice": [
+   "How this offence type was charged in 2025 (what officers charged — for legal-cell review):",
+   "2025లో ఈ నేర రకానికి నమోదైన అభియోగాలు (అధికారులు నమోదు చేసినవి — న్యాయ విభాగం సమీక్ష కోసం):"
+  ],
+  "charged_title": [
+   "Charged in the register",
+   "రిజిస్టర్‌లో నమోదైన అభియోగం"
+  ],
+  "col_a": [
+   "person A",
+   "వ్యక్తి A"
+  ],
+  "col_action": [
+   "action",
+   "చర్య"
+  ],
+  "col_actor": [
+   "by",
+   "ఎవరు"
+  ],
+  "col_b": [
+   "person B",
+   "వ్యక్తి B"
+  ],
+  "col_cases": [
+   "cases",
+   "కేసులు"
+  ],
+  "col_date": [
+   "date",
+   "తేదీ"
+  ],
+  "col_districts": [
+   "districts",
+   "జిల్లాలు"
+  ],
+  "col_event": [
+   "event",
+   "ఘటన"
+  ],
+  "col_evidence": [
+   "evidence",
+   "ఆధారం"
+  ],
+  "col_factor": [
+   "factor",
+   "అంశం"
+  ],
+  "col_field": [
+   "field",
+   "రకం"
+  ],
+  "col_first": [
+   "first case",
+   "మొదటి కేసు"
+  ],
+  "col_fvalue": [
+   "value",
+   "విలువ"
+  ],
+  "col_hash": [
+   "hash",
+   "హ్యాష్"
+  ],
+  "col_hotspot": [
+   "hotspot",
+   "హాట్‌స్పాట్"
+  ],
+  "col_id": [
+   "id",
+   "ID"
+  ],
+  "col_kind": [
+   "type",
+   "రకం"
+  ],
+  "col_last": [
+   "latest case",
+   "తాజా కేసు"
+  ],
+  "col_members": [
+   "members",
+   "సభ్యులు"
+  ],
+  "col_model": [
+   "model version",
+   "మోడల్ వెర్షన్"
+  ],
+  "col_network": [
+   "network",
+   "నెట్‌వర్క్"
+  ],
+  "col_object": [
+   "record",
+   "రికార్డు"
+  ],
+  "col_offence": [
+   "offence",
+   "నేరం"
+  ],
+  "col_places": [
+   "places",
+   "ప్రదేశాలు"
+  ],
+  "col_prev": [
+   "previous hash",
+   "ముందటి హ్యాష్"
+  ],
+  "col_reason": [
+   "reason",
+   "కారణం"
+  ],
+  "col_role": [
+   "role",
+   "హోదా"
+  ],
+  "col_seq": [
+   "#",
+   "#"
+  ],
+  "col_size": [
+   "people",
+   "వ్యక్తులు"
+  ],
+  "col_status": [
+   "status",
+   "స్థితి"
+  ],
+  "col_time": [
+   "time (UTC)",
+   "సమయం (UTC)"
+  ],
+  "col_value": [
+   "value",
+   "విలువ"
+  ],
+  "col_visible": [
+   "in your records",
+   "మీ రికార్డుల్లో"
+  ],
+  "col_weight": [
+   "adds to log-odds",
+   "log-odds కు చేర్పు"
+  ],
+  "confidence": [
+   "confidence",
+   "విశ్వసనీయత"
+  ],
+  "corrected": [
+   "Corrected in the record",
+   "రికార్డులో సరిదిద్దాను"
+  ],
+  "cr_no": [
+   "Cr. No.",
+   "క్రైమ్ నం."
+  ],
+  "decide_fact": [
+   "Accept / edit / reject a fact",
+   "వాస్తవాన్ని ఆమోదించండి / సవరించండి / తిరస్కరించండి"
+  ],
+  "decided": [
+   "Officer decision",
+   "అధికారి నిర్ణయం"
+  ],
+  "demo_note": [
+   "Demo on synthetic data. Decisions you record are saved to a temporary copy that resets every 24 hours and whenever the app restarts.",
+   "కృత్రిమ డేటాపై డెమో. మీరు నమోదు చేసే నిర్ణయాలు తాత్కాలిక కాపీలో నిలుస్తాయి; ఇది ప్రతి 24 గంటలకు, యాప్ పునఃప్రారంభమైనప్పుడు రీసెట్ అవుతుంది."
+  ],
+  "dept": [
+   "Prohibition & Excise Department, Andhra Pradesh · prototype on synthetic data",
+   "మద్యనిషేధ & ఆబ్కారీ శాఖ, ఆంధ్రప్రదేశ్ · కృత్రిమ డేటాపై నమూనా"
+  ],
+  "dept_register": [
+   "Prohibition & Excise Department, Andhra Pradesh · Department test data: accused pseudonymised, personal details masked",
+   "మద్యనిషేధ & ఆబ్కారీ శాఖ, ఆంధ్రప్రదేశ్ · శాఖ పరీక్షా డేటా: నిందితుల పేర్లు మారుపేర్లతో, వ్యక్తిగత వివరాలు మరుగుపరచబడ్డాయి"
+  ],
+  "different_people": [
+   "Different people",
+   "వేర్వేరు వ్యక్తులు"
+  ],
+  "dismiss": [
+   "Dismiss",
+   "తోసిపుచ్చండి"
+  ],
+  "district": [
+   "District",
+   "జిల్లా"
+  ],
+  "doc_hint": [
+   "Highlighted text is the evidence for each extracted fact — hover to see the field and confidence.",
+   "హైలైట్ చేసిన పాఠం ప్రతి వాస్తవానికి ఆధారం — ఫీల్డ్, విశ్వసనీయత చూడటానికి కర్సర్ ఉంచండి."
+  ],
+  "document": [
+   "Document",
+   "పత్రం"
+  ],
+  "documents": [
+   "Documents",
+   "పత్రాలు"
+  ],
+  "draft_accept": [
+   "Accept draft",
+   "ముసాయిదాను ఆమోదించండి"
+  ],
+  "draft_accepted": [
+   "Accepted versions",
+   "ఆమోదించిన వెర్షన్లు"
+  ],
+  "draft_chargesheet": [
+   "Charge sheet",
+   "ఛార్జిషీట్"
+  ],
+  "draft_diary": [
+   "Next case diary entry",
+   "తదుపరి కేసు డైరీ ఎంట్రీ"
+  ],
+  "draft_edit": [
+   "Officer's version (edit freely, then accept)",
+   "అధికారి వెర్షన్ (సవరించి, ఆమోదించండి)"
+  ],
+  "draft_generate": [
+   "Generate draft",
+   "ముసాయిదా తయారు చేయండి"
+  ],
+  "draft_hint": [
+   "Built only from stored facts. Hover a number to see its source; yellow marks what the officer must fill in.",
+   "నిల్వ చేసిన వాస్తవాల నుండి మాత్రమే. మూలం చూడటానికి సంఖ్యపై కర్సర్ ఉంచండి; పసుపు రంగు — అధికారి నింపాల్సినవి."
+  ],
+  "draft_kind": [
+   "Draft",
+   "ముసాయిదా రకం"
+  ],
+  "draft_lang": [
+   "Draft language",
+   "ముసాయిదా భాష"
+  ],
+  "draft_none": [
+   "Choose a draft and click Generate.",
+   "ముసాయిదా రకం ఎంచుకుని, తయారు చేయండి నొక్కండి."
+  ],
+  "draft_saved": [
+   "Draft saved; the generated and the officer's versions are in the audit log (entry #{seq}).",
+   "ముసాయిదా సేవ్ అయింది; తయారైన, అధికారి వెర్షన్లు ఆడిట్ లాగ్‌లో ఉన్నాయి (ఎంట్రీ #{seq})."
+  ],
+  "draft_sources": [
+   "Sources ({n})",
+   "మూలాలు ({n})"
+  ],
+  "draft_stats": [
+   "{lines} lines · {facts} built from facts · {ph} placeholders · basis: {docs} document(s)",
+   "{lines} వాక్యాలు · {facts} వాస్తవాల ఆధారంగా · {ph} ఖాళీలు · ఆధారం: {docs} పత్రాలు"
+  ],
+  "draft_tab": [
+   "Draft",
+   "ముసాయిదా"
+  ],
+  "edit": [
+   "Edit",
+   "సవరించండి"
+  ],
+  "edited_citation": [
+   "Corrected citation, e.g. 'A.P. Excise Act, 1968 s.34(e)'",
+   "సరిచేసిన సెక్షన్, ఉదా. 'A.P. Excise Act, 1968 s.34(e)'"
+  ],
+  "ev_ai": [
+   "AI outputs",
+   "AI ఫలితాలు"
+  ],
+  "ev_ai_output": [
+   "AI output",
+   "AI ఫలితం"
+  ],
+  "ev_all": [
+   "All",
+   "అన్నీ"
+  ],
+  "ev_officer": [
+   "Officer decisions",
+   "అధికారి నిర్ణయాలు"
+  ],
+  "ev_officer_action": [
+   "Officer decision",
+   "అధికారి నిర్ణయం"
+  ],
+  "ev_query": [
+   "Questions",
+   "ప్రశ్నలు"
+  ],
+  "event": [
+   "Entries",
+   "ఎంట్రీలు"
+  ],
+  "fact": [
+   "Fact",
+   "వాస్తవం"
+  ],
+  "factors_hidden": [
+   "Factors draw on records outside your jurisdiction.",
+   "అంశాలు మీ పరిధి వెలుపలి రికార్డులపై ఆధారపడ్డాయి."
+  ],
+  "facts": [
+   "Extracted facts",
+   "సేకరించిన వాస్తవాలు"
+  ],
+  "facts_all": [
+   "{n} facts in the case, in document order · needing review: {r}",
+   "కేసులో {n} వాస్తవాలు, పత్రాల క్రమంలో · {r} సమీక్ష అవసరం"
+  ],
+  "facts_all_docs": [
+   "Show all documents",
+   "అన్ని పత్రాలు చూపండి"
+  ],
+  "facts_open": [
+   "{n} facts waiting for review in your jurisdiction",
+   "మీ పరిధిలో సమీక్షకు {n} వాస్తవాలు"
+  ],
+  "facts_this_doc": [
+   "{n} facts in this document, in reading order · needing review: {r} · {t} in the case",
+   "ఈ పత్రంలో {n} వాస్తవాలు, చదివే క్రమంలో · {r} సమీక్ష అవసరం · కేసులో మొత్తం {t}"
+  ],
+  "facts_word": [
+   "facts",
+   "వాస్తవాలు"
+  ],
+  "fetched": [
+   "fetched",
+   "సేకరించిన తేదీ"
+  ],
+  "fir_date": [
+   "FIR date",
+   "FIR తేదీ"
+  ],
+  "flags": [
+   "Consistency checks — for review",
+   "సమన్వయ తనిఖీలు — సమీక్ష కోసం"
+  ],
+  "found_as": [
+   "Found as",
+   "ఇలా కనుగొనబడింది"
+  ],
+  "go_to": [
+   "Go to",
+   "వెళ్ళండి"
+  ],
+  "hero_caption": [
+   "NET003 — the coastal ring linking Amalapuram and Machilipatnam (collapsed view; review-pending identities marked).",
+   "NET003 — అమలాపురం, మచిలీపట్నంలను కలిపే తీర ప్రాంత ముఠా (సంక్షిప్త రూపం; సమీక్షలో ఉన్న గుర్తింపులు గుర్తించబడ్డాయి)."
+  ],
+  "hotspot_note": [
+   "Case points are offence locations matched to the village register. A hotspot is a prompt for patrol planning, not evidence.",
+   "కేసు బిందువులు గ్రామ రిజిస్టర్‌తో సరిపోల్చిన నేర స్థలాలు. హాట్‌స్పాట్ గస్తీ ప్రణాళికకు సూచన మాత్రమే, సాక్ష్యం కాదు."
+  ],
+  "hotspots_found": [
+   "{n} hotspots: at least 5 cases of one offence type within 1 km",
+   "{n} హాట్‌స్పాట్‌లు: 1 కి.మీ. లోపు ఒకే రకమైన కనీసం 5 కేసులు"
+  ],
+  "jur_all_test_stations": [
+   "the {n} stations in the test data",
+   "పరీక్షా డేటాలోని {n} స్టేషన్లు"
+  ],
+  "jurisdiction": [
+   "Jurisdiction",
+   "అధికార పరిధి"
+  ],
+  "language": [
+   "Language",
+   "భాష"
+  ],
+  "leads": [
+   "Leads — a single uncorroborated disclosure; verify before acting",
+   "సూచనలు — ఒకే ధృవీకరించని వెల్లడి; చర్యకు ముందు తనిఖీ చేయండి"
+  ],
+  "legal": [
+   "Suggested sections",
+   "సూచించిన సెక్షన్లు"
+  ],
+  "legal_counts": [
+   "{c} charging section(s) shown · {o} procedural, confiscation or conditional section(s) behind the switch",
+   "{c} అభియోగ సెక్షన్లు చూపబడ్డాయి · {o} విధానపరమైన, జప్తు లేదా షరతులతో కూడిన సెక్షన్లు స్విచ్ వెనుక ఉన్నాయి"
+  ],
+  "legal_note": [
+   "Only sections present in the verified statute index can be suggested. Suggestions support the officer; the charge is the officer's and the prosecutor's decision.",
+   "ధృవీకరించిన చట్ట సూచికలో ఉన్న సెక్షన్లు మాత్రమే సూచించబడతాయి. ఇవి అధికారికి సహాయం మాత్రమే; అభియోగం అధికారి, ప్రాసిక్యూటర్ నిర్ణయం."
+  ],
+  "legal_show_all": [
+   "Show procedural and confiscation sections",
+   "విధానపరమైన, జప్తు సెక్షన్లను కూడా చూపించు"
+  ],
+  "legend_graph": [
+   "solid line = link, dashed line = lead",
+   "గీత = లింక్, చుక్కల గీత = సూచన"
+  ],
+  "linked_elsewhere": [
+   "Linked records elsewhere",
+   "ఇతర చోట్ల అనుసంధానిత రికార్డులు"
+  ],
+  "links": [
+   "Links — corroborated (co-accused, shared vehicle / phone, or a disclosure seen in 2+ cases)",
+   "లింకులు — ధృవీకరించినవి (సహ నిందితులు, ఒకే వాహనం / ఫోన్, లేదా 2+ కేసుల్లో వెల్లడి)"
+  ],
+  "matched_spellings": [
+   "matched spellings",
+   "సరిపోలిన స్పెల్లింగ్‌లు"
+  ],
+  "members_hidden": [
+   "Members with records only outside your jurisdiction",
+   "మీ పరిధి వెలుపల మాత్రమే రికార్డులున్న సభ్యులు"
+  ],
+  "model_word": [
+   "model",
+   "మోడల్"
+  ],
+  "needs_review": [
+   "needs review",
+   "సమీక్ష అవసరం"
+  ],
+  "network": [
+   "Network",
+   "నెట్‌వర్క్"
+  ],
+  "network_pick": [
+   "Network",
+   "నెట్‌వర్క్"
+  ],
+  "networks_list": [
+   "Detected networks (3+ people) with members in your jurisdiction",
+   "మీ పరిధిలో సభ్యులున్న గుర్తించిన నెట్‌వర్క్‌లు (3+ మంది)"
+  ],
+  "new_value": [
+   "Corrected value",
+   "సరిచేసిన విలువ"
+  ],
+  "next": [
+   "Next ▶",
+   "తదుపరి ▶"
+  ],
+  "no_flags": [
+   "No consistency flags for this case.",
+   "ఈ కేసుకు సమన్వయ ఫ్లాగ్‌లు లేవు."
+  ],
+  "no_network": [
+   "Not part of a detected network.",
+   "గుర్తించిన నెట్‌వర్క్‌లో భాగం కాదు."
+  ],
+  "no_results": [
+   "No results in your jurisdiction.",
+   "మీ పరిధిలో ఫలితాలు లేవు."
+  ],
+  "not_found": [
+   "Not found.",
+   "కనుగొనబడలేదు."
+  ],
+  "not_scored": [
+   "Not scored — not an accused person in any case.",
+   "స్కోరు లేదు — ఏ కేసులోనూ నిందితుడు కాదు."
+  ],
+  "object_type": [
+   "Object type",
+   "వస్తువు రకం"
+  ],
+  "offence": [
+   "Offence type",
+   "నేర రకం"
+  ],
+  "offline_map": [
+   "Offline map (no internet needed)",
+   "ఆఫ్‌లైన్ మ్యాప్ (ఇంటర్నెట్ అవసరం లేదు)"
+  ],
+  "open": [
+   "Open",
+   "తెరవండి"
+  ],
+  "other_cases": [
+   "other cases in your jurisdiction",
+   "మీ పరిధిలోని ఇతర కేసులు"
+  ],
+  "p_ask": [
+   "Ask u-FIR",
+   "u-FIR ను అడగండి"
+  ],
+  "p_audit": [
+   "Audit log",
+   "ఆడిట్ లాగ్"
+  ],
+  "p_case": [
+   "Case",
+   "కేసు"
+  ],
+  "p_hotspots": [
+   "Hotspot map",
+   "హాట్‌స్పాట్ మ్యాప్"
+  ],
+  "p_networks": [
+   "Networks",
+   "నెట్‌వర్క్‌లు"
+  ],
+  "p_overview": [
+   "Overview",
+   "అవలోకనం"
+  ],
+  "p_person": [
+   "Person",
+   "వ్యక్తి"
+  ],
+  "p_review": [
+   "Review queue",
+   "సమీక్ష జాబితా"
+  ],
+  "p_search": [
+   "Search",
+   "శోధన"
+  ],
+  "page_no": [
+   "Page",
+   "పేజీ"
+  ],
+  "people_count": [
+   "{n} people",
+   "{n} మంది"
+  ],
+  "period": [
+   "Period",
+   "కాలం"
+  ],
+  "person_pick": [
+   "Person in your jurisdiction",
+   "మీ పరిధిలోని వ్యక్తి"
+  ],
+  "persons": [
+   "Persons",
+   "వ్యక్తులు"
+  ],
+  "persons_in_case": [
+   "Persons in this case",
+   "ఈ కేసులోని వ్యక్తులు"
+  ],
+  "prev": [
+   "◀ Previous",
+   "◀ మునుపటి"
+  ],
+  "r_cards": [
+   "Identity cards",
+   "గుర్తింపు కార్డులు"
+  ],
+  "r_facts": [
+   "Low-confidence facts",
+   "తక్కువ విశ్వసనీయత వాస్తవాలు"
+  ],
+  "rank": [
+   "rank {r} of {n} scored persons in the district",
+   "జిల్లాలో స్కోరు ఉన్న {n} మందిలో {r}వ స్థానం"
+  ],
+  "reason": [
+   "Reason (written to the audit log)",
+   "కారణం (ఆడిట్ లాగ్‌లో నమోదవుతుంది)"
+  ],
+  "record": [
+   "Record decision",
+   "నిర్ణయాన్ని నమోదు చేయండి"
+  ],
+  "recorded": [
+   "Decision recorded in the audit log (entry #{seq}).",
+   "నిర్ణయం ఆడిట్ లాగ్‌లో నమోదైంది (ఎంట్రీ #{seq})."
+  ],
+  "register_footer": [
+   "Department test data: accused pseudonymised, personal details masked",
+   "శాఖ పరీక్షా డేటా: నిందితుల పేర్లు మారుపేర్లతో, వ్యక్తిగత వివరాలు మరుగుపరచబడ్డాయి"
+  ],
+  "reject": [
+   "Reject",
+   "తిరస్కరించండి"
+  ],
+  "restricted_note": [
+   "No content from this record is shown in your jurisdiction. Ask the District office for access.",
+   "ఈ రికార్డులోని ఏ వివరాలూ మీ పరిధిలో చూపబడవు. అనుమతి కోసం జిల్లా కార్యాలయాన్ని సంప్రదించండి."
+  ],
+  "restricted_title": [
+   "Outside your jurisdiction",
+   "మీ అధికార పరిధి వెలుపల"
+  ],
+  "risk_details": [
+   "Details: model weights",
+   "వివరాలు: మోడల్ బరువులు"
+  ],
+  "risk_details_note": [
+   "How much each factor raises the score (log-odds), the value behind it, and the model version. For audit and contest; not needed for daily use.",
+   "ప్రతి అంశం స్కోరును ఎంత పెంచుతుందో (log-odds), దాని విలువ, మోడల్ వెర్షన్. ఆడిట్ / సవాలు కోసం; రోజువారీ పనికి అవసరం లేదు."
+  ],
+  "risk_title": [
+   "Reoffending risk — decision support",
+   "మళ్లీ నేరం చేసే ప్రమాదం — నిర్ణయ సహాయం"
+  ],
+  "roles": [
+   "Roles",
+   "పాత్రలు"
+  ],
+  "same_person": [
+   "Same person",
+   "ఒకే వ్యక్తి"
+  ],
+  "score": [
+   "score",
+   "స్కోరు"
+  ],
+  "score_record": [
+   "score record #{n}",
+   "స్కోరు రికార్డు #{n}"
+  ],
+  "search_box": [
+   "Search cases and persons — any spelling, initials or Telugu script",
+   "కేసులు, వ్యక్తులను వెతకండి — ఏ స్పెల్లింగ్, ఇనీషియల్స్ లేదా తెలుగు లిపిలోనైనా"
+  ],
+  "search_btn": [
+   "Search",
+   "వెతకండి"
+  ],
+  "search_help": [
+   "Case ID, Cr. No., station, vehicle or phone number, words in the documents, or a name.",
+   "కేసు ID, క్రైమ్ నం., స్టేషన్, వాహనం / ఫోన్ నంబర్, పత్రాల్లోని పదాలు లేదా పేరు."
+  ],
+  "sign_in": [
+   "Sign in as (demo users)",
+   "ఇలా లాగిన్ అవ్వండి (డెమో వినియోగదారులు)"
+  ],
+  "source": [
+   "Official source",
+   "అధికారిక మూలం"
+  ],
+  "spellings": [
+   "Spellings in your records",
+   "మీ రికార్డుల్లోని స్పెల్లింగ్‌లు"
+  ],
+  "station": [
+   "Station",
+   "స్టేషన్"
+  ],
+  "stations": [
+   "Stations in scope",
+   "పరిధిలోని స్టేషన్లు"
+  ],
+  "statute_text": [
+   "Statute text (verified)",
+   "చట్ట పాఠం (ధృవీకరించినది)"
+  ],
+  "summary": [
+   "Summary",
+   "సారాంశం"
+  ],
+  "summary_tl": [
+   "Summary & timeline",
+   "సారాంశం & కాలక్రమం"
+  ],
+  "synthetic_footer": [
+   "Prototype on synthetic data — no real case records used",
+   "కృత్రిమ డేటాపై నమూనా — నిజమైన కేసు రికార్డులు వాడలేదు"
+  ],
+  "text_hash": [
+   "text fingerprint (sha256)",
+   "పాఠం వేలిముద్ర (sha256)"
+  ],
+  "timeline": [
+   "Timeline",
+   "కాలక్రమం"
+  ],
+  "top_factors": [
+   "Top factors (each can be contested)",
+   "ప్రధాన అంశాలు (ప్రతిదాన్ని సవాలు చేయవచ్చు)"
+  ],
+  "try": [
+   "Try",
+   "ప్రయత్నించండి"
+  ],
+  "unsure": [
+   "Unsure — keep in queue",
+   "ఖచ్చితంగా తెలియదు — జాబితాలో ఉంచండి"
+  ],
+  "verify": [
+   "Verify chain",
+   "చైన్‌ను ధృవీకరించండి"
+  ],
+  "visible_rows": [
+   "{v} entries in your jurisdiction · {h} outside it (not shown)",
+   "మీ పరిధిలో {v} ఎంట్రీలు · పరిధి వెలుపల {h} (చూపబడవు)"
+  ],
+  "why": [
+   "Why suggested",
+   "ఎందుకు సూచించారు"
+  ],
+  "why_low": [
+   "Why it needs a look",
+   "ఎందుకు పరిశీలించాలి"
+  ]
+ },
+ "TIER_TE": {
+  "conditional": [
+   "conditional",
+   "షరతులతో"
+  ],
+  "core": [
+   "core",
+   "ప్రధాన"
+  ],
+  "procedural": [
+   "procedural",
+   "ప్రక్రియ"
+  ]
+ },
+ "V2": {
+  "a_action": [
+   "Action",
+   "చర్య"
+  ],
+  "a_actor": [
+   "Actor",
+   "చేసినవారు"
+  ],
+  "a_detail": [
+   "Recorded detail",
+   "నమోదైన వివరం"
+  ],
+  "a_event": [
+   "Event",
+   "ఘటన"
+  ],
+  "a_object": [
+   "Object",
+   "అంశం"
+  ],
+  "a_role": [
+   "Role",
+   "హోదా"
+  ],
+  "a_seq": [
+   "Entry",
+   "ఎంట్రీ"
+  ],
+  "a_time": [
+   "Time (UTC)",
+   "సమయం (UTC)"
+  ],
+  "ai_2025": [
+   "2025 (tuning)",
+   "2025 (సర్దుబాటు)"
+  ],
+  "ai_2026": [
+   "2026 (tested once)",
+   "2026 (ఒకసారి పరీక్ష)"
+  ],
+  "ai_component": [
+   "Component",
+   "భాగం"
+  ],
+  "ai_inputs": [
+   "Inputs",
+   "ఇన్‌పుట్‌లు"
+  ],
+  "ai_limits": [
+   "Limits",
+   "పరిమితులు"
+  ],
+  "ai_method": [
+   "Method",
+   "పద్ధతి"
+  ],
+  "ai_never": [
+   "Never uses",
+   "ఎప్పుడూ వాడనివి"
+  ],
+  "ai_not_shown": [
+   "{n} of {m} components did not pass, are switched off or are a study only. They are listed with the reason.",
+   "{m} భాగాల్లో {n} ప్రమాణం అందుకోలేదు, ఆపివేశాం లేదా అధ్యయనం మాత్రమే. వాటిని కారణంతో సహా చూపించాం."
+  ],
+  "ai_only": [
+   "Only those that did not pass or are off",
+   "ప్రమాణం అందుకోనివి లేదా ఆపివేసినవి మాత్రమే"
+  ],
+  "ai_status": [
+   "Status",
+   "స్థితి"
+  ],
+  "ai_title": [
+   "AI components: what each one does, how it was tested, and what it never uses",
+   "AI భాగాలు: ప్రతిదీ ఏమి చేస్తుంది, ఎలా పరీక్షించాం, ఏమి ఎప్పుడూ వాడదు"
+  ],
+  "all": [
+   "All",
+   "అన్నీ"
+  ],
+  "all_districts": [
+   "All districts",
+   "అన్ని జిల్లాలు"
+  ],
+  "all_offences": [
+   "All offences",
+   "అన్ని నేరాలు"
+  ],
+  "all_stations": [
+   "All {n} stations",
+   "మొత్తం {n} స్టేషన్లు"
+  ],
+  "ask_empty": [
+   "Ask a question, or pick one of the suggestions.",
+   "ఒక ప్రశ్న అడగండి, లేదా సూచనల్లో ఒకదాన్ని ఎంచుకోండి."
+  ],
+  "ask_intro": [
+   "Answers come from the register, only from what your role may see. Every question and answer is recorded in the audit log. No language model is used.",
+   "జవాబులు రిజిస్టర్ నుండి, మీ హోదాకు కనిపించే వాటి నుండి మాత్రమే వస్తాయి. ప్రతి ప్రశ్న, జవాబు ఆడిట్ లాగ్‌లో నమోదవుతుంది. భాషా మోడల్ వాడటం లేదు."
+  ],
+  "ask_logged": [
+   "Answered from the register, inside your scope · audit entry {n}",
+   "రిజిస్టర్ నుండి, మీ పరిధిలో జవాబు · ఆడిట్ ఎంట్రీ {n}"
+  ],
+  "ask_logged_rules": [
+   "Answered from the Department's Act and rule texts · audit entry {n}",
+   "శాఖ చట్టం, నియమాల పాఠ్యం నుండి సమాధానం · ఆడిట్ ఎంట్రీ {n}"
+  ],
+  "ask_open": [
+   "Open a case from this answer",
+   "ఈ జవాబులోని కేసును తెరువు"
+  ],
+  "ask_p22_hint": [
+   "You can also ask about: pending arrests, cases with no named accused, repeat accused, register checks, where next, belts, movement, co-accused groups, spike alerts, charging for a case, forms for a case, a station scorecard, or what changed this week.",
+   "ఇవి కూడా అడగవచ్చు: పెండింగ్ అరెస్టులు, నిందితుడి పేరు లేని కేసులు, పునరావృత నిందితులు, రిజిస్టర్ తనిఖీలు, తదుపరి ఎక్కడ, తయారీ ప్రాంతాలు, కదలిక, సహ నిందితుల గుంపులు, పెరుగుదల హెచ్చరికలు, ఒక కేసుకు ఛార్జింగ్, ఒక కేసుకు ఫారాలు, స్టేషన్ స్కోర్‌కార్డ్, లేదా ఈ వారం ఏమి మారింది."
+  ],
+  "ask_placeholder": [
+   "Ask in English or Telugu…",
+   "ఇంగ్లీష్ లేదా తెలుగులో అడగండి…"
+  ],
+  "ask_rows": [
+   "Showing {a} of {n} rows.",
+   "{n} వరుసల్లో {a} చూపిస్తున్నాం."
+  ],
+  "ask_scope": [
+   "Scope: {s}",
+   "పరిధి: {s}"
+  ],
+  "ask_toast": [
+   "Question logged · audit entry {n}",
+   "ప్రశ్న నమోదైంది · ఆడిట్ ఎంట్రీ {n}"
+  ],
+  "ask_try": [
+   "Try",
+   "ప్రయత్నించండి"
+  ],
+  "ask_unknown": [
+   "u-FIR did not recognise this question. Try one of the suggestions.",
+   "u-FIR ఈ ప్రశ్నను గుర్తించలేదు. సూచనల్లో ఒకదాన్ని ప్రయత్నించండి."
+  ],
+  "audit_head": [
+   "Audit log",
+   "ఆడిట్ లాగ్"
+  ],
+  "audit_n": [
+   "{n} entries visible to you · newest first",
+   "మీకు కనిపించే ఎంట్రీలు {n} · కొత్తవి ముందు"
+  ],
+  "back": [
+   "Back",
+   "వెనుకకు"
+  ],
+  "back_to": [
+   "Back to {x}",
+   "వెనుకకు: {x}"
+  ],
+  "bl_belts": [
+   "Belts: {n}",
+   "తయారీ ప్రాంతాలు: {n}"
+  ],
+  "bl_cases": [
+   "Manufacturing cases",
+   "తయారీ కేసులు"
+  ],
+  "bl_litres": [
+   "Wash (litres)",
+   "ఊట (లీటర్లు)"
+  ],
+  "bl_mandal": [
+   "Mandal",
+   "మండలం"
+  ],
+  "bl_noacc": [
+   "No named accused",
+   "నిందితుడి పేరు లేనివి"
+  ],
+  "bl_note": [
+   "A belt is a mandal where, in the 12 months to {d}, 3 or more villages each have 3 or more wash or black-jaggery cases. Village names are used, not coordinates. An area for review, not a finding about any person.",
+   "{d} వరకు 12 నెలల్లో, 3 లేదా అంతకంటే ఎక్కువ గ్రామాల్లో ఒక్కొక్కదానిలో 3 లేదా అంతకంటే ఎక్కువ ఊట లేదా నల్ల బెల్లం కేసులున్న మండలాన్ని తయారీ ప్రాంతంగా చూపుతున్నాం. గ్రామాల పేర్లు వాడాం, కోఆర్డినేట్‌లు కాదు. ఇది సమీక్షించాల్సిన ప్రాంతం; ఏ వ్యక్తి గురించిన నిర్ధారణ కాదు."
+  ],
+  "bl_persist": [
+   "Check, all 14 stations: the mandals that were belts in 2025 held {a}% of 2025 manufacturing cases and {b}% of 2026 cases ({c}% and {d}% of the wash litres).",
+   "తనిఖీ, మొత్తం 14 స్టేషన్లు: 2025లో తయారీ ప్రాంతాలుగా ఉన్న మండలాల్లో 2025 తయారీ కేసుల్లో {a}%, 2026 కేసుల్లో {b}% ఉన్నాయి (ఊట లీటర్లలో {c}%, {d}%)."
+  ],
+  "bl_v": [
+   "Villages",
+   "గ్రామాలు"
+  ],
+  "bl_v3": [
+   "Villages with 3+ cases",
+   "3+ కేసులున్న గ్రామాలు"
+  ],
+  "bl_village": [
+   "Village",
+   "గ్రామం"
+  ],
+  "bl_villages": [
+   "Villages, 12 months to {d}",
+   "గ్రామాలు, {d} వరకు 12 నెలలు"
+  ],
+  "blank": [
+   "to be filled by officer",
+   "అధికారి నింపాలి"
+  ],
+  "by_month": [
+   "Cases per month",
+   "నెలవారీ కేసులు"
+  ],
+  "by_offence": [
+   "By offence type",
+   "నేర రకం వారీగా"
+  ],
+  "by_station": [
+   "By station — click a row to go to that station",
+   "స్టేషన్ వారీగా — ఆ స్టేషన్‌కు వెళ్లడానికి వరుసను క్లిక్ చేయండి"
+  ],
+  "c_accused": [
+   "Accused",
+   "నిందితులు"
+  ],
+  "c_arrested": [
+   "Arrested",
+   "అరెస్టు"
+  ],
+  "c_cases": [
+   "Cases",
+   "కేసులు"
+  ],
+  "c_common": [
+   "Most stations charge",
+   "ఎక్కువ స్టేషన్లు నమోదు చేసేది"
+  ],
+  "c_crno": [
+   "Cr. No.",
+   "క్రైమ్ నం."
+  ],
+  "c_date": [
+   "Date",
+   "తేదీ"
+  ],
+  "c_district": [
+   "District",
+   "జిల్లా"
+  ],
+  "c_kg": [
+   "Kg",
+   "కిలోలు"
+  ],
+  "c_litres": [
+   "Litres",
+   "లీటర్లు"
+  ],
+  "c_locality": [
+   "Locality",
+   "ప్రాంతం"
+  ],
+  "c_month": [
+   "Month",
+   "నెల"
+  ],
+  "c_mostly": [
+   "Station mostly charges",
+   "స్టేషన్ ఎక్కువగా నమోదు చేసేది"
+  ],
+  "c_ncases": [
+   "Cases in scope",
+   "పరిధిలోని కేసులు"
+  ],
+  "c_offence": [
+   "Offence type",
+   "నేర రకం"
+  ],
+  "c_pattern": [
+   "Charged as",
+   "నమోదు చేసిన సెక్షన్లు"
+  ],
+  "c_person": [
+   "Accused (pseudonymised)",
+   "నిందితుడు (మారుపేరు)"
+  ],
+  "c_priority": [
+   "Priority",
+   "ప్రాధాన్యత"
+  ],
+  "c_rank": [
+   "Rank",
+   "ర్యాంక్"
+  ],
+  "c_recent": [
+   "Last 90 days",
+   "గత 90 రోజులు"
+  ],
+  "c_share": [
+   "Share 2025",
+   "2025 వాటా"
+  ],
+  "c_station": [
+   "Station",
+   "స్టేషన్"
+  ],
+  "c_to_arrest": [
+   "To be arrested",
+   "అరెస్టు చేయాలి"
+  ],
+  "c_vehicle": [
+   "Vehicle",
+   "వాహనం"
+  ],
+  "case": [
+   "Case",
+   "కేసు"
+  ],
+  "case_forms_hint": [
+   "FIR, charge sheet and vehicle confiscation forms are on each case: open a case and choose “Department forms”.",
+   "ఎఫ్‌ఐఆర్, ఛార్జ్ షీట్, వాహన జప్తు ఫారాలు ప్రతి కేసులో ఉంటాయి: కేసు తెరిచి “శాఖ ఫారాలు” ఎంచుకోండి."
+  ],
+  "cases_head": [
+   "Cases in your scope",
+   "మీ పరిధిలోని కేసులు"
+  ],
+  "cases_n": [
+   "{n} cases shown",
+   "{n} కేసులు చూపబడ్డాయి"
+  ],
+  "cf_done": [
+   "{n} forms generated and recorded as one audit entry, {s} (counts only, no content).",
+   "{n} ఫారాలు తయారయ్యాయి; ఒకే ఆడిట్ ఎంట్రీ {s}గా నమోదైంది (లెక్కలు మాత్రమే)."
+  ],
+  "cf_download": [
+   "Download .zip",
+   ".zip డౌన్‌లోడ్"
+  ],
+  "cf_head": [
+   "Case file",
+   "కేసు ఫైల్"
+  ],
+  "cf_make": [
+   "Generate the case file (.zip)",
+   "కేసు ఫైల్ తయారు చేయి (.zip)"
+  ],
+  "cf_note": [
+   "Every form that applies to this case, pre-filled, in one zip. Writes one audit entry for the batch (counts only).",
+   "ఈ కేసుకు వర్తించే ప్రతి ఫారం, ముందుగా నింపి, ఒకే జిప్‌లో. మొత్తం బ్యాచ్‌కు ఒకే ఆడిట్ ఎంట్రీ నమోదవుతుంది (లెక్కలు మాత్రమే)."
+  ],
+  "charged_head": [
+   "Charged in the register",
+   "రిజిస్టర్‌లో నమోదైన అభియోగం"
+  ],
+  "ck_as_of": [
+   "Register up to {d}",
+   "రిజిస్టర్ {d} వరకు"
+  ],
+  "ck_charging": [
+   "Charging practice",
+   "సెక్షన్ల వాడుక"
+  ],
+  "ck_coords": [
+   "Shared coordinates",
+   "ఒకే కోఆర్డినేట్‌లు"
+  ],
+  "ck_for_station": [
+   "For the station to review.",
+   "స్టేషన్ సమీక్ష కోసం."
+  ],
+  "ck_habitual": [
+   "Repeat accused (3+ in 12 months)",
+   "పునరావృత నిందితులు (12 నెలల్లో 3+)"
+  ],
+  "ck_health": [
+   "Register health",
+   "రిజిస్టర్ స్థితి"
+  ],
+  "ck_health_note": [
+   "Counts of each check, for the station to review. Nothing here is called an error; stations are not ranked or scored.",
+   "ప్రతి తనిఖీ లెక్కలు, స్టేషన్ సమీక్ష కోసం. ఇక్కడ దేనినీ తప్పు అని అనడం లేదు; స్టేషన్లకు ర్యాంకులు లేదా స్కోర్లు లేవు."
+  ],
+  "ck_intro": [
+   "Lists for review, never conclusions. Persons are pseudonymised records. Viewing these lists is not logged.",
+   "ఇవి సమీక్ష కోసం జాబితాలు మాత్రమే, నిర్ధారణలు కావు. వ్యక్తులు మారుపేర్లతో ఉన్న రికార్డులు. ఈ జాబితాలను చూడటం లాగ్‌లో నమోదు కాదు."
+  ],
+  "ck_leads": [
+   "Leads: no named accused",
+   "ఆధారాలు: నిందితుడి పేరు లేని కేసులు"
+  ],
+  "ck_missing": [
+   "The review lists have not been built for this store. In a terminal, in the project folder, run: python -m src.insights.build",
+   "ఈ స్టోర్‌కు సమీక్ష జాబితాలు ఇంకా తయారు కాలేదు. ప్రాజెక్ట్ ఫోల్డర్‌లో టెర్మినల్‌లో ఇది నడపండి: python -m src.insights.build"
+  ],
+  "ck_pending": [
+   "Pending arrests",
+   "పెండింగ్ అరెస్టులు"
+  ],
+  "ck_quantity": [
+   "Quantity check",
+   "పరిమాణ తనిఖీ"
+  ],
+  "ck_stale": [
+   "The review lists were built from a different register. Rebuild them: python -m src.insights.build",
+   "సమీక్ష జాబితాలు వేరే రిజిస్టర్ నుండి తయారయ్యాయి. మళ్లీ తయారు చేయండి: python -m src.insights.build"
+  ],
+  "ck_substance": [
+   "Substance check",
+   "పదార్థ తనిఖీ"
+  ],
+  "ck_title": [
+   "Review lists and register checks",
+   "సమీక్ష జాబితాలు, రిజిస్టర్ తనిఖీలు"
+  ],
+  "ckl_applies": [
+   "Applies",
+   "వర్తిస్తుంది"
+  ],
+  "ckl_doc": [
+   "Document",
+   "పత్రం"
+  ],
+  "ckl_filled": [
+   "Pre-filled",
+   "ముందుగా నింపినవి"
+  ],
+  "ckl_gen": [
+   "Generated (audit entry)",
+   "తయారైంది (ఆడిట్ ఎంట్రీ)"
+  ],
+  "ckl_head": [
+   "Documents u-FIR can prepare",
+   "u-FIR తయారు చేయగల పత్రాలు"
+  ],
+  "ckl_in_file": [
+   "in case file, entry {s}",
+   "కేసు ఫైల్‌లో, ఎంట్రీ {s}"
+  ],
+  "ckl_never": [
+   "Never pre-filled",
+   "ఎప్పుడూ నింపనివి"
+  ],
+  "ckl_no": [
+   "No",
+   "కాదు"
+  ],
+  "ckl_note": [
+   "What the register can pre-fill for each document. This list does not say which documents the law requires. Opening it writes nothing.",
+   "ప్రతి పత్రంలో రిజిస్టర్ నుండి ముందుగా నింపగలిగేది. చట్టప్రకారం ఏ పత్రాలు అవసరమో ఈ జాబితా చెప్పదు. దీన్ని తెరవడం వల్ల ఏదీ నమోదు కాదు."
+  ],
+  "ckl_officer": [
+   "For the officer",
+   "అధికారి నింపాల్సినవి"
+  ],
+  "ckl_why_arrest": [
+   "needs an accused listed as arrested",
+   "అరెస్టయినట్లు నమోదైన నిందితుడు ఉండాలి"
+  ],
+  "ckl_why_named": [
+   "needs a named accused",
+   "పేరున్న నిందితుడు ఉండాలి"
+  ],
+  "ckl_why_station": [
+   "prepared per station and month, not per case",
+   "స్టేషన్, నెల వారీగా తయారవుతుంది; కేసు వారీగా కాదు"
+  ],
+  "ckl_why_toarrest": [
+   "needs an accused listed as to be arrested",
+   "అరెస్టు చేయాల్సినవారిగా నమోదైన నిందితుడు ఉండాలి"
+  ],
+  "ckl_why_vehicle": [
+   "needs a seized vehicle",
+   "స్వాధీనం చేసుకున్న వాహనం ఉండాలి"
+  ],
+  "clear": [
+   "Clear selection",
+   "ఎంపిక తీసివేయి"
+  ],
+  "cls_bottled": [
+   "Bottled liquor / beer",
+   "సీసా మద్యం / బీర్"
+  ],
+  "cls_ganja": [
+   "Ganja / narcotics",
+   "గంజాయి / మాదకద్రవ్యాలు"
+  ],
+  "cls_illicit": [
+   "Illicitly distilled liquor",
+   "నాటుసారా"
+  ],
+  "cls_jaggery": [
+   "Black jaggery",
+   "నల్ల బెల్లం"
+  ],
+  "cls_spirit": [
+   "Spirit",
+   "స్పిరిట్"
+  ],
+  "cls_toddy": [
+   "Toddy",
+   "కల్లు"
+  ],
+  "cls_wash": [
+   "Fermented jaggery wash",
+   "బెల్లం ఊట"
+  ],
+  "co_cases_at": [
+   "Cases at this point",
+   "ఈ పాయింట్‌లోని కేసులు"
+  ],
+  "co_head": [
+   "Shared points: {n}; cases on them: {k}",
+   "{k} కేసులున్న ఉమ్మడి పాయింట్లు: {n}"
+  ],
+  "co_heavy": [
+   "Only points with 5 or more cases",
+   "5 లేదా అంతకంటే ఎక్కువ కేసులున్న పాయింట్లు మాత్రమే"
+  ],
+  "co_kind": [
+   "Kind",
+   "రకం"
+  ],
+  "co_lat": [
+   "Latitude",
+   "అక్షాంశం"
+  ],
+  "co_lon": [
+   "Longitude",
+   "రేఖాంశం"
+  ],
+  "co_note": [
+   "Shared coordinates for the station to review. The same latitude and longitude is recorded for these cases. Where the cases are in different villages, the coordinate is not the scene. u-FIR cannot say whether a coordinate is correct, only that it is shared.",
+   "స్టేషన్ సమీక్ష కోసం ఒకే కోఆర్డినేట్‌లు. ఈ కేసులకు ఒకే అక్షాంశం, రేఖాంశం నమోదయ్యాయి. కేసులు వేర్వేరు గ్రామాలవైతే ఆ కోఆర్డినేట్ సంఘటన స్థలం కాదు. కోఆర్డినేట్ సరైనదా కాదా అని u-FIR చెప్పలేదు; అది ఉమ్మడిగా ఉందని మాత్రమే చెప్పగలదు."
+  ],
+  "co_one": [
+   "one village",
+   "ఒకే గ్రామం"
+  ],
+  "co_partial": [
+   "partly outside your scope",
+   "కొంత మీ పరిధి వెలుపల"
+  ],
+  "co_period": [
+   "Period",
+   "కాలం"
+  ],
+  "co_several": [
+   "several villages",
+   "పలు గ్రామాలు"
+  ],
+  "co_villages": [
+   "Villages",
+   "గ్రామాలు"
+  ],
+  "cp_across": [
+   "Across stations",
+   "అన్ని స్టేషన్లలో"
+  ],
+  "cp_charged": [
+   "Charged",
+   "వాడిన సెక్షన్లు"
+  ],
+  "cp_head": [
+   "Charging practice for cases like this",
+   "ఇలాంటి కేసుల్లో సెక్షన్ల వాడుక"
+  ],
+  "cp_list_head": [
+   "Cases charged differently from most cases like them: {n} of {m}",
+   "ఇలాంటి చాలా కేసులకు భిన్నంగా సెక్షన్లు వాడిన కేసులు: {m}లో {n}"
+  ],
+  "cp_list_note": [
+   "For legal-cell review, not an error. A case is listed when cases like it were charged its way less than {k}% of the time. 2026 test, run once: the pattern most often charged was the one actually charged in {a}% of cases, against {b}% for the commonest pattern of the offence type.",
+   "లీగల్ సెల్ సమీక్ష కోసం; ఇది తప్పు కాదు. ఇలాంటి కేసుల్లో {k}% కంటే తక్కువ సందర్భాల్లో మాత్రమే ఇలా సెక్షన్లు వాడినప్పుడు కేసు జాబితాలో ఉంటుంది. 2026 పరీక్ష, ఒక్కసారి: ఎక్కువగా వాడే నమూనా నిజంగా వాడినదే అయిన కేసులు {a}%; నేర రకానికి సాధారణ నమూనాతో ఇది {b}%."
+  ],
+  "cp_list_note2": [
+   "For legal-cell review, not an error. A case is listed when cases like it were charged its way, at section level, less than {k}% of the time. 2026 test, run once, compared at section level: the sections most often charged were the ones actually charged in {a}% of cases, against {b}% for the commonest sections of the offence type in 2025 and {r}% for a plain count of recent cases at the station; outside duty-paid liquor {c}% against {d}%. A plain recent count does about as well as the model.",
+   "లీగల్ సెల్ సమీక్ష కోసం; ఇది తప్పు కాదు. ఇలాంటి కేసుల్లో సెక్షన్ స్థాయిలో {k}% కంటే తక్కువ సందర్భాల్లో మాత్రమే ఇలా వాడినప్పుడు కేసు జాబితాలో ఉంటుంది. 2026 పరీక్ష, ఒక్కసారి, సెక్షన్ స్థాయిలో పోలిక: ఎక్కువగా వాడే సెక్షన్లే నిజంగా వాడినవి అయిన కేసులు {a}%; 2025లో నేర రకానికి సాధారణ సెక్షన్లతో {b}%, స్టేషన్‌లో ఇటీవలి కేసుల సాధారణ లెక్కతో {r}%; డ్యూటీ పెయిడ్ మద్యం మినహా {c}%, పోలికగా {d}%. ఇటీవలి కేసుల సాధారణ లెక్క కూడా మోడల్‌తో దాదాపు సమానం."
+  ],
+  "cp_note": [
+   "What officers charged in cases like this one, learned from 2025 cases. Charging practice, for legal-cell review; not a legal opinion.",
+   "ఇలాంటి కేసుల్లో అధికారులు వాడిన సెక్షన్లు, 2025 కేసుల నుండి నేర్చుకున్నవి. ఇది వాడుక వివరణ, లీగల్ సెల్ సమీక్ష కోసం; న్యాయ అభిప్రాయం కాదు."
+  ],
+  "cp_note2": [
+   "What officers charged in cases like this one, learned from 2025 cases and shown at section level, because the register changed how it writes sections in June 2025. Charging practice, for legal-cell review; not a legal opinion.",
+   "ఇలాంటి కేసుల్లో అధికారులు వాడిన సెక్షన్లు, 2025 కేసుల నుండి నేర్చుకున్నవి; జూన్ 2025లో రిజిస్టర్‌లో సెక్షన్లు రాసే పద్ధతి మారినందున సెక్షన్ స్థాయిలో చూపిస్తున్నాం. ఇది వాడుక వివరణ, లీగల్ సెల్ సమీక్ష కోసం; న్యాయ అభిప్రాయం కాదు."
+  ],
+  "cp_share": [
+   "Share charged this way (%)",
+   "ఇలా వాడిన వాటా (%)"
+  ],
+  "cp_station": [
+   "At this station",
+   "ఈ స్టేషన్‌లో"
+  ],
+  "cp_this": [
+   "This case was charged as {c}; cases like it were charged that way {p}% of the time.",
+   "ఈ కేసులో వాడినవి: {c}; ఇలాంటి కేసుల్లో {p}% సందర్భాల్లో ఇలాగే వాడారు."
+  ],
+  "cp_usual": [
+   "Usual for cases like it",
+   "ఇలాంటి కేసుల్లో సాధారణం"
+  ],
+  "des_none": [
+   "No I.D. liquor case of this station falls in this period.",
+   "ఈ కాలంలో ఈ స్టేషన్‌కు నాటు సారా కేసులు లేవు."
+  ],
+  "des_open": [
+   "Open the proposal",
+   "ప్రతిపాదనను తెరువు"
+  ],
+  "des_rows": [
+   "{n} I.D. liquor cases · {l} litres in total (the sum of the rows)",
+   "{n} నాటు సారా కేసులు · మొత్తం {l} లీటర్లు (వరుసల మొత్తం)"
+  ],
+  "dg_entered": [
+   "Villages that entered the where-next list (first 20): {n}",
+   "తదుపరి-ఎక్కడ జాబితాలోకి (మొదటి 20) కొత్తగా వచ్చిన గ్రామాలు: {n}"
+  ],
+  "dg_joined": [
+   "People who joined the list this week: {n}.",
+   "ఈ వారం జాబితాలో కొత్తగా చేరినవారు: {n}."
+  ],
+  "dg_mark": [
+   "Mark passed (days)",
+   "దాటిన గడువు (రోజులు)"
+  ],
+  "dg_none": [
+   "None this week.",
+   "ఈ వారం ఏవీ లేవు."
+  ],
+  "dg_note": [
+   "A description of what changed in that week. Nothing here is a forecast.",
+   "ఆ వారంలో ఏమి మారిందో వివరణ. ఇక్కడ ఏదీ అంచనా కాదు."
+  ],
+  "dg_pending": [
+   "Pending arrests that passed 90, 180 or 365 days: {n}",
+   "90, 180 లేదా 365 రోజులు దాటిన పెండింగ్ అరెస్టులు: {n}"
+  ],
+  "dg_repeat": [
+   "New cases for people already on the repeat-accused list: {n}",
+   "పునరావృత నిందితుల జాబితాలో ఇప్పటికే ఉన్నవారిపై కొత్త కేసులు: {n}"
+  ],
+  "dg_spikes": [
+   "New spike alerts: {n}",
+   "కొత్త పెరుగుదల హెచ్చరికలు: {n}"
+  ],
+  "dg_week": [
+   "Latest week in the register: {a} to {b}.",
+   "రిజిస్టర్‌లో చివరి వారం: {a} నుంచి {b}."
+  ],
+  "differs": [
+   "{n} station–offence pairs differ from the common practice — for legal-cell review, not reported as errors",
+   "{n} స్టేషన్–నేర జతలు సాధారణ పద్ధతికి భిన్నంగా ఉన్నాయి — న్యాయ విభాగ సమీక్ష కోసం; తప్పులుగా చూపడం లేదు"
+  ],
+  "district": [
+   "District",
+   "జిల్లా"
+  ],
+  "doc_head": [
+   "Register row as stored (personal details masked)",
+   "నిల్వ చేసిన రిజిస్టర్ వరుస (వ్యక్తిగత వివరాలు మరుగుపరచబడ్డాయి)"
+  ],
+  "download": [
+   "Download .docx",
+   ".docx డౌన్‌లోడ్"
+  ],
+  "ev_ai": [
+   "u-FIR outputs",
+   "u-FIR ఫలితాలు"
+  ],
+  "ev_all": [
+   "All",
+   "అన్నీ"
+  ],
+  "ev_officer": [
+   "Officer actions",
+   "అధికారి చర్యలు"
+  ],
+  "ev_query": [
+   "Questions",
+   "ప్రశ్నలు"
+  ],
+  "ex_done": [
+   "{r} rows exported and recorded as audit entry {n}.",
+   "{r} వరుసలు ఎగుమతి అయ్యాయి; ఆడిట్ నమోదు {n} గా రికార్డ్ అయింది."
+  ],
+  "ex_download": [
+   "Download {f}",
+   "{f} డౌన్‌లోడ్"
+  ],
+  "ex_format": [
+   "Format",
+   "ఫార్మాట్"
+  ],
+  "ex_head": [
+   "Export a list",
+   "జాబితా ఎగుమతి"
+  ],
+  "ex_hq": [
+   "This list is shown to HQ only.",
+   "ఈ జాబితా ప్రధాన కార్యాలయానికి మాత్రమే కనిపిస్తుంది."
+  ],
+  "ex_list": [
+   "List",
+   "జాబితా"
+  ],
+  "ex_make": [
+   "Prepare the export",
+   "ఎగుమతి సిద్ధం చేయి"
+  ],
+  "ex_note": [
+   "Masked CSV or Excel of the rows you may see, as on the screen. One audit entry per export: list, format and row count, never the content.",
+   "మీరు చూడగలిగే వరుసల మాస్క్ చేసిన CSV లేదా Excel, స్క్రీన్‌పై ఉన్నట్లే. ప్రతి ఎగుమతికి ఒక ఆడిట్ నమోదు: జాబితా, ఫార్మాట్, వరుసల సంఖ్య; విషయం ఎప్పుడూ కాదు."
+  ],
+  "f20_accused": [
+   "For accused",
+   "ఏ నిందితుడికి"
+  ],
+  "f20_form": [
+   "Form",
+   "ఫారం"
+  ],
+  "f20_head": [
+   "More Department forms",
+   "మరిన్ని శాఖ ఫారాలు"
+  ],
+  "f20_note": [
+   "Filled in place on the Department's own blank forms, from the register only. Never pre-filled: caste, age, phone numbers, a relative's name, and how the detection was made. You choose the accused a form is for; u-FIR does not decide who is arrested or who gets a notice.",
+   "శాఖ సొంత ఖాళీ ఫారాల్లోనే, రిజిస్టర్ నుండి మాత్రమే నింపుతాం. ఎప్పుడూ ముందుగా నింపనివి: కులం, వయస్సు, ఫోన్ నంబర్లు, బంధువు పేరు, కేసు ఎలా గుర్తించారన్న వివరణ. ఫారం ఏ నిందితుడికో మీరే ఎంచుకుంటారు; ఎవరిని అరెస్టు చేయాలో, ఎవరికి నోటీసు ఇవ్వాలో u-FIR నిర్ణయించదు."
+  ],
+  "f20_note2": [
+   "Filled in place on the Department's own blank forms, from the register only. Never pre-filled: caste, age, phone numbers, a relative's name, and how the detection was made. Sentences that carry register values end with \"[draft, officer to complete]\". Arrest forms are offered only for an accused in the register's \"arrested\" column, the s.35(3) notice only for one \"to be arrested\"; u-FIR does not decide either.",
+   "శాఖ సొంత ఖాళీ ఫారాల్లోనే, రిజిస్టర్ నుండి మాత్రమే నింపుతాం. ఎప్పుడూ ముందుగా నింపనివి: కులం, వయస్సు, ఫోన్ నంబర్లు, బంధువు పేరు, కేసు ఎలా గుర్తించారన్న వివరణ. రిజిస్టర్ విలువలున్న వాక్యాల చివర \"[draft, officer to complete]\" అని ఉంటుంది. అరెస్టు ఫారాలు రిజిస్టర్‌లో \"అరెస్టయినవారు\" గడిలో ఉన్న నిందితుడికి మాత్రమే, సె.35(3) నోటీసు \"అరెస్టు చేయాల్సినవారు\" గడిలో ఉన్నవారికి మాత్రమే; ఈ రెండింటినీ u-FIR నిర్ణయించదు."
+  ],
+  "f20_open": [
+   "Open the chosen form",
+   "ఎంచుకున్న ఫారం తెరువు"
+  ],
+  "f_conf": [
+   "Confidence",
+   "విశ్వసనీయత"
+  ],
+  "f_field": [
+   "Field",
+   "ఫీల్డ్"
+  ],
+  "f_source": [
+   "Source",
+   "మూలం"
+  ],
+  "f_value": [
+   "Value",
+   "విలువ"
+  ],
+  "facts_n": [
+   "{n} facts, each with its source in the register",
+   "{n} వాస్తవాలు; ప్రతిదానికి రిజిస్టర్‌లోని మూలం ఉంది"
+  ],
+  "find_case": [
+   "Find by Cr. No. or case ID",
+   "క్రైమ్ నం. లేదా కేసు ఐడీతో వెతకండి"
+  ],
+  "form_advice": [
+   "Letter of advice (to the expert)",
+   "లెటర్ ఆఫ్ అడ్వైస్ (నిపుణుడికి)"
+  ],
+  "form_casediary": [
+   "Case diary, part I",
+   "కేసు డైరీ, భాగం I"
+  ],
+  "form_chargesheet": [
+   "Charge sheet",
+   "ఛార్జ్ షీట్"
+  ],
+  "form_counts": [
+   "{n} fields · {a} pre-filled · {b} for the officer · {c} never pre-filled (sensitive)",
+   "{n} ఫీల్డులు · {a} ముందుగా నింపినవి · {b} అధికారి నింపాల్సినవి · {c} ఎప్పుడూ నింపనివి (సున్నితమైనవి)"
+  ],
+  "form_destruction": [
+   "I.D. liquor destruction proposal",
+   "నాటు సారా ధ్వంస ప్రతిపాదన"
+  ],
+  "form_fir": [
+   "FIR (s.173 BNSS)",
+   "ఎఫ్‌ఐఆర్ (సె.173 బీఎన్‌ఎస్‌ఎస్)"
+  ],
+  "form_grounds47": [
+   "Grounds of arrest (s.47(1) BNSS)",
+   "అరెస్టు కారణాల సమాచారం (BNSS సె.47(1))"
+  ],
+  "form_intimation48": [
+   "Intimation of arrest (s.48(1) BNSS)",
+   "అరెస్టు సమాచారం (BNSS సె.48(1))"
+  ],
+  "form_notice35": [
+   "Notice for appearance (s.35(3) BNSS)",
+   "హాజరు నోటీసు (BNSS సె.35(3))"
+  ],
+  "form_remand": [
+   "Remand report",
+   "రిమాండ్ రిపోర్ట్"
+  ],
+  "form_vehicle": [
+   "Vehicle confiscation proposal",
+   "వాహన జప్తు ప్రతిపాదన"
+  ],
+  "forms_note": [
+   "Your Department's own forms, pre-filled from the register. Only what the register holds is filled, each value with its source; the rest is left for the officer. Sections are the ones the officer charged.",
+   "మీ శాఖ సొంత ఫారాలు; రిజిస్టర్ నుండి ముందుగా నింపబడ్డాయి. రిజిస్టర్‌లో ఉన్నవి మాత్రమే, మూలంతో సహా నింపబడతాయి; మిగతావి అధికారి నింపాలి. సెక్షన్లు అధికారి నమోదు చేసినవే."
+  ],
+  "generate": [
+   "Generate the form (.docx)",
+   "ఫారం తయారు చేయి (.docx)"
+  ],
+  "generated_line": [
+   "Generated and recorded as audit entry {n} (counts only, no content).",
+   "తయారైంది; ఆడిట్ ఎంట్రీ {n}గా నమోదైంది (సంఖ్యలు మాత్రమే, విషయం కాదు)."
+  ],
+  "generated_toast": [
+   "{f} generated · audit entry {n}",
+   "{f} తయారైంది · ఆడిట్ ఎంట్రీ {n}"
+  ],
+  "gp_draw": [
+   "A line joins two accused named in the same case; the number is how many cases.",
+   "ఒకే కేసులో ఉన్న ఇద్దరు నిందితులను గీత కలుపుతుంది; సంఖ్య కేసుల సంఖ్యను సూచిస్తుంది."
+  ],
+  "gp_head": [
+   "Groups of 3 or more: {n}",
+   "3 లేదా అంతకంటే ఎక్కువ మంది సమూహాలు: {n}"
+  ],
+  "gp_hidden": [
+   "{n} member(s) outside your scope are not shown.",
+   "మీ పరిధి వెలుపల ఉన్న {n} సభ్యు(ల)ను చూపడం లేదు."
+  ],
+  "gp_id": [
+   "Group",
+   "సమూహం"
+  ],
+  "gp_members": [
+   "Members (first four)",
+   "సభ్యులు (మొదటి నలుగురు)"
+  ],
+  "gp_note": [
+   "Accused in the same case; not evidence of an organisation. Pseudonymised records; placeholder IDs are never linked. You see a group only through cases in your scope.",
+   "ఒకే కేసులో నిందితులు; ఇది వ్యవస్థీకృత ముఠాకు సాక్ష్యం కాదు. మారుపేర్లతో ఉన్న రికార్డులు; ప్లేస్‌హోల్డర్ IDలను ఎప్పుడూ కలపలేదు. మీ పరిధిలోని కేసుల ద్వారా మాత్రమే సమూహం కనిపిస్తుంది."
+  ],
+  "gp_size": [
+   "Persons",
+   "వ్యక్తులు"
+  ],
+  "gp_vis": [
+   "In your scope",
+   "మీ పరిధిలో"
+  ],
+  "grp_command": [
+   "Command",
+   "పర్యవేక్షణ"
+  ],
+  "grp_oversight": [
+   "Oversight",
+   "తనిఖీ"
+  ],
+  "grp_work": [
+   "Case work",
+   "కేసు పని"
+  ],
+  "h_cases": [
+   "Cases",
+   "కేసులు"
+  ],
+  "h_heavy": [
+   "Points with 5+ cases",
+   "5+ కేసులున్న పాయింట్లు"
+  ],
+  "h_no_accused": [
+   "No named accused",
+   "నిందితుడి పేరు లేదు"
+  ],
+  "h_pending_365": [
+   "Pending over 365 days",
+   "365 రోజులకు పైగా పెండింగ్"
+  ],
+  "h_pending_named": [
+   "Pending arrest: named",
+   "పెండింగ్ అరెస్టు: పేరు ఉన్నవి"
+  ],
+  "h_pending_ph": [
+   "Pending arrest: placeholder ID",
+   "పెండింగ్ అరెస్టు: ప్లేస్‌హోల్డర్ ID"
+  ],
+  "h_quantity": [
+   "Quantity differs",
+   "పరిమాణంలో తేడా"
+  ],
+  "h_rule": [
+   "Rule cited, text not supplied",
+   "నియమం ఉటంకించారు, పాఠ్యం అందలేదు"
+  ],
+  "h_sec_amb": [
+   "Section spelling read two ways",
+   "సెక్షన్ రాత రెండు విధాలుగా చదవవచ్చు"
+  ],
+  "h_sec_idx": [
+   "Section outside the verified index",
+   "ధృవీకరించిన సూచికలో లేని సెక్షన్"
+  ],
+  "h_shared": [
+   "On a coordinate shared with another village",
+   "వేరే గ్రామంతో ఒకే కోఆర్డినేట్‌పై"
+  ],
+  "h_substance": [
+   "Substance not itemised",
+   "జాబితాలో లేని పదార్థం"
+  ],
+  "h_total": [
+   "Total",
+   "మొత్తం"
+  ],
+  "h_with_lead": [
+   "…with a lead",
+   "…ఆధారం ఉన్నవి"
+  ],
+  "hb_first": [
+   "First",
+   "మొదటిది"
+  ],
+  "hb_head": [
+   "Pseudonymised accused with {k} or more cases inside 12 months: {n}",
+   "12 నెలల్లో {k} లేదా అంతకంటే ఎక్కువ కేసులున్న మారుపేరు నిందితులు: {n}"
+  ],
+  "hb_last": [
+   "Latest",
+   "తాజాది"
+  ],
+  "hb_limit": [
+   "Same person = pseudonymised ID + village + mandal; placeholder IDs excluded, so the counts are a lower bound.",
+   "ఒకే వ్యక్తి = మారుపేరు ID + గ్రామం + మండలం; ప్లేస్‌హోల్డర్ IDలు మినహాయించాం, కాబట్టి ఈ లెక్కలు కనిష్ఠ అంచనా."
+  ],
+  "hb_note": [
+   "For legal-cell review; the register does not record convictions. u-FIR does not say that either provision applies.",
+   "లీగల్ సెల్ సమీక్ష కోసం; రిజిస్టర్‌లో శిక్షల వివరాలు లేవు. ఈ నిబంధనల్లో ఏదైనా వర్తిస్తుందని u-FIR చెప్పడం లేదు."
+  ],
+  "hb_prov": [
+   "Repeat-offence provisions (verified statute text)",
+   "పునరావృత నేర నిబంధనలు (ధృవీకరించిన చట్ట పాఠ్యం)"
+  ],
+  "hb_span": [
+   "Cases inside 12 months",
+   "12 నెలల్లోని కేసులు"
+  ],
+  "hb_total": [
+   "Cases in scope",
+   "పరిధిలోని కేసులు"
+  ],
+  "hb_types": [
+   "Offence types",
+   "నేర రకాలు"
+  ],
+  "hotspot": [
+   "Hotspot",
+   "హాట్‌స్పాట్"
+  ],
+  "hs_cases": [
+   "Hotspot {r} — {o}: its {n} cases",
+   "హాట్‌స్పాట్ {r} — {o}: దాని {n} కేసులు"
+  ],
+  "hs_rule": [
+   "At least 5 cases of one offence type within 1 km, ranked recent and serious first. A prompt for patrol planning, not a forecast and not evidence.",
+   "1 కి.మీ. లోపు ఒకే నేర రకానికి కనీసం 5 కేసులు; ఇటీవలివి, తీవ్రమైనవి ముందు. ఇది గస్తీ ప్రణాళికకు సూచన మాత్రమే — అంచనా కాదు, సాక్ష్యం కాదు."
+  ],
+  "hs_table": [
+   "Top {a} of {b} hotspots",
+   "{b} హాట్‌స్పాట్‌లలో మొదటి {a}"
+  ],
+  "kpi_arrested": [
+   "Arrested / to be arrested",
+   "అరెస్టు / అరెస్టు చేయాల్సినవారు"
+  ],
+  "kpi_cases": [
+   "Cases",
+   "కేసులు"
+  ],
+  "kpi_kg": [
+   "Kg seized",
+   "స్వాధీనం చేసిన కిలోలు"
+  ],
+  "kpi_litres": [
+   "Litres seized",
+   "స్వాధీనం చేసిన లీటర్లు"
+  ],
+  "kpi_vehicles": [
+   "Vehicles",
+   "వాహనాలు"
+  ],
+  "language": [
+   "Language",
+   "భాష"
+  ],
+  "layout_dept": [
+   "Layout: the Department's own form, filled in place.",
+   "రూపం: శాఖ సొంత ఫారం, అందులోనే నింపబడింది."
+  ],
+  "layout_rebuilt": [
+   "Layout: rebuilt with the form's items in order (the Department's blank form is not on this computer).",
+   "రూపం: ఫారంలోని అంశాల క్రమంలో తిరిగి నిర్మించబడింది (శాఖ ఖాళీ ఫారం ఈ కంప్యూటర్‌లో లేదు)."
+  ],
+  "ld_cases_of": [
+   "Earlier cases of {p}",
+   "{p} మునుపటి కేసులు"
+  ],
+  "ld_earlier": [
+   "Earlier cases nearby",
+   "సమీపంలోని మునుపటి కేసులు"
+  ],
+  "ld_for": [
+   "Leads for {c}",
+   "{c} కు ఆధారాలు"
+  ],
+  "ld_head": [
+   "Cases with no named accused: {n}; with at least one lead: {k}",
+   "నిందితుడి పేరు లేని కేసులు {n}; వాటిలో {k} కేసులకు కనీసం ఒక ఆధారం ఉంది"
+  ],
+  "ld_km": [
+   "Nearest (km)",
+   "అతి సమీపం (కి.మీ.)"
+  ],
+  "ld_last": [
+   "Most recent",
+   "ఇటీవలిది"
+  ],
+  "ld_n": [
+   "Leads",
+   "ఆధారాలు"
+  ],
+  "ld_none": [
+   "No lead within the window for this case.",
+   "ఈ కేసుకు నిర్ణీత పరిధిలో ఆధారం లేదు."
+  ],
+  "ld_note": [
+   "Lead for review, not evidence. A lead is a person accused in earlier cases of the same offence type within {d} km and {t} days before the case. Coordinates are often shared points, so \"within {d} km\" is coarser than it sounds.",
+   "సమీక్ష కోసం ఆధారం మాత్రమే, సాక్ష్యం కాదు. కేసుకు ముందు {t} రోజుల్లో, {d} కి.మీ. లోపల అదే నేర రకం కేసుల్లో నిందితులుగా ఉన్నవారు ఆధారాలు. కోఆర్డినేట్‌లు తరచుగా ఉమ్మడి పాయింట్లు కాబట్టి \"{d} కి.మీ. లోపల\" అనేది అంత ఖచ్చితం కాదు."
+  ],
+  "ld_only": [
+   "Only cases with a lead",
+   "ఆధారం ఉన్న కేసులు మాత్రమే"
+  ],
+  "ld_reach": [
+   "Only a person with an earlier case in the register can appear as a lead. On the 2026 cases, run once: the accused was in the top 10 leads for {a}% of accused, against {b}% for the station's most frequent accused; among those who could be found at all (an earlier case exists), {c}% against {d}%.",
+   "రిజిస్టర్‌లో ముందే కేసు ఉన్న వ్యక్తి మాత్రమే ఆధారంగా కనిపించగలరు. 2026 కేసులపై ఒక్కసారి చేసిన పరీక్షలో: నిందితుల్లో {a}% మంది మొదటి 10 ఆధారాల్లో ఉన్నారు, స్టేషన్‌లో తరచుగా వచ్చే నిందితుల జాబితాతో ఇది {b}%; అసలు కనుగొనగలిగిన వారిలో (ముందే కేసు ఉన్నవారు) {c}%, పోలికగా {d}%."
+  ],
+  "loading": [
+   "Loading…",
+   "లోడ్ అవుతోంది…"
+  ],
+  "map_hint": [
+   "Hover for details · click a point or a table row to open its cases · no internet needed. Size = number of cases; colour and shape = offence type.",
+   "వివరాలకు పాయింట్‌పై మౌస్ ఉంచండి · కేసులు తెరవడానికి పాయింట్ లేదా పట్టిక వరుసను క్లిక్ చేయండి · ఇంటర్నెట్ అవసరం లేదు. పరిమాణం = కేసుల సంఖ్య; రంగు, ఆకారం = నేర రకం."
+  ],
+  "map_title": [
+   "Ranked hotspots — offline map",
+   "ర్యాంక్ చేసిన హాట్‌స్పాట్‌లు — ఆఫ్‌లైన్ మ్యాప్"
+  ],
+  "mr_all": [
+   "All stations in my scope",
+   "నా పరిధిలోని అన్ని స్టేషన్లు"
+  ],
+  "mr_bad": [
+   "Choose a month inside the register.",
+   "రిజిస్టర్‌లో ఉన్న నెలను ఎంచుకోండి."
+  ],
+  "mr_district": [
+   "A district",
+   "ఒక జిల్లా"
+  ],
+  "mr_done": [
+   "Report generated and recorded as audit entry {n}.",
+   "నివేదిక తయారైంది; ఆడిట్ నమోదు {n} గా రికార్డ్ అయింది."
+  ],
+  "mr_for": [
+   "Report for",
+   "ఎవరి కోసం నివేదిక"
+  ],
+  "mr_generate": [
+   "Generate the report (.docx)",
+   "నివేదిక తయారు చేయి (.docx)"
+  ],
+  "mr_lang": [
+   "Report language",
+   "నివేదిక భాష"
+  ],
+  "mr_note": [
+   "A Word file in u-FIR's own layout, marked \"u-FIR report, not a Department form\". Counts only: no person, address or crime number.",
+   "u-FIR సొంత లేఅవుట్‌లో Word ఫైల్; \"u-FIR నివేదిక, శాఖ ఫారం కాదు\" అని గుర్తు ఉంటుంది. లెక్కలు మాత్రమే: వ్యక్తి, చిరునామా, క్రైమ్ నంబర్ ఉండవు."
+  ],
+  "mr_one": [
+   "One station",
+   "ఒక స్టేషన్"
+  ],
+  "mr_prev": [
+   "Month before",
+   "గత నెల"
+  ],
+  "mr_preview": [
+   "Preview of the counts (nothing is written)",
+   "లెక్కల ముందస్తు వీక్షణ (ఏదీ నమోదు కాదు)"
+  ],
+  "mr_this": [
+   "This month",
+   "ఈ నెల"
+  ],
+  "mr_year_ago": [
+   "Same month a year before",
+   "గత ఏడాది ఇదే నెల"
+  ],
+  "mv_draw": [
+   "Flows where both mandals have a point (a mandal's point is the average of its cases' coordinates). Thicker = more entries.",
+   "రెండు మండలాలకూ పాయింట్ ఉన్న ప్రవాహాలు (మండలం పాయింట్ = దాని కేసుల కోఆర్డినేట్‌ల సగటు). మందంగా ఉంటే ఎక్కువ నమోదులు."
+  ],
+  "mv_from": [
+   "Lives in (mandal)",
+   "నివాస మండలం"
+  ],
+  "mv_head": [
+   "{m} of {n} accused entries ({p}%) are from a different mandal; {f} flows shown",
+   "{n} నిందితుల నమోదుల్లో {m} ({p}%) వేరే మండలం వారు; చూపిన ప్రవాహాలు: {f}"
+  ],
+  "mv_n": [
+   "Accused entries",
+   "నిందితుల నమోదులు"
+  ],
+  "mv_note": [
+   "One count per accused entry: the mandal the accused is recorded as living in, and the mandal of the place of offence. It says where accused came from, not how liquor moved. Residence is as written in the register, not verified. Flows of fewer than {k} entries are not shown.",
+   "ప్రతి నిందితుడి నమోదుకు ఒక లెక్క: నిందితుడి నివాస మండలం, నేర స్థల మండలం. ఇది నిందితులు ఎక్కడి నుండి వచ్చారో చెబుతుంది; మద్యం ఎలా తరలిందో కాదు. నివాసం రిజిస్టర్‌లో రాసినట్లుగానే తీసుకున్నాం, ధృవీకరించలేదు. {k} కంటే తక్కువ నమోదులున్న ప్రవాహాలు చూపడం లేదు."
+  ],
+  "mv_to": [
+   "Case in (mandal)",
+   "కేసు మండలం"
+  ],
+  "nav_ai": [
+   "AI components",
+   "AI భాగాలు"
+  ],
+  "nav_ask": [
+   "Ask u-FIR",
+   "u-FIR ను అడగండి"
+  ],
+  "nav_audit": [
+   "Audit log",
+   "ఆడిట్ లాగ్"
+  ],
+  "nav_cases": [
+   "Cases",
+   "కేసులు"
+  ],
+  "nav_checks": [
+   "Review lists",
+   "సమీక్ష జాబితాలు"
+  ],
+  "nav_forms": [
+   "Forms",
+   "ఫారాలు"
+  ],
+  "nav_hotspots": [
+   "Hotspots",
+   "హాట్‌స్పాట్‌లు"
+  ],
+  "nav_overview": [
+   "Overview",
+   "అవలోకనం"
+  ],
+  "nav_patterns": [
+   "Patterns",
+   "నమూనాలు"
+  ],
+  "nav_reports": [
+   "Reports",
+   "నివేదికలు"
+  ],
+  "never": [
+   "not pre-filled: sensitive",
+   "ముందుగా నింపబడదు: సున్నితం"
+  ],
+  "never_officer": [
+   "not pre-filled: officer to write",
+   "ముందుగా నింపబడదు: అధికారి రాయాలి"
+  ],
+  "no_hotspot": [
+   "No hotspot lies wholly inside this selection.",
+   "ఈ ఎంపికలో పూర్తిగా ఉన్న హాట్‌స్పాట్ లేదు."
+  ],
+  "no_other": [
+   "No other case in your scope.",
+   "మీ పరిధిలో ఇతర కేసులు లేవు."
+  ],
+  "not_found": [
+   "Not found.",
+   "కనుగొనబడలేదు."
+  ],
+  "nx_90": [
+   "Last 90 days",
+   "గత 90 రోజులు"
+  ],
+  "nx_all": [
+   "All cases",
+   "మొత్తం కేసులు"
+  ],
+  "nx_area": [
+   "Area",
+   "ప్రాంతం"
+  ],
+  "nx_cases_in": [
+   "Cases in {a}",
+   "{a} లోని కేసులు"
+  ],
+  "nx_cell": [
+   "Map cells of {k} km (from coordinates)",
+   "{k} కి.మీ. మ్యాప్ గడులు (కోఆర్డినేట్‌ల నుండి)"
+  ],
+  "nx_draw": [
+   "Drawing of the village table",
+   "గ్రామాల పట్టిక చిత్రం"
+  ],
+  "nx_draw_note": [
+   "Each dot is a listed village at the mean coordinates of its cases; a larger dot means more cases in the last 90 days; squares are stations. It is a drawing of the table, not a new ranking. Coordinates are often not the scene: read it as areas, not points.",
+   "ప్రతి చుక్క జాబితాలోని ఒక గ్రామం, దాని కేసుల సగటు కోఆర్డినేట్ల వద్ద; పెద్ద చుక్క అంటే గత 90 రోజుల్లో ఎక్కువ కేసులు; చతురస్రాలు స్టేషన్లు. ఇది పట్టిక చిత్రం మాత్రమే, కొత్త ర్యాంకింగ్ కాదు. కోఆర్డినేట్లు తరచూ ఘటనా స్థలం కావు: బిందువులుగా కాక ప్రాంతాలుగా చదవండి."
+  ],
+  "nx_last": [
+   "Latest case",
+   "తాజా కేసు"
+  ],
+  "nx_m_all": [
+   "Ranking: a plain count of all earlier cases.",
+   "ర్యాంకింగ్: మునుపటి అన్ని కేసుల సాధారణ లెక్క."
+  ],
+  "nx_m_decay": [
+   "Ranking: recent cases count more (half-life {h} months).",
+   "ర్యాంకింగ్: ఇటీవలి కేసులకు ఎక్కువ విలువ (అర్ధ జీవితకాలం {h} నెలలు)."
+  ],
+  "nx_m_last3": [
+   "Ranking: a plain count of cases in the last 3 months.",
+   "ర్యాంకింగ్: గత 3 నెలల కేసుల సాధారణ లెక్క."
+  ],
+  "nx_main": [
+   "Main offence type",
+   "ప్రధాన నేర రకం"
+  ],
+  "nx_note": [
+   "Areas for review for the month after {d}, ranked from earlier cases. It follows where raids were made; it is not a forecast of offending. Villages come from the place text; map cells come from the recorded coordinates, of which 45% are shared points.",
+   "{d} తర్వాతి నెలకు సమీక్షించాల్సిన ప్రాంతాలు, మునుపటి కేసుల ఆధారంగా ర్యాంకు చేశాం. ఇది దాడులు జరిగిన చోట్లను అనుసరిస్తుంది; నేరాల అంచనా కాదు. గ్రామాలు స్థల వివరణ నుండి, మ్యాప్ గడులు నమోదైన కోఆర్డినేట్‌ల నుండి వచ్చాయి; వాటిలో 45% ఉమ్మడి పాయింట్లు."
+  ],
+  "nx_nv": [
+   "Villages in cell",
+   "గడిలోని గ్రామాలు"
+  ],
+  "nx_prev90": [
+   "90 days before",
+   "అంతకు ముందు 90 రోజులు"
+  ],
+  "nx_risen": [
+   "Recently risen",
+   "ఇటీవల పెరిగినవి"
+  ],
+  "nx_risen_note": [
+   "Recently risen = 3 or more cases in the last 90 days and at least twice the 90 days before. On 2026 such areas were no more likely than other busy areas to have a case the next month ({a}% against {b}%): read it as a description of the recent past.",
+   "ఇటీవల పెరిగినవి = గత 90 రోజుల్లో 3 లేదా అంతకంటే ఎక్కువ కేసులు, అంతకు ముందు 90 రోజుల కంటే కనీసం రెట్టింపు. 2026లో ఇలాంటి ప్రాంతాల్లో తర్వాతి నెల కేసు వచ్చే అవకాశం ఇతర రద్దీ ప్రాంతాల కంటే ఎక్కువ కాదు ({a}%, పోలికగా {b}%): దీన్ని ఇటీవలి గతం వివరణగా మాత్రమే చదవండి."
+  ],
+  "nx_risen_only": [
+   "Only areas where cases have recently risen ({n})",
+   "ఇటీవల కేసులు పెరిగిన ప్రాంతాలు మాత్రమే ({n})"
+  ],
+  "nx_score": [
+   "Score",
+   "స్కోర్"
+  ],
+  "nx_test": [
+   "2026 test, run once, all 14 stations: the top 20 {u} hold {a}% of next month's cases, about {x} times chance; a plain count does nearly as well ({b}%); monthly spread {s} points.",
+   "2026 పరీక్ష, ఒక్కసారి, మొత్తం 14 స్టేషన్లు: మొదటి 20 {u} తర్వాతి నెల కేసుల్లో {a}% కలిగి ఉన్నాయి, ఇది యాదృచ్ఛికం కంటే సుమారు {x} రెట్లు; సాధారణ లెక్క కూడా దాదాపు అంతే ({b}%); నెలవారీ వ్యత్యాసం {s} పాయింట్లు."
+  ],
+  "nx_test_count": [
+   "2026 test, run once, all 14 stations: the top 20 {u} hold {a}% of next month's cases, about {x} times chance; this is a plain count, and the weighted ranking does about the same ({b}%); monthly spread {s} points.",
+   "2026 పరీక్ష, ఒక్కసారి, మొత్తం 14 స్టేషన్లు: మొదటి 20 {u} తర్వాతి నెల కేసుల్లో {a}% కలిగి ఉన్నాయి, ఇది యాదృచ్ఛికం కంటే సుమారు {x} రెట్లు; ఇది సాధారణ లెక్క, వెయిటెడ్ ర్యాంకింగ్ కూడా దాదాపు అంతే ({b}%); నెలవారీ వ్యత్యాసం {s} పాయింట్లు."
+  ],
+  "nx_u_cell": [
+   "map cells",
+   "మ్యాప్ గడులు"
+  ],
+  "nx_u_village": [
+   "villages",
+   "గ్రామాలు"
+  ],
+  "nx_village": [
+   "Villages (from the place text)",
+   "గ్రామాలు (స్థల వివరణ నుండి)"
+  ],
+  "offence_filter": [
+   "Offence type",
+   "నేర రకం"
+  ],
+  "officer_decides": [
+   "The officer decides. Suggestions come only from the verified statute index; the offence-to-section map awaits the legal cell's validation.",
+   "నిర్ణయం అధికారిదే. సూచనలు ధృవీకరించిన చట్ట సూచిక నుండి మాత్రమే వస్తాయి; నేరం–సెక్షన్ మ్యాప్‌ను న్యాయ విభాగం ధృవీకరించాల్సి ఉంది."
+  ],
+  "open_case_btn": [
+   "Open case {c}",
+   "కేసు {c} తెరువు"
+  ],
+  "open_case_hint": [
+   "Click a row to open the case.",
+   "కేసు తెరవడానికి వరుసను క్లిక్ చేయండి."
+  ],
+  "other_cases": [
+   "Other cases in your scope",
+   "మీ పరిధిలోని ఇతర కేసులు"
+  ],
+  "pd_age": [
+   "Age (days)",
+   "వయస్సు (రోజులు)"
+  ],
+  "pd_all": [
+   "All ages",
+   "అన్ని వయస్సులు"
+  ],
+  "pd_band": [
+   "Age of case (days)",
+   "కేసు వయస్సు (రోజులు)"
+  ],
+  "pd_head": [
+   "{n} cases with an arrest pending. {p} of them carry placeholder IDs only, so a person is named in {k}.",
+   "అరెస్టు పెండింగ్‌లో ఉన్న కేసులు {n}. వీటిలో {p} కేసుల్లో ప్లేస్‌హోల్డర్ IDలు మాత్రమే ఉన్నాయి; కాబట్టి వ్యక్తి పేరు ఉన్నవి {k}."
+  ],
+  "pd_n": [
+   "To be arrested (named)",
+   "అరెస్టు చేయాల్సినవారు (పేరున్న)"
+  ],
+  "pd_named": [
+   "Cases with a named accused to be arrested",
+   "అరెస్టు చేయాల్సిన పేరున్న నిందితుడు ఉన్న కేసులు"
+  ],
+  "pd_note": [
+   "As recorded in the register; later arrests may not be recorded.",
+   "రిజిస్టర్‌లో నమోదైన ప్రకారం; తర్వాత జరిగిన అరెస్టులు నమోదు కాకపోవచ్చు."
+  ],
+  "pd_nph": [
+   "Placeholder ID",
+   "ప్లేస్‌హోల్డర్ ID"
+  ],
+  "pd_over": [
+   "over 365",
+   "365కు పైగా"
+  ],
+  "pd_ph": [
+   "Cases with placeholder IDs only",
+   "ప్లేస్‌హోల్డర్ ID మాత్రమే ఉన్న కేసులు"
+  ],
+  "pd_ph_note": [
+   "Placeholder IDs (Test Accused-4, -7, -23) are not persons; those cases are counted separately.",
+   "ప్లేస్‌హోల్డర్ IDలు (Test Accused-4, -7, -23) వ్యక్తులు కావు; ఆ కేసులను విడిగా లెక్కించాం."
+  ],
+  "pd_show_ph": [
+   "Include placeholder-ID cases in the list",
+   "ప్లేస్‌హోల్డర్ ID కేసులను జాబితాలో చూపు"
+  ],
+  "per_month": [
+   "per month",
+   "నెలవారీ"
+  ],
+  "period_bad": [
+   "The start date must not be after the end date.",
+   "ప్రారంభ తేదీ ముగింపు తేదీ తర్వాత ఉండకూడదు."
+  ],
+  "period_from": [
+   "Period — from",
+   "కాలం — నుండి"
+  ],
+  "period_to": [
+   "Period — to",
+   "కాలం — వరకు"
+  ],
+  "practice": [
+   "How each offence type was charged in 2025 (what officers charged, after normalising how sections are written)",
+   "2025లో ప్రతి నేర రకానికి నమోదైన సెక్షన్లు (అధికారులు నమోదు చేసినవి; సెక్షన్ల రాత పద్ధతిని ఏకరీతి చేసిన తర్వాత)"
+  ],
+  "practice_case": [
+   "How this offence type was charged in 2025 (what officers charged — for legal-cell review):",
+   "2025లో ఈ నేర రకానికి నమోదైన సెక్షన్లు (అధికారులు నమోదు చేసినవి — న్యాయ విభాగ సమీక్ష కోసం):"
+  ],
+  "practice_case_section": [
+   "How this offence type was charged in 2025, at section level (what officers charged — for legal-cell review):",
+   "2025లో ఈ నేర రకానికి పెట్టిన సెక్షన్లు, సెక్షన్ స్థాయిలో (అధికారులు పెట్టినవి — న్యాయ విభాగం సమీక్ష కోసం):"
+  ],
+  "prefilled": [
+   "{a} of {n} fields pre-filled",
+   "{n} ఫీల్డులలో {a} ముందుగా నింపబడ్డాయి"
+  ],
+  "preview": [
+   "Preview",
+   "ముందు వీక్షణ"
+  ],
+  "pseudo": [
+   "pseudonymised records",
+   "మారుపేర్లతో ఉన్న రికార్డులు"
+  ],
+  "pt_belts": [
+   "Manufacturing belts",
+   "తయారీ ప్రాంతాలు"
+  ],
+  "pt_groups": [
+   "Co-accused groups",
+   "సహ నిందితుల సమూహాలు"
+  ],
+  "pt_intro": [
+   "Areas and lists for review, never conclusions. Every figure follows where cases were detected. Viewing these screens is not logged.",
+   "ఇవి సమీక్ష కోసం ప్రాంతాలు, జాబితాలు మాత్రమే; నిర్ధారణలు కావు. ప్రతి సంఖ్యా కేసులు గుర్తించిన చోట్లను అనుసరిస్తుంది. ఈ స్క్రీన్‌లను చూడటం లాగ్‌లో నమోదు కాదు."
+  ],
+  "pt_movement": [
+   "Movement",
+   "రాకపోకలు"
+  ],
+  "pt_next": [
+   "Where next",
+   "తదుపరి ఎక్కడ"
+  ],
+  "pt_spikes": [
+   "Spike alerts",
+   "పెరుగుదల హెచ్చరికలు"
+  ],
+  "pt_title": [
+   "Patterns in the register",
+   "రిజిస్టర్‌లోని నమూనాలు"
+  ],
+  "pt_units": [
+   "Detecting units",
+   "గుర్తించిన యూనిట్లు"
+  ],
+  "pt_words": [
+   "Brand and hazard words",
+   "బ్రాండ్, ప్రమాదకర పదాలు"
+  ],
+  "qt_count": [
+   "Litres = bottle count",
+   "లీటర్లు = సీసాల సంఖ్య"
+  ],
+  "qt_desc": [
+   "Description as stored (masked); the words read are highlighted",
+   "నిల్వ చేసిన వివరణ (మాస్క్ చేసినది); చదివిన పదాలు హైలైట్ అయ్యాయి"
+  ],
+  "qt_diff": [
+   "Difference (L)",
+   "తేడా (లీ.)"
+  ],
+  "qt_head": [
+   "Cases where the two differ: {n}",
+   "రెండూ సరిపోలని కేసులు: {n}"
+  ],
+  "qt_implied": [
+   "From description (L)",
+   "వివరణ ప్రకారం (లీ.)"
+  ],
+  "qt_note": [
+   "Bottle count × bottle size read from the description, against the litres recorded. Read only when every quantity in the description is understood. A check of 30 flagged cases found 6 where the reading, not the entry, was wrong: treat each as a question.",
+   "వివరణలోని సీసాల సంఖ్య × సీసా పరిమాణాన్ని, నమోదైన లీటర్లతో పోల్చాం. వివరణలోని ప్రతి పరిమాణం అర్థమైనప్పుడే చదివాం. ఫ్లాగ్ అయిన 30 కేసుల తనిఖీలో 6 కేసుల్లో తప్పు నమోదులో కాదు, చదవడంలో ఉంది: ప్రతిదాన్నీ ఒక ప్రశ్నగా చూడండి."
+  ],
+  "qt_only_pattern": [
+   "Only this pattern",
+   "ఈ నమూనా మాత్రమే"
+  ],
+  "qt_pattern": [
+   "Named pattern — litres equal the bottle count: {n} cases (for example \"180 ml – 12 bottles\" recorded as 12 litres).",
+   "గుర్తించిన నమూనా — లీటర్లు సీసాల సంఖ్యకు సమానం: {n} కేసులు (ఉదా. \"180 ml – 12 సీసాలు\" ను 12 లీటర్లుగా నమోదు చేయడం)."
+  ],
+  "qt_recorded": [
+   "Recorded (L)",
+   "నమోదైనది (లీ.)"
+  ],
+  "register_only": [
+   "UI v2 covers the Department test-data screens. Start it with UFIR_STORE=demo (or testdata). The synthetic store is shown in the classic interface (v1).",
+   "UI v2 శాఖ పరీక్షా డేటా స్క్రీన్‌లకు మాత్రమే. UFIR_STORE=demo (లేదా testdata)తో ప్రారంభించండి. కృత్రిమ డేటా పాత ఇంటర్‌ఫేస్ (v1)లో చూపబడుతుంది."
+  ],
+  "repeat_head": [
+   "{n} people appear in two or more cases in this scope",
+   "ఈ పరిధిలో {n} మంది రెండు లేదా అంతకంటే ఎక్కువ కేసుల్లో ఉన్నారు"
+  ],
+  "repeat_note": [
+   "Linked by the register's own pseudonymised IDs (same ID in the same village and mandal); placeholder IDs excluded.",
+   "రిజిస్టర్‌లోని మారుపేరు ఐడీల ఆధారంగా (ఒకే గ్రామం, మండలంలో ఒకే ఐడీ) అనుసంధానించబడింది; ప్లేస్‌హోల్డర్ ఐడీలు మినహాయించబడ్డాయి."
+  ],
+  "restricted": [
+   "Outside your jurisdiction",
+   "మీ పరిధికి వెలుపల"
+  ],
+  "risk_none": [
+   "No risk score is shown on the test data: {p}% of people reappear within 12 months, so flagging no one would be {a}% accurate.",
+   "పరీక్షా డేటాపై రిస్క్ స్కోర్ చూపడం లేదు: {p}% మంది 12 నెలల్లో మళ్లీ కనిపిస్తారు, కాబట్టి ఎవరినీ గుర్తించకపోయినా {a}% ఖచ్చితత్వం వస్తుంది."
+  ],
+  "rl_hint": [
+   "Rules: ask for the text of a section or rule, for example \"what does section 59 of the Excise Act say\". The answer is the text itself, word for word.",
+   "నియమాలు: సెక్షన్ లేదా నియమం పాఠ్యాన్ని అడగండి, ఉదా. \"what does section 59 of the Excise Act say\". సమాధానం యథాతథ పాఠ్యమే."
+  ],
+  "rp_digest": [
+   "Weekly digest",
+   "వారపు సారాంశం"
+  ],
+  "rp_intro": [
+   "Counts from the register, for review. No station is ranked against another. Viewing writes nothing; generating a file writes one audit entry.",
+   "రిజిస్టర్ నుంచి లెక్కలు, సమీక్ష కోసం. ఏ స్టేషన్‌నూ మరొకదానితో ర్యాంక్ చేయలేదు. చూడటం వల్ల ఏదీ నమోదు కాదు; ఫైల్ తయారు చేస్తే ఒక ఆడిట్ నమోదు అవుతుంది."
+  ],
+  "rp_monthly": [
+   "Monthly report",
+   "నెలవారీ నివేదిక"
+  ],
+  "rp_scorecard": [
+   "Station scorecard",
+   "స్టేషన్ స్కోర్‌కార్డ్"
+  ],
+  "rp_title": [
+   "Reports",
+   "నివేదికలు"
+  ],
+  "sb_check": [
+   "A check of 30 flagged 2025 cases found {r} real differences and {m} misreadings.",
+   "ఫ్లాగ్ అయిన 30 (2025) కేసుల తనిఖీలో {r} నిజమైన తేడాలు, {m} తప్పుగా చదివినవి కనిపించాయి."
+  ],
+  "sb_extra": [
+   "Also named in the description",
+   "వివరణలో అదనంగా పేర్కొన్నది"
+  ],
+  "sb_head": [
+   "Cases: {n}",
+   "కేసులు: {n}"
+  ],
+  "sb_listed": [
+   "Itemised",
+   "జాబితాలో ఉన్నది"
+  ],
+  "sb_note": [
+   "The description names a substance that the itemised cell does not list. Word list fixed on 2025 cases.",
+   "వివరణలో పేర్కొన్న ఒక పదార్థం అంశాల జాబితా గడిలో లేదు. పదాల జాబితా 2025 కేసులపై నిర్ణయించాం."
+  ],
+  "sc_belts": [
+   "Manufacturing in this station's area, 12 months to {d}: {n} belt mandal(s). Villages with most cases:",
+   "ఈ స్టేషన్ పరిధిలో తయారీ, {d} వరకు 12 నెలలు: {n} తయారీ మండలాలు. ఎక్కువ కేసులున్న గ్రామాలు:"
+  ],
+  "sc_by_year": [
+   "Cases by year",
+   "సంవత్సరం వారీగా కేసులు"
+  ],
+  "sc_charging": [
+   "Sections charged at this station, at section level (what officers charged)",
+   "ఈ స్టేషన్‌లో పెట్టిన సెక్షన్లు, సెక్షన్ స్థాయిలో (అధికారులు పెట్టినవి)"
+  ],
+  "sc_check": [
+   "Check",
+   "తనిఖీ"
+  ],
+  "sc_checks": [
+   "Register checks (for the station to review)",
+   "రిజిస్టర్ తనిఖీలు (స్టేషన్ సమీక్ష కోసం)"
+  ],
+  "sc_count": [
+   "Count",
+   "లెక్క"
+  ],
+  "sc_differently": [
+   "Charged differently from most cases like them: {n} (for legal-cell review, not an error).",
+   "ఇలాంటి చాలా కేసులకు భిన్నంగా సెక్షన్లు పెట్టినవి: {n} (న్యాయ విభాగం సమీక్ష కోసం, పొరపాటు కాదు)."
+  ],
+  "sc_latest": [
+   "Latest month {m}: {a} cases; month before: {b}.",
+   "చివరి నెల {m}: {a} కేసులు; అంతకు ముందు నెల: {b}."
+  ],
+  "sc_measure": [
+   "Measure",
+   "అంశం"
+  ],
+  "sc_next": [
+   "Where next in this station's area: the first 5 villages, ranked from this station's cases only (areas for review, not a prediction).",
+   "ఈ స్టేషన్ పరిధిలో తదుపరి ఎక్కడ: మొదటి 5 గ్రామాలు, ఈ స్టేషన్ కేసుల ఆధారంగా మాత్రమే (సమీక్ష కోసం ప్రాంతాలు, అంచనా కాదు)."
+  ],
+  "sc_none": [
+   "None.",
+   "ఏవీ లేవు."
+  ],
+  "sc_note": [
+   "Counts for review. Stations differ in size and offence mix; this page does not compare them.",
+   "సమీక్ష కోసం లెక్కలు. స్టేషన్ల పరిమాణం, నేరాల రకాలు వేరు; ఈ పేజీ వాటిని పోల్చదు."
+  ],
+  "sc_seiz": [
+   "Seizures and arrests",
+   "స్వాధీనాలు, అరెస్టులు"
+  ],
+  "sec_facts": [
+   "Facts and document",
+   "వాస్తవాలు, పత్రం"
+  ],
+  "sec_forms": [
+   "Department forms",
+   "శాఖ ఫారాలు"
+  ],
+  "sec_legal": [
+   "Sections",
+   "సెక్షన్లు"
+  ],
+  "sec_persons": [
+   "Persons",
+   "వ్యక్తులు"
+  ],
+  "sec_summary": [
+   "Summary",
+   "సారాంశం"
+  ],
+  "sel_hint": [
+   "Click a row to see more.",
+   "మరిన్ని వివరాలకు వరుసను క్లిక్ చేయండి."
+  ],
+  "show_all": [
+   "Show procedural and confiscation sections",
+   "విధాన, జప్తు సెక్షన్లను చూపు"
+  ],
+  "signin": [
+   "Signed in as",
+   "లాగిన్ అయినవారు"
+  ],
+  "sp_cases": [
+   "Cases behind this alert",
+   "ఈ హెచ్చరిక వెనుక ఉన్న కేసులు"
+  ],
+  "sp_exp": [
+   "Expected",
+   "ఊహించినవి"
+  ],
+  "sp_hist": [
+   "Earlier alert starts: {n}",
+   "మునుపటి హెచ్చరికల ప్రారంభాలు: {n}"
+  ],
+  "sp_next": [
+   "Next 28 days",
+   "తర్వాతి 28 రోజులు"
+  ],
+  "sp_note": [
+   "An alert means a station recorded more cases of one offence type in {w} days than its previous {b} days would lead one to expect. More cases were recorded than usual; this may be a drive, a backlog entered late, or a real rise. There is no record of which rises were real, so there is no accuracy figure.",
+   "హెచ్చరిక అంటే ఒక స్టేషన్‌లో ఒక నేర రకం కేసులు {w} రోజుల్లో, అంతకు ముందు {b} రోజుల ఆధారంగా ఊహించిన దానికంటే ఎక్కువగా నమోదయ్యాయి. సాధారణం కంటే ఎక్కువ కేసులు నమోదయ్యాయి; ఇది ప్రత్యేక డ్రైవ్ కావచ్చు, ఆలస్యంగా నమోదు చేసిన బకాయి కావచ్చు, లేదా నిజమైన పెరుగుదల కావచ్చు. ఏవి నిజమైన పెరుగుదలలో రికార్డు లేదు కాబట్టి ఖచ్చితత్వ సంఖ్య లేదు."
+  ],
+  "sp_now": [
+   "Alerts at the end of the register ({d}): {n}",
+   "రిజిస్టర్ చివరి తేదీన ({d}) హెచ్చరికలు: {n}"
+  ],
+  "sp_obs": [
+   "Cases in 28 days",
+   "28 రోజుల్లో కేసులు"
+  ],
+  "sp_week": [
+   "Week of",
+   "వారం"
+  ],
+  "src_hover": [
+   "Hover over a value to see where it came from.",
+   "విలువ ఎక్కడి నుండి వచ్చిందో చూడటానికి దానిపై మౌస్ ఉంచండి."
+  ],
+  "station": [
+   "Station",
+   "స్టేషన్"
+  ],
+  "statute_btn": [
+   "Statute text",
+   "చట్ట పాఠం"
+  ],
+  "statute_src": [
+   "Official source: {u} · fetched {d} · text fingerprint (sha256) {h}…",
+   "అధికారిక మూలం: {u} · పొందిన తేదీ {d} · పాఠ్య ముద్ర (sha256) {h}…"
+  ],
+  "sugg_counts": [
+   "{c} charging section(s) shown · {o} procedural, confiscation or conditional section(s) behind the switch",
+   "{c} అభియోగ సెక్షన్(లు) చూపబడ్డాయి · {o} విధాన, జప్తు లేదా షరతుల సెక్షన్(లు) స్విచ్ వెనుక ఉన్నాయి"
+  ],
+  "sugg_head": [
+   "u-FIR's charging suggestions",
+   "u-FIR అభియోగ సూచనలు"
+  ],
+  "tab_cons": [
+   "Section consistency",
+   "సెక్షన్ల ఏకరూపత"
+  ],
+  "tab_hot": [
+   "Ranked hotspots",
+   "ర్యాంక్ చేసిన హాట్‌స్పాట్‌లు"
+  ],
+  "tab_rep": [
+   "Repeat accused and risk",
+   "పునరావృత నిందితులు, రిస్క్"
+  ],
+  "tab_seiz": [
+   "Cases and seizures",
+   "కేసులు, స్వాధీనాలు"
+  ],
+  "timeline": [
+   "Timeline",
+   "కాలక్రమం"
+  ],
+  "un_alltypes": [
+   "All offence types only",
+   "అన్ని నేర రకాలు కలిపి మాత్రమే"
+  ],
+  "un_arrest": [
+   "With an arrest (%)",
+   "అరెస్టు ఉన్నవి (%)"
+  ],
+  "un_hq": [
+   "This section is shown to HQ only.",
+   "ఈ విభాగం HQకు మాత్రమే కనిపిస్తుంది."
+  ],
+  "un_med": [
+   "Median litres per case",
+   "కేసుకు మధ్యస్థ లీటర్లు"
+  ],
+  "un_noacc": [
+   "No named accused (%)",
+   "నిందితుడి పేరు లేనివి (%)"
+  ],
+  "un_note": [
+   "Descriptive, not a performance appraisal. Units take different kinds of case; a difference between units is not a difference in performance. HQ only.",
+   "ఇది వివరణ మాత్రమే, పనితీరు మదింపు కాదు. యూనిట్లు వేర్వేరు రకాల కేసులు చేపడతాయి; యూనిట్ల మధ్య తేడా పనితీరులో తేడా కాదు. HQకు మాత్రమే."
+  ],
+  "un_unit": [
+   "Detecting unit",
+   "గుర్తించిన యూనిట్"
+  ],
+  "un_veh": [
+   "With a vehicle (%)",
+   "వాహనం ఉన్నవి (%)"
+  ],
+  "v1_only": [
+   "This screen is in the classic interface (v1): run streamlit run src/ui/app.py.",
+   "ఈ స్క్రీన్ పాత ఇంటర్‌ఫేస్ (v1)లో ఉంది: streamlit run src/ui/app.py నడపండి."
+  ],
+  "verify_bad": [
+   "Chain broken at entry {n}",
+   "ఎంట్రీ {n} వద్ద చైన్ విరిగింది"
+  ],
+  "verify_ok": [
+   "Chain intact · {n} entries checked",
+   "చైన్ సురక్షితం · {n} ఎంట్రీలు తనిఖీ అయ్యాయి"
+  ],
+  "wd_brand": [
+   "Brand",
+   "బ్రాండ్"
+  ],
+  "wd_cases": [
+   "Cases with a {k} word: {n}",
+   "{k} పదం ఉన్న కేసులు: {n}"
+  ],
+  "wd_cases_of": [
+   "Cases naming {w}",
+   "{w} పేర్కొన్న కేసులు"
+  ],
+  "wd_hazard": [
+   "Hazard",
+   "ప్రమాదకరం"
+  ],
+  "wd_kind": [
+   "Kind of word",
+   "పద రకం"
+  ],
+  "wd_name": [
+   "Word",
+   "పదం"
+  ],
+  "wd_note": [
+   "Words found in the masked description; a flag is not a laboratory result. Lists fixed on 2025 cases. Hand check of 50 flag rows: brand {b} of {bn} right, hazard {h} of {hn} right.",
+   "మాస్క్ చేసిన వివరణలో కనిపించిన పదాలు; ఫ్లాగ్ అంటే ప్రయోగశాల ఫలితం కాదు. జాబితాలు 2025 కేసులపై నిర్ణయించాం. 50 ఫ్లాగ్ వరుసల తనిఖీ: బ్రాండ్ {bn}లో {b} సరైనవి, ప్రమాదకరం {hn}లో {h} సరైనవి."
+  ],
+  "wd_source": [
+   "Source",
+   "మూలం"
+  ],
+  "wd_source_off": [
+   "Source words (NDPL, another State) are switched off: 4 of 17 hand-checked flags were misread.",
+   "మూల పదాలు (NDPL, వేరే రాష్ట్రం) ఆపివేశాం: తనిఖీ చేసిన 17 ఫ్లాగ్‌లలో 4 తప్పుగా చదివినవి."
+  ],
+  "wd_st": [
+   "Stations",
+   "స్టేషన్లు"
+  ],
+  "why": [
+   "Why suggested",
+   "ఎందుకు సూచించారు"
+  ],
+  "year": [
+   "Year",
+   "సంవత్సరం"
+  ],
+  "yes": [
+   "Yes",
+   "అవును"
+  ]
+ }
+}
