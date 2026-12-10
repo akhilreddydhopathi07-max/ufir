@@ -1,0 +1,205 @@
+{
+ "note": "Fixed on 10 Dec 2026 before retrieval was run. 20 number look-ups drawn at random (seed 20261210) from the sections of the three Acts; 20 topic questions written from the Acts' arrangement-of-sections headings, each with the one section that answers it.",
+ "questions": [
+  {
+   "kind": "number",
+   "q": "what does section 1 of the NDPS Act say",
+   "expect": "NDPS_1985:1"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 13D of the A.P. Prohibition Act say",
+   "expect": "APPA_1995:13D"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 67 of the A.P. Excise Act say",
+   "expect": "APEA_1968:67"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 29 of the A.P. Prohibition Act say",
+   "expect": "APPA_1995:29"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 8A of the A.P. Prohibition Act say",
+   "expect": "APPA_1995:8A"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 55 of the A.P. Excise Act say",
+   "expect": "APEA_1968:55"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 7 of the A.P. Excise Act say",
+   "expect": "APEA_1968:7"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 14 of the A.P. Excise Act say",
+   "expect": "APEA_1968:14"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 17 of the A.P. Excise Act say",
+   "expect": "APEA_1968:17"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 29 of the A.P. Excise Act say",
+   "expect": "APEA_1968:29"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 14 of the A.P. Prohibition Act say",
+   "expect": "APPA_1995:14"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 38 of the A.P. Excise Act say",
+   "expect": "APEA_1968:38"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 6 of the A.P. Excise Act say",
+   "expect": "APEA_1968:6"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 37 of the A.P. Excise Act say",
+   "expect": "APEA_1968:37"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 31 of the A.P. Prohibition Act say",
+   "expect": "APPA_1995:31"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 43 of the A.P. Excise Act say",
+   "expect": "APEA_1968:43"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 50 of the NDPS Act say",
+   "expect": "NDPS_1985:50"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 8C of the A.P. Prohibition Act say",
+   "expect": "APPA_1995:8C"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 18 of the A.P. Excise Act say",
+   "expect": "APEA_1968:18"
+  },
+  {
+   "kind": "number",
+   "q": "what does section 11A of the A.P. Prohibition Act say",
+   "expect": "APPA_1995:11A"
+  },
+  {
+   "kind": "topic",
+   "q": "how must an arrest be made under the excise act",
+   "expect": "APEA_1968:59"
+  },
+  {
+   "kind": "topic",
+   "q": "how is an arrest or search to be carried out under the prohibition act",
+   "expect": "APPA_1995:23"
+  },
+  {
+   "kind": "topic",
+   "q": "punishment for a person found drunk, prohibition act",
+   "expect": "APPA_1995:9"
+  },
+  {
+   "kind": "topic",
+   "q": "when can an excise licence be cancelled or suspended",
+   "expect": "APEA_1968:31"
+  },
+  {
+   "kind": "topic",
+   "q": "penalty under the excise act when no other penalty is laid down",
+   "expect": "APEA_1968:41"
+  },
+  {
+   "kind": "topic",
+   "q": "higher punishment for a repeat conviction under the prohibition act",
+   "expect": "APPA_1995:25A"
+  },
+  {
+   "kind": "topic",
+   "q": "second conviction, enhanced punishment under the excise act",
+   "expect": "APEA_1968:44"
+  },
+  {
+   "kind": "topic",
+   "q": "which things can be confiscated under the excise act",
+   "expect": "APEA_1968:45"
+  },
+  {
+   "kind": "topic",
+   "q": "can an excise officer arrest without a warrant",
+   "expect": "APEA_1968:53"
+  },
+  {
+   "kind": "topic",
+   "q": "compounding an offence under the excise act",
+   "expect": "APEA_1968:47"
+  },
+  {
+   "kind": "topic",
+   "q": "bail under the prohibition act",
+   "expect": "APPA_1995:11A"
+  },
+  {
+   "kind": "topic",
+   "q": "permit needed to transport intoxicants, excise act",
+   "expect": "APEA_1968:12"
+  },
+  {
+   "kind": "topic",
+   "q": "possessing more than the permitted quantity, excise act",
+   "expect": "APEA_1968:14"
+  },
+  {
+   "kind": "topic",
+   "q": "selling an excisable article without a licence",
+   "expect": "APEA_1968:15"
+  },
+  {
+   "kind": "topic",
+   "q": "penalty for adulteration by a licensed vendor",
+   "expect": "APEA_1968:37"
+  },
+  {
+   "kind": "topic",
+   "q": "search without a warrant under the excise act",
+   "expect": "APEA_1968:55"
+  },
+  {
+   "kind": "topic",
+   "q": "penalty for making or storing illicitly distilled liquor, prohibition act",
+   "expect": "APPA_1995:8A"
+  },
+  {
+   "kind": "topic",
+   "q": "penalty for conspiracy under the prohibition act",
+   "expect": "APPA_1995:8C"
+  },
+  {
+   "kind": "topic",
+   "q": "offences committed by companies under the excise act",
+   "expect": "APEA_1968:71"
+  },
+  {
+   "kind": "topic",
+   "q": "show cause notice before confiscation under the prohibition act",
+   "expect": "APPA_1995:13A"
+  }
+ ]
+}
