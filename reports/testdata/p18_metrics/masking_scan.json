@@ -1,0 +1,38 @@
+{
+ "note": "P18b scan of the cells as masked in the store (P13 rules), and what the added rules change. Counts by column only.",
+ "description": {
+  "cells": 5098,
+  "sri_smt_mr": 0,
+  "s/o_d/o_w/o": 0,
+  "house_of": 0,
+  "cells_with_an_officer_or_witness_title": 136,
+  "narrative_cells": 135,
+  "cells_changed_by_the_new_rules": 88,
+  "of_which_narratives": 83,
+  "maskings_added": 203,
+  "cells_with_initials_followed_by_a_name": 13,
+  "cells_changed_by_station": {
+   "NZD": 78,
+   "KVU": 3,
+   "ELR": 2,
+   "RJYN": 2,
+   "DVP": 1,
+   "CTP": 2
+  }
+ },
+ "place": {
+  "cells": 5098,
+  "sri_smt_mr": 0,
+  "s/o_d/o_w/o": 0,
+  "officer_or_witness_title": 0,
+  "house_of_followed_by_a_capitalised_word": 7,
+  "of_which_a_generic_word_not_a_name": 7,
+  "cells_changed": 0
+ },
+ "demo_screens": {
+  "demo_case_description_or_place_changed": 0,
+  "korukonda_cells_changed": 0,
+  "korukonda_oct_2026_destruction_cases_changed": 0,
+  "top20_hotspot_locality_strings_with_a_person_cue": 0
+ }
+}

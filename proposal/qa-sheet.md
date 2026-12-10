@@ -50,6 +50,9 @@ Labels and summaries are in Telugu and English on every screen. The data itself 
 **13. What happens to personal details in the register?**
 They are masked before anything is stored. In the "Place of Offence" column: 878 parts with a person cue ("house of", "S/o") in 700 cells. In the "Contraband seized - Description" column: 24 phone numbers in 19 cells, 66 vehicle numbers in 63 cells and one name. In "Place of Offence" we also withhold door and street detail by default (3,918 cells), because a pattern cannot tell a person's name from a street name. A test confirms no 10-digit number, vehicle-number pattern or "S/o" marker remains in documents, facts or the audit log.
 
+**13a. Has the masking ever missed anything?**
+Yes, once, and our own check found it. While hand-checking 30 descriptions we saw an officer's name inside a long narrative description, where no cue such as "S/o" or "owner" precedes it. We then scanned every description and place cell: no "Sri/Smt", "S/o" or "house of" name remains in either column; 13 of 5,098 descriptions hold initials followed by a name, all in narratives, none at Korukonda and none on a demo screen. The masking rule is fixed and tested, the review lists already use it, and the stored register gets it in the next build. Until then those 13 descriptions are visible only to officers who may open those cases.
+
 **14. Can a Sub-Inspector see another station's cases?**
 No. In 654 out-of-scope checks across 17 sign-ins, every answer was the "restricted" stub. The filter is applied before retrieval, in one service layer shared by the API and the dashboard.
 

@@ -86,3 +86,12 @@ section outside the verified index, 131 citing a rule whose text was not supplie
 - Masking: one of the 30 descriptions read in the hand check is a narrative that still contains an officer's name. The P13 masking
   step did not catch it. Fixing that means changing `src/register/mask.py` and rebuilding the stores, which needs your approval.
 - Speed: every section renders in about 0.3 s warm on the test store (first page of a session about 1 s).
+
+## P18b addendum (10 Dec 2026)
+
+- **Masking.** Scan of the cells as stored, by column — descriptions: 0 with Sri/Smt, 0 with S/o, D/o or W/o, 0 with "house of"; 136 with an officer or witness title; 13 with initials followed by a name. Place cells: 0, 0, and 7 "house of" followed by a capitalised word, all 7 a generic word. Demo screens (demo case, Korukonda's lists, top-20 hotspot table, October 2026 destruction proposal, the FIR): no name found. `mask.py` now also masks initials followed by a name, the words beside an officer's or witness's title, and capitalised words inside narrative descriptions that are not office, trade, calendar or place words. It changes 88 of 5,098 descriptions (78 at one station) and no place cell. The stores are not rebuilt; the review lists apply the rule when they are built.
+- **Substance check hand check** (30 of the 125 flagged 2025 cases, seed 20261210, masked text): 27 real, 3 misread. Bar passed; the check stays on. Flags after the masking fix: 125 in 2025, 11 in 2026.
+- **Pending arrests** lead with cases: 1,321 with an arrest pending, 1,186 with placeholder IDs only, a person named in 135.
+- **Quantity check** names the pattern "litres equal the bottle count": 24 cases.
+- **Leads** screen states that only people with an earlier case can appear, with both pairs of numbers.
+- **Audit**: agreed — the derived build log joins the main trail in the P24 demo store.

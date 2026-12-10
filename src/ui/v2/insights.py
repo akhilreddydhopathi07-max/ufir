@@ -92,6 +92,9 @@ def sec_health() -> None:
 
 def sec_pending() -> None:
     p = c_view("pending", *_args())
+    n_all = len(p["rows"])
+    n_ph = sum(1 for r in p["rows"] if r["placeholder_only"])
+    st.markdown("**" + t("pd_head", n=f"{n_all:,}", p=f"{n_ph:,}", k=f"{n_all - n_ph:,}") + "**")
     st.caption(t("pd_note") + " " + t("ck_as_of", d=p["as_of"] or "—"))
     bands = p["bands"]
     name = lambda b: t("pd_over") if b == "over 365" else b
@@ -114,6 +117,9 @@ def sec_leads() -> None:
     l = c_view("leads", *_args())
     st.markdown("**" + t("ld_head", n=f"{len(l['rows']):,}", k=f"{l['with_lead']:,}") + "**")
     st.caption(t("ld_note", d=f"{l['d_km']:g}", t=l["t_days"]) + " " + t("pseudo").capitalize() + ".")
+    sc = V.leads_scores()
+    if sc:
+        st.info(t("ld_reach", a=sc["overall"], b=sc["overall_regulars"], c=sc["reachable"], d=sc["reachable_regulars"]))
     only = st.checkbox(t("ld_only"), value=True, key="v2_ld_only")
     rows = [r for r in l["rows"] if r["n_leads"] or not only]
     left, right = st.columns([3, 2])
@@ -168,7 +174,10 @@ def sec_quantity() -> None:
     q = c_view("quantity", *_args())
     st.markdown("**" + t("qt_head", n=f"{len(q['rows']):,}") + "**")
     st.caption(t("ck_for_station") + " " + t("qt_note"))
-    rows = q["rows"]
+    n_pat = sum(1 for r in q["rows"] if r["count_as_litres"])
+    st.markdown(t("qt_pattern", n=f"{n_pat:,}"))
+    only = st.checkbox(t("qt_only_pattern"), key="v2_qt_only")
+    rows = [r for r in q["rows"] if r["count_as_litres"] or not only]
     df = _case_df(rows, {t("qt_implied"): lambda r: r["implied_l"], t("qt_recorded"): lambda r: r["recorded_l"], t("qt_diff"): lambda r: r["diff_l"],
                          t("qt_count"): lambda r: t("yes") if r["count_as_litres"] else ""})
     st.caption(t("sel_hint"))
@@ -181,7 +190,8 @@ def sec_quantity() -> None:
 def sec_substance() -> None:
     s = c_view("substance", *_args())
     st.markdown("**" + t("sb_head", n=f"{len(s['rows']):,}") + "**")
-    st.caption(t("ck_for_station") + " " + t("sb_note"))
+    hc = V.substance_check()
+    st.caption(t("ck_for_station") + " " + t("sb_note") + (" " + t("sb_check", r=hc["real_difference"], m=hc["misreading"]) if hc else ""))
     rows = s["rows"]
     df = _case_df(rows, {t("sb_listed"): lambda r: t("cls_" + r["listed"]), t("sb_extra"): lambda r: ", ".join(t("cls_" + x) for x in r["not_listed"])})
     st.caption(t("sel_hint"))

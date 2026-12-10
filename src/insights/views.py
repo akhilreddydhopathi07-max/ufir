@@ -96,6 +96,28 @@ def leads(user, station=None, district=None) -> dict:
     return {"rows": targets, "with_lead": sum(1 for t in targets if t["n_leads"]), "d_km": LEADS_D_KM, "t_days": LEADS_T_DAYS, "label": LABEL}
 
 
+def _metric(name: str) -> dict:
+    """A committed counts-only metrics file (reports/testdata/p18_metrics/); {} when it is not there."""
+    try:
+        return json.loads((Path(__file__).resolve().parents[2] / "reports" / "testdata" / "p18_metrics" / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def leads_scores() -> dict:
+    """The 2026 test of the leads list, run once: both pairs of numbers, as measured."""
+    r = _metric("leads_2026.json").get("result") or {}
+    b = r.get("station_regulars") or {}
+    if not r:
+        return {}
+    return {"overall": r.get("recall_top10_pct"), "overall_regulars": b.get("recall_top10_pct"),
+            "reachable": r.get("reachable_recall_top10_pct"), "reachable_regulars": b.get("reachable_recall_top10_pct")}
+
+
+def substance_check() -> dict:
+    return (_metric("substance_2025.json").get("hand_check") or {})
+
+
 def leads_for(user, case_id: str) -> dict:
     if not user.sees(case_id):
         return {"rows": [], "restricted": True}
@@ -156,15 +178,13 @@ def substance(user, station=None, district=None) -> dict:
 
 
 def description(user, case_id: str) -> str | None:
-    """The stored (masked) description of a case the user may see."""
+    """The description of a flagged case the user may see, as masked by the current rules when the lists were built (P18b)."""
     if not user.sees(case_id):
         return None
-    from ..testdata.register import HEAD, TEXT_COLS
-    from .data import _labelled
-    con = connect_ro(S._DB["path"])
-    row = con.execute("SELECT text FROM documents WHERE case_id = ? AND file = 'register_text.txt'", (case_id,)).fetchone()
+    con = _con()
+    row = con.execute("SELECT description FROM case_text WHERE case_id = ?", (case_id,)).fetchone()
     con.close()
-    return _labelled(row[0], [HEAD[c] for c in TEXT_COLS]).get(HEAD["description"], "") if row else None
+    return row[0] if row else None
 
 
 def shared_points(user, station=None, district=None, heavy_only: bool = False) -> dict:

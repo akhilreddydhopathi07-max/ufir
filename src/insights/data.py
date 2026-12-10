@@ -79,7 +79,18 @@ def _labelled(text: str, labels: list[str]) -> dict:
     return out
 
 
-def load(store_path) -> list[Case]:
+def place_words(cases) -> set:
+    """Lower-case words of the village, mandal, station and district names in the register: never treated as a person's name."""
+    import re
+    out = set()
+    for c in cases:
+        out.update(w.lower() for w in re.findall(r"[A-Za-z]+", f"{c.locality} {c.station} {c.district}"))
+    return out
+
+
+def load(store_path, remask: bool = True) -> list[Case]:
+    """`remask` applies the current masking rules (src/register/mask.py) again to the stored description, so that a rule added after
+    the store was built (P18b) takes effect in everything derived from it. The store itself is not changed."""
     from ..testdata.register import HEAD, TEXT_COLS
     con = connect_ro(store_path)
     cases = {}
@@ -102,6 +113,11 @@ def load(store_path) -> list[Case]:
         ph = bool(v.get("placeholder_id")) or not v.get("pseudonymised_id") or method == PLACEHOLDER_METHOD
         cases[cid].accused.append(Accused(cid, None if ph else pid, v.get("arrest_status") or "", ph, v.get("name_as_written") or ""))
     con.close()
+    if remask:
+        from ..register.mask import mask_description
+        places = place_words(cases.values())
+        for c in cases.values():
+            c.description = mask_description(c.description, places)[0]
     return list(cases.values())
 
 

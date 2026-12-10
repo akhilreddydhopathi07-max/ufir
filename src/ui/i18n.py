@@ -450,8 +450,8 @@ V2.update({
     "qt_head": ("Cases where the two differ: {n}", "రెండూ సరిపోలని కేసులు: {n}"),
     "qt_implied": ("From description (L)", "వివరణ ప్రకారం (లీ.)"), "qt_recorded": ("Recorded (L)", "నమోదైనది (లీ.)"), "qt_diff": ("Difference (L)", "తేడా (లీ.)"),
     "qt_count": ("Litres = bottle count", "లీటర్లు = సీసాల సంఖ్య"), "qt_desc": ("Description as stored (masked); the words read are highlighted", "నిల్వ చేసిన వివరణ (మాస్క్ చేసినది); చదివిన పదాలు హైలైట్ అయ్యాయి"),
-    "sb_note": ("The description names a substance that the itemised cell does not list. Word list fixed on 2025 cases; no sample has been hand-checked, so its precision is unknown.",
-                "వివరణలో పేర్కొన్న ఒక పదార్థం అంశాల జాబితా గడిలో లేదు. పదాల జాబితా 2025 కేసులపై నిర్ణయించాం; నమూనా తనిఖీ జరగలేదు కాబట్టి దీని ఖచ్చితత్వం తెలియదు."),
+    "sb_note": ("The description names a substance that the itemised cell does not list. Word list fixed on 2025 cases.",
+                "వివరణలో పేర్కొన్న ఒక పదార్థం అంశాల జాబితా గడిలో లేదు. పదాల జాబితా 2025 కేసులపై నిర్ణయించాం."),
     "sb_head": ("Cases: {n}", "కేసులు: {n}"), "sb_listed": ("Itemised", "జాబితాలో ఉన్నది"), "sb_extra": ("Also named in the description", "వివరణలో అదనంగా పేర్కొన్నది"),
     "cls_illicit": ("Illicitly distilled liquor", "నాటుసారా"), "cls_wash": ("Fermented jaggery wash", "బెల్లం ఊట"), "cls_bottled": ("Bottled liquor / beer", "సీసా మద్యం / బీర్"),
     "cls_toddy": ("Toddy", "కల్లు"), "cls_spirit": ("Spirit", "స్పిరిట్"), "cls_jaggery": ("Black jaggery", "నల్ల బెల్లం"), "cls_ganja": ("Ganja / narcotics", "గంజాయి / మాదకద్రవ్యాలు"),
@@ -464,4 +464,18 @@ V2.update({
     "co_kind": ("Kind", "రకం"), "co_one": ("one village", "ఒకే గ్రామం"), "co_several": ("several villages", "పలు గ్రామాలు"), "co_partial": ("partly outside your scope", "కొంత మీ పరిధి వెలుపల"),
     "co_cases_at": ("Cases at this point", "ఈ పాయింట్‌లోని కేసులు"), "sel_hint": ("Click a row to see more.", "మరిన్ని వివరాలకు వరుసను క్లిక్ చేయండి."),
     "pseudo": ("pseudonymised records", "మారుపేర్లతో ఉన్న రికార్డులు"),
+})
+
+# P18b: follow-ups
+V2.update({
+    "pd_head": ("{n} cases with an arrest pending. {p} of them carry placeholder IDs only, so a person is named in {k}.",
+                "అరెస్టు పెండింగ్‌లో ఉన్న కేసులు {n}. వీటిలో {p} కేసుల్లో ప్లేస్‌హోల్డర్ IDలు మాత్రమే ఉన్నాయి; కాబట్టి వ్యక్తి పేరు ఉన్నవి {k}."),
+    "qt_pattern": ("Named pattern — litres equal the bottle count: {n} cases (for example \"180 ml – 12 bottles\" recorded as 12 litres).",
+                   "గుర్తించిన నమూనా — లీటర్లు సీసాల సంఖ్యకు సమానం: {n} కేసులు (ఉదా. \"180 ml – 12 సీసాలు\" ను 12 లీటర్లుగా నమోదు చేయడం)."),
+    "qt_only_pattern": ("Only this pattern", "ఈ నమూనా మాత్రమే"),
+    "ld_reach": ("Only a person with an earlier case in the register can appear as a lead. On the 2026 cases, run once: the accused was in the top 10 leads for "
+                 "{a}% of accused, against {b}% for the station's most frequent accused; among those who could be found at all (an earlier case exists), {c}% against {d}%.",
+                 "రిజిస్టర్‌లో ముందే కేసు ఉన్న వ్యక్తి మాత్రమే ఆధారంగా కనిపించగలరు. 2026 కేసులపై ఒక్కసారి చేసిన పరీక్షలో: నిందితుల్లో {a}% మంది మొదటి 10 ఆధారాల్లో ఉన్నారు, "
+                 "స్టేషన్‌లో తరచుగా వచ్చే నిందితుల జాబితాతో ఇది {b}%; అసలు కనుగొనగలిగిన వారిలో (ముందే కేసు ఉన్నవారు) {c}%, పోలికగా {d}%."),
+    "sb_check": ("A check of 30 flagged 2025 cases found {r} real differences and {m} misreadings.", "ఫ్లాగ్ అయిన 30 (2025) కేసుల తనిఖీలో {r} నిజమైన తేడాలు, {m} తప్పుగా చదివినవి కనిపించాయి."),
 })

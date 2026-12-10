@@ -1,6 +1,18 @@
 {
- "note": "2025 cases; word list built from 2025 descriptions only and frozen. No hand check: precision unknown. Counts only.",
+ "note": "2025 cases; word list built from 2025 descriptions only and frozen. Descriptions as masked by the P18b rules. Counts only.",
  "result": {
+  "cases": 3112,
+  "judged_one_class_itemised": 2882,
+  "flagged": 125,
+  "flagged_pct_of_judged": 4.3,
+  "by_pair": {
+   "illicit listed, wash also named": 110,
+   "wash listed, illicit also named": 12,
+   "illicit listed, jaggery also named": 7,
+   "wash listed, jaggery also named": 2
+  }
+ },
+ "result_before_p18b_masking": {
   "cases": 3112,
   "judged_one_class_itemised": 2882,
   "flagged": 126,
@@ -11,5 +23,20 @@
    "illicit listed, jaggery also named": 7,
    "wash listed, jaggery also named": 2
   }
+ },
+ "hand_check": {
+  "sample": "30 of the 125 flagged 2025 cases, random, seed 20261210, read from the descriptions as masked by the P18b rules",
+  "real_difference": 27,
+  "misreading": 3,
+  "misreadings_by_kind": {
+   "\"ID liquor wash\" in a sample line read as wash": 2,
+   "I.D. liquor named only as the sample drawn": 1
+  },
+  "real_by_kind": {
+   "a substance with a quantity in the description that is not in the itemised cell": 25,
+   "another substance's quantity itemised under the listed one": 2
+  },
+  "bar": "the same as the quantity check: shown unless more than 6 of 30 are misreadings",
+  "result": "3 of 30: the check stays on"
  }
 }

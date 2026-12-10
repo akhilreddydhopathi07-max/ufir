@@ -11,5 +11,17 @@
    "wash listed, jaggery also named": 1,
    "illicit listed, jaggery also named": 1
   }
+ },
+ "result_with_p18b_masking": {
+  "cases": 1986,
+  "judged_one_class_itemised": 1855,
+  "flagged": 11,
+  "flagged_pct_of_judged": 0.6,
+  "by_pair": {
+   "illicit listed, wash also named": 7,
+   "wash listed, illicit also named": 2,
+   "wash listed, jaggery also named": 1,
+   "illicit listed, jaggery also named": 1
+  }
  }
 }

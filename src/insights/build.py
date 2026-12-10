@@ -32,6 +32,7 @@ CREATE TABLE shared_points (point_id INTEGER PRIMARY KEY, lat REAL, lon REAL, n_
                             first TEXT, last TEXT, localities_json TEXT);
 CREATE TABLE point_cases (point_id INTEGER, case_id TEXT, station_code TEXT, PRIMARY KEY (point_id, case_id));
 CREATE INDEX idx_point_cases_case ON point_cases(case_id);
+CREATE TABLE case_text (case_id TEXT PRIMARY KEY, description TEXT);   -- flagged cases only: the description as masked by the current rules
 CREATE TABLE register_notes (case_id TEXT, kind TEXT, PRIMARY KEY (case_id, kind));
 CREATE TABLE build_log (seq INTEGER PRIMARY KEY, ts TEXT, output_type TEXT, counts_json TEXT, prev_hash TEXT, hash TEXT);
 """
@@ -120,6 +121,8 @@ def build(store_path, out_path=None, features: list[str] | None = None) -> dict:
                           json.dumps(p["localities"])) for p in pts])
         con.executemany("INSERT INTO point_cases VALUES (:point_id,:case_id,:station_code)", mem)
         counts["coords"] = {"shared_points": len(pts), "cases_on_shared_points": len(mem), "heavy_points": sum(p["heavy"] for p in pts)}
+    shown = {r[0] for t in ("quantity_flags", "substance_flags") for r in con.execute(f"SELECT case_id FROM {t}")}
+    con.executemany("INSERT INTO case_text VALUES (?,?)", [(c.case_id, c.description) for c in cases if c.case_id in shown])
     if "health" in feats:                                    # P13 findings already reported to the Department, per case
         notes = register_notes(store_path)
         con.executemany("INSERT OR IGNORE INTO register_notes VALUES (?,?)", notes)
