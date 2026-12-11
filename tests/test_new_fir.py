@@ -101,8 +101,13 @@ def test_viewing_writes_nothing_and_each_action_writes_exactly_one_entry(reg, ap
     a = c.post("/intake/assign", json={"draft_id": d["draft_id"], "station_code": "ELR", "io_id": "si_elr", "place": "Sampleveedhi"}, headers=ELR).json()
     assert a["audit_seq"] == 3 and a["by"] == "si_elr" and a["at"] and a["transfer"] is False and _head(db) == 3
     # 5. register: one entry; the life cycle starts with registered and assigned, the next stage is marked
-    g = c.post("/intake/register", json={"draft_id": d["draft_id"], "facts": {"accused": acc, "place": "Sampleveedhi", "sections": [{"raw": "7(B)"}], "seizures": [{"item": "ID arrack", "quantity": "20", "unit": "L"}]}}, headers=ELR).json()
+    g = c.post("/intake/register", json={"draft_id": d["draft_id"], "facts": {"accused": acc, "place": "Sampleveedhi", "sections": [{"raw": "7(B)"}], "seizures": [{"item": "ID arrack", "quantity": "20", "unit": "L"}],
+                                                   "corrected": 1, "removed": 1, "added": 2}}, headers=ELR).json()
     assert g["audit_seq"] == 4 and g["prov_no"].startswith("P-ELR-") and _head(db) == 4
+    con = sqlite3.connect(db)
+    reg_after = json.loads(con.execute("SELECT after_json FROM audit_log WHERE seq=4").fetchone()[0])
+    con.close()
+    assert (reg_after["corrected"], reg_after["removed"], reg_after["added"]) == (1, 1, 2)                          # the officer's additions and corrections are counted in the entry
     case = c.get(f"/intake/cases/{g['case_id']}", headers=ELR).json()
     st = case["stages"]
     assert [x["stage"] for x in st if x["done"]] == ["registered", "assigned"] and [x["stage"] for x in st if x["next"]] == ["sample_sent"]
@@ -160,3 +165,17 @@ def test_file_types_and_the_reset(reg, api, tmp_path):  # noqa: F811
         assert r.status_code == 400 and "pilot work" in r.json()["detail"]
     assert _head(db) == 1                                                                                            # only the one successful extraction was logged
     assert "emptied" in I.reset() and _head(db) == 0 and c.get("/intake/cases", headers=HQ).json()["cases"] == []
+
+
+def test_the_registers_section_reader_fills_in_only_when_the_extractor_read_no_section(reg, api):  # noqa: F811
+    """In this flow only: "7-B r/w 8-B" (the register's usual form, which the extractor does not read) is read by the register's own
+    section reader; a line the extractor did read is left to the extractor. Neither reader is changed."""
+    c, db = api
+    draft1 = SAMPLE.decode("utf-8").replace("Sec. 7(B) of A.P. Prohibition Act, 1995, Sec. 8(B) of A.P. Prohibition Act, 1995", "Sec. 7-B r/w 8-B of A.P. Prohibition Act, 1995")
+    assert "7-B r/w 8-B" in draft1
+    d = c.post("/intake/extract", content=draft1.encode("utf-8"), headers={**ELR, "X-File-Name": "draft1.txt"}).json()
+    secs = [f for f in d["facts"] if f["field"] == "section"]
+    assert [(f["normalized"]["section"], f["normalized"]["act"], f["rule"]) for f in secs] == [("7B", "A.P. Prohibition Act, 1995", "register_section_reader"), ("8B", "A.P. Prohibition Act, 1995", "register_section_reader")]
+    assert all(d["text"][f["start"]:f["end"]] == f["read"] and "7-B r/w 8-B" in f["read"] for f in secs)
+    d2 = c.post("/intake/extract", content=SAMPLE, headers={**ELR, "X-File-Name": "s.txt"}).json()
+    assert [f["rule"] for f in d2["facts"] if f["field"] == "section"] == ["section_header_line", "section_header_line"]

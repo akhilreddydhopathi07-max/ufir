@@ -43,7 +43,12 @@ if ($busy) {
 
 $env:UFIR_STORE = $Store
 if ($FeaturesOff -ne "") { $env:UFIR_FEATURES_OFF = $FeaturesOff }
-if ($NewFir) { $env:UFIR_FEATURES_ON = "new_fir" }
+if ($NewFir) {
+  $env:UFIR_FEATURES_ON = "new_fir"
+  Write-Host "New FIR flow is ON. Its own store:"
+  python -m src.intake status
+  Write-Host "To empty the New FIR store (its cases and its own audit log):  python -m src.intake reset" -ForegroundColor Yellow
+}
 $url = "http://localhost:$Port/app/"
 Write-Host "u-FIR UI v3  |  store: $Store  |  $url"
 Write-Host "No store is reset or changed by starting. Stop with Ctrl+C."

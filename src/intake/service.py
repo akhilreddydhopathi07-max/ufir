@@ -67,7 +67,7 @@ def reset() -> str:
 def status_line() -> str:
     con = _ro()
     if con is None:
-        return f"intake store not created yet: {db_path()} | OCR engine: {'found' if ocr_available() else 'not found'}"
+        return f"intake store not created yet (cases 0): {db_path()} | OCR engine: {'found' if ocr_available() else 'not found'}"
     n = con.execute("SELECT COUNT(*) FROM intake_cases").fetchone()[0]
     head = con.execute("SELECT COALESCE(MAX(seq), 0) FROM audit_log").fetchone()[0]
     con.close()
@@ -175,6 +175,31 @@ def read_upload(name: str, data: bytes) -> dict:
     raise Refused("Use a .txt, .docx or .pdf file" + (" or an image of a printed English page." if ocr_available() else "."))
 
 
+def register_sections(text: str, facts: list[dict]) -> list[dict]:
+    """In this flow only: when the extractor read no section on the "Sections" line, read that line with the register's own
+    section reader (src/register/sections.py, the one that parses "7-B r/w 8-B"). Neither reader is changed; the line is only
+    put into the form of a register cell first ("u/s ... of AP Prohibition Act, 1995")."""
+    from ..extract.rules import SECTION_LINE_RE
+    from ..register import sections as RS
+    out = []
+    for m in SECTION_LINE_RE.finditer(text):
+        s, e = m.start(1), m.end(1)
+        if any(f["field"] == "section" and s <= f["start"] < e for f in facts):
+            continue
+        cell = re.sub(r"\b(?:Sec(?:tion)?s?\.?|u\s?/\s?s)\s*", " ", m.group(1), flags=re.I)
+        cell = re.sub(r"A\.\s?P\.\s?", "AP ", cell)
+        for act, _, _rx in RS.ACTS:
+            base, year = act.replace("A.P. ", "AP ").rsplit(", ", 1)
+            cell = re.sub(re.escape(base) + r"(?!,? \d{4})", f"{base}, {year}", cell)
+        P = RS.parse("u/s " + cell.strip())
+        for c in P.citations:
+            if not c.act:
+                continue
+            out.append({"id": f"R{len(out) + 1:03d}", "field": "section", "value": {"raw": c.raw}, "normalized": {"act": c.act, "section": c.section, "kind": "offence"},
+                        "confidence": 0.9, "status": "auto_accepted", "rule": "register_section_reader", "start": s, "end": e, "read": text[s:e]})
+    return out
+
+
 def extract(user: S.User, name: str, data: bytes) -> dict:
     """Run the existing rule extractor on the uploaded file, live. One audit entry: file type, size and fact counts only."""
     from ..extract.rules import RuleExtractor
@@ -191,6 +216,7 @@ def extract(user: S.User, name: str, data: bytes) -> dict:
     for i, f in enumerate(RuleExtractor().extract_document(doc), 1):
         facts.append({"id": f"F{i:03d}", "field": f.field, "value": f.value, "normalized": f.normalized, "confidence": f.confidence, "status": f.status,
                       "rule": f.rule, "start": f.evidence.start, "end": f.evidence.end, "read": f.evidence.text})
+    facts += register_sections(text, facts)
     con = _con()
     con.execute("INSERT INTO intake_drafts VALUES (?,?,?,?,?)", (draft, user.user_id, _now(), "[]", None))
     seq = _log(con, user, "fir_upload", draft, "extracted", {"file_type": up["kind"], "bytes": len(data), "ocr": up["ocr"], "language": lang, "facts": len(facts),
@@ -410,7 +436,8 @@ def register(user: S.User, draft_id: str, facts: dict) -> dict:
     con.execute("INSERT INTO intake_stages VALUES (?,?,?,?,?)", (case_id, "assigned", a["by"], a["by_title"], a["at"]))
     con.execute("DELETE FROM intake_drafts WHERE draft_id=?", (draft_id,))
     seq = _log(con, user, "intake_case", case_id, "registered", {"prov_no": prov, "station": a["station_code"], "accused": len(facts.get("accused") or []),
-               "sections": len(facts.get("sections") or []), "seizures": len(facts.get("seizures") or []), "match_decisions": len(decisions), "transfer": a["transfer"]},
+               "sections": len(facts.get("sections") or []), "seizures": len(facts.get("seizures") or []), "match_decisions": len(decisions), "transfer": a["transfer"],
+               "corrected": int(facts.get("corrected") or 0), "removed": int(facts.get("removed") or 0), "added": int(facts.get("added") or 0)},
                case_id=case_id, stations={a["station_code"]})
     con.close()
     return {"case_id": case_id, "prov_no": prov, "audit_seq": seq, "in_your_limits": a["station_code"] in user.stations}

@@ -519,6 +519,58 @@
   "Next",
   "తదుపరి"
  ],
+ "nf_add": [
+  "Add a fact",
+  "వాస్తవం జోడించు"
+ ],
+ "nf_add_accused": [
+  "Accused person",
+  "నిందితుడు"
+ ],
+ "nf_add_cr_no": [
+  "Cr. No.",
+  "క్రైమ్ నం."
+ ],
+ "nf_add_date": [
+  "Date of report",
+  "నివేదిక తేదీ"
+ ],
+ "nf_add_kind": [
+  "What to add",
+  "ఏమి జోడించాలి"
+ ],
+ "nf_add_note": [
+  "For a person or any fact the reader missed. Additions, corrections and removals are counted in the registration entry of the New FIR audit log.",
+  "రీడర్ వదిలేసిన వ్యక్తి లేదా ఏదైనా వాస్తవం కోసం. జోడింపులు, సవరణలు, తొలగింపుల లెక్క కొత్త FIR ఆడిట్ లాగ్‌లోని నమోదు ఎంట్రీలో ఉంటుంది."
+ ],
+ "nf_add_phone": [
+  "Phone",
+  "ఫోన్"
+ ],
+ "nf_add_place": [
+  "Place of offence",
+  "నేర స్థలం"
+ ],
+ "nf_add_section": [
+  "Section",
+  "సెక్షన్"
+ ],
+ "nf_add_seizure": [
+  "Seizure",
+  "స్వాధీనం"
+ ],
+ "nf_add_vehicle": [
+  "Vehicle",
+  "వాహనం"
+ ],
+ "nf_add_witness": [
+  "Mediator / witness",
+  "మధ్యవర్తి / సాక్షి"
+ ],
+ "nf_added_by": [
+  "added by the officer",
+  "అధికారి జోడించారు"
+ ],
  "nf_assign": [
   "Assign",
   "కేటాయించు"
@@ -554,6 +606,10 @@
  "nf_cases_at": [
   "accused in {n} case(s) there · stations: {s}",
   "అక్కడ {n} కేసు(ల)లో నిందితుడు · స్టేషన్లు: {s}"
+ ],
+ "nf_check_one": [
+  "check this one",
+  "దీన్ని సరిచూడండి"
  ],
  "nf_choose": [
   "Choose a file",
@@ -763,6 +819,10 @@
   "The uploaded file is read once and never stored. Reading it writes one entry (file type, size and fact counts) to the New FIR audit log.",
   "అప్‌లోడ్ చేసిన ఫైల్ ఒకసారి చదవబడుతుంది, ఎప్పుడూ నిల్వ కాదు. చదవడం వల్ల కొత్త FIR ఆడిట్ లాగ్‌లో ఒక ఎంట్రీ (ఫైల్ రకం, పరిమాణం, వాస్తవాల లెక్క) నమోదవుతుంది."
  ],
+ "nf_ocr_check": [
+  "Read by OCR: check numbers against the page",
+  "OCR ద్వారా చదివినది: సంఖ్యలను పేజీతో సరిచూడండి"
+ ],
  "nf_ocr_label": [
   "OCR preview: printed English only",
   "OCR ప్రివ్యూ: ముద్రిత ఇంగ్లీష్ మాత్రమే"
@@ -834,6 +894,10 @@
  "nf_reg_note": [
   "Registering writes the accepted facts to the New FIR store with a provisional number. The uploaded text is not stored. The Department's test register is not changed.",
   "నమోదు చేస్తే ఆమోదించిన వాస్తవాలు తాత్కాలిక నంబర్‌తో కొత్త FIR స్టోర్‌లో రాయబడతాయి. అప్‌లోడ్ చేసిన పాఠ్యం నిల్వ కాదు. శాఖ పరీక్షా రిజిస్టర్ మారదు."
+ ],
+ "nf_reg_reader": [
+  "read by the register's section reader",
+  "రిజిస్టర్ సెక్షన్ రీడర్ చదివింది"
  ],
  "nf_register": [
   "Register the case",
@@ -948,8 +1012,8 @@
   "నేర స్థలం “{p}”: సూచించిన స్టేషన్ {s}. ఈ ప్రదేశంలోని {n} కేసులు అక్కడ నమోదయ్యాయి ({store})."
  ],
  "nf_suggest_none": [
-  "Place of offence “{p}”: no case at this place in {store}, so no station is suggested. Your own station is offered.",
-  "నేర స్థలం “{p}”: {store} లో ఈ ప్రదేశంలో కేసు లేదు, కాబట్టి స్టేషన్ సూచన లేదు. మీ స్టేషన్ చూపబడింది."
+  "Place of offence “{p}”: No earlier case at this place in the selected data, so no station is suggested. Your own station is offered.",
+  "నేర స్థలం “{p}”: ఎంచుకున్న డేటాలో ఈ ప్రదేశంలో ముందు కేసు లేదు, కాబట్టి స్టేషన్ సూచన లేదు. మీ స్టేషన్ చూపబడింది."
  ],
  "nf_text": [
   "The FIR text, each fact highlighted",
@@ -968,8 +1032,8 @@
   "వాహనాలు, ఫోన్లు"
  ],
  "nf_thresholds": [
-  "Strength is the identity resolver's own score: strong from {a}, likely from {b}. The officer decides; nothing is merged by itself.",
-  "బలం అనేది గుర్తింపు రిజాల్వర్ సొంత స్కోరు: {a} నుండి బలమైనది, {b} నుండి సంభావ్యం. నిర్ణయం అధికారిది; ఏదీ దానంతట అదే కలపబడదు."
+  "Strength is the identity resolver's own score: strong from {a}, likely from {b}, weak below. The score is not shown beside a candidate. The officer decides; nothing is merged by itself.",
+  "బలం అనేది గుర్తింపు రిజాల్వర్ సొంత స్కోరు: {a} నుండి బలమైనది, {b} నుండి సంభావ్యం, అంతకన్నా తక్కువ బలహీనం. అభ్యర్థి పక్కన స్కోరు చూపబడదు. నిర్ణయం అధికారిది; ఏదీ దానంతట అదే కలపబడదు."
  ],
  "nf_title": [
   "Page not found",
@@ -1168,8 +1232,8 @@
   "తాత్కాలికం"
  ],
  "rg_registered": [
-  "Registered (UTC)",
-  "నమోదైన సమయం (UTC)"
+  "Registered (IST)",
+  "నమోదైన సమయం (IST)"
  ],
  "rg_stage": [
   "Latest stage",

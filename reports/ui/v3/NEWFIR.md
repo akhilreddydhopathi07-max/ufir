@@ -35,3 +35,15 @@ Tag `ui-v3-newfir`, on top of `ui-v3-pre-newfir` (7c27774). Off by default; `too
 - OCR on Windows: not tried. Telugu OCR and handwriting: not tried anywhere.
 - The 135 new Telugu strings are not proofread. axe was not run on the three new pages.
 - Two users registering at the same moment could get the same provisional number (single-user demo assumption).
+
+## Fix round b (tag `ui-v3-newfir-b`)
+1. Step 3 shows "Strong / Likely / Weak match" and the reasons, no number. The scale is under "How to read this".
+2. Every time on these screens is India time (IST). The audit log itself still stores UTC.
+3. From a scan: "Read by OCR: check numbers against the page" above the facts, and "check this one" on every Cr. No., date, seizure, vehicle, phone, section and on a person with an age.
+4. Step 2 has "Add a fact" (accused, mediator / witness, place of offence, section, seizure, vehicle, phone, Cr. No., date). An added accused is looked up in step 3. Corrections, removals and additions are counted in the registration entry (`corrected`, `removed`, `added`); like corrections, they write no entry of their own, because no case exists before registration.
+5. Step 4 with no earlier case at the place: "No earlier case at this place in the selected data, so no station is suggested. Your own station is offered."
+6. Sections: in this flow only, a "Sections" line on which the extractor read nothing is read by the register's section reader. Small and contained (`register_sections` in `src/intake/service.py`); neither reader was changed. First-draft result is in `demo/new_fir/FOUND_VS_EXPECTED.md`: the sections are now found; the place and the seizure item are not.
+7. `run_v3.ps1 -NewFir` prints the New FIR store's case count and the reset command on start (not run on Windows).
+
+Checks after round b: 377 tests passed, 4 skipped (one new); browser 44 of 44 on invented data, Linux; screenshots 25. The cloud machine's Tesseract read the scan's Cr. No. correctly this time; the laptop's Linux shell (4.1.1) reads it as 5512. Stores unchanged.
+

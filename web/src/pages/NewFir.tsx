@@ -30,9 +30,18 @@ export function Badge() {
   return <span className="badge synth nf-badge">{t("nf_badge")}</span>;
 }
 
+/** The log keeps UTC; these screens show India time (IST, UTC+5:30). */
 function when(lang: "en" | "te", ts?: string | null) {
-  return ts ? `${date(lang, ts.slice(0, 10))}, ${ts.slice(11, 16)} UTC` : "";
+  if (!ts) return "";
+  const d = new Date(new Date(ts).getTime() + 330 * 60000).toISOString();
+  return `${date(lang, d.slice(0, 10))}, ${d.slice(11, 16)} IST`;
 }
+const OCR_NUMBERS = ["cr_no", "date", "seizure", "vehicle", "phone", "section"];
+const ADD_KINDS: Record<string, { field: string; value: Record<string, any> }> = {
+  accused: { field: "person", value: { role: "accused", relation_type: "unknown" } }, witness: { field: "person", value: { role: "witness", relation_type: "unknown" } },
+  place: { field: "place", value: { role: "offence_location" } }, section: { field: "section", value: {} }, seizure: { field: "seizure", value: {} },
+  vehicle: { field: "vehicle", value: {} }, phone: { field: "phone", value: {} }, cr_no: { field: "cr_no", value: {} }, date: { field: "date", value: { event_type: "fir" } },
+};
 
 function errText(e: unknown, fallback: string): string {
   const b = e instanceof ApiError ? (e.body as { detail?: string } | null) : null;
@@ -53,6 +62,10 @@ export function NewFir() {
   const [edits, setEdits] = useState<Record<string, Record<string, string>>>({});
   const [gone, setGone] = useState<Record<string, boolean>>({});
   const [editing, setEditing] = useState<string | null>(null);
+  const [added, setAdded] = useState<Fact[]>([]);
+  const [addKind, setAddKind] = useState("accused");
+  const [addVals, setAddVals] = useState<Record<string, string>>({});
+  const [adding, setAdding] = useState(false);
   const [hot, setHot] = useState<string | null>(null);
   const [m, setM] = useState<Matches | null>(null);
   const [dec, setDec] = useState<Record<string, { decision: string; seq: number }>>({});
@@ -67,7 +80,18 @@ export function NewFir() {
     const v = k === "iso" ? f.normalized?.iso : f.value[k];
     return v === null || v === undefined ? "" : String(v);
   };
-  const facts = (ex?.facts || []).filter((f) => !gone[f.id]);
+  const facts = [...(ex?.facts || []), ...added].filter((f) => !gone[f.id]);
+  const isAdded = (f: Fact) => f.rule === "added_by_officer";
+  const addFact = () => {
+    const k = ADD_KINDS[addKind];
+    const keys = EDIT[k.field] || [];
+    if (!keys.some((x) => (addVals[x] || "").trim())) return;
+    const value: Record<string, any> = { ...k.value };
+    for (const x of keys) if (x !== "iso") value[x] = (addVals[x] || "").trim() || null;
+    if (addKind === "accused") value.accused_index = facts.filter((f) => f.field === "person" && f.value.role === "accused").length + 1;
+    setAdded([...added, { id: `A${added.length + 1}`, field: k.field, value, normalized: k.field === "date" ? { iso: (addVals.iso || "").trim() } : {}, confidence: 1, status: "auto_accepted", rule: "added_by_officer", start: 0, end: 0, read: "" }]);
+    setAddVals({}); setAdding(false);
+  };
   const accepted = useMemo(() => {
     const by = (k: string) => facts.filter((f) => f.field === k);
     const persons = by("person");
@@ -81,10 +105,10 @@ export function NewFir() {
       seizures: by("seizure").map((f) => ({ item: val(f, "item"), quantity: val(f, "quantity"), unit: val(f, "unit") })),
       vehicles: by("vehicle").map((f) => val(f, "as_written")), phones: by("phone").map((f) => val(f, "as_written")),
       others: persons.filter((f) => f.value.role !== "accused").map((f) => ({ name: val(f, "name_as_written"), role: f.value.role })),
-      corrected: Object.keys(edits).length, removed: Object.keys(gone).filter((k) => gone[k]).length, language: ex?.language,
+      corrected: Object.keys(edits).length, removed: Object.keys(gone).filter((k) => gone[k]).length, added: added.filter((f) => !gone[f.id]).length, language: ex?.language,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ex, edits, gone]);
+  }, [ex, edits, gone, added]);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true); setErr("");
@@ -95,7 +119,7 @@ export function NewFir() {
     const isImg = /\.(png|jpe?g|tiff?|bmp)$/i.test(f.name);
     const d = await postFile<Extracted>("/intake/extract", session, f);
     setFile({ name: f.name, url: isImg ? URL.createObjectURL(f) : null });
-    setEx(d); setEdits({}); setGone({}); setM(null); setDec({}); setSg(null); setAsg(null); setStep(1);
+    setEx(d); setEdits({}); setGone({}); setAdded([]); setAdding(false); setM(null); setDec({}); setSg(null); setAsg(null); setStep(1);
   });
   const toMatch = () => run(async () => {
     setM(await postJson<Matches>("/intake/match", session, { persons: accepted.accused, vehicles: accepted.vehicles, phones: accepted.phones }));
@@ -131,14 +155,14 @@ export function NewFir() {
     for (const f of [...facts].sort((a, b) => a.start - b.start)) {
       let from = f.start;
       while (from < f.end && /\s/.test(ex.text[from])) from += 1;            // a span may begin on the line break before it
-      if (from < at || f.end <= from) continue;
+      if (from < at || f.end <= from || isAdded(f)) continue;
       if (from > at) out.push(ex.text.slice(at, from));
       out.push({ ...f, start: from }); at = f.end;
     }
     out.push(ex.text.slice(at));
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ex, gone]);
+  }, [ex, gone, added]);
   const show = (f: Fact): string => {
     if (f.field === "person") return [val(f, "name_as_written"), val(f, "relation_name") && `${f.value.relation_type && f.value.relation_type !== "unknown" ? f.value.relation_type : t("nf_rel")} ${val(f, "relation_name")}`, val(f, "age") && `${val(f, "age")} ${t("nf_years")}`, val(f, "village")].filter(Boolean).join(" · ");
     if (f.field === "seizure") return `${val(f, "quantity")} ${val(f, "unit")} · ${val(f, "item")}`;
@@ -152,7 +176,7 @@ export function NewFir() {
 
   return (
     <Frame group="grp_case" title={title} sentence={t("s_new_fir")} line="" features={["new_fir"]} scope={L.scope} onScope={() => undefined} noScope needsLists={false}
-      howTo={[t("nf_how_1"), t("nf_how_2"), t("nf_how_3"), t("nf_names_note"), t("nf_stage_note")]}>
+      howTo={[t("nf_how_1"), t("nf_how_2"), t("nf_thresholds", { a: (m?.thresholds.strong ?? 0.95).toFixed(2), b: (m?.thresholds.likely ?? 0.9).toFixed(2) }), t("nf_how_3"), t("nf_names_note"), t("nf_stage_note")]}>
       <div style={{ marginBottom: 12 }}><Badge /></div>
       <ol className="stepper" aria-label={title}>
         {STEPS.map((s, i) => <li key={s} className={i === step ? "on" : i < step ? "done" : ""} aria-current={i === step ? "step" : undefined}><span className="n">{i < step ? "✓" : i + 1}</span>{t(s)}</li>)}
@@ -176,6 +200,7 @@ export function NewFir() {
           {step === 1 && ex && (
             <section id="nf-step2">
               {ex.ocr && <div className="alert" id="nf-ocr-label" style={{ marginBottom: 12 }}>{t("nf_ocr_label")}</div>}
+              {ex.ocr && <div className="alert" id="nf-ocr-check" style={{ marginBottom: 12 }}>▲ {t("nf_ocr_check")}</div>}
               <p className="note" id="nf-ex-line">{t("nf_ex_line", { n: num(ex.facts.length), l: t("nf_lang_" + ex.language) !== "nf_lang_" + ex.language ? t("nf_lang_" + ex.language) : ex.language, s: num(ex.audit_seq) })}</p>
               <div className={ex.ocr && file?.url ? "grid-2 pair" : ""}>
                 {ex.ocr && file?.url && <div><div className="h3">{t("nf_image")}</div><img src={file.url} alt={t("nf_image")} className="nf-scan" /></div>}
@@ -198,10 +223,10 @@ export function NewFir() {
                               {editing === f.id ? (EDIT[f.field] || []).map((k) => (
                                 <label key={k} className="nf-edit">{t("nf_k_" + k)}<input className="input" value={val(f, k)} onChange={(e) => setEdits({ ...edits, [f.id]: { ...(edits[f.id] || {}), [k]: e.target.value } })} /></label>
                               )) : <>{show(f)}{edits[f.id] && <span className="tag" style={{ marginLeft: 8 }}>{t("nf_corrected")}</span>}</>}
-                              {f.status !== "auto_accepted" && <div className="note">▲ {t("nf_needs_review")}</div>}
+                              {(f.status !== "auto_accepted" || (ex.ocr && !isAdded(f) && (OCR_NUMBERS.includes(f.field) || (f.field === "person" && f.value.age)))) && <div className="note nf-check">▲ {t("nf_check_one")}</div>}
                             </td>
-                            <td className="note">“{f.read.length > 60 ? f.read.slice(0, 60) + "…" : f.read}”</td>
-                            <td className="num">{f.confidence.toFixed(2)}</td>
+                            <td className="note">{isAdded(f) ? t("nf_added_by") : f.rule === "register_section_reader" ? <>“{f.read.length > 60 ? f.read.slice(0, 60) + "…" : f.read}” · {t("nf_reg_reader")}</> : <>“{f.read.length > 60 ? f.read.slice(0, 60) + "…" : f.read}”</>}</td>
+                            <td className="num">{isAdded(f) ? "—" : f.confidence.toFixed(2)}</td>
                             <td className="nowrap">
                               {EDIT[f.field] && <button type="button" className="btn small" onClick={() => setEditing(editing === f.id ? null : f.id)}>{editing === f.id ? t("nf_done") : t("nf_correct")}</button>}{" "}
                               <button type="button" className="btn small" onClick={() => setGone({ ...gone, [f.id]: true })} title={t("nf_remove_tip")}>{t("nf_remove")}</button>
@@ -212,6 +237,18 @@ export function NewFir() {
                     </table>
                   </div>
                 </div>
+              </div>
+              <div className="card nfcard" id="nf-add">
+                {!adding ? <button type="button" className="btn" id="nf-add-btn" onClick={() => setAdding(true)}>＋ {t("nf_add")}</button> : (
+                  <div className="filters" style={{ alignItems: "flex-end" }}>
+                    <label className="lbl">{t("nf_add_kind")}<select className="select" id="nf-add-kind" value={addKind} onChange={(e) => { setAddKind(e.target.value); setAddVals({}); }}>
+                      {Object.keys(ADD_KINDS).map((k) => <option key={k} value={k}>{t("nf_add_" + k)}</option>)}</select></label>
+                    {(EDIT[ADD_KINDS[addKind].field] || []).map((k) => <label key={k} className="lbl">{t("nf_k_" + k)}<input className="input nf-add-in" data-k={k} value={addVals[k] || ""} onChange={(e) => setAddVals({ ...addVals, [k]: e.target.value })} /></label>)}
+                    <button type="button" className="btn primary" id="nf-add-ok" onClick={addFact}>{t("nf_add")}</button>
+                    <button type="button" className="btn" onClick={() => { setAdding(false); setAddVals({}); }}>{t("close")}</button>
+                  </div>
+                )}
+                <p className="note" style={{ marginTop: 8 }}>{t("nf_add_note")}</p>
               </div>
               <p className="note">{t("nf_no_case_yet")}</p>
               <div className="nf-actions"><button type="button" className="btn" onClick={() => setStep(0)}>‹ {t("nf_back")}</button>
@@ -232,7 +269,7 @@ export function NewFir() {
                         <div>
                           <b>{c.name}</b>{c.as_written !== c.name && <span className="note"> · {t("nf_written", { w: c.as_written })}</span>}
                           <div>
-                            <span className={"stchip " + (c.strength === "strong" ? "shown" : c.strength === "likely" ? "plain_count" : "")}><span className="ic" aria-hidden="true">{c.strength === "strong" ? "●" : c.strength === "likely" ? "◐" : "○"}</span>{t("nf_str_" + c.strength)} · {c.score.toFixed(2)}</span>{" "}
+                            <span className={"stchip " + (c.strength === "strong" ? "shown" : c.strength === "likely" ? "plain_count" : "")}><span className="ic" aria-hidden="true">{c.strength === "strong" ? "●" : c.strength === "likely" ? "◐" : "○"}</span>{t("nf_str_" + c.strength)}</span>{" "}
                             <span className="tag">{t(c.source === "intake" ? "nf_src_intake" : "nf_src_synth")}</span>
                           </div>
                           <div className="note">{c.reasons.map((r) => r.startsWith("name:") ? t("nf_r_name", { n: r.slice(5) }) : t("nf_r_" + r)).join(" · ")}</div>
@@ -251,7 +288,6 @@ export function NewFir() {
               ))}
               {m.things.length > 0 && <div className="card nfcard" id="nf-things"><h2 className="h3">{t("nf_things")}</h2>
                 {m.things.map((x, i) => <p key={i}>{t(x.kind === "vehicle" ? "nf_f_vehicle" : "nf_f_phone")} <b>{x.value}</b>: {x.synthetic_cases ? t("nf_thing_hit", { n: num(x.synthetic_cases) }) : t("nf_thing_none")}</p>)}</div>}
-              <p className="note">{t("nf_thresholds", { a: m.thresholds.strong.toFixed(2), b: m.thresholds.likely.toFixed(2) })}</p>
               <div className="nf-actions"><button type="button" className="btn" onClick={() => setStep(1)}>‹ {t("nf_back")}</button>
                 <button type="button" className="btn primary" id="nf-next3" disabled={busy} onClick={toStation}>{t("nf_to4")} ›</button></div>
             </section>

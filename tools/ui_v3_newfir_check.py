@@ -155,8 +155,16 @@ def main() -> int:
             r2 = page.locator('#nf-facts tbody tr[data-field="seizure"]').first
             r2.locator("button", has_text="Correct").click(); r2.locator("input").nth(1).fill("21"); r2.locator("button", has_text="Done").click()
             checks.append(("step 2: a correction shows as corrected and writes nothing (no case is saved yet)", "corrected" in r2.inner_text() and "21" in r2.inner_text() and head() == 1, r2.inner_text()[:80]))
+            page.click("#nf-add-btn"); page.fill('.nf-add-in[data-k="name_as_written"]', "Added Person"); page.fill('.nf-add-in[data-k="village"]', "Gadarada"); page.click("#nf-add-ok")
+            arow = page.locator('#nf-facts tbody tr', has_text="Added Person").first
+            checks.append(("step 2: 'Add a fact' adds a person the reader missed, marked 'added by the officer'; nothing is written yet", arow.count() == 1 and "added by the officer" in arow.inner_text() and "A-3" in arow.inner_text() and head() == 1, ""))
+            shot("02b_fact_added")
             page.click("#nf-next2"); page.wait_for_selector("#nf-step3")
             cards = page.query_selector_all("#nf-step3 .nfcard[data-person]")
+            checks.append(("step 3: the added person is looked up too (three people)", len(cards) == 3, str(len(cards))))
+            import re as _re
+            checks.append(("step 3: no numeric score beside the strength words; the scale is under 'How to read this'",
+                           not _re.search(r"match\s*·\s*\d", page.inner_text("#nf-step3")) and "strong from 0.95" in (page.text_content("details.read") or ""), (page.text_content("details.read") or "")[:200]))
             c0 = cards[0].inner_text()
             checks.append(("step 3: the names note is on the screen", "Names in the Department's test register are pseudonymised, so they cannot be matched by name." in page.inner_text("#nf-names-note"), ""))
             checks.append(("step 3: A-1 has a strong candidate from the synthetic case set, with reasons in plain words",
@@ -169,18 +177,21 @@ def main() -> int:
             page.click("#nf-next3"); page.wait_for_selector("#nf-step4")
             sug = page.inner_text("#nf-suggest")
             checks.append(("step 4 (English sample on the invented register): the place is not in this store, so no station is suggested and the own station is offered",
-                           "no case at this place" in sug and page.input_value("#nf-station") == "ELR" and head() == 2, sug))
+                           "No earlier case at this place in the selected data, so no station is suggested. Your own station is offered." in sug and page.input_value("#nf-station") == "ELR" and head() == 2, sug))
             page.click("#nf-assign"); page.wait_for_selector("#nf-assigned")
-            checks.append(("step 4: the assignment wrote exactly one entry and shows who assigned and when", head() == 3 and "Assigned to" in page.inner_text("#nf-assigned") and "UTC" in page.inner_text("#nf-assigned"), page.inner_text("#nf-assigned")))
+            checks.append(("step 4: the assignment wrote exactly one entry and shows who assigned and when", head() == 3 and "Assigned to" in page.inner_text("#nf-assigned") and "IST" in page.inner_text("#nf-assigned") and "UTC" not in page.inner_text("#nf-assigned"), page.inner_text("#nf-assigned")))
             shot("04_station_officer")
             page.click("#nf-next4"); page.wait_for_selector("#nf-step5")
             checks.append(("step 5: the summary carries the corrected value", "21 L" in page.inner_text("#nf-step5"), ""))
             shot("05_review")
             page.click("#nf-register"); page.wait_for_selector("#rc-timeline")
             checks.append(("step 5: registering wrote exactly one entry and gave a provisional number", head() == 4 and "P-ELR-" in page.inner_text("#rc-sum"), ""))
+            _c = sqlite3.connect(f"file:{intake}?mode=ro", uri=True)
+            _a = json.loads(_c.execute("SELECT after_json FROM audit_log WHERE seq=4").fetchone()[0]); _c.close()
+            checks.append(("step 5: the registration entry counts the officer's edits: 1 added, 1 corrected, 1 removed", (_a.get("added"), _a.get("corrected"), _a.get("removed")) == (1, 1, 1) and "Added Person" not in json.dumps(_a), str(_a)))
             tl = page.inner_text("#rc-timeline")
             checks.append(("life cycle: seven stages, registered and assigned done with who and when, the next pending stage marked",
-                           page.locator("#rc-timeline li").count() == 7 and page.locator("#rc-timeline li.done").count() == 2 and page.get_attribute("#rc-timeline li.next", "data-stage") == "sample_sent" and "UTC" in tl, ""))
+                           page.locator("#rc-timeline li").count() == 7 and page.locator("#rc-timeline li.done").count() == 2 and page.get_attribute("#rc-timeline li.next", "data-stage") == "sample_sent" and "IST" in tl and "UTC" not in tl, ""))
             checks.append(("life cycle: the stage-list note is on the screen", "Stage list drawn from the Department's forms; to be confirmed." in page.inner_text("#rc-stage-note"), ""))
             shot("06_life_cycle")
             page.wait_for_timeout(1500)
@@ -214,6 +225,13 @@ def main() -> int:
             page.click("#nf-next2"); page.wait_for_selector("#nf-step3"); page.click("#nf-next3"); page.wait_for_selector("#nf-step4")
             checks.append(("second FIR as an officer of another station: 'transfer on point of jurisdiction' is flagged", "transfer on point of jurisdiction" in page.inner_text("#nf-transfer"), ""))
             shot("11_transfer_flag")
+            first = (DEMO / "sample_fir_en.txt").read_text(encoding="utf-8").replace("Sec. 7(B) of A.P. Prohibition Act, 1995, Sec. 8(B) of A.P. Prohibition Act, 1995", "Sec. 7-B r/w 8-B of A.P. Prohibition Act, 1995")
+            (tmp / "first_draft.txt").write_text(first, encoding="utf-8")
+            go("/new-fir?user=si_elr", "#nf-step1")
+            upload(page, tmp / "first_draft.txt")
+            rows = [r.inner_text() for r in page.query_selector_all('#nf-facts tbody tr[data-field="section"]')]
+            checks.append(("sections written '7-B r/w 8-B' (the register's form): read in this flow by the register's section reader", len(rows) == 2 and "7B" in rows[0] and "8B" in rows[1] and "register's section reader" in rows[0], str(rows)[:200]))
+            shot("13_register_section_reader")
             if pdf_ok:
                 go("/new-fir?user=si_elr", "#nf-step1")
                 upload(page, tmp / "sample_fir_en.pdf")
@@ -251,6 +269,9 @@ def main() -> int:
                 acc = accused(page) if page.locator("#nf-facts").count() else []
                 checks.append(("scan (OCR present on this machine): labelled 'OCR preview: printed English only', the image beside the recognised text",
                                page.locator("#nf-ocr-label").count() == 1 and "OCR preview: printed English only" in page.inner_text("#nf-ocr-label") and page.locator("img.nf-scan").count() == 1, ""))
+                nums = [r.inner_text() for f in ("cr_no", "date", "seizure", "vehicle", "phone") for r in page.query_selector_all(f'#nf-facts tbody tr[data-field="{f}"]')]
+                checks.append(("scan: 'Read by OCR: check numbers against the page' above the facts; every number row says 'check this one'",
+                               "Read by OCR: check numbers against the page" in page.inner_text("#nf-ocr-check") and len(nums) >= 6 and all("check this one" in x for x in nums), str(len(nums))))
                 checks.append(("scan: both accused read from the recognised text", len(acc) == 2 and "Maddala Anjaneyulu" in acc[0], str(acc)[:200]))
                 shot("12_ocr_preview")
                 ctx.close()

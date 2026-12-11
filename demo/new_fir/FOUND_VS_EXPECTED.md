@@ -19,6 +19,19 @@ The first draft was written the way the test register most often writes things. 
 
 The sample was then reworded into forms the extractor reads (the bracketed `7(B)`, which the register also uses; "proceeded to Gadarada and"; "I.D. liquor"; `20L`). The extractor itself was not changed. These four are real limits on register-style wording and are pilot work.
 
+## First draft again, after fix round b (the flow also uses the register's section reader)
+
+In the New FIR flow only, when the extractor reads no section on the "Sections" line, that line is now read by the register's own section reader (`src/register/sections.py`). The extractor is unchanged. The first draft, run again:
+
+| Expected | First draft wording | Result now |
+|---|---|---|
+| Sections 7-B and 8-B | `Sec. 7-B r/w 8-B of A.P. Prohibition Act, 1995` | **Found**: 7B and 8B, A.P. Prohibition Act, 1995, marked "read by the register's section reader". The Telugu line `7-B r/w 8-B AP Prohibition Act` too. |
+| Place of offence | `proceeded to Gadarada village and conducted a raid` | Still **not found**. The officer adds it with "Add a fact". |
+| Seizure item | `20 litres of illicitly distilled liquor` | Still **wrong** ("liquor bottles"). The officer corrects it. |
+| Telugu: seizure | `20 లీటర్ల నాటుసారా` | Still **not found**. |
+
+So three of the four first-draft misses remain. Note the two readers name the same sections differently: the extractor writes "7(b)", the register's reader "7B".
+
 ## Final sample: English (typed .txt; a .docx and a text PDF of it were also read, checked for both accused)
 
 | Expected fact | Found | Note |
