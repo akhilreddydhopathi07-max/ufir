@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-te="u-FIR | ఎక్సైజ్ కేసు రికార్డుల కోసం AI సహాయం">u-FIR | AI help for Excise case records</title>
+  <meta name="description" content="u-FIR turns free-text Excise FIRs, case diaries and registers into structured, searchable, connected information, and prepares the Department's paperwork for the officer to review. A working prototype by CittaAI." data-te-content="u-FIR స్వేచ్ఛగా రాసిన ఎక్సైజ్ ఎఫ్ఐఆర్‌లు, కేస్ డైరీలు, రిజిస్టర్లను క్రమబద్ధమైన, వెతకగలిగే, అనుసంధానమైన సమాచారంగా మారుస్తుంది, అధికారి సమీక్ష కోసం శాఖ పత్రాలను సిద్ధం చేస్తుంది. CittaAI రూపొందించిన ప్రోటోటైప్.">
+  <meta name="theme-color" content="#12355b">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-navy focus:px-4 focus:py-3 focus:text-white" data-te="ప్రధాన విషయానికి వెళ్లండి">Skip to main content</a>
+
+  <!-- 1. Top bar -->
+  <header id="topbar" class="fixed inset-x-0 top-0 z-40 border-b border-transparent transition-[background-color,border-color,box-shadow] duration-300 data-[scrolled=true]:border-line data-[scrolled=true]:bg-white/85 data-[scrolled=true]:shadow-[0_1px_0_rgb(11_36_64/0.02)] data-[scrolled=true]:backdrop-blur-md">
+    <div class="shell flex h-16 items-center gap-3 lg:h-20 lg:gap-6">
+      <a href="#top" class="flex shrink-0 items-center gap-2 rounded-md text-lg font-bold tracking-tight text-ink" aria-label="u-FIR, back to top" data-te-aria-label="u-FIR, పేజీ పైకి">
+        <svg class="size-8" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="#12355b"/><path d="M11.5 10.5h6l3 3v8a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 16h5.5M13 19h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>u-FIR</span>
+      </a>
+
+      <nav aria-label="Page sections" data-te-aria-label="పేజీ విభాగాలు" class="mx-auto hidden lg:block">
+        <ul class="navpill">
+          <li><a href="#how" data-te="ఎలా పనిచేస్తుంది">How it works</a></li>
+          <li><a href="#what" data-te="ఏం చేస్తుంది">What it does</a></li>
+          <li><a href="#trust" data-te="నమ్మకం">Trust</a></li>
+          <li><a href="#results" data-te="ఫలితాలు">Results</a></li>
+          <li><a href="#pilot" data-te="పైలట్">Pilot</a></li>
+        </ul>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2 lg:ml-0">
+        <div class="lang-switch" role="group" aria-label="Language" data-te-aria-label="భాష">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <button type="button" data-lang="te" lang="te" aria-pressed="false" aria-label="తెలుగు">తెలుగు</button>
+        </div>
+        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="{{DEMO_URL}}" data-demo data-te="డెమో చూడండి">See the demo</a>
+        <button type="button" class="grid size-11 place-items-center rounded-full border border-control bg-white/75 text-ink lg:hidden" aria-expanded="false" aria-controls="menu" data-menu-toggle aria-label="Open menu" data-te-aria-label="మెనూ తెరవండి">
+          <i data-icon="menu" class="size-5" data-menu-open></i>
+          <i data-icon="x" class="hidden size-5" data-menu-close></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="menu" class="menu-panel shell pb-4 lg:hidden" hidden>
+      <nav aria-label="Page sections" data-te-aria-label="పేజీ విభాగాలు" class="card p-2">
+        <ul class="grid">
+          <li><a class="flex min-h-12 items-center rounded-xl px-4 font-semibold text-ink hover:bg-soft" href="#how" data-te="ఎలా పనిచేస్తుంది">How it works</a></li>
+          <li><a class="flex min-h-12 items-center rounded-xl px-4 font-semibold text-ink hover:bg-soft" href="#what" data-te="ఏం చేస్తుంది">What it does</a></li>
+          <li><a class="flex min-h-12 items-center rounded-xl px-4 font-semibold text-ink hover:bg-soft" href="#trust" data-te="నమ్మకం">Trust</a></li>
+          <li><a class="flex min-h-12 items-center rounded-xl px-4 font-semibold text-ink hover:bg-soft" href="#results" data-te="ఫలితాలు">Results</a></li>
+          <li><a class="flex min-h-12 items-center rounded-xl px-4 font-semibold text-ink hover:bg-soft" href="#pilot" data-te="పైలట్">Pilot</a></li>
+        </ul>
+        <div class="mt-2 grid gap-2 border-t border-line p-2 pt-4 xs:grid-cols-2">
+          <a class="btn btn-primary" href="{{DEMO_URL}}" data-demo data-te="డెమో చూడండి">See the demo</a>
+          <a class="btn btn-secondary" href="{{TALK_URL}}" data-talk hidden data-te="మాతో మాట్లాడండి">Talk to us</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero -->
+    <section id="top" class="sky relative overflow-hidden pt-28 md:pt-32 lg:pt-40" aria-labelledby="hero-title">
+      <div class="sky-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="cloud left-[-6%] top-[52%] hidden h-40 w-96 md:block" aria-hidden="true"></div>
+      <div class="cloud right-[-4%] top-[44%] hidden h-32 w-80 md:block" aria-hidden="true"></div>
+
+      <div class="shell relative text-center">
+        <p class="eyebrow" data-te="ఎక్సైజ్ కేసు రికార్డుల కోసం పనిచేసే ప్రోటోటైప్">A working prototype for Excise case records</p>
+        <h1 id="hero-title" class="mx-auto mt-6 max-w-5xl text-h1 font-bold sm:text-5xl lg:text-6xl wide:text-7xl" data-te="ఏళ్ల తరబడి పేరుకున్న ఎక్సైజ్ కేసు రికార్డులు, ఇప్పుడు వెతకడానికి వీలుగా, అనుసంధానమై, సమీక్షకు సిద్ధంగా.">Years of Excise case records, made searchable, connected and ready for review.</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-base text-body md:text-lg" data-te="u-FIR ఎక్సైజ్ కేసు రికార్డులపై పనిచేసే AI వ్యవస్థ. స్వేచ్ఛగా రాసిన ఎఫ్ఐఆర్‌లు, కేస్ డైరీలు, రిజిస్టర్లను క్రమబద్ధమైన, అనుసంధానమైన సమాచారంగా మార్చి, శాఖ పత్రాలను సిద్ధం చేస్తుంది.">u-FIR is an AI layer over Excise case records. It turns free-text FIRs, case diaries and registers into structured, connected information, and prepares the Department's paperwork.</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 xs:flex-row">
+          <a class="btn btn-primary" href="{{DEMO_URL}}" data-demo><span data-te="డెమో చూడండి">See the demo</span><i data-icon="arrow-up-right" class="size-4"></i></a>
+          <a class="btn btn-secondary" href="{{TALK_URL}}" data-talk hidden data-te="మాతో మాట్లాడండి">Talk to us</a>
+        </div>
+      </div>
+
+      <div class="shell relative mt-12 md:mt-16">
+        <figure class="relative mx-auto max-w-6xl">
+          <!-- floating tags and result cards (laptop and up) -->
+          <p class="float-card absolute -top-4 left-10 z-10 hidden items-center gap-2 px-3 py-2 text-xs font-semibold text-ink lg:flex"><span class="size-2 rounded-full bg-officer"></span><span data-te="స్టేషన్ సబ్-ఇన్‌స్పెక్టర్">Station Sub-Inspector</span></p>
+          <p class="float-card absolute -top-4 right-24 z-10 hidden items-center gap-2 px-3 py-2 text-xs font-semibold text-ink lg:flex"><span class="size-2 rounded-full bg-saffron"></span><span data-te="ప్రధాన కార్యాలయం వీక్షణ">Headquarters view</span></p>
+
+          <div class="float-card absolute -left-8 top-[38%] z-10 hidden w-64 p-4 text-left xl:block wide:-left-16">
+            <div class="flex items-center gap-3">
+              <span class="icon-tile size-10"><i data-icon="users" class="size-5"></i></span>
+              <p class="text-3xl font-bold tracking-tight">0.991 <span class="text-sm font-semibold text-muted" data-te="(1కి)">out of 1</span></p>
+            </div>
+            <p class="mt-3 text-sm text-body" data-te="వేర్వేరు స్పెల్లింగ్‌లు, లిపుల్లో ఒకే వ్యక్తిని ఎంత బాగా సరిపోల్చుతుంది">How well it matches one person across different spellings and scripts</p>
+            <p class="tag mt-3 bg-soft text-muted" data-te="F1 స్కోరు, ముందు చూడని సింథటిక్ కేసులు">F1 score, unseen synthetic cases</p>
+          </div>
+          <div class="float-card absolute -right-8 top-[18%] z-10 hidden w-64 p-4 text-left xl:block wide:-right-16">
+            <div class="flex items-center gap-3">
+              <span class="icon-tile size-10 bg-officer-tint text-officer"><i data-icon="file-check-2" class="size-5"></i></span>
+              <p class="text-3xl font-bold tracking-tight">95.4%</p>
+            </div>
+            <p class="mt-3 text-sm text-body" data-te="రికార్డులో ఉన్న వాటిలో, ముందే నింపిన ఛార్జ్ షీట్ వాస్తవాలు">Charge-sheet facts pre-filled, of those the record holds</p>
+            <p class="tag mt-3 bg-soft text-muted" data-te="సింథటిక్ డేటా, 55 పరీక్ష కేసులు">Synthetic data, 55 test cases</p>
+          </div>
+
+          <div class="browser rise relative">
+            <div class="browser-bar" aria-hidden="true">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url"><i data-icon="lock" class="size-3"></i>u-FIR / Home</div>
+              <div class="hidden w-12 sm:block"></div>
+            </div>
+            <div class="browser-screen">
+              <picture>
+                <source media="(max-width: 47.99rem)" srcset="assets/img/dashboard-mobile-640.webp 640w, assets/img/dashboard-mobile-960.webp 960w" sizes="100vw" width="960" height="770">
+                <img class="block h-auto w-full" src="assets/img/dashboard-1280.webp" srcset="assets/img/dashboard-960.webp 960w, assets/img/dashboard-1280.webp 1280w, assets/img/dashboard-1920.webp 1920w" sizes="(min-width: 1280px) 1128px, 94vw" width="1920" height="1136" fetchpriority="high" decoding="async"
+                  alt="The u-FIR Home screen for headquarters. A side menu lists case work, review lists and patterns. The main area shows counts of cases and seizures, a chart of cases by month, cases by offence type, and four lists that need review."
+                  data-te-alt="ప్రధాన కార్యాలయం కోసం u-FIR హోమ్ స్క్రీన్. పక్క మెనూలో కేసు పనులు, సమీక్ష జాబితాలు, నమూనాలు ఉన్నాయి. ప్రధాన భాగంలో కేసులు, స్వాధీనాల సంఖ్యలు, నెలవారీ కేసుల చార్ట్, నేర రకాల వారీగా కేసులు, సమీక్షించాల్సిన నాలుగు జాబితాలు కనిపిస్తాయి.">
+              </picture>
+            </div>
+          </div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white md:h-40" aria-hidden="true"></div>
+        </figure>
+      </div>
+      <p class="shell relative pb-2 text-center text-xs text-muted md:text-sm" data-te="పనిచేసే ప్రోటోటైప్ నుంచి ప్రధాన కార్యాలయ హోమ్ స్క్రీన్, కల్పిత రిజిస్టర్‌పై తీసినది.">The headquarters Home screen from the working prototype, taken on an invented register.</p>
+    </section>
+
+    <!-- Records as written (key message 1) -->
+    <section class="border-b border-line" aria-label="Records u-FIR reads" data-te-aria-label="u-FIR చదివే రికార్డులు">
+      <div class="shell flex flex-col items-center gap-6 py-10 md:py-12 xl:flex-row xl:gap-10">
+        <p class="max-w-md text-center text-sm font-medium text-body xl:max-w-xs xl:border-r xl:border-line xl:pr-10 xl:text-left" data-te="అధికారులు ఇప్పటికే రాస్తున్న విధంగానే రికార్డులను చదువుతుంది. ఎవరూ ఎఫ్ఐఆర్ రాసే విధానం మార్చాల్సిన అవసరం లేదు.">Reads records as officers already write them. Nobody changes how they write an FIR.</p>
+        <ul class="grid w-full flex-1 gap-3 sm:grid-cols-3">
+          <li class="flex items-center gap-4 rounded-2xl border border-line-strong bg-white px-5 py-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-navy-100 text-xs font-bold text-navy">EN</span><span class="min-w-0"><span class="block font-semibold text-ink">ID liquor</span><span class="block text-xs text-muted" data-te="ఇంగ్లీష్">English</span></span></li>
+          <li class="flex items-center gap-4 rounded-2xl border border-line-strong bg-white px-5 py-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-navy-100 text-xs font-bold text-navy" lang="te">తె</span><span class="min-w-0"><span class="block font-semibold text-ink" lang="te">నాటుసారా</span><span class="block text-xs text-muted" data-te="తెలుగు">Telugu</span></span></li>
+          <li class="flex items-center gap-4 rounded-2xl border border-line-strong bg-white px-5 py-3"><span class="grid size-9 shrink-0 place-items-center rounded-full bg-navy-100 text-xs font-bold text-navy">Aa</span><span class="min-w-0"><span class="block font-semibold text-ink">natu sara</span><span class="block text-xs text-muted" data-te="ఇంగ్లీష్ అక్షరాల్లో తెలుగు">Telugu in English letters</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. The problem -->
+    <section class="section" aria-labelledby="problem-title">
+      <div class="shell">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="eyebrow" data-te="సమస్య">The problem</p>
+            <h2 id="problem-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="ఈ రోజు కేసు రికార్డులు ఎందుకు ఉపయోగించడం కష్టం">Why case records are hard to use today</h2>
+          </div>
+          <p class="measure text-body lg:max-w-sm" data-te="u-FIR ఛాలెంజ్ బ్రీఫ్ పరిష్కరించమని కోరిన మూడు సమస్యలు.">The three problems the u-FIR challenge brief asks to solve.</p>
+        </div>
+
+        <ul class="section-body grid gap-4 lg:grid-cols-3 lg:gap-6">
+          <li class="card-soft flex flex-col p-6 lg:p-8">
+            <span class="grid size-12 place-items-center rounded-full bg-navy text-white"><i data-icon="file-search" class="size-5"></i></span>
+            <h3 class="mt-6 text-xl font-bold" data-te="రికార్డులు స్వేచ్ఛా పాఠ్యంలో ఉన్నాయి">Records are free text</h3>
+            <p class="mb-6 mt-2 text-body" data-te="వ్యక్తులు, స్వాధీనం చేసిన వస్తువులు, సెక్షన్లను వెతకడం లేదా పోల్చడం కష్టం.">People, seized items and sections are hard to search or compare.</p>
+            <div class="ui-panel mt-auto p-4 pt-4" aria-hidden="true">
+              <div class="mt-0 space-y-2"><span class="bar w-full"></span><span class="bar w-11/12"></span><span class="bar w-4/5"></span><span class="bar w-2/3"></span></div>
+              <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-muted">
+                <span class="rounded-full border border-dashed border-line-strong px-2 py-1" data-te="వ్యక్తి ?">Person ?</span>
+                <span class="rounded-full border border-dashed border-line-strong px-2 py-1" data-te="వస్తువు ?">Item ?</span>
+                <span class="rounded-full border border-dashed border-line-strong px-2 py-1" data-te="సెక్షన్ ?">Section ?</span>
+              </div>
+            </div>
+          </li>
+          <li class="on-dark flex flex-col rounded-3xl bg-gradient-to-br from-navy to-navy-700 p-6 text-white shadow-[0_24px_48px_-24px_rgb(10_31_56/0.6)] lg:p-8">
+            <span class="grid size-12 place-items-center rounded-full bg-white text-navy"><i data-icon="spell-check" class="size-5"></i></span>
+            <h3 class="mt-6 text-xl font-bold text-white" data-te="ప్రతి స్టేషన్ వేరుగా రాస్తుంది">Every station writes differently</h3>
+            <p class="mb-6 mt-2 text-white/85" data-te="వివరాలు వేర్వేరుగా నమోదవుతాయి, ఒకే పేరు అనేక రకాలుగా రాయబడుతుంది.">Details are recorded differently, and the same name is spelled many ways.</p>
+            <div class="mt-auto rounded-2xl border border-white/15 bg-white/10 p-4 pt-4" aria-label="Example: one seized item, four spellings" data-te-aria-label="ఉదాహరణ: ఒకే వస్తువు, నాలుగు రకాల రాత">
+              <p class="text-xs font-semibold text-white/80" data-te="ఒకే వస్తువు, నాలుగు రాతలు">One item, four spellings</p>
+              <ul class="mt-3 flex flex-wrap gap-2 text-sm font-semibold">
+                <li class="rounded-full bg-white px-3 py-1 text-navy">natu sara</li>
+                <li class="rounded-full bg-white px-3 py-1 text-navy">nattu saara</li>
+                <li class="rounded-full bg-white px-3 py-1 text-navy">ID liquor</li>
+                <li class="rounded-full bg-white px-3 py-1 text-navy" lang="te">నాటుసారా</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card-soft flex flex-col p-6 lg:p-8">
+            <span class="grid size-12 place-items-center rounded-full bg-navy text-white"><i data-icon="brain" class="size-5"></i></span>
+            <h3 class="mt-6 text-xl font-bold" data-te="నమూనాలు జ్ఞాపకశక్తిలోనే ఉంటాయి">Patterns live in memory</h3>
+            <p class="mb-6 mt-2 text-body" data-te="నమూనాలను, పునరావృత నిందితులను గుర్తించడానికి అధికారులు జ్ఞాపకశక్తిపై ఆధారపడతారు.">Officers rely on memory to spot patterns and repeat accused.</p>
+            <div class="ui-panel mt-auto p-4" aria-hidden="true">
+              <svg class="mx-auto h-auto w-full max-w-xs" viewBox="0 0 280 96" focusable="false">
+                <g stroke="#cdd6e3" stroke-width="1.5" stroke-dasharray="4 4" fill="none"><path d="M70 30 140 66M140 66 210 30M70 30 210 30"/></g>
+                <g font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#12355b">
+                  <rect x="30" y="16" width="80" height="28" rx="14" fill="#f5f7fb" stroke="#e4e9f1"/><text x="70" y="34" text-anchor="middle" data-te="కేసు 1">Case 1</text>
+                  <rect x="170" y="16" width="80" height="28" rx="14" fill="#f5f7fb" stroke="#e4e9f1"/><text x="210" y="34" text-anchor="middle" data-te="కేసు 2">Case 2</text>
+                  <rect x="100" y="52" width="80" height="28" rx="14" fill="#f5f7fb" stroke="#e4e9f1"/><text x="140" y="70" text-anchor="middle" data-te="కేసు 3">Case 3</text>
+                </g>
+                <circle cx="140" cy="30" r="11" fill="#fdf3e7" stroke="#f0d2ae"/><text x="140" y="34.5" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" font-weight="800" fill="#b45309">?</text>
+              </svg>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. How it works: records in, u-FIR in the middle, suggestions out, the officer decides -->
+    <section id="how" class="section bg-soft" aria-labelledby="how-title">
+      <div class="shell">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="eyebrow" data-te="ఐదు దశలు">Five steps</p>
+          <h2 id="how-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="ఇది ఎలా పనిచేస్తుంది">How it works</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-body md:text-lg" data-te="అధికారులు ఎఫ్ఐఆర్ రాసే విధానం మారదు. మొదటి నాలుగు దశలు సూచనలు మాత్రమే చేస్తాయి. చివరి దశ అధికారిది.">Nobody changes how they write an FIR. The first four steps only make suggestions. The last step belongs to the officer.</p>
+        </div>
+
+        <div class="flow-card section-body">
+          <svg class="flow-links" data-flow-links aria-hidden="true" focusable="false"></svg>
+          <ol class="flow" data-flow>
+            <li class="flow-step">
+              <div class="flow-head">
+                <p class="flow-badges"><span class="flow-num">1</span></p>
+                <h3 class="flow-title" data-te="చదువుతుంది">Reads</h3>
+                <p class="flow-desc" data-te="అధికారులు ఇప్పటికే రాస్తున్న విధంగానే రికార్డులను చదువుతుంది: ఇంగ్లీష్‌లో, తెలుగులో, లేదా ఇంగ్లీష్ అక్షరాలతో టైప్ చేసిన తెలుగులో.">Reads records as officers already write them, in English, Telugu, or Telugu typed in English letters.</p>
+              </div>
+              <ul class="flow-body">
+                <li class="flow-item" data-flow-in><span class="flow-icon"><i data-icon="file-text" class="size-4"></i></span><span class="min-w-0"><span class="flow-item-title" data-te="ఎఫ్ఐఆర్">FIR</span><span class="flow-item-meta" data-te="ఇంగ్లీష్">English</span></span></li>
+                <li class="flow-item" data-flow-in><span class="flow-icon"><i data-icon="notebook-pen" class="size-4"></i></span><span class="min-w-0"><span class="flow-item-title" data-te="కేస్ డైరీ">Case diary</span><span class="flow-item-meta" data-te="తెలుగు">Telugu</span></span></li>
+                <li class="flow-item" data-flow-in><span class="flow-icon"><i data-icon="book-open-text" class="size-4"></i></span><span class="min-w-0"><span class="flow-item-title" data-te="రిజిస్టర్">Register</span><span class="flow-item-meta" data-te="ఇంగ్లీష్ అక్షరాల్లో తెలుగు">Telugu in English letters</span></span></li>
+              </ul>
+            </li>
+
+            <li class="flow-step">
+              <div class="flow-head">
+                <p class="flow-badges"><span class="flow-num">2</span><span class="flow-num">3</span></p>
+                <h3 class="flow-title" data-te="క్రమబద్ధం చేసి, అనుసంధానిస్తుంది">Structures and connects</h3>
+                <p class="flow-desc" data-te="ప్రతి కేసును వాస్తవాలుగా విభజించి, ప్రతి వాస్తవం మూలాన్ని భద్రపరుస్తుంది; స్టేషన్ల మధ్య వ్యక్తులు, ప్రదేశాలు, కేసులను కలుపుతుంది.">Turns each case into facts, keeps the source of every fact, and connects people, places and cases across stations.</p>
+              </div>
+              <div class="flow-body">
+                <div class="flow-hub" data-flow-hub>
+                  <div class="flex items-center gap-3">
+                    <svg class="size-10 shrink-0" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="#fff"/><path d="M11.5 10.5h6l3 3v8a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" fill="none" stroke="#12355b" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 16h5.5M13 19h4" stroke="#12355b" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    <p class="text-xl font-bold text-white">u-FIR</p>
+                  </div>
+                  <ul class="mt-4 space-y-2 text-sm">
+                    <li class="flex items-start gap-2 rounded-xl bg-white/10 px-3 py-2"><i data-icon="list-checks" class="mt-0.5 size-4 text-white/80"></i><span class="text-white" data-te="వాస్తవాలు, ఒక్కోదానికి మూలంతో">Facts, each with its source</span></li>
+                    <li class="flex items-start gap-2 rounded-xl bg-white/10 px-3 py-2"><i data-icon="share-2" class="mt-0.5 size-4 text-white/80"></i><span class="text-white" data-te="స్టేషన్ల వ్యాప్తంగా అనుసంధానమైన వ్యక్తులు, ప్రదేశాలు, కేసులు">People, places and cases, linked across stations</span></li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="flow-step">
+              <div class="flow-head">
+                <p class="flow-badges"><span class="flow-num">4</span></p>
+                <h3 class="flow-title" data-te="సహాయం చేస్తుంది">Assists</h3>
+                <p class="flow-desc" data-te="సారాంశాలు, ధృవీకరించిన చట్ట పాఠం నుంచి సెక్షన్లు, ముందే నింపిన ఫారాలు, ప్రశ్నలకు జవాబులు.">Summaries, sections from verified statute text, pre-filled forms and answers to questions.</p>
+              </div>
+              <ul class="flow-body">
+                <li class="flow-item flow-item-suggest" data-flow-out><span class="flow-icon"><i data-icon="align-left" class="size-4"></i></span><span class="min-w-0"><span class="flow-item-title" data-te="కేసు సారాంశం">Case summary</span><span class="flow-item-meta" data-te="సమీక్షకు">For review</span></span></li>
+                <li class="flow-item flow-item-suggest" data-flow-out><span class="flow-icon"><i data-icon="book-check" class="size-4"></i></span><span class="min-w-0"><span class="flow-item-title" data-te="చట్ట పాఠం నుంచి సెక్షన్లు">Sections from statute text</span><span class="flow-item-meta" data-te="సమీక్షకు">For review</span></span></li>
+                <li class="flow-item flow-item-suggest" data-flow-out><span class="flow-icon"><i data-icon="file-pen-line" class="size-4"></i></span><span class="min-w-0"><span class="flow-item-title" data-te="ముందే నింపిన ఫారాలు">Pre-filled forms</span><span class="flow-item-meta" data-te="సమీక్షకు">For review</span></span></li>
+                <li class="flow-item flow-item-suggest" data-flow-out><span class="flow-icon"><i data-icon="message-square-text" class="size-4"></i></span><span class="min-w-0"><span class="flow-item-title" data-te="ప్రశ్నలకు జవాబులు">Answers to questions</span><span class="flow-item-meta" data-te="సమీక్షకు">For review</span></span></li>
+              </ul>
+            </li>
+
+            <li class="flow-step">
+              <div class="flow-head">
+                <p class="flow-badges"><span class="flow-num flow-num-done" role="img" aria-label="Step 5" data-te-aria-label="దశ 5"><i data-icon="check" class="size-4"></i></span></p>
+                <h3 class="flow-title text-officer" data-te="అధికారి నిర్ణయిస్తారు">The officer decides</h3>
+                <p class="flow-desc" data-te="ప్రతి AI అవుట్‌పుట్, ప్రతి నిర్ణయం మార్పు జరిగితే బయటపడే లాగ్‌లో నమోదవుతుంది.">Every AI output and every decision goes into a tamper-evident log.</p>
+              </div>
+              <div class="flow-body">
+                <div class="flow-officer" data-flow-officer>
+                  <div class="flex items-center gap-3">
+                    <img class="size-12 shrink-0 rounded-full border-2 border-white bg-navy-100 shadow-[var(--shadow-card)]" src="assets/img/trust-officer.webp" srcset="assets/img/trust-officer.webp 1x, assets/img/trust-officer-2x.webp 2x" width="48" height="48" alt="" loading="lazy" decoding="async">
+                    <p class="font-bold text-ink" data-te="అధికారి సమీక్ష">Officer's review</p>
+                  </div>
+                  <div class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+                    <span class="rounded-full bg-officer px-3 py-1.5 text-white" data-te="ఆమోదించు">Accept</span>
+                    <span class="rounded-full border border-line-strong bg-white px-3 py-1.5 text-ink" data-te="సవరించు">Edit</span>
+                    <span class="rounded-full border border-line-strong bg-white px-3 py-1.5 text-ink" data-te="తిరస్కరించు">Reject</span>
+                  </div>
+                  <p class="mt-4 flex items-center gap-2 border-t border-officer/20 pt-3 text-xs font-semibold text-body"><i data-icon="scroll-text" class="size-4 text-officer"></i><span data-te="మార్పు బయటపడే లాగ్‌లో నమోదవుతుంది">Recorded in the tamper-evident log</span></p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. What it does -->
+    <section id="what" class="section" aria-labelledby="what-title">
+      <div class="shell">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="eyebrow" data-te="నాలుగు పనులు">Four groups of features</p>
+          <h2 id="what-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="ఇది ఏం చేస్తుంది">What it does</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-body md:text-lg" data-te="ప్రతి సూచన అధికారి నిర్ణయం కోసం వేచి ఉంటుంది, తాను ఎక్కడి నుంచి వచ్చిందో చూపిస్తుంది.">Every suggestion waits for the officer, and shows where it came from.</p>
+        </div>
+
+        <div class="section-body grid gap-4 lg:grid-cols-12 lg:gap-6">
+          <!-- Understand a case -->
+          <article class="card-soft flex flex-col overflow-hidden p-6 md:p-8 lg:col-span-7">
+            <h3 class="text-2xl font-bold" data-te="కేసును అర్థం చేసుకోండి">Understand a case</h3>
+            <p class="measure mt-2 text-body" data-te="ఒక కేసులోని వాస్తవాలను మూలంతో సహా, సారాంశాన్ని, సూచించిన సెక్షన్లను, ఇలాంటి కేసుల్లో అభియోగాలను చూడండి.">See a case's facts with their source, a summary, suggested sections, and how similar cases were charged.</p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-body">
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="మూలంతో సహా వాస్తవాలు">Facts with their source</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="కేసు సారాంశం">Case summary</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="చట్ట పాఠం నుంచి సూచించిన సెక్షన్లు">Sections suggested from statute text</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="ఇలాంటి కేసుల్లో అభియోగాలు">How similar cases were charged</li>
+            </ul>
+            <div class="case-screen ui-panel mt-8 grid overflow-hidden md:grid-cols-2" role="img" aria-label="Drawing of the case page. The record as written is on the left. Facts found in it are on the right, each with its source line; one is accepted by the officer and two wait for review." data-te-aria-label="కేసు పేజీ చిత్రం. ఎడమవైపు రాసిన విధంగానే రికార్డు. కుడివైపు అందులో గుర్తించిన వాస్తవాలు, ఒక్కోదానికి మూల పంక్తితో; ఒకదాన్ని అధికారి ఆమోదించారు, రెండు సమీక్షకు వేచి ఉన్నాయి.">
+              <div class="border-b border-line p-4 md:border-b-0 md:border-r md:p-5">
+                <p class="text-xs font-bold text-muted" data-te="రాసిన విధంగానే రికార్డు">Record as written</p>
+                <ol class="mt-3 space-y-2 text-xs leading-6 text-ink">
+                  <li class="flex gap-2"><span class="w-3 shrink-0 text-right text-muted">1</span><span>On 14.03 at about 06:30 hrs, the raid party reached the canal bund near the tank.</span></li>
+                  <li class="flex gap-2"><span class="w-3 shrink-0 text-right text-muted">2</span><span>Found <span class="rounded-sm bg-suggest-tint px-1 shadow-[inset_0_-2px_0_#2457b3]">20 ltrs of natu sara (నాటుసారా)</span> in two plastic cans.</span></li>
+                  <li class="flex gap-2"><span class="w-3 shrink-0 text-right text-muted">3</span><span lang="te"><span class="rounded-sm bg-suggest-tint px-1 shadow-[inset_0_-2px_0_#2457b3]">A1 పారిపోయాడు</span>; <span class="rounded-sm bg-officer-tint px-1 shadow-[inset_0_-2px_0_#046a38]">A2 ను సంఘటన స్థలంలోనే పట్టుకున్నారు</span>.</span></li>
+                </ol>
+              </div>
+              <div class="space-y-2 bg-soft p-4 md:p-5">
+                <p class="text-xs font-bold text-muted" data-te="గుర్తించిన వాస్తవాలు">Facts found</p>
+                <div class="mark-suggest bg-white p-3 text-xs">
+                  <div class="flex justify-between gap-2"><span class="text-muted" data-te="స్వాధీనం చేసిన వస్తువు">Seized item</span><span class="font-semibold text-suggest" data-te="సమీక్షకు">For review</span></div>
+                  <p class="mt-1 text-sm font-bold" data-te="నాటుసారా, 20 లీటర్లు">Natu sara, 20 litres</p>
+                  <p class="mt-1 text-muted" data-te="మూలం: పంక్తి 2">Source: line 2</p>
+                </div>
+                <div class="mark-suggest bg-white p-3 text-xs">
+                  <div class="flex justify-between gap-2"><span class="text-muted" data-te="నిందితుడు A1">Accused A1</span><span class="font-semibold text-suggest" data-te="సమీక్షకు">For review</span></div>
+                  <p class="mt-1 text-sm font-bold" data-te="పరారీలో ఉన్నాడు">Absconding</p>
+                </div>
+                <div class="mark-decided p-3 text-xs">
+                  <div class="flex justify-between gap-2"><span class="text-muted" data-te="నిందితుడు A2">Accused A2</span><span class="inline-flex items-center gap-1 font-semibold text-officer"><i data-icon="check" class="size-3"></i><span data-te="ఆమోదించారు">Accepted</span></span></div>
+                  <p class="mt-1 text-sm font-bold" data-te="సంఘటన స్థలంలో పట్టుబడ్డాడు">Apprehended at the spot</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- See patterns -->
+          <article class="card-soft flex flex-col overflow-hidden p-6 md:p-8 lg:col-span-5">
+            <h3 class="text-2xl font-bold" data-te="నమూనాలను చూడండి">See patterns</h3>
+            <p class="measure mt-2 text-body" data-te="స్టేషన్ల వ్యాప్తంగా ఉన్న సంబంధాలను గుర్తించండి. కేసులు ఒక్కసారిగా పెరిగితే హెచ్చరిక వస్తుంది.">Find links across stations, and get an alert when cases spike.</p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-body">
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="హాట్‌స్పాట్‌లు">Hotspots</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="తయారీ బెల్ట్‌లు">Manufacturing belts</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="పునరావృత నిందితులు">Repeat accused</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="సహ నిందితుల సమూహాలు">Co-accused groups</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="హెచ్చరికలు">Spike alerts</li>
+            </ul>
+            <div class="ui-panel mt-8 p-4 md:p-5" role="img" aria-label="Drawing of the patterns view: a network of co-accused links with one group outlined and one person marked as repeat accused, and a spike alert where this week is above the eight-week average." data-te-aria-label="నమూనాల వీక్షణ చిత్రం: సహ నిందితుల సంబంధాల నెట్‌వర్క్, అందులో ఒక సమూహం గుర్తించబడింది, ఒక వ్యక్తి పునరావృత నిందితుడిగా గుర్తించబడ్డారు; ఈ వారం ఎనిమిది వారాల సగటు కంటే ఎక్కువగా ఉందని చూపే హెచ్చరిక.">
+              <div class="flex items-center justify-between"><p class="text-xs font-bold text-muted" data-te="సహ నిందితుల సమూహాలు">Co-accused groups</p><span class="tag bg-suggest-tint text-suggest" data-te="సమీక్షకు">For review</span></div>
+              <svg class="mt-2 h-auto w-full" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+                <rect x="10" y="10" width="170" height="130" rx="16" fill="#ebf1fb" stroke="#2457b3" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <g stroke="#cdd6e3" stroke-width="1.5"><line x1="50" y1="50" x2="115" y2="40"/><line x1="50" y1="50" x2="70" y2="110"/><line x1="115" y1="40" x2="70" y2="110"/><line x1="115" y1="40" x2="150" y2="95"/><line x1="70" y1="110" x2="150" y2="95"/><line x1="150" y1="95" x2="225" y2="80"/><line x1="225" y1="80" x2="285" y2="40"/><line x1="225" y1="80" x2="275" y2="125"/><line x1="285" y1="40" x2="275" y2="125"/></g>
+                <g fill="#12355b"><circle cx="50" cy="50" r="8"/><circle cx="70" cy="110" r="8"/><circle cx="150" cy="95" r="8"/></g>
+                <g fill="#8a97ab"><circle cx="225" cy="80" r="7"/><circle cx="285" cy="40" r="7"/><circle cx="275" cy="125" r="7"/></g>
+                <circle cx="115" cy="40" r="12" fill="#fff" stroke="#12355b" stroke-width="3"/><circle cx="115" cy="40" r="5" fill="#12355b"/>
+              </svg>
+              <div class="mt-3 flex items-center gap-3 rounded-xl bg-soft p-3">
+                <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-white text-suggest"><i data-icon="bell-ring" class="size-4"></i></span>
+                <p class="text-xs text-body" data-te="ఈ వారం స్వాధీనాలు ఎనిమిది వారాల సగటు కంటే ఎక్కువ. సమీక్షకు.">Seizures this week are above the 8-week average. For review.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Prepare paperwork -->
+          <article class="card-soft flex flex-col overflow-hidden p-6 md:p-8 lg:col-span-5">
+            <h3 class="text-2xl font-bold" data-te="పత్రాలు సిద్ధం చేయండి">Prepare paperwork</h3>
+            <p class="measure mt-2 text-body" data-te="శాఖ సొంత ఫారాలు, నెలవారీ నివేదికలు రికార్డు నుంచి ముందే నింపి వస్తాయి.">The Department's own forms and monthly reports arrive pre-filled from the record.</p>
+            <div class="ui-panel mt-8" role="img" aria-label="Drawing of the forms list for one case: FIR, charge sheet, case diary, notice, proposal and monthly report. Each is pre-filled for review; one is checked by the officer." data-te-aria-label="ఒక కేసుకు ఫారాల జాబితా చిత్రం: ఎఫ్ఐఆర్, ఛార్జ్ షీట్, కేస్ డైరీ, నోటీసు, ప్రతిపాదన, నెలవారీ నివేదిక. ప్రతిదీ సమీక్ష కోసం ముందే నింపబడింది; ఒకదాన్ని అధికారి తనిఖీ చేశారు.">
+              <ul class="divide-y divide-line text-sm">
+                <li class="flex items-center gap-3 px-4 py-3"><i data-icon="file-text" class="size-5 text-muted"></i><span class="font-semibold" data-te="ఎఫ్ఐఆర్">FIR</span><span class="tag ml-auto border border-officer bg-officer-tint text-officer"><i data-icon="check" class="size-3"></i><span data-te="అధికారి తనిఖీ చేశారు">Checked by officer</span></span></li>
+                <li class="flex items-center gap-3 px-4 py-3"><i data-icon="file-text" class="size-5 text-muted"></i><span class="font-semibold" data-te="ఛార్జ్ షీట్">Charge sheet</span><span class="tag ml-auto border border-dashed border-suggest bg-suggest-tint text-suggest" data-te="ముందే నింపింది">Pre-filled</span></li>
+                <li class="flex items-center gap-3 px-4 py-3"><i data-icon="file-text" class="size-5 text-muted"></i><span class="font-semibold" data-te="కేస్ డైరీ">Case diary</span><span class="tag ml-auto border border-dashed border-suggest bg-suggest-tint text-suggest" data-te="ముందే నింపింది">Pre-filled</span></li>
+                <li class="flex items-center gap-3 px-4 py-3"><i data-icon="file-text" class="size-5 text-muted"></i><span class="font-semibold" data-te="నోటీసులు">Notices</span><span class="tag ml-auto border border-dashed border-suggest bg-suggest-tint text-suggest" data-te="ముందే నింపింది">Pre-filled</span></li>
+                <li class="flex items-center gap-3 px-4 py-3"><i data-icon="file-text" class="size-5 text-muted"></i><span class="font-semibold" data-te="ప్రతిపాదనలు">Proposals</span><span class="tag ml-auto border border-dashed border-suggest bg-suggest-tint text-suggest" data-te="ముందే నింపింది">Pre-filled</span></li>
+                <li class="flex items-center gap-3 px-4 py-3"><i data-icon="calendar-range" class="size-5 text-muted"></i><span class="font-semibold" data-te="నెలవారీ నివేదికలు">Monthly reports</span><span class="tag ml-auto border border-dashed border-suggest bg-suggest-tint text-suggest" data-te="ముందే నింపింది">Pre-filled</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Stay in control -->
+          <article class="card-soft flex flex-col overflow-hidden p-6 md:p-8 lg:col-span-7">
+            <h3 class="text-2xl font-bold" data-te="నియంత్రణ మీ చేతిలోనే">Stay in control</h3>
+            <p class="measure mt-2 text-body" data-te="ప్రశ్నలకు పాత్ర ఆధారంగా జవాబులు. ప్రతి జవాబు మీ పరిధికే పరిమితం, ప్రతి చర్య నమోదవుతుంది.">Questions answered by role. Every answer stays inside your jurisdiction, and every action is logged.</p>
+            <ul class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-body">
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="సమీక్ష జాబితాలు">Review lists</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1">Ask u-FIR</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="ఆడిట్ లాగ్">Audit log</li>
+              <li class="rounded-full border border-line bg-white px-3 py-1" data-te="అధికార పరిధి ఆధారంగా ప్రవేశం">Access by jurisdiction</li>
+            </ul>
+            <div class="ui-panel mt-8 overflow-hidden" role="img" aria-label="Drawing of Ask u-FIR: a district officer asks which cases in their district wait for review. The answer lists three masked cases, each with its source, notes that it covers only the officer's jurisdiction, and shows that the question was logged." data-te-aria-label="Ask u-FIR చిత్రం: తమ జిల్లాలో సమీక్షకు వేచి ఉన్న కేసులేవని జిల్లా అధికారి అడుగుతారు. జవాబులో మూడు మాస్క్ చేసిన కేసులు, ఒక్కోదానికి మూలం ఉన్నాయి; జవాబు అధికారి పరిధికే పరిమితమని, ప్రశ్న లాగ్‌లో నమోదైందని చూపిస్తుంది.">
+              <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-xs font-bold text-ink"><i data-icon="message-square-text" class="size-4 text-navy"></i>Ask u-FIR<span class="ml-auto inline-flex items-center gap-1 font-semibold text-muted"><i data-icon="lock-keyhole" class="size-3"></i><span data-te="జిల్లా అధికారి">District officer</span></span></div>
+              <div class="space-y-3 p-4 text-sm md:p-5">
+                <p class="ml-auto w-fit max-w-sm rounded-2xl rounded-br-md bg-navy px-4 py-2 text-white" data-te="నా జిల్లాలో సమీక్షకు వేచి ఉన్న కేసులు ఏవి?">Which cases in my district are waiting for review?</p>
+                <div class="max-w-md rounded-2xl rounded-bl-md border border-line bg-soft p-3">
+                  <ul class="space-y-2 text-xs">
+                    <li class="flex items-center gap-2"><span class="font-bold" data-te="కేసు ••• 112">Case ••• 112</span><span class="bar w-16"></span><span class="ml-auto text-muted" data-te="మూలం">Source</span></li>
+                    <li class="flex items-center gap-2"><span class="font-bold" data-te="కేసు ••• 087">Case ••• 087</span><span class="bar w-20"></span><span class="ml-auto text-muted" data-te="మూలం">Source</span></li>
+                    <li class="flex items-center gap-2"><span class="font-bold" data-te="కేసు ••• 041">Case ••• 041</span><span class="bar w-12"></span><span class="ml-auto text-muted" data-te="మూలం">Source</span></li>
+                  </ul>
+                  <p class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-body"><i data-icon="map-pinned" class="size-3"></i><span data-te="మీ అధికార పరిధికే పరిమితమైన జవాబు">Answer limited to your jurisdiction</span></p>
+                </div>
+                <p class="inline-flex items-center gap-1 text-xs text-muted"><i data-icon="scroll-text" class="size-3"></i><span data-te="ప్రశ్న, జవాబు ఆడిట్ లాగ్‌లో నమోదయ్యాయి">Question and answer recorded in the audit log</span></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Your own forms -->
+    <section id="forms" class="section bg-soft" aria-labelledby="forms-title">
+      <div class="shell grid items-center gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="eyebrow" data-te="పత్రాలు">Paperwork</p>
+          <h2 id="forms-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="మీ సొంత ఫారాలు, ముందే నింపి">Your own forms, pre-filled</h2>
+          <p class="measure mt-4 text-body md:text-lg" data-te="u-FIR రికార్డు నుంచి శాఖ సొంత ఫారాలను నింపుతుంది. రికార్డులో లేనిది ఖాళీగానే ఉంటుంది, అధికారి కోసం గుర్తించబడుతుంది. ఏదీ ఊహించి నింపదు.">u-FIR fills the Department's own forms from the record. What the record does not hold stays blank and marked for the officer. Nothing is guessed.</p>
+          <ul class="mt-8 space-y-3">
+            <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-card)]"><span class="mark-suggest h-8 w-12 shrink-0"></span><span class="font-semibold" data-te="రికార్డు నుంచి ముందే నింపింది, మూలంతో సహా">Pre-filled from the record, with its source</span></li>
+            <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-card)]"><span class="h-8 w-12 shrink-0 border-b-2 border-dotted border-ink"></span><span class="font-semibold" data-te="ఖాళీ, అధికారి కోసం గుర్తించింది">Blank, marked for the officer</span></li>
+            <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-card)]"><span class="grid h-8 w-12 shrink-0 place-items-center rounded-lg bg-ink/10"><i data-icon="lock" class="size-4"></i></span><span class="font-semibold" data-te="సున్నితమైన వివరం, ఎప్పుడూ నింపదు">Sensitive field, never filled</span></li>
+          </ul>
+          <div class="mt-8 flex items-center gap-4">
+            <p class="text-5xl font-bold tracking-tight text-navy">10</p>
+            <div>
+              <p class="font-semibold" data-te="ప్రోటోటైప్ ముందే నింపే శాఖ ఫారాలు">Department forms the prototype pre-fills</p>
+              <p class="text-sm text-muted" data-te="ఉత్పత్తి వాస్తవం">Product fact</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="lg:col-span-7">
+          <div class="sky relative overflow-hidden rounded-3xl p-4 sm:p-8 lg:p-10">
+            <div class="sky-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+            <div class="relative rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-float)] sm:p-8" role="img" aria-label="Drawing of a generic charge sheet. Case number, date and time, property seized and accused are pre-filled, each with its source; accused names are masked. Sections of law are suggested for legal review. The identity document field is locked and never filled. The officer's remarks and signature are blank for the officer." data-te-aria-label="సాధారణ ఛార్జ్ షీట్ చిత్రం. కేసు నంబరు, తేదీ, సమయం, స్వాధీనం చేసిన ఆస్తి, నిందితులు మూలంతో సహా ముందే నింపబడ్డాయి; నిందితుల పేర్లు మాస్క్ చేయబడ్డాయి. చట్ట సెక్షన్లు న్యాయ సమీక్షకు సూచించబడ్డాయి. గుర్తింపు పత్రం వివరం లాక్ చేయబడింది, ఎప్పుడూ నింపదు. అధికారి అభిప్రాయం, సంతకం అధికారి కోసం ఖాళీగా ఉన్నాయి.">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
+                <p class="text-xl font-bold" data-te="ఛార్జ్ షీట్">Charge sheet</p>
+                <p class="text-xs text-muted" data-te="ఉదాహరణ రూపం, శాఖ ఫారం కాదు">Example layout, not the Department's form</p>
+              </div>
+              <dl class="mt-5 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
+                <div><dt class="text-xs font-semibold text-muted" data-te="కేసు నంబరు">Case number</dt><dd class="mark-suggest mt-1 flex items-center justify-between gap-2 px-3 py-2"><span class="font-bold">0412/2026</span><span class="text-xs text-suggest" data-te="ఎఫ్ఐఆర్, శీర్షిక">FIR, header</span></dd></div>
+                <div><dt class="text-xs font-semibold text-muted" data-te="నేరం జరిగిన తేదీ, సమయం">Date and time of offence</dt><dd class="mark-suggest mt-1 flex items-center justify-between gap-2 px-3 py-2"><span class="font-bold">14.03, 06:30</span><span class="text-xs text-suggest" data-te="పంక్తి 1">line 1</span></dd></div>
+                <div class="sm:col-span-2"><dt class="text-xs font-semibold text-muted" data-te="స్వాధీనం చేసిన ఆస్తి">Property seized</dt><dd class="mark-suggest mt-1 flex items-center justify-between gap-2 px-3 py-2"><span class="font-bold" data-te="నాటుసారా 20 లీటర్లు; 2 ప్లాస్టిక్ క్యాన్లు">Natu sara, 20 litres; 2 plastic cans</span><span class="text-xs text-suggest" data-te="పంక్తి 2">line 2</span></dd></div>
+                <div class="sm:col-span-2"><dt class="text-xs font-semibold text-muted" data-te="నిందితులు">Accused</dt><dd class="mark-suggest mt-1 flex items-center justify-between gap-2 px-3 py-2"><span class="flex flex-wrap items-center gap-2 font-bold">A1 <span class="inline-block h-3 w-14 rounded-sm bg-ink/80"></span> A2 <span class="inline-block h-3 w-12 rounded-sm bg-ink/80"></span></span><span class="text-xs text-suggest" data-te="పంక్తి 3">line 3</span></dd></div>
+                <div class="sm:col-span-2"><dt class="text-xs font-semibold text-muted" data-te="చట్ట సెక్షన్లు">Sections of law</dt><dd class="mark-suggest mt-1 flex items-center justify-between gap-2 px-3 py-2"><span class="flex flex-1 items-center gap-2"><span class="bar w-1/3 bg-suggest/25"></span><span class="bar w-1/4 bg-suggest/25"></span></span><span class="text-xs text-suggest" data-te="న్యాయ సమీక్షకు">For legal review</span></dd></div>
+                <div class="sm:col-span-2"><dt class="text-xs font-semibold text-muted" data-te="గుర్తింపు పత్రం నంబరు">Identity document number</dt><dd class="mt-1 flex items-center gap-2 rounded-[10px] bg-ink/10 px-3 py-2 text-body"><i data-icon="lock" class="size-4"></i><span data-te="సున్నితమైన వివరం, ఎప్పుడూ నింపదు">Sensitive field, never filled</span></dd></div>
+                <div><dt class="text-xs font-semibold text-muted" data-te="అధికారి అభిప్రాయం">Officer's remarks</dt><dd class="mt-1 flex h-12 items-end border-b-2 border-dotted border-ink pb-1 text-xs font-semibold text-body" data-te="అధికారి కోసం">For the officer</dd></div>
+                <div><dt class="text-xs font-semibold text-muted" data-te="సంతకం">Signature</dt><dd class="mt-1 flex h-12 items-end border-b-2 border-dotted border-ink pb-1 text-xs font-semibold text-body" data-te="అధికారి కోసం">For the officer</dd></div>
+              </dl>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-xs text-muted md:text-sm" data-te="సాధారణ ఫారం చిత్రం, కల్పిత రికార్డు నుంచి నింపినది. ఇది శాఖ ఫారం కాదు.">Drawing of a generic form, filled from an invented record. Not the Department's form.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. Built for trust: four safeguards; on wide screens the section holds while each quarter lights up in turn -->
+    <section id="trust" class="trust" data-trust data-active="4" aria-labelledby="trust-title">
+      <div class="trust-stage">
+        <div class="shell w-full">
+          <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <div class="max-w-xl">
+              <h2 id="trust-title" class="trust-title text-3xl md:text-4xl lg:text-5xl" data-te="నమ్మకం కోసం నిర్మించింది">Built for trust</h2>
+              <p class="trust-lead measure mt-4 text-body md:text-lg" data-te="ప్రతి సూచన ఎక్కడి నుంచి వచ్చిందో చూపిస్తుంది, ప్రతి చర్య నమోదవుతుంది, ఇంకా సిద్ధం కాని వాటిని మేము స్పష్టంగా చెబుతాం.">Every suggestion shows where it came from, every action is logged, and we say plainly what is not ready.</p>
+            </div>
+            <p class="flex shrink-0 items-center gap-3 whitespace-nowrap text-lg font-semibold text-ink md:pt-3">
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span data-te="నాలుగు రక్షణలు">Four safeguards</span>
+              <span class="trust-count tabular-nums" aria-hidden="true" data-trust-count>4 / 4</span>
+            </p>
+          </div>
+
+          <div class="trust-map">
+            <span class="trust-wedge trust-wedge-1" aria-hidden="true"></span>
+            <span class="trust-wedge trust-wedge-2" aria-hidden="true"></span>
+            <span class="trust-wedge trust-wedge-3" aria-hidden="true"></span>
+            <span class="trust-wedge trust-wedge-4" aria-hidden="true"></span>
+            <span class="trust-axis" aria-hidden="true"></span>
+
+            <div class="trust-hub" aria-hidden="true">
+              <img src="assets/img/trust-officer.webp" srcset="assets/img/trust-officer.webp 1x, assets/img/trust-officer-2x.webp 2x" width="240" height="240" alt="" loading="lazy" decoding="async">
+            </div>
+
+            <ol class="trust-points">
+              <li class="trust-point trust-point-1 is-on" data-step="1">
+                <p class="trust-pill"><i data-icon="user-check" class="size-4"></i><span data-te="అధికారి నిర్ణయిస్తారు">The officer decides</span></p>
+                <p class="trust-text" data-te="ప్రతి సూచన అధికారి ఆమోదించే, సవరించే లేదా తిరస్కరించే వరకు వేచి ఉంటుంది; ప్రతి అవుట్‌పుట్ అది వచ్చిన రికార్డు పంక్తిని చూపిస్తుంది.">Every suggestion waits for an officer to accept, edit or reject it, and every output shows the record line it came from.</p>
+              </li>
+              <li class="trust-point trust-point-2 is-on" data-step="2">
+                <p class="trust-pill"><i data-icon="scroll-text" class="size-4"></i><span data-te="ప్రతి చర్య నమోదవుతుంది">Every action is logged</span></p>
+                <p class="trust-text" data-te="ప్రతి AI అవుట్‌పుట్, ప్రతి నిర్ణయం మార్పు బయటపడే లాగ్‌లో నమోదవుతుంది; లాగ్‌లో ఏ మార్పు జరిగినా అది కనిపిస్తుంది.">Every AI output and every decision goes into a tamper-evident log, so any change to the log shows.</p>
+              </li>
+              <li class="trust-point trust-point-3 is-on" data-step="3">
+                <p class="trust-pill"><i data-icon="server" class="size-4"></i><span data-te="శాఖ డేటా సెంటర్ కోసం రూపొందించబడింది">Designed for the Department's data centre</span></p>
+                <p class="trust-text" data-te="u-FIR శాఖ సొంత డేటా సెంటర్‌లోనే నడిచేలా, కేసు రికార్డులను అక్కడే ఉంచేలా రూపొందించబడింది. నేటి నమూనా ఒకే ల్యాప్‌టాప్‌లో, ఆఫ్‌లైన్‌లో నడుస్తుంది.">u-FIR is designed to run, and to keep the case records, inside the Department's own data centre. Today's prototype runs on one laptop, offline.</p>
+              </li>
+              <li class="trust-point trust-point-4 is-on" data-step="4">
+                <p class="trust-pill"><i data-icon="map-pinned" class="size-4"></i><span data-te="అధికార పరిధి ఆధారంగా ప్రవేశం">Access by jurisdiction</span></p>
+                <p class="trust-text" data-te="ప్రతి అధికారి తమ అధికార పరిధిని మాత్రమే చూస్తారు; వ్యక్తిగత వివరాలు మాస్క్ చేసి ఉంటాయి, ఫారాల్లో ఎప్పుడూ నింపబడవు.">Each officer sees only their own jurisdiction, and personal details stay masked and are never filled into forms.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Results -->
+    <section id="results" class="section border-t border-line" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="eyebrow" data-te="ఫలితాలు">Results</p>
+          <h2 id="results-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="మేము కొలిచినవి, ఇంకా చెప్పుకోనివి">What we measured, and what we do not claim yet</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-body md:text-lg" data-te="ఈ సంఖ్యలను సింథటిక్ (కల్పిత) కేసు ఫైళ్లపై, వ్యవస్థ ఇంతకు ముందు చూడని కేసులపై కొలిచాం. ప్రతి సంఖ్య కింద అది దేనిపై కొలిచామో రాసి ఉంది.">These numbers were measured on synthetic (made-up) case files, on cases the system had not seen. Each one says what it was measured on.</p>
+        </div>
+
+        <div class="section-body grid gap-4 lg:grid-cols-2 lg:gap-6">
+          <div class="card-soft p-4 sm:p-6 lg:p-8">
+            <h3 class="flex items-center gap-3 text-2xl font-bold"><span class="grid size-10 place-items-center rounded-xl bg-navy text-white"><i data-icon="chart-no-axes-column" class="size-5"></i></span><span data-te="మేము కొలిచినవి">What we measured</span></h3>
+            <ul class="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+              <li class="flex flex-col rounded-2xl border border-line bg-white bg-[radial-gradient(120%_80%_at_0%_0%,#eef4fe,transparent_60%)] p-5">
+                <p class="text-3xl font-bold tracking-tight text-navy">300 <span class="text-base font-semibold" data-te="కేసులు">cases</span></p>
+                <p class="text-xl font-bold tracking-tight text-navy">1,017 <span class="text-base font-semibold" data-te="పత్రాలు">documents</span></p>
+                <p class="mb-4 mt-3 text-sm text-body" data-te="ఇంగ్లీష్, తెలుగులో సింథటిక్ పరీక్ష సమితి పరిమాణం">Size of the synthetic test set, in English and Telugu</p>
+                <p class="tag mt-auto self-start bg-soft text-muted" data-te="సింథటిక్ డేటా">Synthetic data</p>
+              </li>
+              <li class="flex flex-col rounded-2xl border border-line bg-white bg-[radial-gradient(120%_80%_at_0%_0%,#eef4fe,transparent_60%)] p-5">
+                <p class="text-3xl font-bold tracking-tight text-navy">0.994 <span class="text-base font-semibold" data-te="(1కి)">out of 1</span></p>
+                <p class="mb-4 mt-3 text-sm text-body" data-te="ఎఫ్ఐఆర్‌లో పేర్కొన్న వ్యక్తులను ఎంత బాగా గుర్తిస్తుంది">How well it finds the people named in an FIR</p>
+                <p class="tag mt-auto self-start bg-soft text-muted" data-te="F1 స్కోరు, ముందు చూడని సింథటిక్ కేసులు">F1 score, unseen synthetic cases</p>
+              </li>
+              <li class="flex flex-col rounded-2xl border border-line bg-white bg-[radial-gradient(120%_80%_at_0%_0%,#eef4fe,transparent_60%)] p-5">
+                <p class="text-3xl font-bold tracking-tight text-navy">0.991 <span class="text-base font-semibold" data-te="(1కి)">out of 1</span></p>
+                <p class="mb-4 mt-3 text-sm text-body" data-te="వేర్వేరు స్పెల్లింగ్‌లు, లిపుల్లో ఒకే వ్యక్తిని ఎంత బాగా సరిపోల్చుతుంది">How well it matches one person across different spellings and scripts</p>
+                <p class="tag mt-auto self-start bg-soft text-muted" data-te="F1 స్కోరు, ముందు చూడని సింథటిక్ కేసులు">F1 score, unseen synthetic cases</p>
+              </li>
+              <li class="flex flex-col rounded-2xl border border-line bg-white bg-[radial-gradient(120%_80%_at_0%_0%,#eef4fe,transparent_60%)] p-5">
+                <p class="text-3xl font-bold tracking-tight text-navy" data-te="4,393లో 0">0 of 4,393</p>
+                <p class="mb-4 mt-3 text-sm text-body" data-te="ధృవీకరించిన చట్ట పాఠం బయట పడే సెక్షన్ సూచనలు">Section suggestions that fall outside verified statute text</p>
+                <p class="tag mt-auto self-start bg-soft text-muted" data-te="సింథటిక్ డేటా">Synthetic data</p>
+              </li>
+              <li class="flex flex-col rounded-2xl border border-line bg-white bg-[radial-gradient(120%_80%_at_0%_0%,#eef4fe,transparent_60%)] p-5">
+                <p class="text-3xl font-bold tracking-tight text-navy">95.4%</p>
+                <p class="mb-4 mt-3 text-sm text-body" data-te="రికార్డులో ఉన్న వాటిలో, ముందే నింపిన ఛార్జ్ షీట్ వాస్తవాలు">Charge-sheet facts pre-filled, of those the record holds</p>
+                <p class="tag mt-auto self-start bg-soft text-muted" data-te="సింథటిక్ డేటా, 55 పరీక్ష కేసులు">Synthetic data, 55 test cases</p>
+              </li>
+              <li class="flex flex-col rounded-2xl border border-line bg-white bg-[radial-gradient(120%_80%_at_0%_0%,#eef4fe,transparent_60%)] p-5">
+                <p class="text-3xl font-bold tracking-tight text-navy">0</p>
+                <p class="mb-4 mt-3 text-sm text-body" data-te="104 పాత్ర ఆధారిత జవాబుల్లో, అధికారి పరిధి బయట చూపిన వివరాలు">Fields shown outside an officer's jurisdiction, in 104 role-based answers</p>
+                <p class="tag mt-auto self-start bg-soft text-muted" data-te="సింథటిక్ డేటా">Synthetic data</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col rounded-3xl border border-saffron-line bg-saffron-tint p-4 sm:p-6 lg:p-8">
+            <h3 class="flex items-center gap-3 text-2xl font-bold"><span class="grid size-10 place-items-center rounded-xl bg-saffron text-white"><i data-icon="circle-alert" class="size-5"></i></span><span data-te="మేము ఇంకా చెప్పుకోనివి">What we do not claim yet</span></h3>
+            <ul class="mt-6 flex flex-1 flex-col gap-3 sm:gap-4">
+              <li class="flex flex-1 items-center gap-4 rounded-2xl border border-saffron-line bg-white p-5">
+                <i data-icon="circle-slash" class="size-5 shrink-0 text-saffron"></i>
+                <div><p class="text-lg font-bold" data-te="వ్యక్తులకు రిస్క్ స్కోరు లేదు.">No risk score for individuals.</p><p class="mt-1 text-sm text-body" data-te="ముందే నిర్ణయించిన నియమాల కింద ఒకదాన్ని పరీక్షించాం; అది మా సొంత ప్రమాణాన్ని అందుకోలేదు, కాబట్టి ఏదీ చూపించడం లేదు.">We tested one under rules fixed in advance; it did not meet our own bar, so none is shown.</p></div>
+              </li>
+              <li class="flex flex-1 items-center gap-4 rounded-2xl border border-saffron-line bg-white p-5">
+                <i data-icon="scan-text" class="size-5 shrink-0 text-saffron"></i>
+                <div><p class="text-lg font-bold" data-te="స్కాన్ చేసిన, చేతితో రాసిన ఎఫ్ఐఆర్‌లను ప్రస్తుతం చదవదు.">Scanned and handwritten FIRs are not read today.</p><p class="mt-1 text-sm text-body" data-te="అది పైలట్ దశ పని. టైప్ చేసిన రికార్డులను ఈ రోజు చదువుతుంది.">That is pilot work. Typed records are read today.</p></div>
+              </li>
+              <li class="flex flex-1 items-center gap-4 rounded-2xl border border-saffron-line bg-white p-5">
+                <i data-icon="cpu" class="size-5 shrink-0 text-saffron"></i>
+                <div><p class="text-lg font-bold" data-te="ప్రస్తుతం ఏ లాంగ్వేజ్ మోడల్‌నూ ఉపయోగించడం లేదు.">No language model is used today.</p><p class="mt-1 text-sm text-body" data-te="ప్రతి సూచన ఎక్కడి నుంచి వచ్చిందో వివరించగలిగే AI పద్ధతులను మాత్రమే వాడుతున్నాం.">u-FIR uses explainable AI, so each suggestion can show where it came from.</p></div>
+              </li>
+              <li class="flex flex-1 items-center gap-4 rounded-2xl border border-saffron-line bg-white p-5">
+                <i data-icon="ruler" class="size-5 shrink-0 text-saffron"></i>
+                <div><p class="text-lg font-bold" data-te="శాఖ నిజమైన రికార్డులపై ఖచ్చితత్వాన్ని పైలట్‌లో కొలుస్తాం.">Accuracy on the Department's real records will be measured in the pilot.</p><p class="mt-1 text-sm text-body" data-te="ఈ పేజీలోని ప్రతి సంఖ్య సింథటిక్ డేటాపై కొలిచినది.">Every number on this page was measured on synthetic data.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Who uses it -->
+    <section id="who" class="section bg-soft" aria-labelledby="who-title">
+      <div class="shell">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="eyebrow" data-te="ఉపయోగించేవారు">Roles</p>
+          <h2 id="who-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="దీన్ని ఎవరు ఉపయోగిస్తారు">Who uses it</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-body md:text-lg" data-te="ప్రతి ఒక్కరూ తమ అధికార పరిధిని మాత్రమే చూస్తారు.">Each sees only their own jurisdiction.</p>
+        </div>
+        <ul class="section-body grid gap-x-6 gap-y-20 pt-16 lg:grid-cols-3">
+          <li class="card relative flex flex-col">
+            <div class="role-panel" aria-hidden="true">
+              <div class="role-panel-bg"></div>
+              <img class="role-figure" src="assets/img/role-sub-inspector.webp" srcset="assets/img/role-sub-inspector.webp 1x, assets/img/role-sub-inspector-2x.webp 2x" width="210" height="240" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="p-6 lg:p-8">
+              <h3 class="text-xl font-bold" data-te="స్టేషన్ సబ్-ఇన్‌స్పెక్టర్">Station Sub-Inspector</h3>
+              <p class="tag mt-2 bg-navy-100 text-navy" data-te="పరిధి: తమ స్టేషన్">Scope: their station</p>
+              <ul class="mt-5 space-y-3 text-sm text-body">
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="వాస్తవాలు, మూలాలతో కేసు పేజీలు">Case pages with facts and their sources</span></li>
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="సమీక్షించాల్సిన ముందే నింపిన ఫారాలు">Pre-filled forms to review</span></li>
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="తమ సమీక్ష జాబితా">Their own review list</span></li>
+              </ul>
+            </div>
+          </li>
+          <li class="card relative flex flex-col">
+            <div class="role-panel" aria-hidden="true">
+              <div class="role-panel-bg"></div>
+              <img class="role-figure" src="assets/img/role-district-officer.webp" srcset="assets/img/role-district-officer.webp 1x, assets/img/role-district-officer-2x.webp 2x" width="209" height="240" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="p-6 lg:p-8">
+              <h3 class="text-xl font-bold" data-te="జిల్లా అధికారి">District officer</h3>
+              <p class="tag mt-2 bg-navy-100 text-navy" data-te="పరిధి: తమ జిల్లాలోని స్టేషన్లు">Scope: the stations in their district</p>
+              <ul class="mt-5 space-y-3 text-sm text-body">
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="జిల్లా అంతటా కేసులు, సమీక్ష జాబితాలు">Cases and review lists across the district</span></li>
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="హాట్‌స్పాట్‌లు, పునరావృత నిందితులు, హెచ్చరికలు">Hotspots, repeat accused and spike alerts</span></li>
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="నెలవారీ నివేదికలు">Monthly reports</span></li>
+              </ul>
+            </div>
+          </li>
+          <li class="card relative flex flex-col">
+            <div class="role-panel" aria-hidden="true">
+              <div class="role-panel-bg"></div>
+              <img class="role-figure" src="assets/img/role-headquarters.webp" srcset="assets/img/role-headquarters.webp 1x, assets/img/role-headquarters-2x.webp 2x" width="380" height="240" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="p-6 lg:p-8">
+              <h3 class="text-xl font-bold" data-te="ప్రధాన కార్యాలయం">Headquarters</h3>
+              <p class="tag mt-2 bg-navy-100 text-navy" data-te="పరిధి: ప్రధాన కార్యాలయానికి నిర్ణయించిన పరిధి">Scope: the jurisdiction set for headquarters</p>
+              <ul class="mt-5 space-y-3 text-sm text-body">
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="జిల్లాల వ్యాప్తంగా నమూనాలు">Patterns across districts</span></li>
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="తయారీ బెల్ట్‌లు, సహ నిందితుల సమూహాలు">Manufacturing belts and co-accused groups</span></li>
+                <li class="flex gap-2"><i data-icon="check" class="mt-0.5 size-4 shrink-0 text-officer"></i><span data-te="తమ పాత్రకు తగిన Ask u-FIR జవాబులు">Ask u-FIR answers for their role</span></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. The pilot: an eight-week timeline -->
+    <section id="pilot" class="section" aria-labelledby="pilot-title">
+      <div class="shell">
+        <div class="flex items-start justify-between gap-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow" data-te="తదుపరి దశ">Next step</p>
+            <h2 id="pilot-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="ప్రతిపాదిత పైలట్">The proposed pilot</h2>
+            <div class="mt-6 border-l-4 border-navy pl-5">
+              <p class="text-body md:text-lg" data-te="u-FIR ప్రస్తుతం పనిచేసే ప్రోటోటైప్. ప్రతిపాదిత తదుపరి దశ ఈ పైలట్.">u-FIR is a working prototype. The proposed next step is this pilot.</p>
+              <ul class="mt-4 flex flex-wrap gap-2 text-sm font-bold text-navy">
+                <li class="inline-flex items-center gap-2 rounded-full border border-line bg-soft px-3 py-1.5"><i data-icon="calendar-days" class="size-4"></i><span data-te="60 రోజులు">60 days</span></li>
+                <li class="inline-flex items-center gap-2 rounded-full border border-line bg-soft px-3 py-1.5"><i data-icon="map" class="size-4"></i><span data-te="3 జిల్లాలు">3 districts</span></li>
+                <li class="inline-flex items-center gap-2 rounded-full border border-line bg-soft px-3 py-1.5"><i data-icon="users" class="size-4"></i><span data-te="5 నుంచి 10 మంది అధికారులు">5 to 10 officers</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="pilot-figure" aria-hidden="true"><span class="block">60</span><span class="pilot-figure-unit" data-te="రోజులు">days</span></p>
+        </div>
+
+        <div class="gantt section-body">
+          <div class="gantt-phases" aria-hidden="true">
+            <p class="col-start-1 col-end-3" data-te="వారాలు 1–2">Weeks 1–2</p>
+            <p class="col-start-3 col-end-7" data-te="వారాలు 3–6">Weeks 3–6</p>
+            <p class="col-start-7 col-end-9" data-te="వారాలు 7–8">Weeks 7–8</p>
+          </div>
+          <div class="gantt-line" aria-hidden="true">
+            <span class="gantt-dot gantt-dot-end left-0"></span>
+            <span class="gantt-dot left-1/4"></span>
+            <span class="gantt-dot left-3/4"></span>
+            <span class="gantt-dot gantt-dot-end left-full"></span>
+          </div>
+          <div class="gantt-chart">
+            <div class="gantt-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <ol class="gantt-bars">
+              <li class="gantt-bar gantt-bar-1 md:col-start-1 md:col-end-3 md:row-start-1"><span class="gantt-label" data-te="రికార్డులను లోడ్ చేయడం">Load records</span><span class="gantt-when" data-te="వారాలు 1–2">Weeks 1–2</span></li>
+              <li class="gantt-bar gantt-bar-1 md:col-start-1 md:col-end-3 md:row-start-2"><span class="gantt-label" data-te="ప్రస్తుత సమయాలను కొలవడం">Measure today's times</span><span class="gantt-when" data-te="వారాలు 1–2">Weeks 1–2</span></li>
+              <li class="gantt-bar gantt-bar-2 md:col-start-3 md:col-end-7 md:row-start-3"><span class="gantt-label" data-te="రోజువారీ ఉపయోగం">Daily use</span><span class="gantt-when" data-te="వారాలు 3–6">Weeks 3–6</span></li>
+              <li class="gantt-bar gantt-bar-3 md:col-start-7 md:col-end-9 md:row-start-4"><span class="gantt-label" data-te="మూల్యాంకనం చేసి నిర్ణయించడం">Evaluate and decide</span><span class="gantt-when" data-te="వారాలు 7–8">Weeks 7–8</span></li>
+            </ol>
+          </div>
+          <div class="gantt-weeks" aria-hidden="true">
+            <span data-te="వారం 1">Week 1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. What comes next -->
+    <section id="next" class="section border-t border-line" aria-labelledby="next-title">
+      <div class="shell">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="eyebrow" data-te="పైలట్ దశ పని">Pilot work</p>
+          <h2 id="next-title" class="mt-4 text-3xl md:text-4xl lg:text-5xl" data-te="తర్వాత ఏమిటి">What comes next</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-body md:text-lg" data-te="ఇవన్నీ పైలట్ దశ పనులు. ఇవేవీ ప్రస్తుత ప్రోటోటైప్‌లో లేవు.">These are pilot work. None of them is in the prototype today.</p>
+        </div>
+        <ul class="section-body grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <li class="flex flex-col rounded-3xl border-2 border-dashed border-saffron-line bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-saffron-tint text-saffron"><i data-icon="scan-text" class="size-5"></i></span>
+            <p class="mb-6 mt-6 text-lg font-bold" data-te="తెలుగు, ఇంగ్లీష్ OCR ద్వారా స్కాన్ చేసిన ఎఫ్ఐఆర్‌లను చదవడం">Scanned FIRs, read through Telugu and English OCR</p>
+            <p class="tag mt-auto self-start bg-saffron-tint text-saffron"><span data-te="పైలట్ దశ పని">Pilot work</span></p>
+          </li>
+          <li class="flex flex-col rounded-3xl border-2 border-dashed border-saffron-line bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-saffron-tint text-saffron"><i data-icon="server-cog" class="size-5"></i></span>
+            <p class="mb-6 mt-6 text-lg font-bold" data-te="స్వేచ్ఛా పాఠ్యం కోసం శాఖ ప్రాంగణంలోనే నడిచే లాంగ్వేజ్ మోడల్">An on-premise language model for free text</p>
+            <p class="tag mt-auto self-start bg-saffron-tint text-saffron" data-te="పైలట్ దశ పని">Pilot work</p>
+          </li>
+          <li class="flex flex-col rounded-3xl border-2 border-dashed border-saffron-line bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-saffron-tint text-saffron"><i data-icon="mic" class="size-5"></i></span>
+            <p class="mb-6 mt-6 text-lg font-bold" data-te="వాయిస్ ద్వారా నమోదు">Voice intake</p>
+            <p class="tag mt-auto self-start bg-saffron-tint text-saffron" data-te="పైలట్ దశ పని">Pilot work</p>
+          </li>
+          <li class="flex flex-col rounded-3xl border-2 border-dashed border-saffron-line bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-saffron-tint text-saffron"><i data-icon="link-2" class="size-5"></i></span>
+            <p class="mb-6 mt-6 text-lg font-bold" data-te="CCTNSతో అనుసంధానం">A link to CCTNS</p>
+            <p class="tag mt-auto self-start bg-saffron-tint text-saffron" data-te="పైలట్ దశ పని">Pilot work</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. Closing -->
+    <section class="pb-12 md:pb-16 lg:pb-24" aria-labelledby="closing-title">
+      <div class="shell">
+        <div class="wash-card relative overflow-hidden rounded-3xl border border-navy-100 px-6 py-16 text-center md:px-12 md:py-20 lg:py-24">
+          <div class="sky-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <div class="cloud -left-10 bottom-4 hidden h-28 w-72 md:block" aria-hidden="true"></div>
+          <div class="cloud -right-10 top-8 hidden h-24 w-64 md:block" aria-hidden="true"></div>
+          <div class="relative mx-auto max-w-2xl">
+            <h2 id="closing-title" class="text-3xl md:text-4xl lg:text-5xl" data-te="u-FIR ను మీరే చూడండి">See u-FIR for yourself</h2>
+            <p class="mt-4 text-body md:text-lg" data-te="డెమో సైన్-ఇన్ పేజీ వద్ద తెరుచుకుంటుంది. AI సూచిస్తుంది, అధికారి నిర్ణయిస్తారు.">The demo opens at the sign-in page. AI suggests, the officer decides.</p>
+            <div class="mt-8 flex flex-col justify-center gap-3 xs:flex-row">
+              <a class="btn btn-primary" href="{{DEMO_URL}}" data-demo><span data-te="డెమో చూడండి">See the demo</span><i data-icon="arrow-up-right" class="size-4"></i></a>
+              <a class="btn btn-secondary" href="{{TALK_URL}}" data-talk hidden data-te="మాతో మాట్లాడండి">Talk to us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="shell">
+      <div class="grid gap-10 py-12 md:grid-cols-12 lg:py-16">
+        <div class="md:col-span-6 lg:col-span-5">
+          <p class="flex items-center gap-2 text-lg font-bold">
+            <svg class="size-8" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="#12355b"/><path d="M11.5 10.5h6l3 3v8a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 16h5.5M13 19h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+            u-FIR
+          </p>
+          <p class="measure mt-4 text-sm text-body" data-te="u-FIR అనేది CittaAI రూపొందించిన ప్రోటోటైప్. ఇక్కడ చూపిన ఫలితాలు సింథటిక్ డేటాపై కొలిచినవి. ఈ పేజీలో నిజమైన కేసు రికార్డులు ఏవీ లేవు.">u-FIR is a prototype by CittaAI. Results shown were measured on synthetic data. No real case records appear on this page.</p>
+        </div>
+        <nav class="md:col-span-3 lg:col-span-3 lg:col-start-7" aria-label="Footer" data-te-aria-label="ఫుటర్">
+          <p class="text-sm font-bold" data-te="ఈ పేజీలో">On this page</p>
+          <ul class="mt-4 grid gap-1 text-sm text-body">
+            <li><a class="inline-flex min-h-8 items-center hover:text-navy hover:underline" href="#how" data-te="ఎలా పనిచేస్తుంది">How it works</a></li>
+            <li><a class="inline-flex min-h-8 items-center hover:text-navy hover:underline" href="#what" data-te="ఏం చేస్తుంది">What it does</a></li>
+            <li><a class="inline-flex min-h-8 items-center hover:text-navy hover:underline" href="#trust" data-te="నమ్మకం">Trust</a></li>
+            <li><a class="inline-flex min-h-8 items-center hover:text-navy hover:underline" href="#results" data-te="ఫలితాలు">Results</a></li>
+            <li><a class="inline-flex min-h-8 items-center hover:text-navy hover:underline" href="#pilot" data-te="పైలట్">Pilot</a></li>
+          </ul>
+        </nav>
+        <div class="md:col-span-3 lg:col-span-3">
+          <p class="text-sm font-bold" data-te="సంప్రదించండి">Contact</p>
+          <p class="mt-4 text-sm text-body" data-te="u-FIR ఛాలెంజ్ కోసం CittaAI నిర్మించింది.">Built by CittaAI for the u-FIR challenge.</p>
+          <a class="mt-4 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-navy underline underline-offset-4" href="{{TALK_URL}}" data-talk hidden><span data-te="మాతో మాట్లాడండి">Talk to us</span><i data-icon="arrow-up-right" class="size-4"></i></a>
+        </div>
+      </div>
+      <p class="border-t border-line py-6 text-sm text-muted" lang="en">Designed &amp; Developed by CittaAI</p>
+    </div>
+  </footer>
+
+  <!-- Hand-off into the app (shown for a moment when "See the demo" is pressed) -->
+  <div class="handoff" id="handoff" aria-hidden="true">
+    <div class="handoff-inner flex flex-col items-center gap-6 text-center">
+      <p class="flex items-center gap-3 text-3xl font-bold">
+        <svg class="size-10" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="#fff"/><path d="M11.5 10.5h6l3 3v8a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" fill="none" stroke="#12355b" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 16h5.5M13 19h4" stroke="#12355b" stroke-width="1.6" stroke-linecap="round"/></svg>
+        u-FIR
+      </p>
+      <p class="text-lg text-white/80" data-te="సైన్-ఇన్ పేజీ తెరుచుకుంటోంది">Opening the sign-in page</p>
+      <div class="handoff-progress"><span></span></div>
+    </div>
+  </div>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

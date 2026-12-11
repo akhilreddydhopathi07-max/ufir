@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>u-FIR hero laptop</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+// Hero laptop for the u-FIR landing page: an aluminium laptop at a three-quarter angle with the app's Home screen on the display.
+// Render: serve the project root, open /design/figures/laptop.html?w=2400&h=1500; the canvas is transparent.
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const params = new URLSearchParams(location.search);
+const W = Number(params.get("w") || 2400), H = Number(params.get("h") || 1500);
+const screenSrc = params.get("screen") || "./screen-home-hq.webp";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+scene.environmentIntensity = 0.9;
+
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(-3, 7, 5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 25 });
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xcfe0ff, 0.9);
+rim.position.set(4, 3, -4);
+scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xf2f6fc, 0xd7dde6, 0.6));
+
+const alu = new THREE.MeshPhysicalMaterial({ color: 0xd9dde3, metalness: 0.8, roughness: 0.34, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+const aluDark = new THREE.MeshPhysicalMaterial({ color: 0xc3c8d0, metalness: 0.75, roughness: 0.4 });
+const deck = new THREE.MeshPhysicalMaterial({ color: 0x2a2d33, metalness: 0.2, roughness: 0.6 });
+const keyMat = new THREE.MeshPhysicalMaterial({ color: 0x17191d, metalness: 0.1, roughness: 0.55, clearcoat: 0.2 });
+const bezel = new THREE.MeshPhysicalMaterial({ color: 0x0c0d10, metalness: 0.1, roughness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.1 });
+
+const add = (geo, mat, pos, rot = [0, 0, 0], parent = scene) => {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(...pos); m.rotation.set(...rot);
+  m.castShadow = true; m.receiveShadow = true;
+  parent.add(m); return m;
+};
+const rbox = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 5, r);
+
+// Base
+const BW = 3.5, BD = 2.36, BT = 0.09;
+add(rbox(BW, BT, BD, 0.04), alu, [0, BT / 2, 0]);
+add(rbox(2.86, 0.012, 1.0, 0.02), deck, [0, BT - 0.004, -0.5]);
+const cols = 14, rows = 5, kw = 0.178, kd = 0.16, gap = 0.024;
+const keyGeo = rbox(kw, 0.012, kd, 0.02);
+for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+  const x = -((cols - 1) * (kw + gap)) / 2 + c * (kw + gap);
+  const z = -0.92 + r * (kd + gap);
+  add(keyGeo, keyMat, [x, BT + 0.002, z]);
+}
+add(rbox(1.0, 0.012, kd, 0.02), keyMat, [0, BT + 0.002, -0.92 + rows * (kd + gap)]); // space bar row
+add(rbox(1.28, 0.004, 0.74, 0.04), aluDark, [0, BT + 0.001, 0.68]);                 // trackpad
+add(rbox(0.5, 0.03, 0.03, 0.012), aluDark, [0, BT * 0.55, BD / 2 + 0.004]);         // front lip notch
+
+// Hinge
+add(new THREE.CylinderGeometry(0.05, 0.05, 2.7, 24), aluDark, [0, BT + 0.02, -BD / 2 + 0.06], [0, 0, Math.PI / 2]);
+
+// Lid, opened a little past upright
+const LW = BW, LH = 2.3, LT = 0.045;
+const lid = new THREE.Group();
+lid.position.set(0, BT + 0.02, -BD / 2 + 0.06);
+lid.rotation.x = -0.16;
+scene.add(lid);
+add(rbox(LW, LH, LT, 0.05), alu, [0, LH / 2, -LT / 2], [0, 0, 0], lid);
+add(rbox(LW - 0.04, LH - 0.04, 0.012, 0.045), bezel, [0, LH / 2, 0.004], [0, 0, 0], lid);
+
+// Display: the app screenshot, unlit so it reads exactly as on screen
+const tex = await new THREE.TextureLoader().loadAsync(screenSrc);
+tex.colorSpace = THREE.SRGBColorSpace;
+tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const aspect = tex.image.width / tex.image.height;
+const sw = LW - 0.2, sh = sw / aspect;
+const screen = add(new THREE.PlaneGeometry(sw, sh), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), [0, LH - 0.1 - sh / 2, 0.0115], [0, 0, 0], lid);
+screen.castShadow = false;
+// camera notch
+add(rbox(0.34, 0.07, 0.006, 0.03), bezel, [0, LH - 0.055, 0.013], [0, 0, 0], lid);
+add(new THREE.CircleGeometry(0.012, 16), new THREE.MeshBasicMaterial({ color: 0x1d2633 }), [0, LH - 0.055, 0.0165], [0, 0, 0], lid);
+
+// Soft contact shadow
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.12 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const camera = new THREE.PerspectiveCamera(Number(params.get("fov") || 24), W / H, 0.1, 100);
+camera.position.set(Number(params.get("cx") || -2.6), Number(params.get("cy") || 2.7), Number(params.get("cz") || 8.6));
+camera.lookAt(0.15, 1.05, -0.5);
+renderer.render(scene, camera);
+window.__ready = true;
+</script>
+</body>
+</html>

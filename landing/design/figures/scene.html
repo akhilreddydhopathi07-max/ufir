@@ -1,0 +1,278 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>u-FIR role figures</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+// Role figures for the u-FIR landing page: station Sub-Inspector, district officer, headquarters building.
+// Clay-style 3D built from primitives and lit with three.js. Uniforms are generic khaki with no real emblems.
+// Render: npm i -D three, serve the project root, open /design/figures/scene.html?subject=si|district|hq&w=1400&h=1260; the canvas is transparent.
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const params = new URLSearchParams(location.search);
+const subject = params.get("subject") || "si";
+const W = Number(params.get("w") || 900), H = Number(params.get("h") || 900);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+// Lights: warm key with soft shadow, cool rim from behind, sky/ground fill
+const key = new THREE.DirectionalLight(0xfff4e6, 2.4);
+key.position.set(3.5, 6, 5);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.radius = 6;
+key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 25 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xc6d8f6, 1.6);
+rim.position.set(-4, 3.5, -4);
+scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xeef3fb, 0xcbb894, 0.9));
+
+// Materials (clay with a little sheen)
+const clay = (color, rough = 0.6, extra = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.5, ...extra });
+const M = {
+  khaki: clay(0xc4a36a, 0.62),
+  khakiDark: clay(0xa8874f, 0.6),
+  skin: clay(0x9a6142, 0.58, { clearcoat: 0.1 }),
+  skinDark: clay(0x82502f, 0.55),
+  hair: clay(0x1c1714, 0.45),
+  black: clay(0x15171b, 0.42, { clearcoat: 0.35, clearcoatRoughness: 0.35 }),
+  lips: clay(0x8a3b35, 0.5),
+  blush: clay(0xc47a62, 0.7),
+  gold: new THREE.MeshPhysicalMaterial({ color: 0xd8a93a, roughness: 0.28, metalness: 0.85 }),
+  navy: clay(0x12355b, 0.45),
+  white: clay(0xffffff, 0.5),
+  paper: clay(0xf7f9fc, 0.55),
+  blue: clay(0x2457b3, 0.45),
+  green: clay(0x046a38, 0.45),
+  sky: clay(0xc7d5e6, 0.5),
+  eye: clay(0x15110f, 0.2, { clearcoat: 1, clearcoatRoughness: 0.05 }),
+  stone: clay(0xf1ede4, 0.7),
+  stoneDark: clay(0xdcd4c4, 0.75),
+  dome: clay(0x2b4f78, 0.4, { clearcoat: 0.6 }),
+  glass: clay(0x1d3f66, 0.25, { clearcoat: 0.9, clearcoatRoughness: 0.1 }),
+  leaf: clay(0x5f8f62, 0.7),
+  leafDark: clay(0x4c7a52, 0.7),
+  trunk: clay(0x7a5a3e, 0.7),
+};
+
+const add = (geo, mat, pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1], parent = scene) => {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(...pos); m.rotation.set(...rot); m.scale.set(...scale);
+  m.castShadow = true; m.receiveShadow = true;
+  parent.add(m);
+  return m;
+};
+const rbox = (w, h, d, r = 0.05) => new RoundedBoxGeometry(w, h, d, 4, r);
+const tube = (pts, r, mat, parent = scene) => add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 48, r, 12, false), mat, [0, 0, 0], [0, 0, 0], [1, 1, 1], parent);
+
+// Soft contact shadow on an invisible floor
+function shadowFloor(y, size = 12, opacity = 0.18) {
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.ShadowMaterial({ opacity }));
+  plane.rotation.x = -Math.PI / 2; plane.position.y = y; plane.receiveShadow = true;
+  scene.add(plane);
+}
+
+// ---------- Officer bust ----------
+function officer({ female = false, senior = false } = {}) {
+  const g = new THREE.Group();
+  scene.add(g);
+
+  // Torso: a lathe profile flattened front to back gives soft shoulders
+  const prof = [
+    [0.0, -1.6], [0.86, -1.6], [0.9, -0.9], [0.93, -0.2], [0.98, 0.3], [0.98, 0.52], [0.88, 0.7], [0.66, 0.84], [0.42, 0.93], [0.28, 0.97], [0.0, 0.99],
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  const curve = new THREE.SplineCurve(prof);
+  const torso = add(new THREE.LatheGeometry(curve.getPoints(60), 72), M.khaki, [0, 0, 0], [0, 0, 0], [1, 1, 0.64], g);
+
+  // Arms (sleeves) hanging slightly out
+  add(new THREE.CapsuleGeometry(0.26, 1.4, 8, 24), M.khaki, [-1.0, -0.45, 0.02], [0, 0, -0.1], [1, 1, 0.95], g);
+  add(new THREE.CapsuleGeometry(0.26, 1.4, 8, 24), M.khaki, [1.0, -0.45, 0.02], [0, 0, 0.1], [1, 1, 0.95], g);
+
+  // Neck and head
+  add(new THREE.CylinderGeometry(0.25, 0.28, 0.4, 32), M.skin, [0, 1.06, 0], [0, 0, 0], [1, 1, 1], g);
+  const head = new THREE.Group(); head.position.set(0, 1.66, 0.03); head.scale.setScalar(1.1); g.add(head);
+  add(new THREE.SphereGeometry(0.6, 64, 48), M.skin, [0, 0, 0], [0, 0, 0], [0.96, 1.06, 0.98], head);
+  add(new THREE.SphereGeometry(0.13, 24, 16), M.skin, [-0.58, -0.02, 0], [0, 0, 0], [0.6, 1, 0.9], head);
+  add(new THREE.SphereGeometry(0.13, 24, 16), M.skin, [0.58, -0.02, 0], [0, 0, 0], [0.6, 1, 0.9], head);
+  // Hair at the back and sides (the cap covers the top)
+  add(new THREE.SphereGeometry(0.62, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.62), M.hair, [0, 0.03, -0.06], [-0.35, 0, 0], [1.0, 1.04, 1.0], head);
+  if (female) {
+    add(new THREE.SphereGeometry(0.3, 32, 24), M.hair, [0.08, -0.2, -0.62], [0, 0, 0], [1.1, 0.95, 0.95], head); // bun
+    add(new THREE.SphereGeometry(0.635, 48, 32, Math.PI / 2 + 1.15, Math.PI * 2 - 2.3, Math.PI * 0.12, Math.PI * 0.5), M.hair, [0, 0.0, -0.03], [0, 0, 0], [1.0, 1.06, 1.0], head); // hair over the ears, open at the face
+    add(new THREE.SphereGeometry(0.07, 16, 12), M.blush, [-0.33, -0.1, 0.47], [0, 0, 0], [1, 0.6, 0.4], head);
+    add(new THREE.SphereGeometry(0.07, 16, 12), M.blush, [0.33, -0.1, 0.47], [0, 0, 0], [1, 0.6, 0.4], head);
+    add(new THREE.SphereGeometry(0.035, 12, 12), M.gold, [-0.6, -0.15, 0.06], [0, 0, 0], [1, 1, 1], head);   // ear studs
+    add(new THREE.SphereGeometry(0.035, 12, 12), M.gold, [0.6, -0.15, 0.06], [0, 0, 0], [1, 1, 1], head);
+  }
+  // Face
+  add(new THREE.SphereGeometry(0.055, 20, 16), M.eye, [-0.2, 0.04, 0.55], [0, 0, 0], [1, 1.2, 1], head);
+  add(new THREE.SphereGeometry(0.055, 20, 16), M.eye, [0.2, 0.04, 0.55], [0, 0, 0], [1, 1.2, 1], head);
+  add(new THREE.CapsuleGeometry(0.022, 0.14, 4, 8), M.hair, [-0.2, 0.17, 0.55], [0, 0, Math.PI / 2 + (female ? 0.12 : 0.05)], [1, 1, 1], head);
+  add(new THREE.CapsuleGeometry(0.022, 0.14, 4, 8), M.hair, [0.2, 0.17, 0.55], [0, 0, Math.PI / 2 - (female ? 0.12 : 0.05)], [1, 1, 1], head);
+  add(new THREE.SphereGeometry(0.075, 20, 16), M.skinDark, [0, -0.08, 0.6], [0, 0, 0], [0.9, 1, 1], head);
+  add(new THREE.TorusGeometry(0.12, female ? 0.026 : 0.02, 8, 24, Math.PI), female ? M.lips : M.eye, [0, -0.22, 0.54], [0, 0, Math.PI], [1, 0.8, 1], head);
+  if (!female) {
+    add(new THREE.CapsuleGeometry(0.035, 0.13, 6, 12), M.hair, [-0.085, -0.155, 0.585], [0, 0, Math.PI / 2 + 0.28], [1, 1, 1], head);
+    add(new THREE.CapsuleGeometry(0.035, 0.13, 6, 12), M.hair, [0.085, -0.155, 0.585], [0, 0, Math.PI / 2 - 0.28], [1, 1, 1], head);
+  }
+
+  // Peaked cap: khaki crown, dark band, glossy visor, plain round gold badge (no emblem)
+  const cap = new THREE.Group(); cap.position.set(0, 0.5, 0.0); cap.rotation.x = -0.12; head.add(cap);
+  const crownProf = [[0.0, 0.36], [0.4, 0.35], [0.66, 0.31], [0.78, 0.24], [0.76, 0.17], [0.64, 0.08], [0.61, 0.0]].map(([x, y]) => new THREE.Vector2(x, y));
+  add(new THREE.LatheGeometry(new THREE.SplineCurve(crownProf).getPoints(40), 72), M.khaki, [0, 0.0, 0], [0, 0, 0], [1, 1, 1.04], cap);
+  add(new THREE.CylinderGeometry(0.62, 0.625, 0.19, 64), senior ? M.navy : M.black, [0, -0.01, 0], [0, 0, 0], [1, 1, 1.02], cap);
+  const brim = new THREE.Shape();
+  brim.absellipse(0, 0, 0.6, 0.6, 0, Math.PI, false);           // band front edge, right to left
+  brim.absellipse(0, 0.06, 0.62, 0.9, Math.PI, 0, true);        // brim outer edge, back to the right
+  const brimMesh = add(new THREE.ExtrudeGeometry(brim, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3, curveSegments: 48 }), M.black, [0, -0.045, 0.01], [Math.PI / 2 + 0.1, 0, 0], [1, 1, 1], cap);
+  if (senior) {
+    const braid = new THREE.EllipseCurve(0, 0.06, 0.61, 0.89, 0, Math.PI, false);
+    const pts = braid.getPoints(48).map((v) => new THREE.Vector3(v.x, v.y, 0.03));
+    const braidMesh = add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, 0.02, 8, false), M.gold, [0, -0.045, 0.01], [Math.PI / 2 + 0.1, 0, 0], [1, 1, 1], cap);
+    add(new THREE.TorusGeometry(0.63, 0.02, 8, 64), M.gold, [0, 0.03, 0], [Math.PI / 2, 0, 0], [1, 1.02, 1], cap);
+  }
+  add(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 32), M.gold, [0, 0.15, 0.655], [Math.PI / 2 - 0.5, 0, 0], [1, 1, 1], cap);
+
+  // Shirt details
+  // collar
+  add(rbox(0.34, 0.2, 0.06, 0.03), M.khakiDark, [-0.17, 0.88, 0.3], [0.5, 0.35, 0.5], [1, 1, 1], g);
+  add(rbox(0.34, 0.2, 0.06, 0.03), M.khakiDark, [0.17, 0.88, 0.3], [0.5, -0.35, -0.5], [1, 1, 1], g);
+  // placket and buttons
+  add(rbox(0.11, 1.5, 0.04, 0.02), M.khakiDark, [0, 0.0, 0.6], [-0.06, 0, 0], [1, 1, 1], g);
+  for (const y of [0.55, 0.15, -0.25, -0.65]) add(new THREE.SphereGeometry(0.035, 16, 12), M.gold, [0, y, 0.625 - (0.55 - y) * 0.02], [0, 0, 0], [1, 1, 0.6], g);
+  // pockets with flaps
+  for (const s of [-1, 1]) {
+    add(rbox(0.42, 0.38, 0.06, 0.03), M.khaki, [s * 0.4, 0.1, 0.55], [-0.04, s * 0.33, 0], [1, 1, 1], g);
+    add(rbox(0.44, 0.12, 0.07, 0.03), M.khakiDark, [s * 0.4, 0.29, 0.56], [-0.04, s * 0.33, 0], [1, 1, 1], g);
+    add(new THREE.SphereGeometry(0.028, 12, 10), M.gold, [s * 0.4, 0.27, 0.61 - 0.02], [0, 0, 0], [1, 1, 0.6], g);
+  }
+  // name plate (blank)
+  add(rbox(0.36, 0.09, 0.03, 0.015), M.navy, [0.4, 0.44, 0.555], [-0.04, 0.33, 0], [1, 1, 1], g);
+  // epaulettes with rank studs (generic)
+  for (const s of [-1, 1]) {
+    const ep = new THREE.Group(); ep.position.set(s * 0.64, 0.8, 0.02); ep.rotation.set(0, 0, s * -0.42); g.add(ep);
+    add(rbox(0.46, 0.07, 0.3, 0.03), M.khakiDark, [0, 0, 0], [0, 0, 0], [1, 1, 1], ep);
+    const studs = senior ? [-0.12, 0.0, 0.12] : [0.08];
+    for (const x of studs) add(new THREE.OctahedronGeometry(0.05, 0), M.gold, [x, 0.05, 0], [0, 0.4, 0], [1, 0.5, 1], ep);
+    if (senior) add(rbox(0.05, 0.075, 0.3, 0.02), M.gold, [s * -0.2 * -1 * 0 + 0.21, 0, 0], [0, 0, 0], [1, 1, 1], ep);
+  }
+  // whistle cord (lanyard) for the station officer
+  if (!senior) { tube([[-0.72, 0.78, 0.2], [-0.74, 0.52, 0.44], [-0.58, 0.36, 0.6], [-0.44, 0.3, 0.62]], 0.03, M.navy, g); add(new THREE.CapsuleGeometry(0.035, 0.12, 6, 12), M.gold, [-0.42, 0.24, 0.64], [0, 0, 0.3], [1, 1, 1], g); }
+  // faces take light but not the cap's hard shadow
+  g.traverse((m) => { if (m.isMesh && (m.material === M.skin || m.material === M.skinDark || m.material === M.eye || m.material === M.lips || m.material === M.blush)) m.receiveShadow = false; });
+  return g;
+}
+
+// ---------- Floating props ----------
+function docProp(at, rot = [0.1, -0.5, 0.12]) {
+  const p = new THREE.Group(); p.position.set(...at); p.rotation.set(...rot); scene.add(p);
+  add(rbox(0.86, 1.08, 0.08, 0.06), M.paper, [0, 0, 0], [0, 0, 0], [1, 1, 1], p);
+  for (const [y, w] of [[0.32, 0.52], [0.16, 0.6], [0.0, 0.44], [-0.16, 0.56]]) add(rbox(w, 0.06, 0.02, 0.02), M.sky, [-0.3 + w / 2 - 0.02, y, 0.05], [0, 0, 0], [1, 1, 1], p);
+  const badge = new THREE.Group(); badge.position.set(0.36, -0.44, 0.1); p.add(badge);
+  add(new THREE.CylinderGeometry(0.22, 0.22, 0.08, 40), M.green, [0, 0, 0], [Math.PI / 2, 0, 0], [1, 1, 1], badge);
+  tube([[-0.09, 0.0, 0.05], [-0.025, -0.07, 0.05], [0.1, 0.08, 0.05]], 0.025, M.white, badge);
+  return p;
+}
+function chartProp(at, rot = [0.12, 0.5, -0.1]) {
+  const p = new THREE.Group(); p.position.set(...at); p.rotation.set(...rot); scene.add(p);
+  add(rbox(1.1, 0.86, 0.08, 0.07), M.paper, [0, 0, 0], [0, 0, 0], [1, 1, 1], p);
+  const bars = [[0.18, M.sky], [0.3, M.sky], [0.22, M.sky], [0.52, M.blue]];
+  bars.forEach(([h, m], i) => add(rbox(0.14, h, 0.06, 0.03), m, [-0.33 + i * 0.22, -0.28 + h / 2, 0.06], [0, 0, 0], [1, 1, 1], p));
+  add(new THREE.SphereGeometry(0.07, 20, 16), M.blue, [0.33, 0.3, 0.06], [0, 0, 0], [1, 1, 0.6], p);
+  return p;
+}
+
+// ---------- Headquarters building ----------
+function headquarters() {
+  const g = new THREE.Group(); scene.add(g);
+  // plinth and steps
+  add(rbox(5.0, 0.24, 2.9, 0.05), M.stoneDark, [0, 0.12, 0], [0, 0, 0], [1, 1, 1], g);
+  for (let i = 0; i < 3; i++) add(rbox(2.2 - i * 0.12, 0.1, 0.5 - i * 0.12, 0.02), M.stoneDark, [0, 0.29 + i * 0.1, 1.42 + 0.06 * i], [0, 0, 0], [1, 1, 1], g);
+  // wings
+  for (const s of [-1, 1]) {
+    add(rbox(1.4, 1.25, 1.9, 0.04), M.stone, [s * 1.75, 0.86, -0.15], [0, 0, 0], [1, 1, 1], g);
+    add(rbox(1.48, 0.1, 1.98, 0.03), M.stoneDark, [s * 1.75, 1.52, -0.15], [0, 0, 0], [1, 1, 1], g);
+    for (const r of [0.6, 1.08]) for (const c of [-0.42, 0, 0.42]) add(rbox(0.22, 0.3, 0.06, 0.03), M.glass, [s * 1.75 + c, r, 0.81], [0, 0, 0], [1, 1, 1], g);
+  }
+  // central block
+  add(rbox(2.2, 1.6, 2.1, 0.04), M.stone, [0, 1.04, -0.1], [0, 0, 0], [1, 1, 1], g);
+  add(rbox(2.28, 0.1, 2.18, 0.03), M.stoneDark, [0, 1.88, -0.1], [0, 0, 0], [1, 1, 1], g);
+  // door and windows behind the portico
+  add(rbox(0.42, 0.62, 0.06, 0.04), M.glass, [0, 0.62, 0.96], [0, 0, 0], [1, 1, 1], g);
+  for (const c of [-0.68, 0.68]) for (const r of [0.66, 1.2]) add(rbox(0.24, 0.32, 0.06, 0.03), M.glass, [c, r, 0.96], [0, 0, 0], [1, 1, 1], g);
+  add(rbox(0.24, 0.3, 0.06, 0.03), M.glass, [0, 1.24, 0.96], [0, 0, 0], [1, 1, 1], g);
+  // portico: columns, entablature and pediment
+  for (let i = 0; i < 6; i++) {
+    const x = -0.9 + i * 0.36;
+    add(new THREE.CylinderGeometry(0.07, 0.08, 1.24, 24), M.white, [x, 0.96, 1.28], [0, 0, 0], [1, 1, 1], g);
+    add(rbox(0.2, 0.06, 0.2, 0.02), M.stoneDark, [x, 1.61, 1.28], [0, 0, 0], [1, 1, 1], g);
+    add(rbox(0.2, 0.05, 0.2, 0.02), M.stoneDark, [x, 0.37, 1.28], [0, 0, 0], [1, 1, 1], g);
+  }
+  add(rbox(2.3, 0.16, 0.6, 0.03), M.stone, [0, 1.72, 1.12], [0, 0, 0], [1, 1, 1], g);
+  const tri = new THREE.Shape(); tri.moveTo(-1.18, 0); tri.lineTo(1.18, 0); tri.lineTo(0, 0.48); tri.closePath();
+  const ped = add(new THREE.ExtrudeGeometry(tri, { depth: 0.56, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }), M.stone, [0, 1.8, 0.84], [0, 0, 0], [1, 1, 1], g);
+  add(new THREE.CircleGeometry(0.12, 32), M.navy, [0, 1.98, 1.43], [0, 0, 0], [1, 1, 1], g);
+  // dome on a drum, with a small lantern
+  add(new THREE.CylinderGeometry(0.62, 0.66, 0.42, 48), M.stone, [0, 2.12, -0.25], [0, 0, 0], [1, 1, 1], g);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; add(rbox(0.1, 0.22, 0.04, 0.02), M.glass, [Math.sin(a) * 0.64, 2.13, -0.25 + Math.cos(a) * 0.64], [0, a, 0], [1, 1, 1], g); }
+  add(rbox(1.4, 0.06, 1.4, 0.03), M.stoneDark, [0, 2.35, -0.25], [0, 0, 0], [1, 1, 1], g).geometry = new THREE.CylinderGeometry(0.7, 0.7, 0.06, 48);
+  add(new THREE.SphereGeometry(0.62, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), M.dome, [0, 2.37, -0.25], [0, 0, 0], [1, 1.12, 1], g);
+  add(new THREE.CylinderGeometry(0.09, 0.11, 0.22, 24), M.stone, [0, 3.13, -0.25], [0, 0, 0], [1, 1, 1], g);
+  add(new THREE.SphereGeometry(0.08, 24, 16), M.gold, [0, 3.3, -0.25], [0, 0, 0], [1, 1, 1], g);
+  // trees
+  for (const [x, z, s] of [[-2.85, 1.0, 1], [2.85, 1.0, 0.9], [-2.6, -0.9, 0.85]]) {
+    add(new THREE.CylinderGeometry(0.05, 0.07, 0.4, 12), M.trunk, [x, 0.44, z], [0, 0, 0], [1, 1, 1], g);
+    add(new THREE.SphereGeometry(0.36 * s, 32, 24), M.leaf, [x, 0.86 * s + 0.1, z], [0, 0, 0], [1, 1.15, 1], g);
+    add(new THREE.SphereGeometry(0.24 * s, 24, 16), M.leafDark, [x + 0.12, 1.12 * s + 0.08, z + 0.05], [0, 0, 0], [1, 1, 1], g);
+  }
+  return g;
+}
+
+// ---------- Compose ----------
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.1, 100);
+if (subject === "hq") {
+  headquarters();
+  shadowFloor(0.0, 16, 0.16);
+  camera.position.set(4.6, 4.0, 12.6);
+  camera.lookAt(0, 1.45, 0);
+} else if (subject === "avatar") {
+  // head and shoulders of the station officer, for the round avatar in the trust section
+  const fig = officer({ female: false, senior: false });
+  fig.rotation.y = -0.18;
+  camera.position.set(0.9, 2.05, 6.2);
+  camera.lookAt(0.0, 1.62, 0);
+} else {
+  const senior = subject === "district";
+  const fig = officer({ female: senior, senior });
+  fig.rotation.y = senior ? -0.32 : -0.22;
+  if (senior) chartProp([1.62, 1.5, 0.5], [0.12, -0.35, -0.08]); else docProp([1.62, 1.45, 0.5], [0.1, -0.45, 0.1]);
+  camera.position.set(1.5, 2.4, 10.2);
+  camera.lookAt(0.5, 1.12, 0);
+}
+renderer.render(scene, camera);
+window.__ready = true;
+</script>
+</body>
+</html>

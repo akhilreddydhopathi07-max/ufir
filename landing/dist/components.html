@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>u-FIR landing page: component sheet</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="bg-soft">
+  <header class="border-b border-line bg-white">
+    <div class="shell flex h-16 items-center justify-between">
+      <p class="text-lg font-bold">u-FIR component sheet</p>
+      <a class="text-sm font-bold text-navy underline underline-offset-4" href="index.html">Back to the page</a>
+    </div>
+  </header>
+
+  <main class="shell space-y-6 py-10 lg:space-y-8 lg:py-16">
+
+    <section class="card p-6 lg:p-10" aria-labelledby="c-colour">
+      <p class="eyebrow">Foundations</p>
+      <h2 id="c-colour" class="mt-4 text-3xl">Colour: government palette</h2>
+      <p class="measure mt-2 text-body">Built on the app's own navy and review amber so the page and the sign-in screen read as one product. One job per colour. Ratios are against white; text needs 4.5:1, borders and focus rings 3:1.</p>
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <div>
+          <p class="text-sm font-bold text-muted">Primary: navy</p>
+          <ul class="mt-3 overflow-hidden rounded-2xl border border-line text-sm">
+            <li class="flex items-center justify-between bg-navy-950 px-4 py-3 text-white"><span class="font-bold">navy-950 #0A1F38</span><span>Ink, dark band · 16.6</span></li>
+            <li class="flex items-center justify-between bg-navy-900 px-4 py-3 text-white"><span class="font-bold">navy-900 #0D2A4A</span><span>Button hover</span></li>
+            <li class="flex items-center justify-between bg-navy-800 px-4 py-3 text-white"><span class="font-bold">navy-800 #12355B</span><span>Primary · 12.5</span></li>
+            <li class="flex items-center justify-between bg-navy-700 px-4 py-3 text-white"><span class="font-bold">navy-700 #1B4A7A</span><span>Gradients · 9.1</span></li>
+            <li class="flex items-center justify-between bg-navy-200 px-4 py-3"><span class="font-bold">navy-200 #C7D5E6</span><span>Quiet fills</span></li>
+            <li class="flex items-center justify-between bg-navy-100 px-4 py-3"><span class="font-bold">navy-100 #E6EDF5</span><span>Tints, icon tiles</span></li>
+            <li class="flex items-center justify-between bg-navy-50 px-4 py-3"><span class="font-bold">navy-50 #F3F6FA</span><span>Soft sections</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-muted">Meaning</p>
+          <ul class="mt-3 space-y-3 text-sm">
+            <li class="flex items-center gap-3"><span class="size-10 shrink-0 rounded-xl bg-officer"></span><span><span class="block font-bold">Officer green #046A38 · 6.7</span><span class="text-body">The officer decides; accepted facts. Tint #E7F3EC</span></span></li>
+            <li class="flex items-center gap-3"><span class="size-10 shrink-0 rounded-xl bg-suggest"></span><span><span class="block font-bold">Suggestion blue #2457B3 · 6.8</span><span class="text-body">AI suggests (dashed only), focus ring. Tint #EBF1FB</span></span></li>
+            <li class="flex items-center gap-3"><span class="size-10 shrink-0 rounded-xl bg-saffron"></span><span><span class="block font-bold">Saffron #B45309 · 5.0</span><span class="text-body">Accent: eyebrow dots, pilot work, not claimed yet. Tint #FDF3E7, line #F0D2AE</span></span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-muted">Neutrals and wash</p>
+          <ul class="mt-3 space-y-3 text-sm">
+            <li class="flex items-center gap-3"><span class="size-10 shrink-0 rounded-xl bg-body"></span><span><span class="block font-bold">Body #44505F · 8.2</span><span class="text-body">Paragraphs</span></span></li>
+            <li class="flex items-center gap-3"><span class="size-10 shrink-0 rounded-xl bg-muted"></span><span><span class="block font-bold">Muted #56616F · 6.3</span><span class="text-body">Captions, labels (4.9 on the wash)</span></span></li>
+            <li class="flex items-center gap-3"><span class="size-10 shrink-0 rounded-xl bg-control"></span><span><span class="block font-bold">Control #74808F · 4.0</span><span class="text-body">Button and switch borders</span></span></li>
+            <li class="flex items-center gap-3"><span class="size-10 shrink-0 rounded-xl border border-line-strong bg-line"></span><span><span class="block font-bold">Lines #E1E6ED / #C9D1DC</span><span class="text-body">Dividers, card borders</span></span></li>
+            <li class="flex items-center gap-3"><span class="wash-card size-10 shrink-0 rounded-xl border border-line"></span><span><span class="block font-bold">Wash #D9E3EF → #EBF0F6 → white</span><span class="text-body">Hero and closing, with a 48 px grid at 6%</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card p-6 lg:p-10" aria-labelledby="c-type">
+      <p class="eyebrow">Foundations</p>
+      <h2 id="c-type" class="mt-4 text-3xl">Type</h2>
+      <p class="measure mt-2 text-body">Manrope for everything Latin; Telugu text falls through to Noto Sans Telugu automatically. Headings 700, tracking −0.03em (0 in Telugu). Telugu steps headings down one notch and uses line heights of 1.45 and 1.75.</p>
+      <dl class="mt-6 divide-y divide-line border-y border-line">
+        <div class="grid gap-2 py-4 md:grid-cols-4"><dt class="text-sm text-muted">H1: 36 / 48 / 60 / 64 px (phone / tablet / laptop / 1440+)</dt><dd class="text-5xl font-bold tracking-tight md:col-span-3">Years of Excise case records</dd></div>
+        <div class="grid gap-2 py-4 md:grid-cols-4"><dt class="text-sm text-muted">H2: 32 / 40 / 48 px</dt><dd class="text-4xl font-bold tracking-tight md:col-span-3">How it works</dd></div>
+        <div class="grid gap-2 py-4 md:grid-cols-4"><dt class="text-sm text-muted">H3: 20–24 px</dt><dd class="text-2xl font-bold md:col-span-3">Understand a case</dd></div>
+        <div class="grid gap-2 py-4 md:grid-cols-4"><dt class="text-sm text-muted">Lead: 18 px / 1.65</dt><dd class="measure text-lg text-body md:col-span-3">Every suggestion is left for the officer to decide.</dd></div>
+        <div class="grid gap-2 py-4 md:grid-cols-4"><dt class="text-sm text-muted">Body: 16 px / 1.65 · small 14 · label 12</dt><dd class="text-body md:col-span-3">F1 score, unseen synthetic cases</dd></div>
+        <div class="grid gap-2 py-4 md:grid-cols-4"><dt class="text-sm text-muted">Telugu H2 and body</dt><dd class="md:col-span-3" lang="te"><span class="block text-3xl font-bold" style="letter-spacing:0;line-height:1.45">ఇది ఎలా పనిచేస్తుంది</span><span class="mt-2 block text-body" style="line-height:1.75">AI సూచిస్తుంది, అధికారి నిర్ణయిస్తారు.</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="card p-6 lg:p-10" aria-labelledby="c-space">
+      <p class="eyebrow">Foundations</p>
+      <h2 id="c-space" class="mt-4 text-3xl">Spacing, grid and breakpoints</h2>
+      <p class="measure mt-2 text-body">An 8-pt scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 120 px. 12 columns, 1280 px max content. Radii: 10 (fields), 14–16 (panels), 20–24 (cards), 32 (feature cards), full (pills).</p>
+      <div class="mt-8 overflow-x-auto">
+        <table class="w-full min-w-xl text-left text-sm">
+          <thead class="border-b-2 border-ink"><tr><th class="py-3 pr-4">Screen</th><th class="py-3 pr-4">Width</th><th class="py-3 pr-4">Gutter</th><th class="py-3 pr-4">Section padding</th><th class="py-3 pr-4">Header to content</th><th class="py-3">Layout changes</th></tr></thead>
+          <tbody class="divide-y divide-line text-body">
+            <tr><td class="py-3 pr-4 font-semibold text-ink">Phone</td><td class="py-3 pr-4">320–479</td><td class="py-3 pr-4">16</td><td class="py-3 pr-4">48</td><td class="py-3 pr-4">40</td><td class="py-3">One column; stacked full-width buttons; menu button; cropped dashboard</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-ink">Large phone</td><td class="py-3 pr-4">480–767</td><td class="py-3 pr-4">24</td><td class="py-3 pr-4">48</td><td class="py-3 pr-4">40</td><td class="py-3">Buttons side by side; tiles two-up from 640; "See the demo" in the bar from 640</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-ink">Tablet</td><td class="py-3 pr-4">768–1023</td><td class="py-3 pr-4">32</td><td class="py-3 pr-4">64</td><td class="py-3 pr-4">48</td><td class="py-3">Full dashboard; steps two-up; bento stacks</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-ink">Laptop</td><td class="py-3 pr-4">1024–1439</td><td class="py-3 pr-4">40</td><td class="py-3 pr-4">96</td><td class="py-3 pr-4">64</td><td class="py-3">Pill navigation; 12-column grids; five steps in a row; bento grid; result cards float from 1280</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-ink">Desktop, projector</td><td class="py-3 pr-4">1440+</td><td class="py-3 pr-4">64</td><td class="py-3 pr-4">120</td><td class="py-3 pr-4">64</td><td class="py-3">Same as laptop; content capped at 1280; H1 at 64</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card p-6 lg:p-10" aria-labelledby="c-actions">
+      <p class="eyebrow">Components</p>
+      <h2 id="c-actions" class="mt-4 text-3xl">Buttons, switch and navigation</h2>
+      <p class="measure mt-2 text-body">Pills, 48 px tall (44 in the bar). One primary per view. Hover darkens or fills; press scales to 0.97; focus shows a 3 px ring offset 3 px. Transitions 200 ms on cubic-bezier(0.2, 0, 0, 1).</p>
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-line p-6">
+          <div class="grid grid-cols-3 gap-4 text-center text-xs font-semibold text-muted">
+            <span>Default</span><span>Hover</span><span>Focus</span>
+            <span class="btn btn-primary">See the demo</span>
+            <span class="btn btn-primary border-navy-hover bg-navy-hover">See the demo</span>
+            <span class="btn btn-primary outline-3 outline-offset-3 outline-suggest">See the demo</span>
+            <span class="btn btn-secondary">Talk to us</span>
+            <span class="btn btn-secondary border-ink bg-soft">Talk to us</span>
+            <span class="btn btn-secondary outline-3 outline-offset-3 outline-suggest">Talk to us</span>
+          </div>
+        </div>
+        <div class="space-y-6 rounded-2xl border border-line p-6">
+          <div class="flex flex-wrap items-center gap-6 text-xs font-semibold text-muted">
+            <div class="text-center"><div class="lang-switch"><button type="button" aria-pressed="true">EN</button><button type="button" aria-pressed="false" lang="te">తెలుగు</button></div><p class="mt-2">English on</p></div>
+            <div class="text-center"><div class="lang-switch"><button type="button" aria-pressed="false">EN</button><button type="button" aria-pressed="true" lang="te">తెలుగు</button></div><p class="mt-2">Telugu on</p></div>
+            <div class="text-center"><span class="mx-auto grid size-11 place-items-center rounded-full border border-control bg-white text-ink"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><p class="mt-2">Menu, below 1024</p></div>
+          </div>
+          <ul class="navpill w-fit"><li><a href="#c-actions">How it works</a></li><li><a href="#c-actions">What it does</a></li><li><a href="#c-actions">Trust</a></li></ul>
+          <p class="eyebrow">Section eyebrow</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card p-6 lg:p-10" aria-labelledby="c-cards">
+      <p class="eyebrow">Components</p>
+      <h2 id="c-cards" class="mt-4 text-3xl">Cards and marks</h2>
+      <p class="measure mt-2 text-body">Dashed blue: AI suggests, waiting for review. Solid green with a tick: the officer decided. Dotted: blank for the officer. Grey with a lock: never filled. Dashed saffron: pilot work.</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div class="card-soft p-6"><span class="grid size-12 place-items-center rounded-full bg-navy text-white">1</span><p class="mt-4 font-bold">Soft card</p><p class="mt-1 text-sm text-body">Problems, bento features</p></div>
+        <div class="on-dark rounded-3xl bg-gradient-to-br from-navy to-navy-700 p-6 text-white"><span class="grid size-12 place-items-center rounded-full bg-white text-navy">2</span><p class="mt-4 font-bold">Highlighted card</p><p class="mt-1 text-sm text-white/85">One per row at most</p></div>
+        <div class="card p-6"><span class="grid size-12 place-items-center rounded-full border-2 border-dashed border-suggest text-lg font-bold text-suggest">3</span><p class="mt-4 font-bold">Step card</p><p class="mt-1 text-sm text-body">Steps 1 to 4</p></div>
+        <div class="rounded-3xl border-2 border-officer bg-officer-tint p-6"><span class="grid size-12 place-items-center rounded-full bg-officer text-white">✓</span><p class="mt-4 font-bold text-officer">Decided card</p><p class="mt-1 text-sm">Step 5 only</p></div>
+      </div>
+      <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+        <div class="mark-suggest p-4"><p class="text-xs text-muted">Seized item</p><p class="font-bold">Natu sara, 20 litres</p><p class="mt-1 text-xs font-semibold text-suggest">For review</p></div>
+        <div class="mark-decided p-4"><p class="text-xs text-muted">Accused A2</p><p class="font-bold">Apprehended at the spot</p><p class="mt-1 text-xs font-semibold text-officer">✓ Accepted</p></div>
+        <div class="rounded-[10px] border border-line p-4"><p class="text-xs text-muted">Signature</p><p class="mt-4 border-b-2 border-dotted border-ink pb-1 text-xs font-semibold text-body">For the officer</p></div>
+        <div class="rounded-[10px] bg-ink/10 p-4"><p class="text-xs text-muted">Identity document number</p><p class="mt-2 text-sm">Sensitive field, never filled</p></div>
+        <div class="rounded-3xl border-2 border-dashed border-saffron-line bg-white p-4"><p class="font-bold">Voice intake</p><p class="tag mt-2 bg-saffron-tint text-saffron">Pilot work</p></div>
+      </div>
+    </section>
+
+    <section class="card p-6 lg:p-10" aria-labelledby="c-data">
+      <p class="eyebrow">Components</p>
+      <h2 id="c-data" class="mt-4 text-3xl">Number tile, floating card and app frame</h2>
+      <p class="measure mt-2 text-body">Every number carries its label in a pill, always visible. Floating cards sit on the hero frame from 1280 px. The browser frame holds the app screenshot: WebP at 960, 1280 and 1920 px wide, with a separate crop for phones.</p>
+      <div class="mt-8 grid items-start gap-6 lg:grid-cols-3">
+        <div class="flex flex-col rounded-2xl border border-line bg-white bg-[radial-gradient(120%_80%_at_0%_0%,#eef3f9,transparent_60%)] p-5">
+          <p class="text-3xl font-bold tracking-tight text-navy">0.991 <span class="text-base font-semibold">out of 1</span></p>
+          <p class="mb-4 mt-3 text-sm text-body">How well it matches one person across different spellings and scripts</p>
+          <p class="tag self-start bg-soft text-muted">F1 score, unseen synthetic cases</p>
+        </div>
+        <div class="float-card p-4">
+          <p class="text-3xl font-bold tracking-tight">95.4%</p>
+          <p class="mt-2 text-sm text-body">Charge-sheet facts pre-filled, of those the record holds</p>
+          <p class="tag mt-3 bg-soft text-muted">Synthetic data, 55 test cases</p>
+        </div>
+        <div class="browser">
+          <div class="browser-bar"><div class="browser-dots"><span></span><span></span><span></span></div><div class="browser-url">u-FIR / Home</div></div>
+          <div class="browser-screen grid aspect-video place-items-center text-sm text-muted">App screen</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card p-6 lg:p-10" aria-labelledby="c-handoff">
+      <p class="eyebrow">Interaction</p>
+      <h2 id="c-handoff" class="mt-4 text-3xl">Step into the app</h2>
+      <p class="measure mt-2 text-body">Pressing "See the demo" grows the app's navy out from the button (480 ms), shows the u-FIR mark and "Opening the sign-in page" in the current language, then opens sign-in with ?lang= set. Reduced motion switches at once; Ctrl, Cmd and middle clicks open a new tab; Back shows the page again.</p>
+      <div class="on-dark mt-8 grid aspect-video max-w-2xl place-items-center rounded-3xl bg-navy text-white">
+        <div class="flex flex-col items-center gap-4 text-center">
+          <p class="text-2xl font-bold">u-FIR</p>
+          <p class="text-white/80">Opening the sign-in page</p>
+          <div class="handoff-progress"><span></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-white">
+    <div class="shell"><p class="py-6 text-sm text-muted">Designed &amp; Developed by CittaAI</p></div>
+  </footer>
+</body>
+</html>

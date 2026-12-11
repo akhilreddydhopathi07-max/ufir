@@ -513,6 +513,7 @@ def ai_components(user: S.User = Depends(current_user)):
 # ================================================================================================ UI v3 (web/): read-only endpoints and the built app
 # Three thin reads for the single-page app in web/, and the committed production build served under /app. Nothing here writes:
 # the caller is built from the same three headers and every figure comes from the same service function the dashboards call.
+import os
 from pathlib import Path  # noqa: E402
 
 from fastapi.responses import FileResponse  # noqa: E402
@@ -690,6 +691,27 @@ def intake_case_page(case_id: str, lang: str = "en", user: S.User = Depends(curr
 @app.post("/intake/cases/{case_id}/stage", tags=["intake"], summary="Mark the next pending life-cycle stage done. One audit entry")
 def intake_stage(case_id: str, body: dict, user: S.User = Depends(current_user)):
     return _intake_do(lambda I: I.mark_stage, user, case_id, body.get("stage"))
+
+# The landing page (landing/dist, built from landing/src): GET / and the files under /assets that the page asks for.
+# No sign-in, no store read, no audit entry. Only index.html and assets/ are served: components.html and
+# telugu-strings.csv in the same folder are not. UFIR_LANDING_DIST points at another build (used to check a build
+# before it replaces landing/dist). Without landing/dist/index.html none of this is added.
+LANDING_DIST = Path(os.environ.get("UFIR_LANDING_DIST") or Path(__file__).resolve().parents[2] / "landing" / "dist").resolve()
+if (LANDING_DIST / "index.html").is_file():
+    @app.get("/", include_in_schema=False)
+    def landing_page():
+        return FileResponse(LANDING_DIST / "index.html", media_type="text/html", headers={"Cache-Control": "no-cache"})
+
+    # content types are fixed here, not left to the machine's own table (which does not know .webp everywhere)
+    LANDING_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2",
+                     ".webp": "image/webp", ".svg": "image/svg+xml"}
+
+    @app.get("/assets/{path:path}", include_in_schema=False)
+    def landing_asset(path: str):
+        f = (LANDING_DIST / "assets" / path).resolve()
+        if f.suffix not in LANDING_TYPES or not f.is_file() or (LANDING_DIST / "assets") not in f.parents:
+            raise HTTPException(status_code=404, detail="Not Found")
+        return FileResponse(f, media_type=LANDING_TYPES[f.suffix])
 
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
 if (WEB_DIST / "index.html").exists():

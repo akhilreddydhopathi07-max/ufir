@@ -1,0 +1,20 @@
+{
+  "name": "ufir-landing",
+  "version": "1.0.0",
+  "description": "u-FIR landing page (Tailwind CSS v4, Lucide, self-hosted fonts; works offline)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs --no-watch",
+    "build": "node scripts/build.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/noto-sans-telugu": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "lucide-static": "^1.89.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
