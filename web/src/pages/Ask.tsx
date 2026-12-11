@@ -38,7 +38,7 @@ function AnswerBody({ a, onOpen }: { a: Answer; onOpen: (id: string) => void }) 
   } else if (items.length && typeof items[0] === "object" && "cases" in items[0] && "key" in items[0]) {          // counts
     body = (
       <>
-        <div className="tablewrap inner small"><table className="t ask-counts">
+        <div className="tablewrap inner small" tabIndex={0}><table className="t ask-counts">
           <thead><tr><th>{a.slots?.group_by === "offence" ? t("c_offence") : ""}</th><th className="num">{t("c_cases")}</th><th className="num">{t("c_litres")}</th><th className="num">{t("c_kg")}</th></tr></thead>
           <tbody>{items.map((x, i) => (
             <tr key={i}><td>{OFF.has(x.key) ? <OffenceChip o={x.key} /> : x.key}</td><td className="num">{num(x.cases)}</td>
@@ -67,7 +67,7 @@ function AnswerBody({ a, onOpen }: { a: Answer; onOpen: (id: string) => void }) 
         {lines.map((l, i) => <p key={i} className="note">{l}</p>)}
         {items.map((x, i) => (
           <div key={i} style={{ marginBottom: 8 }}>
-            <div className="tablewrap inner small"><table className="t">
+            <div className="tablewrap inner small" tabIndex={0}><table className="t">
               <thead><tr>{x.table.columns.map((c: string, j: number) => <th key={j}>{c}</th>)}</tr></thead>
               <tbody>{x.table.rows.map((r: any[], j: number) => <tr key={j}>{r.map((v, k) => <td key={k} className={typeof v === "number" ? "num" : ""}>{v === null ? "" : String(v)}</td>)}</tr>)}</tbody>
             </table></div>
@@ -78,7 +78,7 @@ function AnswerBody({ a, onOpen }: { a: Answer; onOpen: (id: string) => void }) 
     );
   } else if (items.length && typeof items[0] === "object" && "cases_in_scope" in items[0]) {                       // persons
     body = (
-      <div className="tablewrap inner small"><table className="t">
+      <div className="tablewrap inner small" tabIndex={0}><table className="t">
         <thead><tr><th>{t("c_person")}</th><th className="num">{t("c_ncases")}</th></tr></thead>
         <tbody>{items.slice(0, 200).map((x, i) => <tr key={i}><td><span className="crno">{x.name}</span><span className="under">{t("pseudo_id")}: {x.person_id}</span></td><td className="num">{num(x.cases_in_scope.length)}</td></tr>)}</tbody>
       </table></div>

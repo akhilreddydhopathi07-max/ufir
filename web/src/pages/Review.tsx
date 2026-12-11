@@ -116,7 +116,7 @@ export function NoAccused() {
                 {!leads.data ? <Loading r={leads} /> : leads.data.rows.length === 0 ? <p className="note">{t("ld_none")}</p> : (
                   <>
                     <span className="note">{t("lead_pick")}</span>
-                    <div className="tablewrap inner small">
+                    <div className="tablewrap inner small" tabIndex={0}>
                       <table className="t" id="leads">
                         <thead><tr><th>{t("c_rank")} · {t("c_person")}</th><th className="num">{t("ld_earlier")}</th></tr></thead>
                         <tbody>{leads.data.rows.map((x, i) => (
@@ -337,7 +337,7 @@ export function Health() {
             {groups.map(([g, cols]) => (
               <section key={g} className="stack" style={{ marginBottom: 18 }}>
                 <div className="h3" style={{ marginBottom: 0 }}>{t(g)}</div>
-                <div className="tablewrap">
+                <div className="tablewrap" tabIndex={0}>
                   <table className="t health" data-group={g}>
                     <thead><tr><th>{t("c_station")}</th><th>{t("c_district")}</th>{cols.map(([, lab]) => <th key={lab} className="num">{t(lab)}</th>)}</tr></thead>
                     <tbody>

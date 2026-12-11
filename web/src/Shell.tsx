@@ -52,7 +52,7 @@ function Profile() {
   if (!session) return null;
   return (
     <div className="profile" ref={ref}>
-      <button type="button" aria-haspopup="true" aria-expanded={open} aria-label={`${t("profile")}: ${session.title}`} title={session.title} onClick={() => setOpen(!open)}>
+      <button type="button" aria-haspopup="true" aria-expanded={open} title={`${t("profile")}: ${session.title}`} onClick={() => setOpen(!open)}>
         <span className="avatar"><Icon name="user" /></span>
         <span className="who"><b>{role}</b><span>{scope}</span></span>
       </button>
@@ -106,7 +106,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <Profile />
         </div>
       </header>
-      <aside className="sidebar card">
+      <aside className="sidebar card" aria-label={t("sidebar")}>
         <div className="navtop"><Item item={HOME} /></div>
         <nav aria-label={t("menu")}>
           {GROUPS.map((g) => {

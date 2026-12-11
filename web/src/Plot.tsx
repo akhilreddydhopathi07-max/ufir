@@ -90,13 +90,13 @@ export function PointPlot({ points, stations, selected, onPick, height = 480, la
   }
   return (
     <div ref={ref} className="plot">
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={label}>
         <rect x="0" y="0" width={width} height={height} rx="12" className="plotbg" />
         {sq.map((s) => <rect key={s.code} x={s.x - 6} y={s.y - 6} width="12" height="12" className="stsq"><title>{s.station}</title></rect>)}
         {labels.map((l) => <text key={l.code} x={l.b.x + l.b.w / 2} y={l.b.y + 15} textAnchor="middle" className="stlbl">{l.text}</text>)}
         {order.map((p) => (
           <g key={p.id} className={"pt" + (selected === p.id ? " on" : "") + (onPick ? " click" : "")} tabIndex={onPick ? 0 : undefined} role={onPick ? "button" : undefined}
-            aria-label={p.title} onClick={onPick ? () => onPick(p.id) : undefined} onKeyDown={onPick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(p.id); } } : undefined}>
+            onClick={onPick ? () => onPick(p.id) : undefined} onKeyDown={onPick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(p.id); } } : undefined}>
             <title>{p.title}</title>
             <path d={shape(p.sym, p.x, p.y, p.r)} fill={p.color} fillOpacity={selected && selected !== p.id ? 0.45 : 0.9} className="ptshape" />
             {p.inside && nums.has(p.id) && <text x={p.x} y={p.y + 6} textAnchor="middle" className="ptnum">{p.inside}</text>}
@@ -129,7 +129,7 @@ export function FlowPlot({ flows, selected, onPick, height = 480, label }: { flo
   }).filter(Boolean) as { name: string; b: Box }[];
   return (
     <div ref={ref} className="plot">
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={label}>
         <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" className="arrow" /></marker></defs>
         <rect x="0" y="0" width={width} height={height} rx="12" className="plotbg" />
         {drawn.map((f) => {

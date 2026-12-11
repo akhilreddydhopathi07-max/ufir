@@ -83,7 +83,7 @@ export default function Cases() {
             <Pager page={cur} pages={pages} onPage={(p) => { const n = new URLSearchParams(sp); n.set("p", String(p)); setSp(n); window.scrollTo(0, 0); }} />
           </div>
           {rows.length > 0 && (
-            <div className="tablewrap">
+            <div className="tablewrap" tabIndex={0}>
               <table className="t" aria-describedby="case-count">
                 <thead>
                   <tr><th>{t("c_crno")}</th><th>{t("c_date")}</th><th>{t("c_station")}</th><th>{t("c_offence")}</th><th className="num">{t("c_accused")}</th><th>{t("c_vehicle_seized")}</th></tr>

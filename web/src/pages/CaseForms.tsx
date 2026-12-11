@@ -75,7 +75,7 @@ export function FormDialog({ title, previewPath, params, generatePath, more, out
           </div>
           {err && <div className="alert" role="alert">{t("gen_failed")}</div>}
           {out && <div className="ok" id="gen-line" role="status">{t("generated_line", { n: out.seq === null ? "—" : num(out.seq) })} {t(out.layout === "department" ? "layout_dept" : "layout_rebuilt")}</div>}
-          <div className="tablewrap inner">
+          <div className="tablewrap inner" tabIndex={0}>
             <table className="t">
               <thead><tr><th>{t("f_field")}</th><th>{t("f_value")}</th><th>{t("f_source")}</th></tr></thead>
               <tbody>
@@ -160,7 +160,7 @@ export default function CaseForms({ caseId }: { caseId: string }) {
           <hr className="divider" />
           <div className="h3">{t("ckl_head")}</div>
           <p className="note" style={{ marginBottom: 12 }}>{t("ckl_note")}</p>
-          <div className="tablewrap">
+          <div className="tablewrap" tabIndex={0}>
             <table className="t" id="checklist">
               <thead><tr><th>{t("ckl_doc")}</th><th>{t("ckl_applies")}</th><th className="num">{t("ckl_filled")}</th><th className="num">{t("ckl_officer")}</th><th className="num">{t("ckl_never")}</th><th>{t("ckl_gen")}</th></tr></thead>
               <tbody>

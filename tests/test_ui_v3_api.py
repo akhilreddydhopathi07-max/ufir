@@ -275,3 +275,31 @@ def test_stage4_each_logged_action_writes_exactly_one_entry(reg, api):  # noqa: 
     theirs = next(c for c in reg["ids"].values() if c.startswith("NZD_"))
     b = api.post("/ask", json={"question": f"sections suggested for {theirs}", "lang": "en"}, headers=ELR).json()
     assert b.get("restricted") and not b.get("items") and "seized" not in str(b.get("lines")) and _head(reg) == h0 + 5      # the red box, logged once
+
+
+def test_stage5_trust_pages_read_and_verify_write_nothing_and_keep_the_role_scope(reg, api):  # noqa: F811
+    """AI components and the audit log: the endpoints return what the service returns; viewing, filtering, paging and verifying the
+    chain write nothing; an SI's audit list is the service's list for that SI and never holds an entry scoped outside the station."""
+    import json
+    S = reg["S"]
+    api.post("/ask", json={"question": "how many cases by offence type in 2026", "lang": "en"}, headers=ELR)     # something of the SI's to list
+    api.post("/ask", json={"question": "how many cases by offence type in 2026", "lang": "en"}, headers={"X-Role": "HQ"})
+    h0 = _head(reg)
+    comps = api.get("/ai-components", headers=ELR)
+    want = json.loads(json.dumps(S.ai_components()))
+    assert comps.status_code == 200 and comps.json() == want
+    assert "No language model is used today. Scanned FIRs are not processed today." in want["statement"]["en"]
+    assert all(c["status"] != "shown" for c in want["components"] if c["key"] in want["not_shown"])
+    for headers, user in ((ELR, reg["si"]), ({"X-Role": "HQ"}, reg["hq"])):
+        for params in ({}, {"event_type": "query"}, {"object_type": "query"}, {"event_type": "ai_output", "object_type": "fact"}, {"limit": 50, "offset": 50}):
+            got = api.get("/audit", params=params, headers=headers)
+            kw = {"limit": params.get("limit", 100), "offset": params.get("offset", 0), "object_type": params.get("object_type"), "event_type": params.get("event_type")}
+            assert got.status_code == 200 and got.json() == json.loads(json.dumps(S.audit_log(user, **kw))), (headers, params)
+    si, hq = api.get("/audit", params={"limit": 1000}, headers=ELR).json(), api.get("/audit", params={"limit": 1000}, headers={"X-Role": "HQ"}).json()
+    assert 0 < si["total_visible"] < hq["total_visible"] and si["not_in_your_jurisdiction"] > 0
+    assert all(set(json.loads(r["scope_stations"])) <= {"ELR"} for r in si["rows"])          # nothing scoped outside the SI's station
+    seqs = [r["seq"] for r in hq["rows"]]
+    assert seqs == sorted(seqs, reverse=True)                                                 # newest first
+    v = api.get("/audit/verify", headers=ELR).json()
+    assert v["ok"] and v["rows_checked"] == h0 and v["head_seq"] == h0
+    assert _head(reg) == h0                                                                   # viewing, filtering and verifying wrote nothing

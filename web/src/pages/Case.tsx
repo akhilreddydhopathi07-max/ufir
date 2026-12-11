@@ -85,7 +85,7 @@ function FactsTab({ c, facts }: { c: CaseData; facts: Fact[] }) {
       <div>
         <div className="h3">{t("facts_n", { n: facts.length })}</div>
         <p className="note" style={{ marginBottom: 8 }}>{t("hover_fact")}</p>
-        <div className="tablewrap inner">
+        <div className="tablewrap inner" tabIndex={0}>
           <table className="t">
             <thead><tr><th>{t("f_field")}</th><th>{t("f_value")}</th><th>{t("f_source")}</th><th className="num">{t("f_conf")}</th></tr></thead>
             <tbody>
@@ -112,7 +112,7 @@ function SummaryTab({ c }: { c: CaseData }) {
       {c.timeline.length > 0 && (
         <>
           <div className="h3">{t("timeline")}</div>
-          <div className="tablewrap">
+          <div className="tablewrap" tabIndex={0}>
             <table className="t">
               <thead><tr><th>{t("c_date")}</th><th>{t("a_event")}</th></tr></thead>
               <tbody>{c.timeline.map((x, i) => <tr key={i}><td style={{ whiteSpace: "nowrap" }}>{date(lang, x.date)}</td><td>{x.text}</td></tr>)}</tbody>

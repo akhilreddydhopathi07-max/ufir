@@ -345,3 +345,47 @@ Switches: `scorecard`, `monthly_report`, `digest`, `ask_insights`, `exports`, `i
     python -m src.register.demo2 build --xlsx "<folder>\TESTDATA.xlsx" # build it again from the register (about 3 minutes)
 
 The presentation store is `data/testdata/ufir_demo2.db` (`UFIR_STORE=demo2`), with a frozen copy beside it; the earlier demo stores are untouched and remain the fallback. It is built with the fixed masking and the village list from the register's own village and mandal columns (a word next to a title or initials is masked even if it is also a village name), shows the 2025 practice line at section level, and carries the derived outputs' build log in its main audit trail (audit head 148,594 after a reset). Script: `proposal/demo-script-v3.md`. Handout: `proposal/u-FIR_results_at_a_glance.docx` and `.pdf`. No language model is used; that, scanned FIRs and voice intake are pilot work (roadmap slide 22 of the presentation copy).
+
+## UI v3 (branch `ui-v3`)
+
+**What it is.** A single-page app (React, Vite, TypeScript) in `web/`, served by the existing FastAPI app under `/app`. It shows the same screens as UI v2 (Streamlit) on the test-data stores: Home, Cases and the case page, Department forms, Ask u-FIR, the eight review lists, the eight pattern pages, the three reports, AI components and the audit log. v1 and v2 are unchanged and still start the same way. The production build (`web/dist`) is committed, so running it needs Python only.
+
+**Start it.**
+
+    powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1                # UFIR_STORE=demo2, API on port 8000, opens http://localhost:8000/app/
+    powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1 -Store demo    # another store (a name or a store file's path)
+
+or by hand: `$env:UFIR_STORE = "demo2"; python -m uvicorn src.api.main:app --port 8000`, then open `http://localhost:8000/app/`. Starting never resets or changes a store. `tools\run_v3.ps1` has not been run on Windows yet (see its header). `?user=<demo user id>` signs in as that demo user, as in v1 and v2; `?lang=te` opens in Telugu.
+
+**Rebuild `web/`** (Node 18 or later is needed only for this):
+
+    cd web; npm install; npm run build        # writes web/dist, which is committed
+    python tools/export_i18n.py                # after changing src/ui/i18n.py or web/src/strings/v3.json
+
+**Endpoints added for it.** Each is read-only, takes the caller from the same `X-Role` / `X-Jurisdiction` / `X-User` headers, sits over an existing scoped service function and has a test in `tests/test_ui_v3_api.py`:
+
+| Endpoint | Returns |
+|---|---|
+| `GET /session/demo-users` | the sign-in list (id, title, role, jurisdiction) and the store's kind and label |
+| `GET /overview` | the overview figures for the caller's scope |
+| `GET /register/summary` | cases and seizures grouped by station, offence, month, year or district |
+| `GET /case-list` | the case list with the offence type |
+| `GET /stations` | the stations in the caller's scope |
+| `GET /hotspots/ranked` | the hotspot list in v2's order |
+| `GET /case-refs?ids=` | Cr. No., date, station and offence type for up to 200 case ids in scope |
+| `GET /cases/{id}/description` | the stored masked description with its highlights |
+| `GET /review/notes` | the notes v2 prints on the review pages |
+| `GET /export-lists` | the lists the export panel offers |
+| `GET /ask/examples` | the suggestion questions v2 shows |
+
+`GET /audit` also accepts `event_type=query` now (v2's "Questions" filter). The app itself is served at `/app` and `/app/assets`.
+
+**Rules it follows.**
+- Every read and write goes through the API with the role headers; the front end never reads a database, and role scoping is the service's, unchanged. An SI asking for another station gets the refusal and no rows.
+- Viewing a page writes nothing to the audit log. A question, a generated form, a generated report and an export write one entry each. "Verify chain" writes nothing.
+- Nothing v2 hides is shown: the risk score stays hidden, switched-off features stay off, movement routes with fewer than 5 entries are never shown.
+- Offline: no CDN, no external fonts, no map tiles; the only requests are to this API. System fonts only.
+- No language model is used and no scanned FIRs are processed today; the Ask and AI components pages say so.
+- English and Telugu. Strings come from `src/ui/i18n.py` (exported, never retyped); strings new in v3 are in `web/src/strings/v3.json` and listed for proofreading in `reports/ui/v3/new_telugu_strings.csv`.
+
+**Not verified.** Not run on Windows, in Edge or in Chrome on the presenting laptop; the presentation store has not been opened in a browser (its figures were compared through the API, read-only); generated Word and Excel files were not opened in Word or Excel; the new Telugu strings are not proofread; accessibility was checked with axe only, not with a screen reader. The full list is in `reports/ui/v3/SUMMARY.md`; a ten-minute click-through for Windows is in `reports/ui/v3/WINDOWS_CHECKLIST.md`.

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import Login from "./Login";
 import Shell from "./Shell";
-import { ALL_ITEMS, V2_SECTIONS } from "./nav";
+import { V2_SECTIONS } from "./nav";
 import Case from "./pages/Case";
 import Cases from "./pages/Cases";
 import Home from "./pages/Home";
@@ -11,7 +11,8 @@ import Forms from "./pages/Forms";
 import { Digest, Monthly, Scorecard } from "./pages/Reports";
 import { Belts, Groups, Hotspots, Movement, Spikes, Units, WhereNext, WordsPage } from "./pages/Patterns";
 import { Charging, Coords, Health, NoAccused, Pending, Quantity, Repeat, Substance } from "./pages/Review";
-import { NotFound, Soon } from "./pages/Soon";
+import { NotFound } from "./pages/Soon";
+import { AiComponents, AuditLog } from "./pages/Trust";
 import { useApp } from "./state";
 
 export default function App() {
@@ -47,6 +48,8 @@ export default function App() {
     return <Navigate to={{ pathname: "/ask", search: keep.toString() }} replace />;
   }
   if (loc.pathname === "/" && page === "forms") return <Navigate to="/forms" replace />;
+  if (loc.pathname === "/" && page === "components") return <Navigate to="/trust/ai-components" replace />;
+  if (loc.pathname === "/" && page === "audit") return <Navigate to="/trust/audit" replace />;
   if (loc.pathname === "/" && page && (page in V2_SECTIONS || page === "hotspots")) {
     const map = V2_SECTIONS[page] || {};
     const to = page === "hotspots" ? "/patterns/hotspots" : map[qp.get("sec") || ""] || Object.values(map)[0];
@@ -81,9 +84,9 @@ export default function App() {
         <Route path="/reports/scorecard" element={<Scorecard />} />
         <Route path="/reports/monthly" element={<Monthly />} />
         <Route path="/reports/digest" element={<Digest />} />
-        {ALL_ITEMS.filter((i) => i.stage > 4).map((i) => (
-          <Route key={i.key} path={i.path + "/*"} element={<Soon item={i} />} />
-        ))}
+        <Route path="/trust/ai-components" element={<AiComponents />} />
+        <Route path="/trust/audit" element={<AuditLog />} />
+        <Route path="/trust/audit-log" element={<Navigate to="/trust/audit" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Shell>

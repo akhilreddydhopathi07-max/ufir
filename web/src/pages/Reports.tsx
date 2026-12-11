@@ -12,7 +12,7 @@ const n2 = (x: number) => new Intl.NumberFormat("en-US", { maximumFractionDigits
 type St = { code: string; station: string; district: string | null };
 
 function Plain<R>({ rows, cols, label }: { rows: R[]; cols: Col<R>[]; label: string }) {
-  return <DataTable rows={rows} cols={cols} rowKey={(r) => JSON.stringify(r)} label={label} pageSize={100} />;
+  return <DataTable rows={rows} cols={cols} rowKey={(r) => JSON.stringify(r)} label={label} pageSize={100} plain />;
 }
 
 // ------------------------------------------------------------------------------------------------ station scorecard
@@ -45,16 +45,20 @@ export function Scorecard() {
             { key: "k", label: t("kpi_kg"), value: n1(sc.seizures.kgs) }, { key: "v", label: t("kpi_vehicles"), value: num(sc.seizures.vehicles) },
             { key: "a", label: t("kpi_arrested"), value: `${num(sc.arrests.arrested)} / ${num(sc.arrests.to_be_arrested)}` },
           ]} />
-          <div className="grid-2 eq" style={{ marginBottom: 18 }}>
+          <div className="grid-2 pair" id="sc-pair1">
             <section className="stack">
               <div className="h3" style={{ marginBottom: 0 }}>{t("sc_by_year")}</div>
               <Plain label={t("sc_by_year")} rows={sc.cases.by_year} cols={[{ key: "y", label: t("year"), render: (r: any) => r.year }, { key: "c", label: t("c_cases"), num: true, render: (r: any) => num(r.cases) }]} />
               {sc.cases.latest_month && <p className="note">{t("sc_latest", { m: date(lang, sc.cases.latest_month.key), a: num(sc.cases.latest_month.cases), b: sc.cases.month_before ? num(sc.cases.month_before.cases) : "—" })}</p>}
+            </section>
+            <section className="stack">
               <div className="h3" style={{ marginBottom: 0 }}>{t("by_offence")}</div>
               <Plain label={t("by_offence")} rows={sc.cases.by_offence} cols={[
                 { key: "o", label: t("c_offence"), render: (r: any) => <OffenceChip o={r.offence_type} /> }, { key: "c", label: t("c_cases"), num: true, render: (r: any) => num(r.cases) },
                 { key: "l", label: t("c_litres"), num: true, render: (r: any) => n2(r.litres) }, { key: "k", label: t("c_kg"), num: true, render: (r: any) => n2(r.kgs) }]} />
             </section>
+          </div>
+          <div className="grid-2 pair" id="sc-pair2">
             <section className="stack">
               <div className="h3" style={{ marginBottom: 0 }}>{t("ck_pending")} · {t("ck_leads")} · {t("sc_checks")}</div>
               <Plain label={t("sc_checks")} cols={[{ key: "m", label: t("sc_measure"), render: (r: [string, number]) => r[0] }, { key: "c", label: t("sc_count"), num: true, render: (r: [string, number]) => num(r[1]) }]}
@@ -63,13 +67,15 @@ export function Scorecard() {
                   ...(sc.checks.quantity_shown ? [[t("h_quantity"), sc.checks.quantity], [t("qt_count"), sc.checks.litres_equal_bottle_count]] : []),
                   [t("h_substance"), sc.checks.substance], [t("h_shared"), sc.checks.shared_other_village], [t("h_heavy"), sc.checks.heavy_points]] as [string, number][]} />
             </section>
+            <section className="stack">
+              <div className="h3" style={{ marginBottom: 0 }}>{t("sc_charging")}</div>
+              <Plain label={t("sc_charging")} rows={sc.charging.by_offence} cols={[
+                { key: "o", label: t("c_offence"), render: (r: any) => <OffenceChip o={r.offence_type} /> }, { key: "c", label: t("c_cases"), num: true, render: (r: any) => num(r.cases) },
+                { key: "p", label: t("c_pattern"), render: (r: any) => r.patterns.map((x: any) => `${x.pattern} (${x.cases})`).join(" · ") }]} />
+              {sc.charging.charged_differently !== null && <p className="note">{t("sc_differently", { n: sc.charging.charged_differently })}</p>}
+            </section>
           </div>
-          <div className="h3">{t("sc_charging")}</div>
-          <Plain label={t("sc_charging")} rows={sc.charging.by_offence} cols={[
-            { key: "o", label: t("c_offence"), render: (r: any) => <OffenceChip o={r.offence_type} /> }, { key: "c", label: t("c_cases"), num: true, render: (r: any) => num(r.cases) },
-            { key: "p", label: t("c_pattern"), render: (r: any) => r.patterns.map((x: any) => `${x.pattern} (${x.cases})`).join(" · ") }]} />
-          {sc.charging.charged_differently !== null && <p className="note" style={{ margin: "8px 0 18px" }}>{t("sc_differently", { n: sc.charging.charged_differently })}</p>}
-          <div className="grid-2 eq">
+          <div className="grid-2 pair" id="sc-pair3">
             {sc.belts !== null && (
               <section className="stack" id="sc-belts">
                 <div className="h3" style={{ marginBottom: 0 }}>{t("sc_belts", { d: date(lang, sc.belts.window_end), n: sc.belts.belts.length })}</div>

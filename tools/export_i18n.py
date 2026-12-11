@@ -4,7 +4,8 @@ Telugu strings for proofreading.
     python tools/export_i18n.py
 
 Writes  web/src/strings/base.json                  every string table of src/ui/i18n.py, unchanged: {table: {key: [en, te]}}
-        reports/ui/v3/new_telugu_strings.csv       the strings in web/src/strings/v3.json (new in UI v3), one row each
+        reports/ui/v3/new_telugu_strings.csv       the strings in web/src/strings/v3.json (new in UI v3), one row each: key, English,
+                                                   Telugu, the screen it appears on, and an empty "corrected" column for the proofreader
 Strings are never retyped: base.json is generated; v3.json holds only what src/ui/i18n.py does not have."""
 from __future__ import annotations
 
@@ -37,6 +38,21 @@ def tables() -> dict:
     return out
 
 
+SCREEN = {"Shell.tsx": "header, sidebar, page head (every screen)", "Login.tsx": "sign-in", "ui.tsx": "shared parts (every screen)", "ListKit.tsx": "shared list parts (review, patterns, reports)",
+          "Home.tsx": "Home", "Cases.tsx": "Cases list", "Case.tsx": "Case page", "CaseForms.tsx": "Case page: Department forms", "Forms.tsx": "Department forms",
+          "Ask.tsx": "Ask u-FIR", "Review.tsx": "Review lists", "Patterns.tsx": "Patterns", "Reports.tsx": "Reports", "Trust.tsx": "AI components / Audit log",
+          "Soon.tsx": "Unknown address", "Plot.tsx": "drawings (Patterns)", "nav.ts": "sidebar", "App.tsx": "every screen", "state.tsx": "every screen"}
+
+
+def screens(key: str, src: dict) -> str:
+    """Where a string is used: the source files that name the key (a key built from a prefix, such as "au_obj_" + value, matches by prefix)."""
+    import re
+    hit = [f.name for f, text in src.items() if f'"{key}"' in text or any(key.startswith(m) for m in re.findall(r'"([a-z0-9]+_(?:[a-z0-9]+_)?)" \+', text))]
+    if not hit and key.startswith(("au_", "ai_t_")):
+        return SCREEN["Trust.tsx"]
+    return "; ".join(dict.fromkeys(SCREEN.get(n, n) for n in hit)) or "not on a screen at present"
+
+
 def main() -> int:
     base = tables()
     BASE.parent.mkdir(parents=True, exist_ok=True)
@@ -50,11 +66,12 @@ def main() -> int:
             print("v3.json entries without both languages:", ", ".join(missing))
             return 1
         SHEET.parent.mkdir(parents=True, exist_ok=True)
+        src = {f: f.read_text(encoding="utf-8") for f in sorted((ROOT / "web" / "src").rglob("*.ts*"))}
         with SHEET.open("w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
-            w.writerow(["key", "English", "Telugu (not proofread)", "Correction"])
+            w.writerow(["key", "English", "Telugu (NOT proofread)", "screen (source file)", "corrected"])
             for k in sorted(v3):
-                w.writerow([k, v3[k][0], v3[k][1], ""])
+                w.writerow([k, v3[k][0], v3[k][1], screens(k, src), ""])
         print(f"wrote {SHEET.relative_to(ROOT)}: {len(v3)} new strings")
     return 0
 

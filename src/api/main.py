@@ -234,7 +234,7 @@ def hotspots(offence: Literal["arrack", "wash", "liquor", "ganja", "decoy_sale"]
 # ------------------------------------------------------------------------------------------------ audit
 @app.get("/audit", tags=["audit"], summary="Audit log rows within the caller's jurisdiction, newest first")
 def audit_log(limit: int = Query(100, le=1000), offset: int = 0, object_type: str | None = None, case_id: str | None = None,
-              event_type: Literal["ai_output", "officer_action"] | None = None, user: S.User = Depends(current_user)):
+              event_type: Literal["ai_output", "officer_action", "query"] | None = None, user: S.User = Depends(current_user)):
     return _out(S.audit_log(user, limit, offset, object_type, case_id, event_type))
 
 

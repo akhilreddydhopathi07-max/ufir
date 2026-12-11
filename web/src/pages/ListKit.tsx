@@ -36,7 +36,7 @@ export const DIGEST_LISTS = ["digest_spikes", "digest_entered", "digest_repeat",
 export const CHECK_LISTS = ["pending", "no_accused", "habitual", "quantity", "bottle_count", "substance", "shared_coordinates", "register_health", "charged_differently"];
 
 export function Frame({ group, title, sentence, line, features, howTo, exportGroup, exportDefault, scope, onScope, filters, children, needsLists = true, noScope = false }: {
-  group: "grp_review" | "grp_patterns" | "grp_reports" | "grp_case"; title: string; sentence: string; line: string; features?: string[]; howTo: ReactNode[];
+  group: "grp_review" | "grp_patterns" | "grp_reports" | "grp_case" | "grp_trust"; title: string; sentence: string; line: string; features?: string[]; howTo: ReactNode[];
   exportGroup?: "checks" | "patterns" | "digest"; exportDefault?: string; scope: { station: string | null; district: string | null };
   onScope: (d: string | null, s: string | null) => void; filters?: ReactNode; children: ReactNode; needsLists?: boolean; noScope?: boolean;
 }) {
@@ -71,7 +71,7 @@ export function Tiles({ tiles }: { tiles: TileDef[] }) {
   const { t } = useApp();
   if (!tiles.length) return null;
   return (
-    <div className="tiles auto">
+    <div className={"tiles auto" + (tiles.length === 5 || tiles.length === 6 ? " n" + tiles.length : "")}>
       {tiles.map((x) => x.onClick ? (
         <button key={x.key} type="button" className="card tile" aria-pressed={!!x.active} onClick={x.onClick} title={t("tile_filters")}>
           <span className="k">{x.label}</span><span className="v">{x.value}</span>
@@ -90,10 +90,14 @@ export function Chip({ on, label, onClick }: { on: boolean; label: string; onCli
 export type Col<R> = { key: string; label: string; num?: boolean; nowrap?: boolean; render: (r: R) => ReactNode };
 
 /** One table: sticky header, right-aligned numbers, a count line, pages of 50, a selectable row (Enter or Space selects too). */
-export function DataTable<R>({ rows, cols, rowKey, selected, onSelect, pageSize = 50, label }: {
-  rows: R[]; cols: Col<R>[]; rowKey: (r: R) => string; selected?: string | null; onSelect?: (r: R) => void; pageSize?: number; label?: string;
+/** Address parameters that narrow a list; the count line above a table is shown only when the table is paged or narrowed by one of them. */
+const FILTER_KEYS = ["district", "station", "f", "band", "blk", "nz", "off", "pat", "ph", "types", "q", "only", "ev", "ot", "st"];
+export function DataTable<R>({ rows, cols, rowKey, selected, onSelect, pageSize = 50, label, plain }: {
+  rows: R[]; cols: Col<R>[]; rowKey: (r: R) => string; selected?: string | null; onSelect?: (r: R) => void; pageSize?: number; label?: string; plain?: boolean;
 }) {
   const { t } = useApp();
+  const [sp] = useSearchParams();
+  const filtered = !plain && FILTER_KEYS.some((k) => sp.get(k));
   const at = selected ? rows.findIndex((r) => rowKey(r) === selected) : -1;
   const [page, setPage] = useState(at >= 0 ? Math.floor(at / pageSize) + 1 : 1);
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
@@ -103,11 +107,13 @@ export function DataTable<R>({ rows, cols, rowKey, selected, onSelect, pageSize 
   if (!rows.length) return <p className="note rows-none">{t("rows_none")}</p>;
   return (
     <div>
-      <div className="listbar">
-        <b className="rowcount" aria-live="polite">{t("rows_showing", { a: num((cur - 1) * pageSize + 1), b: num((cur - 1) * pageSize + shown.length), n: num(rows.length) })}</b>
-        <Pager page={cur} pages={pages} onPage={setPage} />
-      </div>
-      <div className="tablewrap">
+      {(pages > 1 || filtered) && (
+        <div className="listbar">
+          <b className="rowcount" aria-live="polite">{t("rows_showing", { a: num((cur - 1) * pageSize + 1), b: num((cur - 1) * pageSize + shown.length), n: num(rows.length) })}</b>
+          <Pager page={cur} pages={pages} onPage={setPage} />
+        </div>
+      )}
+      <div className="tablewrap" tabIndex={0} role="region" aria-label={label || t("table")}>
         <table className="t" aria-label={label}>
           <thead><tr>{cols.map((c) => <th key={c.key} className={c.num ? "num" : ""}>{c.label}</th>)}</tr></thead>
           <tbody>
@@ -188,7 +194,7 @@ export function CaseRefList({ ids, heading, onOpen }: { ids: string[]; heading: 
       {refs && (
         <>
           <span className="note">{t("open_case_hint")}</span>
-          <div className="tablewrap inner small">
+          <div className="tablewrap inner small" tabIndex={0}>
             <table className="t">
               <thead><tr><th>{t("c_crno")} · {t("c_offence")}</th><th>{t("c_date")}</th></tr></thead>
               <tbody>

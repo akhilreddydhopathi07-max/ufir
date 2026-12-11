@@ -55,7 +55,7 @@ export default function Forms() {
       {!bad && !pv.data && <Loading r={pv} />}
       {pv.data && (pv.data.n_rows ? (
         <section className="card pad formcard" id="des-card" style={{ maxWidth: 760, marginBottom: 18 }}>
-          <h3>{t("form_destruction")} — {name}</h3>
+          <h2 className="h3">{t("form_destruction")} — {name}</h2>
           <b id="des-rows">{t("des_rows", { n: pv.data.n_rows, l: total ?? "" })}</b>
           <div className="fill" aria-hidden="true"><i style={{ width: cn && cn.fields ? `${(100 * cn.filled) / cn.fields}%` : "0%" }} /></div>
           <div className="note" id="des-fill">{cn ? t("prefilled", { a: cn.filled, n: cn.fields }) : ""}</div>

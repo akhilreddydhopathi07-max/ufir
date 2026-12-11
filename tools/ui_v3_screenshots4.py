@@ -102,8 +102,8 @@ def main() -> int:
                 months = sorted(r["key"] for r in api("/register/summary", uid, group_by="month")["rows"])
                 mr = api("/reports/monthly", uid, month=months[-1], station=sts[0]["code"])
                 go(f"/reports/monthly?user={uid}", "#mr-head")
-                rc = page.inner_text(".rowcount")
-                checks.append((f"{uid} monthly preview, latest month: {len(mr['offence'])} offence rows + total", rc.endswith(f"of {len(mr['offence']) + 1}"), rc))
+                rc = page.locator("table.t tbody tr").count()      # the count line is hidden when a table fits on one page (stage 5)
+                checks.append((f"{uid} monthly preview, latest month: {len(mr['offence'])} offence rows + total", rc == len(mr['offence']) + 1, str(rc)))
                 dg = api("/reports/digest", uid)
                 go(f"/reports/digest?user={uid}", "#dg-week")
                 c = dg["counts"]
