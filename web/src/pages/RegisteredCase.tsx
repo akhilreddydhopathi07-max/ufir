@@ -33,9 +33,9 @@ function FactsTab({ p }: { p: Page }) {
   const { t, lang } = useApp();
   const [hot, setHot] = useState<string | null>(null);
   const source = (f: PFact) => {
-    if (f.source === "corrected") return <span className="stored" title={t("rcd_as_read", { v: f.as_read ? showFact(t, lang, f.field, f.as_read.value, f.as_read.normalized) : "" })}>{t("rcd_src_corrected")}</span>;
-    if (f.source === "added") return <>{t("rcd_src_added")}</>;
-    if (f.source === "accepted") return <>{t("rcd_src_accepted")}</>;
+    if (f.source === "corrected") return <span className="src-officer"><span className="stored" title={t("rcd_as_read", { v: f.as_read ? showFact(t, lang, f.field, f.as_read.value, f.as_read.normalized) : "" })}>{t("rcd_src_corrected")}</span></span>;
+    if (f.source === "added") return <span className="src-officer">{t("rcd_src_added")}</span>;
+    if (f.source === "accepted") return <span className="src-officer">{t("rcd_src_accepted")}</span>;
     return <span className="stored" title={t("rcd_rule", { r: f.rule || "" })}>{t("rcd_src_read")}</span>;
   };
   const table = (
@@ -72,7 +72,7 @@ function SectionsTab({ p }: { p: Page }) {
       {p.legal.sections.map((s) => (
         <div key={s.fact_id} className="card pad sugg" data-in-index={s.in_index ? "1" : "0"}>
           <span className="cite">{s.citation}</span>
-          <span className="tags">{s.act && <span className="tag">{s.act}</span>}{s.source !== "read" && s.source !== "accepted" && <span className="tag">{t(s.source === "added" ? "rcd_src_added" : "rcd_src_corrected")}</span>}</span>
+          <span className="tags">{s.act && <span className="tag">{s.act}</span>}{s.source !== "read" && s.source !== "accepted" && <span className="tag officer">{t(s.source === "added" ? "rcd_src_added" : "rcd_src_corrected")}</span>}</span>
           {!s.in_index ? <div className="note rcd-not-in-index">{t("rcd_not_in_index")}</div> : (
             <>
               {s.entries.length > 1 && <div className="note">{t("rcd_two_readings")}</div>}
@@ -105,7 +105,7 @@ function PersonsTab({ p, here }: { p: Page; here: string }) {
             <div className="h3" style={{ marginBottom: 2 }}>{x.role === "accused" && x.accused_index ? `A-${x.accused_index} · ` : ""}{x.name}</div>
             <span className="tag">{(x.roles && x.roles.length ? x.roles : [x.role]).map(role).join(", ")}</span>{" "}
             <span className="note">{[x.relation_name && `${x.relation_type && x.relation_type !== "unknown" ? x.relation_type : t("nf_rel")} ${x.relation_name}`, x.age && `${x.age} ${t("nf_years")}`, x.village].filter(Boolean).join(" · ")}</span>
-            {x.source === "added" && <span className="tag" style={{ marginLeft: 8 }}>{t("rcd_src_added")}</span>}{x.source === "corrected" && <span className="tag" style={{ marginLeft: 8 }}>{t("rcd_src_corrected")}</span>}
+            {x.source === "added" && <span className="tag officer" style={{ marginLeft: 8 }}>{t("rcd_src_added")}</span>}{x.source === "corrected" && <span className="tag officer" style={{ marginLeft: 8 }}>{t("rcd_src_corrected")}</span>}
           </div>
           {x.role === "accused" && (
             <div className="rcd-decisions">
@@ -132,7 +132,7 @@ function PersonsTab({ p, here }: { p: Page; here: string }) {
                       </>
                     )}
                   </div>
-                  <div className="rcd-decided">
+                  <div className={"rcd-decided" + (d.decision === "same_person" ? " same" : "")}>
                     <b>{t("nf_d_" + d.decision)}</b>
                     <div className="note">{[d.by_title || d.by, when(lang, d.at)].filter(Boolean).join(" · ")}</div>
                   </div>
@@ -221,7 +221,7 @@ export default function RegisteredCase() {
             {tab === "summary" && <div id="rcd-summary"><SummaryTab c={p} /></div>}
             {tab === "sections" && <SectionsTab p={p} />}
             {tab === "persons" && <PersonsTab p={p} here={here} />}
-            {tab === "forms" && <div className="infonote" id="rcd-forms">{t("rcd_forms_note")}</div>}
+            {tab === "forms" && <div className="infonote pilot" id="rcd-forms">{t("rcd_forms_note")}</div>}
             {tab === "lifecycle" && <LifeCycle p={p} caseId={caseId} onChange={() => setTick(tick + 1)} />}
           </div>
         </>

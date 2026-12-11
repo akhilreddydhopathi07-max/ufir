@@ -202,7 +202,8 @@ def main() -> int:
                     if rows is not None and key not in ("where-next",):
                         rc = page.query_selector(".rowcount")
                         if rows:                                           # with no rows the table says so instead of counting
-                            ok = ok and rc is not None and rc.inner_text().endswith(f"of {n(rows)}")
+                            # since stage 5 the line "Showing 1 to N of N" is hidden unless the list is paged or filtered; then the rows themselves are counted
+                            ok = ok and (rc.inner_text().endswith(f"of {n(rows)}") if rc is not None else rows in page.evaluate("[...document.querySelectorAll('table.t')].map(t => t.tBodies[0] ? t.tBodies[0].rows.length : 0)"))
                     checks.append((f"{uid} {key}: tiles {want} and table rows {rows} as the API gives", ok, f"screen {got}"))
                 if uid != "si_elr":                                         # one station picked: the same, narrowed
                     st = "NZD"
@@ -227,7 +228,8 @@ def main() -> int:
                 shown = sc[{"decay": "score", "last3": "last3", "all": "all"}[m]]
                 other = max(sc["last3"]["hit"], sc["all"]["hit"]) if m == "decay" else sc["score"]["hit"]
                 want.append(tr("nx_test" if m == "decay" else "nx_test_count", u=V2["nx_u_" + kind][0], a=shown["hit"], x=round(shown["hit"] / sc["random"]) if sc["random"] else "—", b=other, s=shown["sd"]))
-            checks.append(("where next: both test lines exactly as v2 words them", lines == want, f"{lines} vs {want}"))
+            # since stage 4 the page shows one view at a time (villages or map cells), so one of the two lines is on screen
+            checks.append(("where next: the test line on screen is exactly one of the two as v2 words them", len(lines) >= 1 and all(x in want for x in lines), f"{lines} vs {want}"))
             checks.append(("where next: 'a plain count does nearly as well' kept", all("plain count" in x for x in lines), ""))
             go("/patterns/belts?user=hq", "#persist")
             p_ = api("/patterns/belts", "hq")["persistence"]

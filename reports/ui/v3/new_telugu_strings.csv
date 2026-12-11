@@ -1,4 +1,5 @@
 ﻿key,English,Telugu (NOT proofread),screen (source file),corrected
+about_ufir,About u-FIR,u-FIR గురించి,sign-in,
 ai_showing,Showing {a} of {n} components,{n} భాగాలలో {a} చూపబడుతున్నాయి,AI components / Audit log,
 ai_t_all,Components,భాగాలు,AI components / Audit log,
 ai_t_not_passed,Did not pass,ఉత్తీర్ణం కానివి,AI components / Audit log,

@@ -39,11 +39,11 @@ export function RestrictedBox({ r }: { r: Restricted }) {
 
 // Shape and colour per offence type, as in v2 (src/ui/style.py OFFENCE): the shape and the words carry the meaning, colour only repeats it.
 const OFFENCE: Record<string, [string, string]> = {
-  "Illicitly Distilled - Liquor": ["#B42318", "●"], "Fermented Jaggery Wash": ["#B54708", "■"], "Duty Paid - Liquor": ["#175CD3", "◆"], "Duty Paid - Beer": ["#175CD3", "◆"],
-  "Public Consumption": ["#475467", "▲"], "Non-Duty Paid - Liquor": ["#6941C6", "▼"], "Non-Duty Paid - Beer": ["#6941C6", "▼"], "Dry Ganja": ["#067647", "✚"],
-  "Narcotics Drugs & Psychotropic Substances": ["#067647", "✚"],
+  "Illicitly Distilled - Liquor": ["#0A1F38", "●"], "Fermented Jaggery Wash": ["#1B4A7A", "■"], "Duty Paid - Liquor": ["#2457B3", "◆"], "Duty Paid - Beer": ["#2457B3", "◆"],
+  "Public Consumption": ["#56616F", "▲"], "Non-Duty Paid - Liquor": ["#3D6FA8", "▼"], "Non-Duty Paid - Beer": ["#3D6FA8", "▼"], "Dry Ganja": ["#74808F", "✚"],
+  "Narcotics Drugs & Psychotropic Substances": ["#74808F", "✚"],
 };
-export function offenceMark(o: string): [string, string] { return OFFENCE[o] || ["#475467", "◼"]; }
+export function offenceMark(o: string): [string, string] { return OFFENCE[o] || ["#56616F", "◼"]; }
 export function OffenceChip({ o }: { o: string | null | undefined }) {
   if (!o) return <span className="note">—</span>;
   const [c, sym] = offenceMark(o);

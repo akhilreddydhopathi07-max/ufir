@@ -158,7 +158,7 @@ export function PageHead({ crumbs, title, sentence, crumbLinks }: { crumbs: stri
   const { t } = useApp();
   const { line } = useScope();
   return (
-    <>
+    <div className="page-band">
       <nav className="crumbs" aria-label="Breadcrumb">
         {crumbs.map((c, i) => (
           <span key={i} style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
@@ -174,6 +174,6 @@ export function PageHead({ crumbs, title, sentence, crumbLinks }: { crumbs: stri
         </div>
         <span className="scope" title={t("scope")}><Icon name="badge" size={20} /> {line}</span>
       </div>
-    </>
+    </div>
   );
 }

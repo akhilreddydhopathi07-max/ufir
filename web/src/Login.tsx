@@ -53,7 +53,7 @@ function Account({ role, list }: { role: string; list: DemoUser[] }) {
 }
 
 export default function Login() {
-  const { t, users, bootError, signIn } = useApp();
+  const { t, lang, users, bootError, signIn } = useApp();
   const byRole = useMemo(() => {
     const m: Record<string, DemoUser[]> = {};
     for (const u of users) (m[u.role] = m[u.role] || []).push(u);
@@ -69,6 +69,8 @@ export default function Login() {
         <div className="dept">{t("app_sub")}</div>
         <p className="line">{t("brand_line")}</p>
         <StoreBadge />
+        {/* back to the landing page (served at /, outside the app), in the same language */}
+        <a className="btn about" id="about-link" href={"/?lang=" + lang}>{t("about_ufir")}</a>
       </section>
       <main className="login-main">
         <div className="login-tools"><LangSwitch /><ThemeSwitch /></div>

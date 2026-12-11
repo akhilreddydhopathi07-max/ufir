@@ -213,7 +213,7 @@ export function NewFir() {
                 onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(f); }} />
               {st.data.ocr
                 ? <p className="note" id="nf-ocr-on">{t("nf_ocr_on", { types: st.data.image_types.join(", ") })}</p>
-                : <p className="infonote" id="nf-ocr-off" style={{ marginTop: 14 }}>{t("nf_ocr_off")}</p>}
+                : <p className="infonote pilot" id="nf-ocr-off" style={{ marginTop: 14 }}>{t("nf_ocr_off")}</p>}
               <p className="note">{t("nf_not_stored")}</p>
             </section>
           )}
@@ -242,10 +242,10 @@ export function NewFir() {
                             <td>
                               {editing === f.id ? (EDIT[f.field] || []).map((k) => (
                                 <label key={k} className="nf-edit">{t("nf_k_" + k)}<input className="input" value={val(f, k)} onChange={(e) => setEdits({ ...edits, [f.id]: { ...(edits[f.id] || {}), [k]: e.target.value } })} /></label>
-                              )) : <>{show(f)}{edits[f.id] && <span className="tag" style={{ marginLeft: 8 }}>{t("nf_corrected")}</span>}</>}
+                              )) : <>{show(f)}{edits[f.id] && <span className="tag officer" style={{ marginLeft: 8 }}>{t("nf_corrected")}</span>}</>}
                               {(f.status !== "auto_accepted" || (ex.ocr && !isAdded(f) && (OCR_NUMBERS.includes(f.field) || (f.field === "person" && f.value.age)))) && <div className="note nf-check">▲ {t("nf_check_one")}</div>}
                             </td>
-                            <td className="note">{isAdded(f) ? t("nf_added_by") : f.rule === "register_section_reader" ? <>“{f.read.length > 60 ? f.read.slice(0, 60) + "…" : f.read}” · {t("nf_reg_reader")}</> : <>“{f.read.length > 60 ? f.read.slice(0, 60) + "…" : f.read}”</>}</td>
+                            <td className="note">{isAdded(f) ? <span className="src-officer">{t("nf_added_by")}</span> : f.rule === "register_section_reader" ? <>“{f.read.length > 60 ? f.read.slice(0, 60) + "…" : f.read}” · {t("nf_reg_reader")}</> : <>“{f.read.length > 60 ? f.read.slice(0, 60) + "…" : f.read}”</>}</td>
                             <td className="num">{isAdded(f) ? "—" : f.confidence.toFixed(2)}</td>
                             <td className="nowrap">
                               {EDIT[f.field] && <button type="button" className="btn small" onClick={() => setEditing(editing === f.id ? null : f.id)}>{editing === f.id ? t("nf_done") : t("nf_correct")}</button>}{" "}
@@ -297,7 +297,7 @@ export function NewFir() {
                         </div>
                         <div>
                           <div className="seg" role="group" aria-label={t("nf_decide")}>
-                            {["same_person", "different_people", "unsure"].map((d) => <button key={d} type="button" aria-pressed={dec[k]?.decision === d} disabled={busy} onClick={() => decide(p.index, c, d)}>{t("nf_d_" + d)}</button>)}
+                            {["same_person", "different_people", "unsure"].map((d) => <button key={d} type="button" className={d === "same_person" ? "same" : undefined} aria-pressed={dec[k]?.decision === d} disabled={busy} onClick={() => decide(p.index, c, d)}>{t("nf_d_" + d)}</button>)}
                           </div>
                           {dec[k] && <div className="note nf-logged">{t("nf_logged", { n: num(dec[k].seq) })}</div>}
                         </div>

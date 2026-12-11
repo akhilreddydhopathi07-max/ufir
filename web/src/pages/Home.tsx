@@ -161,7 +161,7 @@ export default function Home() {
         <section aria-label={t("needs_review")}>
           <div className="section-head">
             <h2>{t("needs_review")}</h2>
-            <span className="note">{t("for_review")}{status?.as_of ? " · " + t("ck_as_of", { d: date(lang, status.as_of) }) : ""}</span>
+            <span className="review-note">{t("for_review")}{status?.as_of ? " · " + t("ck_as_of", { d: date(lang, status.as_of) }) : ""}</span>
           </div>
           <div className="review">
             {cards.map((c) => (

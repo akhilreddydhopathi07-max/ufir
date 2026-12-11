@@ -106,7 +106,7 @@ function SectionsTab({ caseId, legal }: { caseId: string; legal: Legal }) {
             const tier = TIER[s.tier] || [s.tier, ""];
             const role = ROLE[s.role] || s.role;
             return (
-              <div key={s.suggestion_id} className="card pad sugg">
+              <div key={s.suggestion_id} className="card pad sugg ai">
                 <span className="cite">{s.citation}</span>
                 <span className="tags"><span className={"tag " + tier[1]}>{t(tier[0])}</span>{t(role) !== t(tier[0]) && <span className="tag">{t(role)}</span>}</span>
                 <div>{s.title || ""}</div>
