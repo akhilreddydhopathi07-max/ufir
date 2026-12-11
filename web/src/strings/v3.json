@@ -487,6 +487,10 @@
   "{n} facts",
   "{n} వాస్తవాలు"
  ],
+ "n_facts_one": [
+  "{n} fact",
+  "{n} వాస్తవం"
+ ],
  "nav_dept_forms": [
   "Department forms",
   "శాఖ ఫారాలు"
@@ -608,8 +612,12 @@
   "విలువ"
  ],
  "nf_cases_at": [
-  "accused in {n} case(s) there · stations: {s}",
-  "అక్కడ {n} కేసు(ల)లో నిందితుడు · స్టేషన్లు: {s}"
+  "accused in {n} cases there · stations: {s}",
+  "అక్కడ {n} కేసుల్లో నిందితుడు · స్టేషన్లు: {s}"
+ ],
+ "nf_cases_at_one": [
+  "accused in {n} case there · stations: {s}",
+  "అక్కడ {n} కేసులో నిందితుడు · స్టేషన్లు: {s}"
  ],
  "nf_check_one": [
   "check this one",
@@ -702,6 +710,14 @@
  "nf_facts": [
   "Facts ({n})",
   "వాస్తవాలు ({n})"
+ ],
+ "nf_footer_new": [
+  "What you upload here is entered through u-FIR on this laptop. It is not part of the Department test data.",
+  "మీరు ఇక్కడ అప్‌లోడ్ చేసేది ఈ ల్యాప్‌టాప్‌లో u-FIR ద్వారా నమోదవుతుంది. ఇది శాఖ పరీక్షా డేటాలో భాగం కాదు."
+ ],
+ "nf_footer_reg": [
+  "Entered through u-FIR on this laptop. Not part of the Department test data.",
+  "ఈ ల్యాప్‌టాప్‌లో u-FIR ద్వారా నమోదైనది. శాఖ పరీక్షా డేటాలో భాగం కాదు."
  ],
  "nf_help": [
   "Check the address, or choose a page from the sidebar.",
@@ -1024,8 +1040,12 @@
   "FIR పాఠ్యం, ప్రతి వాస్తవం హైలైట్‌తో"
  ],
  "nf_thing_hit": [
-  "also in {n} case(s) of the synthetic case set",
-  "సింథటిక్ కేసుల సమితిలో {n} కేసు(ల)లో కూడా ఉంది"
+  "also in {n} cases of the synthetic case set",
+  "సింథటిక్ కేసుల సమితిలో {n} కేసుల్లో కూడా ఉంది"
+ ],
+ "nf_thing_hit_one": [
+  "also in {n} case of the synthetic case set",
+  "సింథటిక్ కేసుల సమితిలో {n} కేసులో కూడా ఉంది"
  ],
  "nf_thing_none": [
   "not seen in the synthetic case set",
@@ -1224,8 +1244,12 @@
   "చదివినట్లు: {v}"
  ],
  "rcd_cases": [
-  "accused in {n} case(s) in the synthetic case set",
-  "సింథటిక్ కేసుల సమితిలో {n} కేసు(ల)లో నిందితుడు"
+  "accused in {n} cases in the synthetic case set",
+  "సింథటిక్ కేసుల సమితిలో {n} కేసుల్లో నిందితుడు"
+ ],
+ "rcd_cases_one": [
+  "accused in {n} case in the synthetic case set",
+  "సింథటిక్ కేసుల సమితిలో {n} కేసులో నిందితుడు"
  ],
  "rcd_cr_written": [
   "Cr. No. as written in the FIR: {n}",
@@ -1290,6 +1314,10 @@
  "rcd_removed": [
   "{n} facts removed by the officer at registration",
   "నమోదు సమయంలో అధికారి తొలగించిన వాస్తవాలు: {n}"
+ ],
+ "rcd_removed_one": [
+  "{n} fact removed by the officer at registration",
+  "నమోదు సమయంలో అధికారి తొలగించిన వాస్తవం: {n}"
  ],
  "rcd_rule": [
   "reader's rule: {r}",

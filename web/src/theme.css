@@ -408,3 +408,4 @@ td .stored { border-bottom: 1px dotted var(--mute); cursor: help; }
 .nf-add-in { min-width: 150px; width: 170px; }
 .rcd-entry { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
 .sugg .rcd-entry .btn { margin: 0; }
+.rcd-decided { text-align: left; min-width: 260px; }

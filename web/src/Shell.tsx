@@ -148,7 +148,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       </aside>
       <div className="main">
         <main className="content" id="content">{children}</main>
-        <footer className="footer">{t(reg ? "register_footer" : "synthetic_footer")}</footer>
+        <footer className="footer" id="page-footer">{t(loc.pathname === "/new-fir" ? "nf_footer_new" : loc.pathname === "/registered" || loc.pathname.startsWith("/registered/") ? "nf_footer_reg" : reg ? "register_footer" : "synthetic_footer")}</footer>
       </div>
     </div>
   );

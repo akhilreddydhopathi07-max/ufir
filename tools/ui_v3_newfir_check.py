@@ -123,7 +123,7 @@ def main() -> int:
                     page.evaluate("""() => { const s = document.createElement('style'); s.id = 'shot-pin';
                       s.textContent = '.header,.sidebar{position:absolute !important}'; document.head.appendChild(s); window.scrollTo(0, 0); }""")
                     page.wait_for_timeout(150)
-                    dest = OUT if name.startswith("d_") else SCRATCH                     # earlier rounds' pictures are not overwritten
+                    dest = OUT if name.startswith("e_") else SCRATCH                     # earlier rounds' pictures are not overwritten
                     page.screenshot(path=str(dest / f"{name}_{width}_{lang}{'_dark' if dark else ''}.png"), full_page=full)
                     page.evaluate("() => document.getElementById('shot-pin')?.remove()")
                 return ctx, page, go, shot
@@ -273,17 +273,21 @@ def main() -> int:
             checks.append(("d Facts: the reader's own confidence for read facts; '—' for corrected and added, never 1.00",
                            conf(rows["Corrected by officer"].first) == "—" and conf(rows["Added by officer"].first) == "—" and _re3.fullmatch(r"0\.\d\d", conf(rows["Read from the FIR"].first)) is not None and "1.00" not in ft, ""))
             checks.append(("d Facts: 'value as read' on hover for the corrected fact; the rule name on hover for a read fact; the removed-facts line",
-                           "20" in (rows["Corrected by officer"].first.locator(".stored").get_attribute("title") or "") and "rule" in (rows["Read from the FIR"].first.locator(".stored").get_attribute("title") or "") and "1 facts removed by the officer at registration" in page.inner_text("#rcd-removed"), ""))
+                           "20" in (rows["Corrected by officer"].first.locator(".stored").get_attribute("title") or "") and "rule" in (rows["Read from the FIR"].first.locator(".stored").get_attribute("title") or "") and page.inner_text("#rcd-removed").strip() == "1 fact removed by the officer at registration", ""))
             page.hover("#rcd-facts .doc mark >> nth=3")
             a_hot = page.locator("#rcd-facts table tbody tr.hot").count()
             page.hover("#rcd-facts table tbody tr >> nth=1")
             checks.append(("d Facts: hover links the text and the table both ways", a_hot == 1 and page.locator("#rcd-facts .doc mark.hot").count() >= 1, str(a_hot)))
-            shot("d_01_facts")
+            shot("d_01_facts"); shot("e_01_facts")
+            FOOT_REG, FOOT_NEW = "Entered through u-FIR on this laptop. Not part of the Department test data.", "What you upload here is entered through u-FIR on this laptop. It is not part of the Department test data."
+            foots = {"case": page.inner_text("#page-footer").strip()}
             page.click('.tabs [role="tab"] >> nth=1'); page.wait_for_selector("#rcd-summary")
             sm = page.inner_text("#rcd-summary")
             checks.append(("d Summary: sentences each with their 'n facts' tag, then the timeline of dates read from the FIR only",
                            page.locator("#rcd-summary .sentence").count() >= 5 and page.locator("#rcd-summary .sentence .tag").count() == page.locator("#rcd-summary .sentence").count() and "11 Dec 2026" in sm and "Sample sent" not in sm and "Assigned" not in sm and "tab=summary" in page.url, sm[:200]))
-            shot("d_02_summary")
+            shot("d_02_summary"); shot("e_02_summary")
+            tags = [x.inner_text().strip() for x in page.query_selector_all("#rcd-summary .sentence .tag")]
+            checks.append(("e3: the tag reads '1 fact' for one and 'n facts' for more", "1 fact" in tags and "1 facts" not in tags and any(x.endswith(" facts") for x in tags), str(tags)))
             page.click('.tabs [role="tab"] >> nth=2'); page.wait_for_selector("#rcd-sections")
             sc = page.inner_text("#rcd-sections")
             checks.append(("d Legal sections: the heading, one card per cited section (2, as the tab label says), no suggestions and no decision buttons",
@@ -300,10 +304,22 @@ def main() -> int:
             checks.append(("d Persons: accused first; A-1 with relation, age and village as accepted",
                            roles[:3] == ["accused"] * 3 and "A-1 · Maddala Anjaneyulu" in p0 and "s/o Adinarayana" in p0 and "36 years" in p0 and "Chintalapudi" in p0, str(roles)))
             checks.append(("d Persons: the decision as shown at the time (candidate, source, cases, strength, reasons), the decision, who and when; others shown but not decided",
-                           all(x in p0 for x in ("Madala Anjaneyalu", "synthetic case set", "Strong match", "same father's / husband's name", "Same person", "Sub-Inspector", "IST", "2 other candidates were shown; no decision recorded.")) and "accused in 5 case(s)" in p0, p0[:400]))
+                           all(x in p0 for x in ("Madala Anjaneyalu", "synthetic case set", "Strong match", "same father's / husband's name", "Same person", "Sub-Inspector", "IST", "2 other candidates were shown; no decision recorded.")) and "accused in 5 cases in the synthetic case set" in p0 and "case(s)" not in page.inner_text("#rcd-persons"), p0[:400]))
             checks.append(("d Persons: the pseudonymised-names note stays; no link into the synthetic case set", "pseudonymised" in page.inner_text("#nf-names-note") and page.locator("#rcd-persons .card >> nth=0 >> a").count() == 0, ""))
-            shot("d_04_persons")
-            page.click('.tabs [role="tab"] >> nth=4'); page.wait_for_selector("#rcd-forms")
+            shot("d_04_persons"); shot("e_03_persons")
+            names = [c.query_selector(".h3").inner_text() for c in page.query_selector_all("#rcd-persons .card")]
+            one = page.locator("#rcd-persons .card", has_text="Pedada Ravi Teja")
+            checks.append(("e2: one person, one card: the complainant who also signs as officer has one card with both roles; accused cards are not merged",
+                           names.count("Pedada Ravi Teja") == 1 and "Complainant, Officer" in one.first.inner_text() and len(names) == len(set(names)) and roles[:3] == ["accused"] * 3, str(names)))
+            al = page.evaluate("() => { const d = document.querySelector('#rcd-persons .rcd-decided'); const b = d.querySelector('b').getBoundingClientRect(), n = d.querySelector('.note').getBoundingClientRect(); return [getComputedStyle(d).textAlign, Math.round(b.left), Math.round(n.left)]; }")
+            checks.append(("e4: the decision sits left-aligned with the who-and-when line", al[0] in ("left", "start") and al[1] == al[2], str(al)))
+            go("/registered?user=si_elr", "#rg-table"); foots["list"] = page.inner_text("#page-footer").strip()
+            go("/new-fir?user=si_elr", "#nf-step1"); foots["new"] = page.inner_text("#page-footer").strip()
+            go("/cases?user=si_elr", "#case-count"); foots["cases"] = page.inner_text("#page-footer").strip()
+            go("/?user=si_elr"); foots["home"] = page.inner_text("#page-footer").strip()
+            checks.append(("e1: the footer on /new-fir, /registered and /registered/<id> says entered through u-FIR; every other page keeps the store's footer; the header chip stays",
+                           foots["case"] == FOOT_REG and foots["list"] == FOOT_REG and foots["new"] == FOOT_NEW and foots["cases"].startswith("Department test data") and foots["home"] == foots["cases"] and "Department test data" in page.inner_text(".header"), str(foots)))
+            go(f"/registered/{cid1}?user=si_elr&tab=forms", "#rcd-forms")
             checks.append(("d Forms: the note only, no buttons", "Department forms are not yet pre-filled for cases registered through u-FIR. Pilot work." in page.inner_text("#rcd-forms") and page.locator('[role="tabpanel"] button').count() == 0, ""))
             shot("d_05_forms", full=False)
             page.click('.tabs [role="tab"] >> nth=5'); page.wait_for_selector("#rc-timeline")
@@ -405,6 +421,8 @@ def main() -> int:
             te_ok = []
             for i, sel, name in ((0, "#rcd-facts", "d_10_facts"), (1, "#rcd-summary", "d_11_summary"), (2, "#rcd-sections", "d_12_sections"), (3, "#rcd-persons", "d_13_persons"), (4, "#rcd-forms", "d_14_forms")):
                 page.click(f'.tabs [role="tab"] >> nth={i}'); page.wait_for_selector(sel); shot(name)
+                if name in ("d_10_facts", "d_11_summary", "d_13_persons"):
+                    shot(name.replace("d_10", "e_04").replace("d_11", "e_05").replace("d_13", "e_06"))
                 te_ok.append(len(page.inner_text(sel)) > 20 and page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 2"))
             page.click('.tabs [role="tab"] >> nth=0'); page.wait_for_selector("#rcd-facts")
             checks.append(("Telugu sample: every tab of its case page draws in Telugu at 1366 px without sideways scroll; the Telugu text is the saved text",
@@ -453,7 +471,7 @@ def main() -> int:
     for name, ok, why in checks:
         print(("PASS  " if ok else "FAIL  ") + name + ("" if ok or not why else f"   [{why}]"))
     print(f"OCR engine on this machine: {'found' if ocr else 'not found'} | text PDF made for the test: {pdf_ok}")
-    print(f"screenshots: {len(list(OUT.glob('d_*.png')))} new (d_*) in {OUT.relative_to(ROOT)}; earlier rounds' pictures left as they were")
+    print(f"screenshots: {len(list(OUT.glob('e_*.png')))} new (e_*) in {OUT.relative_to(ROOT)}; earlier rounds' pictures left as they were")
     print(f"{sum(1 for c in checks if c[1])} of {len(checks)} checks pass")
     return 0 if all(c[1] for c in checks) else 1
 

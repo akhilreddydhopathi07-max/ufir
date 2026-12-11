@@ -877,6 +877,14 @@ def case_page(user: S.User, case_id: str, lang: str = "en") -> dict:
             total = max([d.get("shown_total") or 0 for d in c["decisions"] if d.get("person_index") == ai] + [int(shown_counts.get(str(ai), 0))])
             p["others_shown"] = max(0, total - len(p["decisions"])) if total else None
             ai += 1
+        p["roles"] = [p["role"]]
+        same = next((q for q in persons if p["role"] != "accused" and q["role"] != "accused" and (q["name"] or "").strip().casefold() == (p["name"] or "").strip().casefold() and p["name"]), None)
+        if same:                                           # display only: the stored facts stay two facts
+            same["roles"] += [r for r in p["roles"] if r not in same["roles"]]
+            same["fact_ids"] = same.get("fact_ids", [same["fact_id"]]) + [p["fact_id"]]
+            for k in ("relation_name", "relation_type", "age", "village"):
+                same[k] = same[k] or p[k]
+            continue
         persons.append(p)
     done = [s for s in c["stages"] if s["done"]]
     card = {"cr_no_written": acc_in.get("cr_no") or None, "fir_date": acc_in.get("date") or None, "place": c.get("place") or acc_in.get("place") or None,

@@ -306,6 +306,12 @@ def test_d_persons_show_the_decisions_as_seen_then_without_running_the_match_aga
     assert len(d0) == 1 and d0[0]["decision"] == "same_person" and d0[0]["by"] == "si_elr" and d0[0]["by_title"] and d0[0]["at"]
     assert d0[0]["shown"] == {"name": "Shown Candidate", "strength": "strong", "reasons": ["name:100", "relation_same"], "cases": 5, "stations": ["RJY"]}       # only the listed keys are kept
     assert ps[0]["others_shown"] == 2 and ps[1]["decisions"] == [] and "link_case_id" not in d0[0]
+    # round e: one person, one card. The complainant also signs as officer: one card with both roles; accused are never merged;
+    # the stored facts are still two facts
+    comp = [p for p in ps if p["name"] == "Pedada Ravi Teja"]
+    assert len(comp) == 1 and comp[0]["roles"] == ["complainant", "officer"] and len(comp[0]["fact_ids"]) == 2
+    assert sum(1 for f in pg["facts"] if f["field"] == "person" and f["value"]["name_as_written"] == "Pedada Ravi Teja") == 2
+    assert [p["roles"] for p in ps[:3]] == [["accused"]] * 3 and len({p["fact_id"] for p in ps}) == len(ps)
     # the audit log holds counts only: none of the sample's names, phone or vehicle numbers, nor what was shown
     con = sqlite3.connect(db)
     log = " ".join(str(x) for r in con.execute("SELECT * FROM audit_log") for x in r)

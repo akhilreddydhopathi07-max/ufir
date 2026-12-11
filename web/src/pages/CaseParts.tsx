@@ -50,7 +50,7 @@ export function SummaryTab({ c }: { c: { summary: { text: string; fact_ids: stri
   return (
     <div className="stack">
       <div className="card pad">
-        {c.summary.map((s, i) => <div key={i} className="sentence">{s.text} <span className="tag">{t("n_facts", { n: s.fact_ids.length })}</span></div>)}
+        {c.summary.map((s, i) => <div key={i} className="sentence">{s.text} <span className="tag">{t(s.fact_ids.length === 1 ? "n_facts_one" : "n_facts", { n: s.fact_ids.length })}</span></div>)}
       </div>
       {c.timeline.length > 0 && (
         <>

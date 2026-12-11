@@ -293,7 +293,7 @@ export function NewFir() {
                             <span className="tag">{t(c.source === "intake" ? "nf_src_intake" : "nf_src_synth")}</span>
                           </div>
                           <div className="note">{c.reasons.map((r) => r.startsWith("name:") ? t("nf_r_name", { n: r.slice(5) }) : t("nf_r_" + r)).join(" · ")}</div>
-                          <div className="note">{c.source === "intake" ? c.prov_no : t("nf_cases_at", { n: num(c.cases), s: c.stations.join(", ") })}</div>
+                          <div className="note">{c.source === "intake" ? c.prov_no : t(c.cases === 1 ? "nf_cases_at_one" : "nf_cases_at", { n: num(c.cases), s: c.stations.join(", ") })}</div>
                         </div>
                         <div>
                           <div className="seg" role="group" aria-label={t("nf_decide")}>
@@ -307,7 +307,7 @@ export function NewFir() {
                 </div>
               ))}
               {m.things.length > 0 && <div className="card nfcard" id="nf-things"><h2 className="h3">{t("nf_things")}</h2>
-                {m.things.map((x, i) => <p key={i}>{t(x.kind === "vehicle" ? "nf_f_vehicle" : "nf_f_phone")} <b>{x.value}</b>: {x.synthetic_cases ? t("nf_thing_hit", { n: num(x.synthetic_cases) }) : t("nf_thing_none")}</p>)}</div>}
+                {m.things.map((x, i) => <p key={i}>{t(x.kind === "vehicle" ? "nf_f_vehicle" : "nf_f_phone")} <b>{x.value}</b>: {x.synthetic_cases ? t(x.synthetic_cases === 1 ? "nf_thing_hit_one" : "nf_thing_hit", { n: num(x.synthetic_cases) }) : t("nf_thing_none")}</p>)}</div>}
               <div className="nf-actions"><button type="button" className="btn" onClick={() => setStep(1)}>‹ {t("nf_back")}</button>
                 <button type="button" className="btn primary" id="nf-next3" disabled={busy} onClick={toStation}>{t("nf_to4")} ›</button></div>
             </section>

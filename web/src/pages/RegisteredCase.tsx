@@ -17,7 +17,7 @@ type PFact = { fact_id: string; field: string; value: Record<string, any>; norma
 type Entry = { reading: string; section: string; act: string; title?: string; statute_passage?: string; source_url?: string; fetched?: string; sha256_text?: string };
 type Decision = { source: string; candidate_id: string; decision: string; score: number | null; by: string; by_title?: string; at?: string; link_case_id?: string; link_prov_no?: string;
   shown: { name?: string; as_written?: string; strength?: string; reasons?: string[]; cases?: number; stations?: string[]; prov_no?: string | null } | null };
-type PPerson = { fact_id: string; name: string; role: string; accused_index: number | null; relation_name: string | null; relation_type: string | null; age: string | number | null; village: string | null; source: string; decisions: Decision[]; others_shown: number | null };
+type PPerson = { fact_id: string; name: string; role: string; roles?: string[]; accused_index: number | null; relation_name: string | null; relation_type: string | null; age: string | number | null; village: string | null; source: string; decisions: Decision[]; others_shown: number | null };
 type Page = {
   case: { case_id: string; prov_no: string; station: string; district: string; io_title: string; transfer: boolean; stages: Stage[] };
   card: { cr_no_written: string | null; fir_date: string | null; place: string | null; accused: number; seizures: string[]; sections: string[]; last_stage: string | null; next_stage: string | null };
@@ -44,7 +44,7 @@ function FactsTab({ p }: { p: Page }) {
       {p.document && <p className="note" style={{ marginBottom: 8 }}>{t("rcd_hover")}</p>}
       <FactsTable facts={p.facts} hot={hot} setHot={setHot} field={(f) => labelFact(t, f.field, f.value)} value={(f) => showFact(t, lang, f.field, f.value, f.normalized, f.source === "read" || f.source === "accepted")}
         source={source} conf={(f) => (f.source === "read" && f.confidence !== null ? f.confidence.toFixed(2) : "—")} />
-      {p.removed > 0 && <p className="note" id="rcd-removed" style={{ marginTop: 8 }}>{t("rcd_removed", { n: num(p.removed) })}</p>}
+      {p.removed > 0 && <p className="note" id="rcd-removed" style={{ marginTop: 8 }}>{t(p.removed === 1 ? "rcd_removed_one" : "rcd_removed", { n: num(p.removed) })}</p>}
     </>
   );
   if (!p.document) return (<div id="rcd-facts"><div className="infonote" id="rcd-no-text">{t("rcd_no_text")}</div>{table}</div>);
@@ -103,7 +103,7 @@ function PersonsTab({ p, here }: { p: Page; here: string }) {
         <div key={x.fact_id} className="card pad stack" data-role={x.role}>
           <div>
             <div className="h3" style={{ marginBottom: 2 }}>{x.role === "accused" && x.accused_index ? `A-${x.accused_index} · ` : ""}{x.name}</div>
-            <span className="tag">{role(x.role)}</span>{" "}
+            <span className="tag">{(x.roles && x.roles.length ? x.roles : [x.role]).map(role).join(", ")}</span>{" "}
             <span className="note">{[x.relation_name && `${x.relation_type && x.relation_type !== "unknown" ? x.relation_type : t("nf_rel")} ${x.relation_name}`, x.age && `${x.age} ${t("nf_years")}`, x.village].filter(Boolean).join(" · ")}</span>
             {x.source === "added" && <span className="tag" style={{ marginLeft: 8 }}>{t("rcd_src_added")}</span>}{x.source === "corrected" && <span className="tag" style={{ marginLeft: 8 }}>{t("rcd_src_corrected")}</span>}
           </div>
@@ -123,7 +123,7 @@ function PersonsTab({ p, here }: { p: Page; here: string }) {
                         </div>
                         <div className="note">{(d.shown.reasons || []).map((r) => (r.startsWith("name:") ? t("nf_r_name", { n: r.slice(5) }) : t("nf_r_" + r))).join(" · ")}</div>
                         <div className="note">{d.source === "intake" ? (d.link_case_id ? <Link className="caselink" to={"/registered/" + encodeURIComponent(d.link_case_id)} state={{ from: here }}>{d.link_prov_no}</Link> : d.shown.prov_no || "")
-                          : t("rcd_cases", { n: num(d.shown.cases || 0) })}</div>
+                          : t(d.shown.cases === 1 ? "rcd_cases_one" : "rcd_cases", { n: num(d.shown.cases || 0) })}</div>
                       </>
                     ) : (
                       <>
@@ -132,7 +132,7 @@ function PersonsTab({ p, here }: { p: Page; here: string }) {
                       </>
                     )}
                   </div>
-                  <div style={{ textAlign: "right" }}>
+                  <div className="rcd-decided">
                     <b>{t("nf_d_" + d.decision)}</b>
                     <div className="note">{[d.by_title || d.by, when(lang, d.at)].filter(Boolean).join(" · ")}</div>
                   </div>
