@@ -389,3 +389,13 @@ or by hand: `$env:UFIR_STORE = "demo2"; python -m uvicorn src.api.main:app --por
 - English and Telugu. Strings come from `src/ui/i18n.py` (exported, never retyped); strings new in v3 are in `web/src/strings/v3.json` and listed for proofreading in `reports/ui/v3/new_telugu_strings.csv`.
 
 **Not verified.** Not run on Windows, in Edge or in Chrome on the presenting laptop; the presentation store has not been opened in a browser (its figures were compared through the API, read-only); generated Word and Excel files were not opened in Word or Excel; the new Telugu strings are not proofread; accessibility was checked with axe only, not with a screen reader. The full list is in `reports/ui/v3/SUMMARY.md`; a ten-minute click-through for Windows is in `reports/ui/v3/WINDOWS_CHECKLIST.md`.
+
+### New FIR flow (switch `new_fir`, off by default)
+
+A five-step page in UI v3, **Case work → New FIR**: upload a typed FIR (.txt, .docx, text PDF), read the facts live with the existing rule extractor, look for people already known (the resolver's own scoring, against cases entered here and the synthetic case set), suggest the station from the selected store's own village counts and assign an officer, register the case and mark its life-cycle stages. Cases go to their own store, `data/intake/ufir_intake.db` (git-ignored), with its own chained audit log; the selected store is only read. The uploaded file and its text are never stored.
+
+    powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1 -NewFir      # or: $env:UFIR_FEATURES_ON = "new_fir" before starting the API
+    python -m src.intake reset                                              # empty the New FIR store
+    python -m src.intake status
+
+Scanned pages are read only when an OCR engine is found at run time (optional: `pip install pytesseract` and the Tesseract program on PATH); without it the page says "Scanned pages: pilot work". No new required dependency. Sample files, the answer key and the found-against-expected report are in `demo/new_fir/`; the 90-second click path is `proposal/demo-step-new-fir.md`. Tests: `tests/test_new_fir.py`. Endpoints: `/intake/*` (404 while the switch is off). The stage list is drawn from the Department's forms and is to be confirmed. The FIR form is not pre-filled from this flow.

@@ -1,0 +1,19 @@
+{
+ "_note": "INVENTED for the demo. Written BEFORE the extractor was run on the sample. The facts a careful reader should find in sample_fir_en.txt (and the same FIR in Telugu, sample_fir_te.txt).",
+ "station": "Korukonda",
+ "district": "East Godavari",
+ "cr_no": "512/2026",
+ "date_of_report": "2026-12-11",
+ "sections": ["7(B) A.P. Prohibition Act, 1995", "8(B) A.P. Prohibition Act, 1995"],
+ "_sections_note": "The first draft wrote them as the register most often does, '7-B r/w 8-B'. The extractor does not read that form (see FOUND_VS_EXPECTED.md), so the sample uses the bracketed form, which the register also uses.",
+ "place_of_offence": "Gadarada",
+ "accused": [
+  {"index": 1, "name": "Maddala Anjaneyulu", "father": "Adinarayana", "age": 36, "village": "Chintalapudi"},
+  {"index": 2, "name": "Yerra Simhachalam", "father": "Appanna", "age": 29, "village": "Gadarada"}
+ ],
+ "complainant": "Pedada Ravi Teja",
+ "mediators": ["Golla Srinu", "Tatapudi Verrayya"],
+ "seizure": {"item": "illicitly distilled liquor", "quantity": 20, "unit": "L"},
+ "vehicle": "AP-05-ZZ-0412",
+ "phone": "90000 41207"
+}

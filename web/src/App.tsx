@@ -13,6 +13,7 @@ import { Belts, Groups, Hotspots, Movement, Spikes, Units, WhereNext, WordsPage 
 import { Charging, Coords, Health, NoAccused, Pending, Quantity, Repeat, Substance } from "./pages/Review";
 import { NotFound } from "./pages/Soon";
 import { AiComponents, AuditLog } from "./pages/Trust";
+import { NewFir, Registered, RegisteredCase } from "./pages/NewFir";
 import { useApp } from "./state";
 
 export default function App() {
@@ -81,6 +82,9 @@ export default function App() {
         <Route path="/patterns/spikes" element={<Spikes />} />
         <Route path="/forms" element={<Forms />} />
         <Route path="/ask" element={<Ask />} />
+        <Route path="/new-fir" element={<NewFir />} />
+        <Route path="/registered" element={<Registered />} />
+        <Route path="/registered/:caseId" element={<RegisteredCase />} />
         <Route path="/reports/scorecard" element={<Scorecard />} />
         <Route path="/reports/monthly" element={<Monthly />} />
         <Route path="/reports/digest" element={<Digest />} />

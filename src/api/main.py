@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -609,6 +609,79 @@ def ask_examples(user: S.User = Depends(current_user)):
     from ..chat import assistant as A
     return {"examples": A.examples()}
 
+
+
+# ------------------------------------------------------------------------------------------------ New FIR intake (switch: new_fir)
+# One guided flow from an uploaded FIR to a registered case and its life cycle. Cases go to their OWN store (data/intake/ufir_intake.db)
+# with its own chained audit log; the selected store is only read. Viewing writes nothing; each action writes one entry there.
+def _intake():
+    from ..insights import registry
+    if not registry.enabled("new_fir"):
+        raise HTTPException(status_code=404, detail="not found")
+    from ..intake import service as I
+    return I
+
+
+def _intake_do(fn, *a, **k):
+    I = _intake()
+    try:
+        return _out(fn(I)(*a, **k))
+    except I.Refused as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/intake/status", tags=["intake"], summary="Whether an OCR engine was found, the accepted file types and the life-cycle stages. Writes nothing")
+def intake_status(user: S.User = Depends(current_user)):
+    I = _intake()
+    return {"ocr": I.ocr_available(), "text_types": list(I.TEXT_TYPES), "image_types": list(I.IMAGE_TYPES) if I.ocr_available() else [], "stages": I.STAGES,
+            "synthetic_available": bool(I.synthetic_path())}
+
+
+@app.post("/intake/extract", tags=["intake"], summary="Read the uploaded file (raw request body; file name in X-File-Name) and run the extractor live. The file is not stored. One audit entry in the intake store: type, size, fact counts")
+async def intake_extract(request: Request, x_file_name: str = Header(...), user: S.User = Depends(current_user)):
+    from urllib.parse import unquote
+    data = await request.body()
+    return _intake_do(lambda I: I.extract, user, unquote(x_file_name), data)
+
+
+@app.post("/intake/match", tags=["intake"], summary="Candidates for each accused among cases registered through u-FIR and the synthetic case set (the resolver's own scoring). Writes nothing")
+def intake_match(body: dict, user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.match, user, body.get("persons") or [], body.get("vehicles"), body.get("phones"))
+
+
+@app.post("/intake/decision", tags=["intake"], summary="The officer's decision on one candidate: same_person, different_people or unsure. One audit entry")
+def intake_decision(body: dict, user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.decide, user, body.get("draft_id"), body.get("person_index"), body.get("source"), body.get("candidate_id"), body.get("decision"), body.get("score"))
+
+
+@app.get("/intake/station", tags=["intake"], summary="The station suggested for a place of offence, from the selected store's own village-to-station counts. Writes nothing")
+def intake_station(place: str = "", user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.suggest_station, user, place)
+
+
+@app.post("/intake/assign", tags=["intake"], summary="Assign the station and an investigating officer from that station's officer accounts. One audit entry")
+def intake_assign(body: dict, user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.assign, user, body.get("draft_id"), body.get("station_code"), body.get("io_id"), body.get("place") or "")
+
+
+@app.post("/intake/register", tags=["intake"], summary="Register the case in the intake store with a provisional number. One audit entry")
+def intake_register(body: dict, user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.register, user, body.get("draft_id"), body.get("facts") or {})
+
+
+@app.get("/intake/cases", tags=["intake"], summary="Cases registered through u-FIR, within the caller's stations. Writes nothing")
+def intake_cases(user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.list_cases, user)
+
+
+@app.get("/intake/cases/{case_id}", tags=["intake"], summary="One case registered through u-FIR with its life cycle (403 stub outside the caller's stations). Writes nothing")
+def intake_case(case_id: str, user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.get_case, user, case_id)
+
+
+@app.post("/intake/cases/{case_id}/stage", tags=["intake"], summary="Mark the next pending life-cycle stage done. One audit entry")
+def intake_stage(case_id: str, body: dict, user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.mark_stage, user, case_id, body.get("stage"))
 
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
 if (WEB_DIST / "index.html").exists():

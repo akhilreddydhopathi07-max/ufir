@@ -10,6 +10,8 @@ export const GROUPS: NavGroup[] = [
     { key: "cases", label: "nav_cases", path: "/cases", icon: "folder" },
     { key: "forms", label: "nav_dept_forms", path: "/forms", icon: "doc" },
     { key: "ask", label: "nav_ask", path: "/ask", icon: "chat" },
+    { key: "newfir", label: "nav_new_fir", path: "/new-fir", icon: "doc", features: ["new_fir"] },
+    { key: "registered", label: "nav_registered", path: "/registered", icon: "list", features: ["new_fir"] },
   ] },
   { key: "review", label: "grp_review", items: [
     { key: "pending", label: "ck_pending", path: "/review/pending-arrests", icon: "clock", features: ["pending"] },

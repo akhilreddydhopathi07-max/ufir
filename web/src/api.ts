@@ -67,3 +67,21 @@ export async function post(path: string, s: Session | null, params?: Record<stri
 }
 
 export type CaseRow = { case_id: string; station: string; district: string; cr_no: string; fir_date: string; station_code: string; n_accused: number | null; vehicle: boolean; nature: string | null };
+
+/** New FIR flow: a JSON action or read-with-body (POST). The service decides what is logged. */
+export async function postJson<T>(path: string, s: Session | null, body: unknown): Promise<T> {
+  const r = await fetch(path, { method: "POST", headers: { ...headers(s), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let out: unknown = null;
+  try { out = await r.json(); } catch { out = null; }
+  if (!r.ok) throw new ApiError(r.status, out);
+  return out as T;
+}
+
+/** New FIR flow: the chosen file as the raw request body, its name in a header. The server reads it and does not store it. */
+export async function postFile<T>(path: string, s: Session | null, file: File): Promise<T> {
+  const r = await fetch(path, { method: "POST", headers: { ...headers(s), "X-File-Name": encodeURIComponent(file.name), "Content-Type": "application/octet-stream" }, body: file });
+  let out: unknown = null;
+  try { out = await r.json(); } catch { out = null; }
+  if (!r.ok) throw new ApiError(r.status, out);
+  return out as T;
+}

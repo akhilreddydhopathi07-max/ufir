@@ -4,6 +4,7 @@ u-FIR UI v3: start it in one step.
     powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1                  # the presentation store (UFIR_STORE=demo2)
     powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1 -Store demo      # another store: demo, or the path of a store file
     powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1 -Port 8010 -NoBrowser
+    powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1 -NewFir         # also show the "New FIR" flow (switch new_fir; its cases go to data\intake\ufir_intake.db)
     powershell -ExecutionPolicy Bypass -File tools\run_v3.ps1 -FeaturesOff "form_intimation48,form_advice"   # as run_demo.ps1 does for v2
 
 NOT RUN ON WINDOWS YET. This script was written and read through, but it has not been run on Windows. The same steps (set
@@ -22,6 +23,7 @@ param(
   [string]$Store = "demo2",
   [int]$Port = 8000,
   [string]$FeaturesOff = "",
+  [switch]$NewFir,
   [switch]$NoBrowser
 )
 $ErrorActionPreference = "Stop"
@@ -41,6 +43,7 @@ if ($busy) {
 
 $env:UFIR_STORE = $Store
 if ($FeaturesOff -ne "") { $env:UFIR_FEATURES_OFF = $FeaturesOff }
+if ($NewFir) { $env:UFIR_FEATURES_ON = "new_fir" }
 $url = "http://localhost:$Port/app/"
 Write-Host "u-FIR UI v3  |  store: $Store  |  $url"
 Write-Host "No store is reset or changed by starting. Stop with Ctrl+C."

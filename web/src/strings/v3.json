@@ -491,9 +491,17 @@
   "Home",
   "హోమ్"
  ],
+ "nav_new_fir": [
+  "New FIR",
+  "కొత్త FIR"
+ ],
  "nav_no_accused": [
   "No named accused",
   "నిందితుడి పేరు లేని కేసులు"
+ ],
+ "nav_registered": [
+  "Registered through u-FIR",
+  "u-FIR ద్వారా నమోదైనవి"
  ],
  "nav_repeat": [
   "Repeat accused",
@@ -511,6 +519,130 @@
   "Next",
   "తదుపరి"
  ],
+ "nf_assign": [
+  "Assign",
+  "కేటాయించు"
+ ],
+ "nf_assigned": [
+  "Assigned to {io} by {by}, {at}",
+  "{io} కు కేటాయించారు; కేటాయించినవారు {by}, {at}"
+ ],
+ "nf_back": [
+  "Back",
+  "వెనుకకు"
+ ],
+ "nf_badge": [
+  "Sample FIR: invented for the demo",
+  "నమూనా FIR: డెమో కోసం కల్పించినది"
+ ],
+ "nf_c_conf": [
+  "Confidence",
+  "విశ్వాసం"
+ ],
+ "nf_c_fact": [
+  "Fact",
+  "వాస్తవం"
+ ],
+ "nf_c_read": [
+  "Where it was read",
+  "ఎక్కడ చదివారు"
+ ],
+ "nf_c_value": [
+  "Value",
+  "విలువ"
+ ],
+ "nf_cases_at": [
+  "accused in {n} case(s) there · stations: {s}",
+  "అక్కడ {n} కేసు(ల)లో నిందితుడు · స్టేషన్లు: {s}"
+ ],
+ "nf_choose": [
+  "Choose a file",
+  "ఫైల్ ఎంచుకోండి"
+ ],
+ "nf_correct": [
+  "Correct",
+  "సరిదిద్దు"
+ ],
+ "nf_corrected": [
+  "corrected",
+  "సరిదిద్దబడింది"
+ ],
+ "nf_d_different_people": [
+  "Different",
+  "వేరే వ్యక్తి"
+ ],
+ "nf_d_same_person": [
+  "Same person",
+  "అదే వ్యక్తి"
+ ],
+ "nf_d_unsure": [
+  "Not sure",
+  "ఖచ్చితంగా తెలియదు"
+ ],
+ "nf_decide": [
+  "Your decision",
+  "మీ నిర్ణయం"
+ ],
+ "nf_decisions": [
+  "Match decisions recorded",
+  "నమోదైన పోలిక నిర్ణయాలు"
+ ],
+ "nf_done": [
+  "Done",
+  "పూర్తి"
+ ],
+ "nf_ex_line": [
+  "{n} facts read by the rule extractor · language: {l} · New FIR audit entry {s}",
+  "నియమాల ఎక్స్‌ట్రాక్టర్ చదివిన వాస్తవాలు {n} · భాష: {l} · కొత్త FIR ఆడిట్ ఎంట్రీ {s}"
+ ],
+ "nf_f_cr_no": [
+  "Cr. No.",
+  "క్రైమ్ నం."
+ ],
+ "nf_f_date": [
+  "Date",
+  "తేదీ"
+ ],
+ "nf_f_district": [
+  "District (as written)",
+  "జిల్లా (రాసినట్లు)"
+ ],
+ "nf_f_event": [
+  "Event",
+  "ఘటన"
+ ],
+ "nf_f_person": [
+  "Person",
+  "వ్యక్తి"
+ ],
+ "nf_f_phone": [
+  "Phone",
+  "ఫోన్"
+ ],
+ "nf_f_place": [
+  "Place",
+  "ప్రదేశం"
+ ],
+ "nf_f_section": [
+  "Section",
+  "సెక్షన్"
+ ],
+ "nf_f_seizure": [
+  "Seizure",
+  "స్వాధీనం"
+ ],
+ "nf_f_station": [
+  "Station (as written)",
+  "స్టేషన్ (రాసినట్లు)"
+ ],
+ "nf_f_vehicle": [
+  "Vehicle",
+  "వాహనం"
+ ],
+ "nf_facts": [
+  "Facts ({n})",
+  "వాస్తవాలు ({n})"
+ ],
  "nf_help": [
   "Check the address, or choose a page from the sidebar.",
   "చిరునామాను సరిచూడండి, లేదా సైడ్‌బార్ నుండి ఒక పేజీని ఎంచుకోండి."
@@ -519,9 +651,361 @@
   "Go to Home",
   "హోమ్‌కు వెళ్లండి"
  ],
+ "nf_how_1": [
+  "The facts are read by the same rule extractor as the synthetic cases. No language model is used.",
+  "సింథటిక్ కేసులకు వాడే అదే నియమాల ఎక్స్‌ట్రాక్టర్ వాస్తవాలను చదువుతుంది. భాషా మోడల్ వాడటం లేదు."
+ ],
+ "nf_how_2": [
+  "People are compared with the identity resolver's own scoring against cases entered in u-FIR and the synthetic case set.",
+  "u-FIR లో నమోదైన కేసులు, సింథటిక్ కేసుల సమితితో గుర్తింపు రిజాల్వర్ సొంత స్కోరింగ్ ద్వారా వ్యక్తులను పోలుస్తారు."
+ ],
+ "nf_how_3": [
+  "Cases registered here are kept in their own store with their own audit log; the Department's test register is only read.",
+  "ఇక్కడ నమోదైన కేసులు వాటి సొంత స్టోర్‌లో, సొంత ఆడిట్ లాగ్‌తో ఉంటాయి; శాఖ పరీక్షా రిజిస్టర్ చదవడానికి మాత్రమే."
+ ],
+ "nf_image": [
+  "The page as uploaded",
+  "అప్‌లోడ్ చేసిన పేజీ"
+ ],
+ "nf_io": [
+  "Investigating officer",
+  "దర్యాప్తు అధికారి"
+ ],
+ "nf_k_age": [
+  "Age",
+  "వయస్సు"
+ ],
+ "nf_k_as_written": [
+  "As written",
+  "రాసినట్లు"
+ ],
+ "nf_k_cr_no": [
+  "Cr. No.",
+  "క్రైమ్ నం."
+ ],
+ "nf_k_iso": [
+  "Date (YYYY-MM-DD)",
+  "తేదీ (YYYY-MM-DD)"
+ ],
+ "nf_k_item": [
+  "Item",
+  "వస్తువు"
+ ],
+ "nf_k_name": [
+  "Name",
+  "పేరు"
+ ],
+ "nf_k_name_as_written": [
+  "Name",
+  "పేరు"
+ ],
+ "nf_k_quantity": [
+  "Quantity",
+  "పరిమాణం"
+ ],
+ "nf_k_raw": [
+  "Section as written",
+  "రాసినట్లు సెక్షన్"
+ ],
+ "nf_k_relation_name": [
+  "Father's / husband's name",
+  "తండ్రి / భర్త పేరు"
+ ],
+ "nf_k_unit": [
+  "Unit",
+  "యూనిట్"
+ ],
+ "nf_k_village": [
+  "Village",
+  "గ్రామం"
+ ],
+ "nf_lang_english": [
+  "English",
+  "ఇంగ్లీష్"
+ ],
+ "nf_lang_mixed": [
+  "Telugu in English letters",
+  "ఇంగ్లీష్ అక్షరాల్లో తెలుగు"
+ ],
+ "nf_lang_telugu": [
+  "Telugu",
+  "తెలుగు"
+ ],
+ "nf_logged": [
+  "New FIR audit entry {n}",
+  "కొత్త FIR ఆడిట్ ఎంట్రీ {n}"
+ ],
+ "nf_names_note": [
+  "Names in the Department's test register are pseudonymised, so they cannot be matched by name.",
+  "శాఖ పరీక్షా రిజిస్టర్‌లోని పేర్లు మారుపేర్లతో ఉన్నాయి, కాబట్టి పేరుతో సరిపోల్చడం సాధ్యం కాదు."
+ ],
+ "nf_needs_review": [
+  "Low confidence: check this one",
+  "తక్కువ విశ్వాసం: దీన్ని సరిచూడండి"
+ ],
+ "nf_no_cand": [
+  "No one like this was found in cases entered in u-FIR or in the synthetic case set.",
+  "u-FIR లో నమోదైన కేసుల్లో గానీ సింథటిక్ కేసుల సమితిలో గానీ ఇలాంటి వ్యక్తి కనిపించలేదు."
+ ],
+ "nf_no_case_yet": [
+  "No case is saved yet. Corrections stay on this screen until the case is registered.",
+  "ఇంకా ఏ కేసూ సేవ్ కాలేదు. కేసు నమోదయ్యే వరకు సవరణలు ఈ స్క్రీన్‌పైనే ఉంటాయి."
+ ],
+ "nf_no_station": [
+  "No station can be offered for this sign-in. Sign in as a station officer.",
+  "ఈ లాగిన్‌కు స్టేషన్ చూపడం సాధ్యం కాదు. స్టేషన్ అధికారిగా లాగిన్ అవ్వండి."
+ ],
+ "nf_no_synth": [
+  "The synthetic case set was not found on this computer; only cases entered in u-FIR were searched.",
+  "సింథటిక్ కేసుల సమితి ఈ కంప్యూటర్‌లో లేదు; u-FIR లో నమోదైన కేసుల్లో మాత్రమే వెతికాం."
+ ],
+ "nf_not_stored": [
+  "The uploaded file is read once and never stored. Reading it writes one entry (file type, size and fact counts) to the New FIR audit log.",
+  "అప్‌లోడ్ చేసిన ఫైల్ ఒకసారి చదవబడుతుంది, ఎప్పుడూ నిల్వ కాదు. చదవడం వల్ల కొత్త FIR ఆడిట్ లాగ్‌లో ఒక ఎంట్రీ (ఫైల్ రకం, పరిమాణం, వాస్తవాల లెక్క) నమోదవుతుంది."
+ ],
+ "nf_ocr_label": [
+  "OCR preview: printed English only",
+  "OCR ప్రివ్యూ: ముద్రిత ఇంగ్లీష్ మాత్రమే"
+ ],
+ "nf_ocr_off": [
+  "Scanned pages: pilot work",
+  "స్కాన్ చేసిన పేజీలు: పైలట్ దశ పని"
+ ],
+ "nf_ocr_on": [
+  "An OCR engine was found on this computer: images ({types}) and scanned PDFs can be read. OCR preview: printed English only.",
+  "ఈ కంప్యూటర్‌లో OCR ఇంజిన్ ఉంది: చిత్రాలు ({types}), స్కాన్ చేసిన PDFలు చదవవచ్చు. OCR ప్రివ్యూ: ముద్రిత ఇంగ్లీష్ మాత్రమే."
+ ],
+ "nf_ocr_text": [
+  "Text recognised by OCR",
+  "OCR గుర్తించిన పాఠ్యం"
+ ],
+ "nf_place_offence": [
+  "Place of offence",
+  "నేర స్థలం"
+ ],
+ "nf_place_res": [
+  "Residence",
+  "నివాసం"
+ ],
+ "nf_r_age_fits": [
+  "age fits",
+  "వయస్సు సరిపోతుంది"
+ ],
+ "nf_r_age_near": [
+  "age roughly fits",
+  "వయస్సు సుమారుగా సరిపోతుంది"
+ ],
+ "nf_r_alias_same": [
+  "same alias",
+  "అదే మారుపేరు"
+ ],
+ "nf_r_name": [
+  "name alike {n}%",
+  "పేరు పోలిక {n}%"
+ ],
+ "nf_r_phone_shared": [
+  "same phone number",
+  "అదే ఫోన్ నంబర్"
+ ],
+ "nf_r_relation_close": [
+  "father's / husband's name close",
+  "తండ్రి / భర్త పేరు దగ్గరగా ఉంది"
+ ],
+ "nf_r_relation_same": [
+  "same father's / husband's name",
+  "తండ్రి / భర్త పేరు ఒకటే"
+ ],
+ "nf_r_vehicle_shared": [
+  "same vehicle",
+  "అదే వాహనం"
+ ],
+ "nf_r_village_differs": [
+  "different village",
+  "వేరే గ్రామం"
+ ],
+ "nf_r_village_same": [
+  "same village",
+  "అదే గ్రామం"
+ ],
+ "nf_r_weak_name": [
+  "one-word name with nothing else to go on",
+  "ఒకే పదం పేరు, వేరే ఆధారం లేదు"
+ ],
+ "nf_reg_note": [
+  "Registering writes the accepted facts to the New FIR store with a provisional number. The uploaded text is not stored. The Department's test register is not changed.",
+  "నమోదు చేస్తే ఆమోదించిన వాస్తవాలు తాత్కాలిక నంబర్‌తో కొత్త FIR స్టోర్‌లో రాయబడతాయి. అప్‌లోడ్ చేసిన పాఠ్యం నిల్వ కాదు. శాఖ పరీక్షా రిజిస్టర్ మారదు."
+ ],
+ "nf_register": [
+  "Register the case",
+  "కేసు నమోదు చేయండి"
+ ],
+ "nf_rel": [
+  "father / husband",
+  "తండ్రి / భర్త"
+ ],
+ "nf_remove": [
+  "Remove",
+  "తొలగించు"
+ ],
+ "nf_remove_tip": [
+  "Not a fact: leave it out",
+  "ఇది వాస్తవం కాదు: వదిలేయండి"
+ ],
+ "nf_role_accused": [
+  "Accused",
+  "నిందితులు"
+ ],
+ "nf_role_complainant": [
+  "Complainant",
+  "ఫిర్యాదుదారు"
+ ],
+ "nf_role_mediator": [
+  "Mediator",
+  "మధ్యవర్తి"
+ ],
+ "nf_role_officer": [
+  "Officer",
+  "అధికారి"
+ ],
+ "nf_role_witness": [
+  "Mediator / witness",
+  "మధ్యవర్తి / సాక్షి"
+ ],
+ "nf_s1": [
+  "Upload",
+  "అప్‌లోడ్"
+ ],
+ "nf_s2": [
+  "Facts",
+  "వాస్తవాలు"
+ ],
+ "nf_s3": [
+  "Already known?",
+  "ముందే తెలుసా?"
+ ],
+ "nf_s4": [
+  "Station and officer",
+  "స్టేషన్, అధికారి"
+ ],
+ "nf_s5": [
+  "Register and life cycle",
+  "నమోదు, కేసు దశలు"
+ ],
+ "nf_src_intake": [
+  "entered in u-FIR",
+  "u-FIR లో నమోదైనది"
+ ],
+ "nf_src_synth": [
+  "synthetic case set",
+  "సింథటిక్ కేసుల సమితి"
+ ],
+ "nf_st_assigned": [
+  "Assigned to an investigating officer",
+  "దర్యాప్తు అధికారికి కేటాయించారు"
+ ],
+ "nf_st_chargesheet_filed": [
+  "Charge sheet filed",
+  "ఛార్జ్ షీట్ దాఖలైంది"
+ ],
+ "nf_st_closed": [
+  "Closed",
+  "ముగిసింది"
+ ],
+ "nf_st_property_disposed": [
+  "Property disposed",
+  "ఆస్తి పరిష్కారమైంది"
+ ],
+ "nf_st_registered": [
+  "Registered",
+  "నమోదైంది"
+ ],
+ "nf_st_report_received": [
+  "Chemical Examiner's report received",
+  "రసాయన పరీక్షకుడి నివేదిక అందింది"
+ ],
+ "nf_st_sample_sent": [
+  "Sample sent to the Chemical Examiner",
+  "నమూనా రసాయన పరీక్షకుడికి పంపారు"
+ ],
+ "nf_stage_note": [
+  "Stage list drawn from the Department's forms; to be confirmed.",
+  "దశల జాబితా శాఖ ఫారాల నుండి తీసుకున్నది; నిర్ధారించాల్సి ఉంది."
+ ],
+ "nf_str_likely": [
+  "Likely match",
+  "సంభావ్య పోలిక"
+ ],
+ "nf_str_strong": [
+  "Strong match",
+  "బలమైన పోలిక"
+ ],
+ "nf_str_weak": [
+  "Weak match",
+  "బలహీన పోలిక"
+ ],
+ "nf_suggest": [
+  "Place of offence “{p}”: suggested station {s}. {n} cases at this place were registered there, in {store}.",
+  "నేర స్థలం “{p}”: సూచించిన స్టేషన్ {s}. ఈ ప్రదేశంలోని {n} కేసులు అక్కడ నమోదయ్యాయి ({store})."
+ ],
+ "nf_suggest_none": [
+  "Place of offence “{p}”: no case at this place in {store}, so no station is suggested. Your own station is offered.",
+  "నేర స్థలం “{p}”: {store} లో ఈ ప్రదేశంలో కేసు లేదు, కాబట్టి స్టేషన్ సూచన లేదు. మీ స్టేషన్ చూపబడింది."
+ ],
+ "nf_text": [
+  "The FIR text, each fact highlighted",
+  "FIR పాఠ్యం, ప్రతి వాస్తవం హైలైట్‌తో"
+ ],
+ "nf_thing_hit": [
+  "also in {n} case(s) of the synthetic case set",
+  "సింథటిక్ కేసుల సమితిలో {n} కేసు(ల)లో కూడా ఉంది"
+ ],
+ "nf_thing_none": [
+  "not seen in the synthetic case set",
+  "సింథటిక్ కేసుల సమితిలో కనిపించలేదు"
+ ],
+ "nf_things": [
+  "Vehicles and phones",
+  "వాహనాలు, ఫోన్లు"
+ ],
+ "nf_thresholds": [
+  "Strength is the identity resolver's own score: strong from {a}, likely from {b}. The officer decides; nothing is merged by itself.",
+  "బలం అనేది గుర్తింపు రిజాల్వర్ సొంత స్కోరు: {a} నుండి బలమైనది, {b} నుండి సంభావ్యం. నిర్ణయం అధికారిది; ఏదీ దానంతట అదే కలపబడదు."
+ ],
  "nf_title": [
   "Page not found",
   "పేజీ దొరకలేదు"
+ ],
+ "nf_to3": [
+  "Check who is already known",
+  "ముందే తెలిసినవారిని చూడండి"
+ ],
+ "nf_to4": [
+  "Station and officer",
+  "స్టేషన్, అధికారి"
+ ],
+ "nf_to5": [
+  "Review and register",
+  "సమీక్షించి నమోదు చేయండి"
+ ],
+ "nf_transfer": [
+  "Outside your limits: transfer on point of jurisdiction",
+  "మీ పరిధికి వెలుపల: అధికార పరిధి ఆధారంగా బదిలీ"
+ ],
+ "nf_transferred": [
+  "Registered as {n} at the other station (transfer on point of jurisdiction). It is outside your limits, so it is not shown to you.",
+  "{n} గా వేరే స్టేషన్‌లో నమోదైంది (అధికార పరిధి ఆధారంగా బదిలీ). అది మీ పరిధికి వెలుపల ఉంది, కాబట్టి మీకు చూపబడదు."
+ ],
+ "nf_up_text": [
+  "Choose the FIR as a typed file: {types}. A PDF must have a text layer.",
+  "FIR ను టైప్ చేసిన ఫైల్‌గా ఎంచుకోండి: {types}. PDF లో టెక్స్ట్ లేయర్ ఉండాలి."
+ ],
+ "nf_written": [
+  "written there as “{w}”",
+  "అక్కడ “{w}” అని రాశారు"
+ ],
+ "nf_years": [
+  "years",
+  "సం."
  ],
  "no_forms": [
   "No Department form can be pre-filled for this case.",
@@ -647,6 +1131,50 @@
   "Witness",
   "సాక్షి"
  ],
+ "rc_done_by": [
+  "{by} · {at}",
+  "{by} · {at}"
+ ],
+ "rc_mark": [
+  "Mark done: {s}",
+  "పూర్తయినట్లు గుర్తించు: {s}"
+ ],
+ "rc_next": [
+  "Next pending",
+  "తదుపరి పెండింగ్"
+ ],
+ "rc_nothing_auto": [
+  "Nothing advances by itself: each stage is marked by an officer and logged.",
+  "ఏదీ దానంతట అదే ముందుకు కదలదు: ప్రతి దశను అధికారి గుర్తిస్తారు, అది లాగ్ అవుతుంది."
+ ],
+ "rc_pending": [
+  "pending",
+  "పెండింగ్"
+ ],
+ "rg_next": [
+  "Next pending",
+  "తదుపరి పెండింగ్"
+ ],
+ "rg_no": [
+  "Provisional number",
+  "తాత్కాలిక నంబర్"
+ ],
+ "rg_none": [
+  "No case has been registered through u-FIR in your stations yet.",
+  "మీ స్టేషన్లలో u-FIR ద్వారా ఇంకా ఏ కేసూ నమోదు కాలేదు."
+ ],
+ "rg_prov": [
+  "provisional",
+  "తాత్కాలికం"
+ ],
+ "rg_registered": [
+  "Registered (UTC)",
+  "నమోదైన సమయం (UTC)"
+ ],
+ "rg_stage": [
+  "Latest stage",
+  "తాజా దశ"
+ ],
  "risen_only": [
   "Only recently risen",
   "ఇటీవల పెరిగినవి మాత్రమే"
@@ -735,6 +1263,10 @@
   "Where accused are recorded as living, against where their cases were registered, mandal to mandal.",
   "నిందితులు నివసిస్తున్నట్లు నమోదైన మండలం, వారి కేసులు నమోదైన మండలం."
  ],
+ "s_new_fir": [
+  "One FIR from upload to a registered case: facts read live, people already known, station and officer, life cycle.",
+  "ఒక FIR, అప్‌లోడ్ నుండి నమోదైన కేసు వరకు: అప్పటికప్పుడు చదివిన వాస్తవాలు, ముందే తెలిసిన వ్యక్తులు, స్టేషన్, అధికారి, కేసు దశలు."
+ ],
  "s_next": [
   "Villages and map cells ranked for review in the month after the register ends.",
   "రిజిస్టర్ ముగిసిన తర్వాతి నెలలో సమీక్ష కోసం ర్యాంకు ఇచ్చిన గ్రామాలు, మ్యాప్ గడులు."
@@ -746,6 +1278,14 @@
  "s_quantity": [
   "Cases where the litres recorded differ from the bottle count and size in the description.",
   "నమోదైన లీటర్లు వివరణలోని సీసాల సంఖ్య, పరిమాణానికి భిన్నంగా ఉన్న కేసులు."
+ ],
+ "s_registered": [
+  "Cases registered through the New FIR flow, within your stations.",
+  "కొత్త FIR ప్రక్రియ ద్వారా నమోదైన కేసులు, మీ స్టేషన్ల పరిధిలో."
+ ],
+ "s_registered_case": [
+  "The case as registered and its life cycle. A stage moves only when an officer marks it.",
+  "నమోదైన కేసు, దాని దశలు. అధికారి గుర్తించినప్పుడే దశ ముందుకు కదులుతుంది."
  ],
  "s_scorecard": [
   "Counts for one station: cases, seizures, arrests, register checks and charging.",

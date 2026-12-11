@@ -41,6 +41,8 @@ FEATURES = {
     "incremental_import": (True, "P22", "Incremental import of a newer register file (never a demo store)"),
     "ai_components":  (True, "P22", "AI components page: method, inputs, results, limits and what each component never uses"),
     "next_drawing":   (True, "P22", "Drawing of the where-next villages beside the table"),
+    "new_fir":        (False, "UI v3", "New FIR intake flow in UI v3 (upload, facts, already known?, station and officer, register and life cycle). OFF by default; "
+                               "UFIR_FEATURES_ON=new_fir turns it on. Its cases go to their own store, data/intake/ufir_intake.db"),
 }
 
 
