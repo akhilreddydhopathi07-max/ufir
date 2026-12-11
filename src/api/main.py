@@ -279,7 +279,12 @@ def _file(r: dict, key: str, mime: str):
     r = _out(r)
     if isinstance(r, JSONResponse):
         return r
-    return Response(content=r[key], media_type=mime, headers={"Content-Disposition": f'attachment; filename="{r["filename"]}"', "X-Audit-Seq": str(r.get("audit_seq", ""))})
+    headers = {"Content-Disposition": f'attachment; filename="{r["filename"]}"', "X-Audit-Seq": str(r.get("audit_seq", ""))}
+    if r.get("layout"):
+        headers["X-Layout"] = str(r["layout"])               # UI v3: "department" (filled in place) or "rebuilt", as the v2 screen says after generating
+    if key == "zip" and r.get("forms") is not None:
+        headers["X-Forms"] = str(r["forms"])                 # UI v3: how many forms the case file holds
+    return Response(content=r[key], media_type=mime, headers=headers)
 
 
 def _V():
@@ -533,6 +538,17 @@ def register_summary(group_by: Literal["station", "offence", "month", "year", "d
     if r.get("restricted"):
         return JSONResponse(status_code=403, content={k: v for k, v in r.items() if k != "rows"})
     return _out(r)
+
+
+@app.get("/case-list", tags=["cases"], summary="Every case in the caller's scope, newest first, as the v2 case list reads it; the register's offence type is added when the review lists are built. Writes nothing")
+def case_list(user: S.User = Depends(current_user)):
+    r = S.list_cases(user, limit=100000)                     # the same call as the v2 list (src/ui/v2/core.py c_cases)
+    nature = {}
+    if S.is_register() and _V().status().get("ok"):
+        ids = [c["case_id"] for c in r["items"]]
+        for i in range(0, len(ids), 500):
+            nature.update({x["case_id"]: x["nature"] for x in _V().case_refs(user, ids[i:i + 500])})
+    return {"total": r["total"], "items": [{**c, "nature": nature.get(c["case_id"])} for c in r["items"]]}
 
 
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"

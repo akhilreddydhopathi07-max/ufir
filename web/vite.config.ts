@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 // UI v3 is served by FastAPI under /app (src/api/main.py). Everything is bundled: no CDN, no external font, no map tile.
 // `npm run dev` proxies the API paths to a local uvicorn on port 8000.
-const API = ["/session", "/me", "/overview", "/register", "/insights", "/review", "/patterns", "/reports", "/cases", "/lists", "/health"];
+const API = ["/session", "/me", "/overview", "/register", "/insights", "/review", "/patterns", "/reports", "/cases", "/case-list", "/documents", "/lists", "/health"];
 
 export default defineConfig({
   base: "/app/",

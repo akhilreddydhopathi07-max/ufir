@@ -91,3 +91,73 @@ def test_the_built_app_is_served_under_app_and_loads_nothing_from_outside(api):
     for f in (dist / "assets").iterdir():
         text = f.read_text(encoding="utf-8")
         assert not re.search(r"@import|url\(\s*['\"]?(?:https?:)?//|fonts\.googleapis|unpkg|jsdelivr|cdnjs|tile\.openstreetmap", text), f.name
+
+
+# ------------------------------------------------------------------------------------------------ stage 2: the case list and the case page
+ELR = {"X-Role": "SI", "X-Jurisdiction": "ELR", "X-User": "si_elr"}
+NZD = {"X-Role": "SI", "X-Jurisdiction": "NZD", "X-User": "si_nzd"}
+HQ = {"X-Role": "HQ", "X-User": "hq"}
+
+
+def _page_reads(api, cid, h):
+    """Every request the v3 case page makes for one case, all five tabs and every preview. Returns the responses."""
+    out = [api.get(f"/cases/{cid}", params={"lang": "en"}, headers=h), api.get(f"/cases/{cid}/facts", headers=h), api.get(f"/cases/{cid}/legal", headers=h),
+           api.get(f"/cases/{cid}/charging", headers=h), api.get(f"/cases/{cid}/forms", headers=h), api.get(f"/cases/{cid}/checklist", headers=h)]
+    if out[0].status_code == 200:
+        out += [api.get("/documents/" + d["doc_id"], headers=h) for d in out[0].json()["meta"]["documents"]]
+    for f in (out[4].json().get("forms", []) if out[4].status_code == 200 else [{"form": "fir", "accused": None}]):
+        for a in (f["accused"] or [None]):
+            out.append(api.get(f"/cases/{cid}/forms/{f['form']}/preview", params={"accused": a["index"]} if a else {}, headers=h))
+    return out
+
+
+def test_case_list_is_the_v2_list_with_the_offence_type(reg, api):  # noqa: F811
+    from src.insights import views as V
+    S, h0 = reg["S"], _head(reg)
+    for h, user in ((HQ, reg["hq"]), (ELR, reg["si"]), (NZD, reg["nzd"])):
+        got = api.get("/case-list", headers=h).json()
+        want = S.list_cases(user, limit=100000)                                   # what v2's list reads
+        assert got["total"] == want["total"] == len(got["items"])
+        assert [{k: v for k, v in x.items() if k != "nature"} for x in got["items"]] == want["items"]
+        nature = {r["case_id"]: r["nature"] for r in V.case_refs(user, [x["case_id"] for x in want["items"]])}
+        assert all(x["nature"] == nature[x["case_id"]] and x["nature"] for x in got["items"])
+        assert all(user.sees(x["case_id"]) for x in got["items"])
+        assert [x["fir_date"] for x in got["items"]] == sorted((x["fir_date"] for x in got["items"]), reverse=True)        # newest first
+    assert len(api.get("/case-list", headers=ELR).json()["items"]) < len(api.get("/case-list", headers=HQ).json()["items"])
+    assert api.get("/case-list").status_code == 422 and _head(reg) == h0
+
+
+def test_si_opening_another_stations_case_gets_the_stub_and_no_content(reg, api):  # noqa: F811
+    h0 = _head(reg)
+    theirs = next(c for c in reg["ids"].values() if c.startswith("NZD_"))
+    con = sqlite3.connect(reg["db"])
+    words = {r[0] for r in con.execute("SELECT cr_no FROM register_cases WHERE case_id=?", (theirs,))} | {"Test Accused", "Sampleveedhi"}
+    con.close()
+    for r in _page_reads(api, theirs, ELR) + [api.get(f"/cases/{theirs}/leads", headers=ELR), api.get(f"/documents/{theirs}/register_text.txt", headers=ELR),
+                                              api.post(f"/cases/{theirs}/forms/fir", headers=ELR), api.post(f"/cases/{theirs}/case-file", headers=ELR)]:
+        assert r.status_code == 403, r.request.url
+        body = r.json()
+        assert body["restricted"] is True and set(body) <= STUB | {"decision_blocked"}, r.request.url
+        assert not any(w in r.text for w in words), r.request.url                 # no case content
+    assert _head(reg) == h0                                                      # a refused generate writes nothing
+    assert all(r.status_code == 200 for r in _page_reads(api, theirs, NZD)[:3])   # the own station's SI does see it
+
+
+def test_viewing_writes_nothing_and_generating_writes_exactly_one_entry(reg, api):  # noqa: F811
+    h0 = _head(reg)
+    mine = next(c for c in reg["ids"].values() if c.startswith("ELR_") and api.get(f"/cases/{c}/forms", headers=ELR).json()["forms"])
+    api.get("/case-list", headers=ELR)
+    reads = _page_reads(api, mine, ELR)
+    assert all(r.status_code == 200 for r in reads) and len(reads) >= 8
+    assert _head(reg) == h0                                                      # the list, the case, every tab and every preview
+    form = api.get(f"/cases/{mine}/forms", headers=ELR).json()["forms"][0]["form"]
+    g = api.post(f"/cases/{mine}/forms/{form}", headers=ELR)
+    assert g.status_code == 200 and g.content[:2] == b"PK"
+    assert _head(reg) == h0 + 1 and int(g.headers["X-Audit-Seq"]) == h0 + 1 and g.headers["X-Layout"] in ("department", "rebuilt")
+    _page_reads(api, mine, ELR)
+    assert _head(reg) == h0 + 1                                                  # looking again writes nothing
+    z = api.post(f"/cases/{mine}/case-file", headers=ELR)
+    assert z.status_code == 200 and z.content[:2] == b"PK" and int(z.headers["X-Forms"]) >= 1
+    assert _head(reg) == h0 + 2 and int(z.headers["X-Audit-Seq"]) == h0 + 2      # ONE entry for the whole batch
+    ck = api.get(f"/cases/{mine}/checklist", headers=ELR).json()
+    assert ck.get("case_file_seq") == h0 + 2 and _head(reg) == h0 + 2

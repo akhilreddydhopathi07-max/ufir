@@ -1,65 +1,474 @@
 {
- "app_sub": ["Prohibition & Excise Department, Andhra Pradesh", "ప్రొహిబిషన్ & ఎక్సైజ్ శాఖ, ఆంధ్రప్రదేశ్"],
- "gov": ["Government of Andhra Pradesh", "ఆంధ్రప్రదేశ్ ప్రభుత్వం"],
- "brand_line": ["Unified First Information Report: the case register, review lists and Department forms, each within the officer's jurisdiction.", "ఏకీకృత ప్రథమ సమాచార నివేదిక: కేసు రిజిస్టర్, సమీక్ష జాబితాలు, శాఖ ఫారాలు, ప్రతి అధికారి పరిధిలోనే."],
- "badge_test": ["Department test data", "శాఖ పరీక్షా డేటా"],
- "badge_synth": ["Synthetic data", "కృత్రిమ డేటా"],
- "login_title": ["Sign in", "లాగిన్"],
- "login_demo": ["Demo sign-ins. No passwords are used in this prototype.", "డెమో లాగిన్‌లు. ఈ నమూనాలో పాస్‌వర్డ్‌లు వాడరు."],
- "quick_as": ["Quick login as {r}", "{r}గా త్వరిత లాగిన్"],
- "demo_accounts": ["Demo accounts", "డెమో ఖాతాలు"],
- "role_hq": ["Commissioner (HQ)", "కమిషనర్ (ప్రధాన కార్యాలయం)"],
- "role_ds": ["District officer", "జిల్లా అధికారి"],
- "role_si": ["Sub-Inspector", "సబ్-ఇన్‌స్పెక్టర్"],
- "role_ci": ["Circle Inspector", "సర్కిల్ ఇన్‌స్పెక్టర్"],
- "pick_station": ["Station", "స్టేషన్"],
- "pick_district": ["District", "జిల్లా"],
- "pick_circle": ["Circle", "సర్కిల్"],
- "sign_in_btn": ["Sign in", "లాగిన్ అవ్వండి"],
- "sign_out": ["Sign out", "లాగ్ అవుట్"],
- "login_failed": ["The sign-in list could not be read from the u-FIR service. Check that it is running, then reload.", "u-FIR సర్వీస్ నుండి లాగిన్ జాబితా చదవలేకపోయాం. అది నడుస్తోందో చూసి, పేజీని మళ్లీ లోడ్ చేయండి."],
- "theme_dark": ["Dark theme", "ముదురు థీమ్"],
- "theme_light": ["Light theme", "లేత థీమ్"],
- "search_ph": ["Search by Cr. No. or case ID", "క్రైమ్ నం. లేదా కేసు ID తో వెతకండి"],
- "search_btn": ["Search", "వెతకండి"],
- "profile": ["Profile", "ప్రొఫైల్"],
- "nav_home": ["Home", "హోమ్"],
- "grp_case": ["Case work", "కేసు పని"],
- "grp_review": ["Review lists", "సమీక్ష జాబితాలు"],
- "grp_patterns": ["Patterns", "నమూనాలు"],
- "grp_reports": ["Reports", "నివేదికలు"],
- "grp_trust": ["Trust", "విశ్వసనీయత"],
- "nav_dept_forms": ["Department forms", "శాఖ ఫారాలు"],
- "nav_no_accused": ["No named accused", "నిందితుడి పేరు లేని కేసులు"],
- "nav_repeat": ["Repeat accused", "పునరావృత నిందితులు"],
- "unpin": ["Unpin sidebar", "సైడ్‌బార్‌ను అన్‌పిన్ చేయండి"],
- "pin": ["Pin sidebar", "సైడ్‌బార్‌ను పిన్ చేయండి"],
- "home_sentence": ["Cases and seizures recorded in the register for your jurisdiction, and the lists waiting for review.", "మీ పరిధిలో రిజిస్టర్‌లో నమోదైన కేసులు, స్వాధీనాలు, సమీక్ష కోసం ఉన్న జాబితాలు."],
- "scope": ["Scope", "పరిధి"],
- "district_sfx": ["{d} district", "{d} జిల్లా"],
- "f_all_districts": ["All districts", "అన్ని జిల్లాలు"],
- "f_all_stations": ["All stations", "అన్ని స్టేషన్లు"],
- "tile_show": ["Show {m} in the charts below", "కింది చార్ట్‌లలో {m} చూపించు"],
- "m_arrested": ["Arrested", "అరెస్టు అయినవారు"],
- "m_to_arrest": ["To be arrested", "అరెస్టు చేయాల్సినవారు"],
- "chart_month": ["{m} by month", "నెలవారీగా {m}"],
- "chart_offence": ["{m} by offence type", "నేర రకం వారీగా {m}"],
- "period": ["{a} to {b}", "{a} నుండి {b} వరకు"],
- "no_rows": ["No cases are recorded for this selection.", "ఈ ఎంపికకు కేసులు నమోదు కాలేదు."],
- "needs_review": ["Needs review", "సమీక్ష అవసరం"],
- "for_review": ["For review, not a conclusion", "సమీక్ష కోసం, నిర్ధారణ కాదు"],
- "how_to_read": ["How to read this", "దీన్ని ఎలా చదవాలి"],
- "nr_pending_sub": ["A person is named in {n}; {p} carry placeholder IDs only", "{n} కేసుల్లో వ్యక్తి పేరు ఉంది; {p} కేసుల్లో ప్లేస్‌హోల్డర్ IDలు మాత్రమే"],
- "nr_spikes_sub": ["Alerts at the end of the register", "రిజిస్టర్ చివరినాటి హెచ్చరికలు"],
- "nr_quantity_sub": ["Recorded litres differ from the bottle count × size", "నమోదైన లీటర్లు, సీసాల సంఖ్య × పరిమాణానికి భిన్నంగా ఉన్నాయి"],
- "nr_substance_sub": ["Description names a substance the itemised cell does not list", "వివరణలో ఉన్న పదార్థం అంశాల జాబితా గడిలో లేదు"],
- "nr_cases": ["cases", "కేసులు"],
- "nr_alerts": ["alerts", "హెచ్చరికలు"],
- "open_list": ["Open the list", "జాబితా తెరవండి"],
- "stage_soon": ["This screen is built in stage {n} of UI v3. Until then it is available in the current dashboard (v2).", "ఈ స్క్రీన్ UI v3 దశ {n}లో తయారవుతుంది. అప్పటివరకు ఇది ప్రస్తుత డాష్‌బోర్డ్ (v2)లో అందుబాటులో ఉంది."],
- "v3_register_only": ["UI v3 shows the Department test-data screens. Start the service with UFIR_STORE=demo2 (or demo, or testdata). The synthetic store is shown in the classic interface (v1).", "UI v3 శాఖ పరీక్షా డేటా స్క్రీన్‌లను చూపుతుంది. సర్వీస్‌ను UFIR_STORE=demo2 (లేదా demo, testdata)తో ప్రారంభించండి. కృత్రిమ డేటా పాత ఇంటర్‌ఫేస్ (v1)లో చూపబడుతుంది."],
- "load_failed": ["This could not be loaded. Reload the page; if it persists, check that the u-FIR service is running.", "ఇది లోడ్ కాలేదు. పేజీని మళ్లీ లోడ్ చేయండి; అలాగే ఉంటే u-FIR సర్వీస్ నడుస్తోందో చూడండి."],
- "not_found_page": ["This page does not exist.", "ఈ పేజీ లేదు."],
- "skip": ["Skip to content", "విషయానికి వెళ్ళండి"],
- "menu": ["Menu", "మెనూ"]
+ "app_sub": [
+  "Prohibition & Excise Department, Andhra Pradesh",
+  "ప్రొహిబిషన్ & ఎక్సైజ్ శాఖ, ఆంధ్రప్రదేశ్"
+ ],
+ "gov": [
+  "Government of Andhra Pradesh",
+  "ఆంధ్రప్రదేశ్ ప్రభుత్వం"
+ ],
+ "brand_line": [
+  "Unified First Information Report: the case register, review lists and Department forms, each within the officer's jurisdiction.",
+  "ఏకీకృత ప్రథమ సమాచార నివేదిక: కేసు రిజిస్టర్, సమీక్ష జాబితాలు, శాఖ ఫారాలు, ప్రతి అధికారి పరిధిలోనే."
+ ],
+ "badge_test": [
+  "Department test data",
+  "శాఖ పరీక్షా డేటా"
+ ],
+ "badge_synth": [
+  "Synthetic data",
+  "కృత్రిమ డేటా"
+ ],
+ "login_title": [
+  "Sign in",
+  "లాగిన్"
+ ],
+ "login_demo": [
+  "Demo sign-ins. No passwords are used in this prototype.",
+  "డెమో లాగిన్‌లు. ఈ నమూనాలో పాస్‌వర్డ్‌లు వాడరు."
+ ],
+ "quick_as": [
+  "Quick login as {r}",
+  "{r}గా త్వరిత లాగిన్"
+ ],
+ "demo_accounts": [
+  "Demo accounts",
+  "డెమో ఖాతాలు"
+ ],
+ "role_hq": [
+  "Commissioner (HQ)",
+  "కమిషనర్ (ప్రధాన కార్యాలయం)"
+ ],
+ "role_ds": [
+  "District officer",
+  "జిల్లా అధికారి"
+ ],
+ "role_si": [
+  "Sub-Inspector",
+  "సబ్-ఇన్‌స్పెక్టర్"
+ ],
+ "role_ci": [
+  "Circle Inspector",
+  "సర్కిల్ ఇన్‌స్పెక్టర్"
+ ],
+ "pick_station": [
+  "Station",
+  "స్టేషన్"
+ ],
+ "pick_district": [
+  "District",
+  "జిల్లా"
+ ],
+ "pick_circle": [
+  "Circle",
+  "సర్కిల్"
+ ],
+ "sign_in_btn": [
+  "Sign in",
+  "లాగిన్ అవ్వండి"
+ ],
+ "sign_out": [
+  "Sign out",
+  "లాగ్ అవుట్"
+ ],
+ "login_failed": [
+  "The sign-in list could not be read from the u-FIR service. Check that it is running, then reload.",
+  "u-FIR సర్వీస్ నుండి లాగిన్ జాబితా చదవలేకపోయాం. అది నడుస్తోందో చూసి, పేజీని మళ్లీ లోడ్ చేయండి."
+ ],
+ "theme_dark": [
+  "Dark theme",
+  "ముదురు థీమ్"
+ ],
+ "theme_light": [
+  "Light theme",
+  "లేత థీమ్"
+ ],
+ "search_ph": [
+  "Search by Cr. No. or case ID",
+  "క్రైమ్ నం. లేదా కేసు ID తో వెతకండి"
+ ],
+ "search_btn": [
+  "Search",
+  "వెతకండి"
+ ],
+ "profile": [
+  "Profile",
+  "ప్రొఫైల్"
+ ],
+ "nav_home": [
+  "Home",
+  "హోమ్"
+ ],
+ "grp_case": [
+  "Case work",
+  "కేసు పని"
+ ],
+ "grp_review": [
+  "Review lists",
+  "సమీక్ష జాబితాలు"
+ ],
+ "grp_patterns": [
+  "Patterns",
+  "నమూనాలు"
+ ],
+ "grp_reports": [
+  "Reports",
+  "నివేదికలు"
+ ],
+ "grp_trust": [
+  "Trust",
+  "విశ్వసనీయత"
+ ],
+ "nav_dept_forms": [
+  "Department forms",
+  "శాఖ ఫారాలు"
+ ],
+ "nav_no_accused": [
+  "No named accused",
+  "నిందితుడి పేరు లేని కేసులు"
+ ],
+ "nav_repeat": [
+  "Repeat accused",
+  "పునరావృత నిందితులు"
+ ],
+ "unpin": [
+  "Unpin sidebar",
+  "సైడ్‌బార్‌ను అన్‌పిన్ చేయండి"
+ ],
+ "pin": [
+  "Pin sidebar",
+  "సైడ్‌బార్‌ను పిన్ చేయండి"
+ ],
+ "home_sentence": [
+  "Cases and seizures recorded in the register for your jurisdiction, and the lists waiting for review.",
+  "మీ పరిధిలో రిజిస్టర్‌లో నమోదైన కేసులు, స్వాధీనాలు, సమీక్ష కోసం ఉన్న జాబితాలు."
+ ],
+ "scope": [
+  "Scope",
+  "పరిధి"
+ ],
+ "district_sfx": [
+  "{d} district",
+  "{d} జిల్లా"
+ ],
+ "f_all_districts": [
+  "All districts",
+  "అన్ని జిల్లాలు"
+ ],
+ "f_all_stations": [
+  "All stations",
+  "అన్ని స్టేషన్లు"
+ ],
+ "tile_show": [
+  "Show {m} in the charts below",
+  "కింది చార్ట్‌లలో {m} చూపించు"
+ ],
+ "m_arrested": [
+  "Arrested",
+  "అరెస్టు అయినవారు"
+ ],
+ "m_to_arrest": [
+  "To be arrested",
+  "అరెస్టు చేయాల్సినవారు"
+ ],
+ "chart_month": [
+  "{m} by month",
+  "నెలవారీగా {m}"
+ ],
+ "chart_offence": [
+  "{m} by offence type",
+  "నేర రకం వారీగా {m}"
+ ],
+ "period": [
+  "{a} to {b}",
+  "{a} నుండి {b} వరకు"
+ ],
+ "no_rows": [
+  "No cases are recorded for this selection.",
+  "ఈ ఎంపికకు కేసులు నమోదు కాలేదు."
+ ],
+ "needs_review": [
+  "Needs review",
+  "సమీక్ష అవసరం"
+ ],
+ "for_review": [
+  "For review, not a conclusion",
+  "సమీక్ష కోసం, నిర్ధారణ కాదు"
+ ],
+ "how_to_read": [
+  "How to read this",
+  "దీన్ని ఎలా చదవాలి"
+ ],
+ "nr_pending_sub": [
+  "A person is named in {n}; {p} carry placeholder IDs only",
+  "{n} కేసుల్లో వ్యక్తి పేరు ఉంది; {p} కేసుల్లో ప్లేస్‌హోల్డర్ IDలు మాత్రమే"
+ ],
+ "nr_spikes_sub": [
+  "Alerts at the end of the register",
+  "రిజిస్టర్ చివరినాటి హెచ్చరికలు"
+ ],
+ "nr_quantity_sub": [
+  "Recorded litres differ from the bottle count × size",
+  "నమోదైన లీటర్లు, సీసాల సంఖ్య × పరిమాణానికి భిన్నంగా ఉన్నాయి"
+ ],
+ "nr_substance_sub": [
+  "Description names a substance the itemised cell does not list",
+  "వివరణలో ఉన్న పదార్థం అంశాల జాబితా గడిలో లేదు"
+ ],
+ "nr_cases": [
+  "cases",
+  "కేసులు"
+ ],
+ "nr_alerts": [
+  "alerts",
+  "హెచ్చరికలు"
+ ],
+ "open_list": [
+  "Open the list",
+  "జాబితా తెరవండి"
+ ],
+ "stage_soon": [
+  "This screen is built in stage {n} of UI v3. Until then it is available in the current dashboard (v2).",
+  "ఈ స్క్రీన్ UI v3 దశ {n}లో తయారవుతుంది. అప్పటివరకు ఇది ప్రస్తుత డాష్‌బోర్డ్ (v2)లో అందుబాటులో ఉంది."
+ ],
+ "v3_register_only": [
+  "UI v3 shows the Department test-data screens. Start the service with UFIR_STORE=demo2 (or demo, or testdata). The synthetic store is shown in the classic interface (v1).",
+  "UI v3 శాఖ పరీక్షా డేటా స్క్రీన్‌లను చూపుతుంది. సర్వీస్‌ను UFIR_STORE=demo2 (లేదా demo, testdata)తో ప్రారంభించండి. కృత్రిమ డేటా పాత ఇంటర్‌ఫేస్ (v1)లో చూపబడుతుంది."
+ ],
+ "load_failed": [
+  "This could not be loaded. Reload the page; if it persists, check that the u-FIR service is running.",
+  "ఇది లోడ్ కాలేదు. పేజీని మళ్లీ లోడ్ చేయండి; అలాగే ఉంటే u-FIR సర్వీస్ నడుస్తోందో చూడండి."
+ ],
+ "not_found_page": [
+  "This page does not exist.",
+  "ఈ పేజీ లేదు."
+ ],
+ "skip": [
+  "Skip to content",
+  "విషయానికి వెళ్ళండి"
+ ],
+ "menu": [
+  "Menu",
+  "మెనూ"
+ ],
+ "role_short_hq": [
+  "Commissioner (HQ)",
+  "కమిషనర్ (ప్రధాన కార్యాలయం)"
+ ],
+ "cases_sentence": [
+  "Every case in the register for your jurisdiction, newest first. Select a row to open the case.",
+  "మీ పరిధిలో రిజిస్టర్‌లోని ప్రతి కేసు, కొత్తవి ముందు. కేసు తెరవడానికి వరుసను ఎంచుకోండి."
+ ],
+ "all_years": [
+  "All years",
+  "అన్ని సంవత్సరాలు"
+ ],
+ "showing": [
+  "Showing {a} to {b} of {n}, newest first",
+  "{n}లో {a} నుండి {b} వరకు చూపుతోంది, కొత్తవి ముందు"
+ ],
+ "showing_none": [
+  "No case matches these filters.",
+  "ఈ ఫిల్టర్‌లకు సరిపోయే కేసు లేదు."
+ ],
+ "prev": [
+  "Previous",
+  "మునుపటి"
+ ],
+ "next": [
+  "Next",
+  "తదుపరి"
+ ],
+ "page_of": [
+  "Page {a} of {b}",
+  "పేజీ {a} / {b}"
+ ],
+ "clear_filters": [
+  "Clear filters",
+  "ఫిల్టర్‌లు తీసివేయండి"
+ ],
+ "c_vehicle_seized": [
+  "Vehicle seized",
+  "వాహనం స్వాధీనం"
+ ],
+ "case_id_lbl": [
+  "Case ID",
+  "కేసు ID"
+ ],
+ "case_sentence": [
+  "One register case: what the register records, what the officer charged, and the forms u-FIR can pre-fill.",
+  "ఒక రిజిస్టర్ కేసు: రిజిస్టర్‌లో నమోదైనవి, అధికారి నమోదు చేసిన అభియోగం, u-FIR ముందుగా నింపగల ఫారాలు."
+ ],
+ "back_cases": [
+  "Back to the case list",
+  "కేసుల జాబితాకు తిరిగి"
+ ],
+ "back": [
+  "Back",
+  "వెనుకకు"
+ ],
+ "sc_station": [
+  "Station and district",
+  "స్టేషన్, జిల్లా"
+ ],
+ "sc_seizure": [
+  "Seizure",
+  "స్వాధీనం"
+ ],
+ "sc_none": [
+  "None recorded",
+  "నమోదు కాలేదు"
+ ],
+ "sc_vehicles": [
+  "{n} vehicle(s)",
+  "{n} వాహనం(లు)"
+ ],
+ "tab_facts": [
+  "Facts",
+  "వాస్తవాలు"
+ ],
+ "n_facts": [
+  "{n} facts",
+  "{n} వాస్తవాలు"
+ ],
+ "fld_station": [
+  "Station",
+  "స్టేషన్"
+ ],
+ "fld_district": [
+  "District",
+  "జిల్లా"
+ ],
+ "fld_cr_no": [
+  "Cr. No.",
+  "క్రైమ్ నం."
+ ],
+ "fld_date": [
+  "Date",
+  "తేదీ"
+ ],
+ "fld_offence_type": [
+  "Offence type",
+  "నేర రకం"
+ ],
+ "fld_person": [
+  "Person",
+  "వ్యక్తి"
+ ],
+ "fld_place": [
+  "Place",
+  "ప్రదేశం"
+ ],
+ "fld_section": [
+  "Section",
+  "సెక్షన్"
+ ],
+ "fld_seizure": [
+  "Seizure",
+  "స్వాధీనం"
+ ],
+ "fld_vehicle_count": [
+  "Vehicles",
+  "వాహనాలు"
+ ],
+ "fld_vehicle": [
+  "Vehicle",
+  "వాహనం"
+ ],
+ "fld_phone": [
+  "Phone",
+  "ఫోన్"
+ ],
+ "fld_event": [
+  "Event",
+  "ఘటన"
+ ],
+ "src_register_col": [
+  "register column: {c}",
+  "రిజిస్టర్ కాలమ్: {c}"
+ ],
+ "hover_fact": [
+  "Point at a fact to see its source in the register row.",
+  "రిజిస్టర్ వరుసలో మూలాన్ని చూడటానికి వాస్తవంపై కర్సర్ ఉంచండి."
+ ],
+ "lbl_main": [
+  "Main section",
+  "ప్రధాన సెక్షన్"
+ ],
+ "lbl_conditional": [
+  "Conditional",
+  "షరతులతో"
+ ],
+ "lbl_procedure": [
+  "Procedure",
+  "ప్రక్రియ"
+ ],
+ "lbl_penalty": [
+  "Penalty",
+  "శిక్ష"
+ ],
+ "lbl_prohibition": [
+  "Prohibition",
+  "నిషేధం"
+ ],
+ "lbl_confiscation": [
+  "Confiscation",
+  "జప్తు"
+ ],
+ "lbl_general": [
+  "General",
+  "సాధారణ"
+ ],
+ "close": [
+  "Close",
+  "మూసివేయండి"
+ ],
+ "pseudo_id": [
+  "Pseudonymised ID",
+  "మారుపేరు ID"
+ ],
+ "r_accused": [
+  "Accused",
+  "నిందితుడు"
+ ],
+ "r_witness": [
+  "Witness",
+  "సాక్షి"
+ ],
+ "r_officer": [
+  "Officer",
+  "అధికారి"
+ ],
+ "r_complainant": [
+  "Complainant",
+  "ఫిర్యాదుదారు"
+ ],
+ "r_disclosed_associate": [
+  "Named in a disclosure",
+  "వెల్లడించిన సహచరుడు"
+ ],
+ "no_persons": [
+  "No person is recorded for this case.",
+  "ఈ కేసుకు వ్యక్తి నమోదు కాలేదు."
+ ],
+ "no_forms": [
+  "No Department form can be pre-filled for this case.",
+  "ఈ కేసుకు ముందుగా నింపగల శాఖ ఫారం లేదు."
+ ],
+ "gen_failed": [
+  "The form could not be generated.",
+  "ఫారం తయారు కాలేదు."
+ ],
+ "working": [
+  "Working…",
+  "పని జరుగుతోంది…"
+ ],
+ "month_tip": [
+  "{m}: {n}",
+  "{m}: {n}"
+ ],
+ "full_title": [
+  "Signed in as",
+  "లాగిన్ అయినవారు"
+ ]
 }

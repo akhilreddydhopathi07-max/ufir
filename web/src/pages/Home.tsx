@@ -1,20 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ApiError, get, type Restricted, type Summary, type SummaryRow } from "../api";
+import type { Summary, SummaryRow } from "../api";
 import { Icon } from "../Icon";
 import { date, num } from "../i18n";
 import { PageHead } from "../Shell";
 import { useApp } from "../state";
+import { RestrictedBox, ScopeFilters, offenceMark, useRead, type Loaded } from "../ui";
 
 type Measure = "cases" | "litres" | "kgs" | "vehicles" | "arrested";
 const LABEL: Record<Measure, string> = { cases: "kpi_cases", litres: "kpi_litres", kgs: "kpi_kg", vehicles: "kpi_vehicles", arrested: "m_arrested" };
-
-// Shape and colour per offence type, as in v2 (src/ui/style.py OFFENCE): the shape carries the meaning, colour only repeats it.
-const OFFENCE: Record<string, [string, string]> = {
-  "Illicitly Distilled - Liquor": ["#B42318", "●"], "Fermented Jaggery Wash": ["#B54708", "■"], "Duty Paid - Liquor": ["#175CD3", "◆"], "Duty Paid - Beer": ["#175CD3", "◆"],
-  "Public Consumption": ["#475467", "▲"], "Non-Duty Paid - Liquor": ["#6941C6", "▼"], "Non-Duty Paid - Beer": ["#6941C6", "▼"], "Dry Ganja": ["#067647", "✚"],
-  "Narcotics Drugs & Psychotropic Substances": ["#067647", "✚"],
-};
 
 function Spark({ values }: { values: number[] }) {
   if (values.length < 2) return null;
@@ -27,48 +21,55 @@ function Spark({ values }: { values: number[] }) {
   );
 }
 
-type Loaded<T> = { data: T | null; restricted: Restricted | null; failed: boolean; off: boolean };
-const EMPTY = { data: null, restricted: null, failed: false, off: false };
-
-/** One scoped read. 403 with the stub -> restricted; 404 (feature switched off) or 503 (lists not built) -> off; anything else -> failed. */
-function useRead<T>(path: string | null, params: Record<string, string | null>): Loaded<T> {
-  const { session } = useApp();
-  const [s, setS] = useState<Loaded<T>>(EMPTY);
-  const key = path + "|" + JSON.stringify(params) + "|" + session?.user_id;
+/** One bar per month. The month and the count show above a bar on hover or keyboard focus; the axis labels as many months as fit. */
+function MonthBars({ rows, measure }: { rows: SummaryRow[]; measure: Measure }) {
+  const { lang, t } = useApp();
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(800);
+  const [picked, setPicked] = useState<string | null>(null);
   useEffect(() => {
-    setS(EMPTY);
-    if (!path || !session) return;
-    let live = true;
-    get<T>(path, session, params)
-      .then((data) => live && setS({ ...EMPTY, data }))
-      .catch((e) => {
-        if (!live) return;
-        const r = e instanceof ApiError ? e.restricted : null;
-        const off = e instanceof ApiError && (e.status === 404 || e.status === 503);
-        setS({ data: null, restricted: r, failed: !r && !off, off });
-      });
-    return () => { live = false; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-  return s;
-}
-
-export function RestrictedBox({ r }: { r: Restricted }) {
-  const { t, lang } = useApp();
-  return <div className="restricted" role="alert">⛔ {t("restricted")} — {lang === "te" && r.message_te ? r.message_te : r.message}</div>;
+    const el = box.current;
+    if (!el) return;
+    setWidth(el.clientWidth);
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const max = Math.max(...rows.map((r) => r[measure]), 1);
+  const every = Math.max(1, Math.ceil(rows.length / Math.max(2, Math.floor(width / 96))));     // about 96 px per label
+  const last = rows.length - 1;
+  const labelled = (i: number) => i === last || (i % every === 0 && last - i >= every);
+  return (
+    <div ref={box} onMouseLeave={() => setPicked(null)}>
+      <div className="bars">
+        {rows.map((r, i) => {
+          const tip = t("month_tip", { m: date(lang, r.key), n: num(r[measure]) });
+          const on = picked === r.key;
+          return (
+            <div key={r.key} className="barcol">
+              {on && <span className={"tip" + (i < rows.length / 6 ? " l" : i > (rows.length * 5) / 6 ? " r" : "")} role="tooltip">{tip}</span>}
+              <button type="button" aria-pressed={on} aria-label={tip} style={{ height: `${Math.max((r[measure] / max) * 100, r[measure] ? 1.5 : 0)}%` }}
+                onMouseEnter={() => setPicked(r.key)} onFocus={() => setPicked(r.key)} onBlur={() => setPicked(null)} onClick={() => setPicked(r.key)} />
+            </div>
+          );
+        })}
+      </div>
+      <div className="bars-x" aria-hidden="true">
+        {rows.map((r, i) => <div key={r.key} className="barcol">{labelled(i) && <span>{date(lang, r.key)}</span>}</div>)}
+      </div>
+    </div>
+  );
 }
 
 export default function Home() {
-  const { t, lang, session, stations, status, store } = useApp();
+  const { t, lang, session, status, store } = useApp();
   const role = session?.role;
   const [district, setDistrict] = useState<string | null>(null);
   const [station, setStation] = useState<string | null>(null);
   const [measure, setMeasure] = useState<Measure>("cases");
-  const [picked, setPicked] = useState<string | null>(null);
-  useEffect(() => { setDistrict(null); setStation(null); setPicked(null); }, [session?.user_id]);
+  useEffect(() => { setDistrict(null); setStation(null); }, [session?.user_id]);
 
-  const districts = useMemo(() => Array.from(new Set(stations.map((s) => s.district).filter(Boolean) as string[])).sort(), [stations]);
-  const stationChoices = stations.filter((s) => !district || s.district === district);
   // As v2: an SI's reads are already limited to the own station; a district is passed only by HQ and only when no station is chosen.
   const params = { station: role !== "SI" ? station : null, district: role === "HQ" && !station ? district : null };
   const reg = store?.kind === "register";
@@ -81,13 +82,12 @@ export default function Home() {
   const quantity = useRead<{ rows: unknown[] }>(on("quantity") ? "/review/quantity" : null, params);
   const substance = useRead<{ rows: unknown[] }>(on("substance") ? "/review/substance" : null, params);
 
-  const head = <PageHead crumbs={[t("nav_home")]} title={t("nav_home")} sentence={t("home_sentence")} />;
   const rows: SummaryRow[] = useMemo(() => [...(byMonth.data?.rows || [])].sort((a, b) => a.key.localeCompare(b.key)), [byMonth.data]);
+  const head = <PageHead crumbs={[t("nav_home")]} title={t("nav_home")} sentence={t("home_sentence")} />;
   if (store && !reg) return <div className="fade">{head}<div className="alert">{t("v3_register_only")}</div></div>;
+
   const tot = byMonth.data?.total;
   const series = (m: Measure) => rows.map((r) => r[m]);
-  const max = Math.max(...series(measure), 1);
-  const shown = rows.find((r) => r.key === picked) || null;
   const off = [...(byOffence.data?.rows || [])].sort((a, b) => b[measure] - a[measure]);
   const offMax = Math.max(...off.map((r) => r[measure]), 1);
   const mLabel = t(LABEL[measure]);
@@ -110,23 +110,7 @@ export default function Home() {
   return (
     <div className="fade">
       {head}
-      {role !== "SI" && stations.length > 0 && (
-        <div className="filters" role="group" aria-label={t("scope")}>
-          {role === "HQ" && (
-            <>
-              <button type="button" className="chip" aria-pressed={!district} onClick={() => { setDistrict(null); setStation(null); }}>{t("f_all_districts")}</button>
-              {districts.map((d) => (
-                <button key={d} type="button" className="chip" aria-pressed={district === d} onClick={() => { setDistrict(d); setStation(null); }}>{d}</button>
-              ))}
-            </>
-          )}
-          <label className="sr" htmlFor="f-station">{t("station")}</label>
-          <select id="f-station" className="select" value={station || ""} onChange={(e) => setStation(e.target.value || null)}>
-            <option value="">{t("f_all_stations")}</option>
-            {stationChoices.map((s) => <option key={s.code} value={s.code}>{s.station}</option>)}
-          </select>
-        </div>
-      )}
+      <ScopeFilters district={district} station={station} onChange={(d, s) => { setDistrict(d); setStation(s); }} />
 
       {byMonth.restricted && <RestrictedBox r={byMonth.restricted} />}
       {byMonth.failed && <div className="alert" role="alert">{t("load_failed")}</div>}
@@ -136,8 +120,7 @@ export default function Home() {
         <>
           <div className="tiles">
             {tiles.map(([m, label, value]) => (
-              <button key={m} type="button" className="card tile" aria-pressed={measure === m} onClick={() => { setMeasure(m); setPicked(null); }}
-                title={t("tile_show", { m: t(LABEL[m]) })}>
+              <button key={m} type="button" className="card tile" aria-pressed={measure === m} onClick={() => setMeasure(m)} title={t("tile_show", { m: t(LABEL[m]) })}>
                 <span className="k">{label}</span>
                 <span className="v">{value}</span>
                 <span className="s"><Spark values={series(m)} /> {t("per_month")}</span>
@@ -149,17 +132,7 @@ export default function Home() {
             <section className="card panel" aria-label={t("chart_month", { m: mLabel })}>
               <h2>{t("chart_month", { m: mLabel })}</h2>
               <div className="sub">{rows.length ? t("period", { a: date(lang, rows[0].key), b: date(lang, rows[rows.length - 1].key) }) : t("no_rows")}</div>
-              <div className="readout" aria-live="polite">{shown ? `${date(lang, shown.key)}: ${num(shown[measure])}` : " "}</div>
-              <div className="bars">
-                {rows.map((r) => (
-                  <button key={r.key} type="button" aria-pressed={picked === r.key} style={{ height: `${Math.max((r[measure] / max) * 100, r[measure] ? 1.5 : 0)}%` }}
-                    title={`${date(lang, r.key)}: ${num(r[measure])}`} aria-label={`${date(lang, r.key)}: ${num(r[measure])}`}
-                    onMouseEnter={() => setPicked(r.key)} onFocus={() => setPicked(r.key)} onClick={() => setPicked(r.key)} />
-                ))}
-              </div>
-              {rows.length > 0 && (
-                <div className="bars-x"><span>{date(lang, rows[0].key)}</span>{rows.length > 2 && <span>{date(lang, rows[Math.floor(rows.length / 2)].key)}</span>}<span>{date(lang, rows[rows.length - 1].key)}</span></div>
-              )}
+              <MonthBars rows={rows} measure={measure} />
             </section>
             <section className="card panel" aria-label={t("chart_offence", { m: mLabel })}>
               <h2>{t("chart_offence", { m: mLabel })}</h2>
@@ -168,10 +141,10 @@ export default function Home() {
               {off.length === 0 && byOffence.data && <p className="note">{t("no_rows")}</p>}
               <div className="offence">
                 {off.map((r) => {
-                  const [c, sym] = OFFENCE[r.key] || ["#475467", "◼"];
+                  const [c, sym] = offenceMark(r.key);
                   return (
                     <div key={r.key} style={{ display: "contents" }}>
-                      <div className="name"><span style={{ color: c }} aria-hidden="true">{sym}</span><span title={r.key}>{r.key}</span></div>
+                      <div className="name"><span className="sym" style={{ background: c }} aria-hidden="true">{sym}</span><span title={r.key}>{r.key}</span></div>
                       <div className="n">{num(r[measure])}</div>
                       <div className="track"><i style={{ width: `${(r[measure] / offMax) * 100}%` }} /></div>
                     </div>

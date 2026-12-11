@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Icon, Logo } from "./Icon";
 import { roleLabel } from "./i18n";
 import { LangSwitch, StoreBadge, ThemeSwitch } from "./Login";
@@ -21,8 +21,14 @@ export function useScope(): { role: string; scope: string; line: string } {
 function Item({ item }: { item: NavItem }) {
   const { t } = useApp();
   const label = t(item.label);
+  const ref = useRef<HTMLAnchorElement>(null);
+  const loc = useLocation();
+  useEffect(() => {
+    const el = ref.current;
+    if (el && el.classList.contains("active") && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
+  }, [loc.pathname]);
   return (
-    <NavLink to={item.path} end={item.path === "/"} className={({ isActive }) => "navitem" + (isActive ? " active" : "")} title={label}>
+    <NavLink ref={ref} to={item.path} end={item.path === "/"} className={({ isActive }) => "navitem" + (isActive ? " active" : "")} title={label}>
       <Icon name={item.icon} />
       <span>{label}</span>
     </NavLink>
@@ -31,7 +37,7 @@ function Item({ item }: { item: NavItem }) {
 
 function Profile() {
   const { session, signOut, t } = useApp();
-  const { line } = useScope();
+  const { line, role, scope } = useScope();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -46,9 +52,9 @@ function Profile() {
   if (!session) return null;
   return (
     <div className="profile" ref={ref}>
-      <button type="button" aria-haspopup="true" aria-expanded={open} aria-label={t("profile")} onClick={() => setOpen(!open)}>
+      <button type="button" aria-haspopup="true" aria-expanded={open} aria-label={`${t("profile")}: ${session.title}`} title={session.title} onClick={() => setOpen(!open)}>
         <span className="avatar"><Icon name="user" /></span>
-        <span className="who"><b>{session.title}</b><span>{line}</span></span>
+        <span className="who"><b>{role}</b><span>{scope}</span></span>
       </button>
       {open && (
         <div className="card menu fade">
@@ -66,6 +72,8 @@ export default function Shell({ children }: { children: ReactNode }) {
   const nav = useNavigate();
   const [min, setMin] = useState(() => { try { return window.localStorage.getItem("ufir.sidebar") === "min"; } catch { return false; } });
   const [q, setQ] = useState("");
+  const loc = useLocation();
+  useEffect(() => { if (loc.pathname === "/cases") setQ(new URLSearchParams(loc.search).get("q") || ""); }, [loc.pathname, loc.search]);
   const role = session?.role || "";
   const on = status ? status.features_on : null;
   const pin = (m: boolean) => { setMin(m); try { window.localStorage.setItem("ufir.sidebar", m ? "min" : "pinned"); } catch { /* not kept */ } };
@@ -120,7 +128,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-export function PageHead({ crumbs, title, sentence }: { crumbs: string[]; title: string; sentence: string }) {
+export function PageHead({ crumbs, title, sentence, crumbLinks }: { crumbs: string[]; title: string; sentence: string; crumbLinks?: (string | null)[] }) {
   const { t } = useApp();
   const { line } = useScope();
   return (
@@ -129,7 +137,7 @@ export function PageHead({ crumbs, title, sentence }: { crumbs: string[]; title:
         {crumbs.map((c, i) => (
           <span key={i} style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
             {i > 0 && <Icon name="chevron" size={16} />}
-            {i === 0 && crumbs.length > 1 ? <Link to="/">{c}</Link> : <span aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c}</span>}
+            {i < crumbs.length - 1 && (i === 0 || (crumbLinks && crumbLinks[i])) ? <Link to={(crumbLinks && crumbLinks[i]) || "/"}>{c}</Link> : <span aria-current={i === crumbs.length - 1 ? "page" : undefined}>{c}</span>}
           </span>
         ))}
       </nav>

@@ -46,3 +46,24 @@ export type SummaryRow = { key: string; cases: number; litres: number; kgs: numb
 export type Summary = { group_by: string; rows: SummaryRow[]; total: Omit<SummaryRow, "key" | "first" | "last">; stations_in_scope: number };
 export type Status = { ok: boolean; reason?: string | null; as_of?: string | null; features_on: string[] };
 export type Me = { user_id: string; role: string; jurisdiction: string; stations: string[]; district: string | null };
+
+export type Generated = { url: string; filename: string; seq: number | null; layout: string | null; forms: number | null };
+
+/** A logged action (a generated form or case file). One POST writes exactly one audit entry in the service; never called on page load. */
+export async function post(path: string, s: Session | null, params?: Record<string, string | number | null | undefined>): Promise<Generated> {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params || {})) if (v !== null && v !== undefined && v !== "") q.set(k, String(v));
+  const r = await fetch(path + (q.toString() ? "?" + q.toString() : ""), { method: "POST", headers: headers(s) });
+  if (!r.ok) {
+    let body: unknown = null;
+    try { body = await r.json(); } catch { body = null; }
+    throw new ApiError(r.status, body);
+  }
+  const blob = await r.blob();
+  const cd = r.headers.get("Content-Disposition") || "";
+  const m = /filename="([^"]+)"/.exec(cd);
+  const n = (h: string) => (r.headers.get(h) ? Number(r.headers.get(h)) : null);
+  return { url: URL.createObjectURL(blob), filename: m ? m[1] : "download", seq: n("X-Audit-Seq"), layout: r.headers.get("X-Layout"), forms: n("X-Forms") };
+}
+
+export type CaseRow = { case_id: string; station: string; district: string; cr_no: string; fir_date: string; station_code: string; n_accused: number | null; vehicle: boolean; nature: string | null };
