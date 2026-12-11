@@ -99,11 +99,11 @@ export default function Home() {
   const cards = [
     on("pending") && { key: "pending", icon: "clock", to: "/review/pending-arrests", title: t("ck_pending"), read: pending, n: pending.data?.rows.length, unit: t("nr_cases"),
       sub: pending.data ? t("nr_pending_sub", { n: num(named), p: num(pending.data.rows.length - named) }) : "", how: t("pd_note") },
-    on("spikes") && { key: "spikes", icon: "bell", to: "/patterns/spike-alerts", title: t("pt_spikes"), read: spikes, n: spikes.data?.current.length, unit: t("nr_alerts"),
+    on("spikes") && { key: "spikes", icon: "bell", to: "/patterns/spikes", title: t("pt_spikes"), read: spikes, n: spikes.data?.current.length, unit: t("nr_alerts"),
       sub: t("nr_spikes_sub"), how: spikes.data ? t("sp_note", { w: spikes.data.window, b: spikes.data.base }) : "" },
-    on("quantity") && { key: "quantity", icon: "scale", to: "/review/quantity-check", title: t("ck_quantity"), read: quantity, n: quantity.data?.rows.length, unit: t("nr_cases"),
+    on("quantity") && { key: "quantity", icon: "scale", to: "/review/quantity", title: t("ck_quantity"), read: quantity, n: quantity.data?.rows.length, unit: t("nr_cases"),
       sub: t("nr_quantity_sub"), how: t("qt_note") },
-    on("substance") && { key: "substance", icon: "flask", to: "/review/substance-check", title: t("ck_substance"), read: substance, n: substance.data?.rows.length, unit: t("nr_cases"),
+    on("substance") && { key: "substance", icon: "flask", to: "/review/substance", title: t("ck_substance"), read: substance, n: substance.data?.rows.length, unit: t("nr_cases"),
       sub: t("nr_substance_sub"), how: t("sb_note") },
   ].filter(Boolean) as { key: string; icon: string; to: string; title: string; read: Loaded<unknown>; n?: number; unit: string; sub: string; how: string }[];
 

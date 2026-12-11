@@ -25,15 +25,22 @@ type Tab = (typeof TABS)[number];
 const TAB_ALIAS: Record<string, Tab> = { evidence: "facts", facts: "facts", summary: "summary", legal: "sections", sections: "sections", persons: "persons", draft: "forms", forms: "forms" };
 const SKIP = new Set(["lat", "lon", "role", "event_type", "placeholder_id", "pseudonymised_id", "class", "family", "status", "rules", "quantity", "item"]);
 
+/** A date in a fact's value ("2026-09-01" or "01-09-2026" as the register writes it) shown as "1 Sep 2026"; anything else unchanged. */
+function asDate(lang: "en" | "te", x: string): string {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(x)) return date(lang, x);
+  const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(x);
+  return m ? date(lang, `${m[3]}-${m[2]}-${m[1]}`) : x;
+}
+
 function useFactValue() {
-  const { t } = useApp();
+  const { t, lang } = useApp();
   // As v2's _fact_value: the stored values of a fact, joined, without the internal keys.
   return (f: Fact): string => {
     const v = f.value && typeof f.value === "object" && !Array.isArray(f.value) ? f.value : { value: f.value };
     const keep: string[] = [];
     for (const [k, x] of Object.entries(v)) {
       if (SKIP.has(k) || x === null || x === undefined || x === "" || (Array.isArray(x) && !x.length) || (typeof x === "object" && !Array.isArray(x) && !Object.keys(x as object).length)) continue;
-      keep.push(typeof x === "boolean" ? t(x ? "yes" : "ckl_no") : typeof x === "object" ? JSON.stringify(x) : String(x));
+      keep.push(typeof x === "boolean" ? t(x ? "yes" : "ckl_no") : typeof x === "object" ? JSON.stringify(x) : asDate(lang, String(x)));
     }
     return keep.join(" · ").slice(0, 220);
   };
@@ -62,7 +69,13 @@ function FactsTab({ c, facts }: { c: CaseData; facts: Fact[] }) {
   const [hot, setHot] = useState<string | null>(null);
   const value = useFactValue();
   const fld = (f: string) => (t("fld_" + f) !== "fld_" + f ? t("fld_" + f) : f.replace(/_/g, " "));
-  const src = (r: string | null) => (r && r.startsWith("register:") ? t("src_register_col", { c: r.slice(9) }) : r || "—");
+  // "Station and district column", with the stored rule name ("register column: station_district") on hover
+  const src = (r: string | null) => {
+    if (!r || !r.startsWith("register:")) return <>{r || "—"}</>;
+    const k = "col_" + r.slice(9);
+    const raw = t("src_register_col", { c: r.slice(9) });
+    return <span title={raw}>{t(k) !== k ? t(k) : raw}</span>;
+  };
   return (
     <div className="cols">
       <div>
@@ -211,7 +224,8 @@ export default function Case() {
   const loc = useLocation();
   const [sp, setSp] = useSearchParams();
   const tab: Tab = TAB_ALIAS[sp.get("tab") || ""] || "facts";
-  const from = (loc.state as { from?: string } | null)?.from || "/cases";
+  const st = (loc.state as { from?: string; fromLabel?: string } | null) || {};
+  const from = st.from || "/cases";
   const here = loc.pathname + loc.search;
 
   const c = useRead<CaseData>("/cases/" + encodeURIComponent(caseId), { lang });
@@ -219,7 +233,7 @@ export default function Case() {
   const facts = useRead<{ facts: Fact[] }>(ok ? `/cases/${encodeURIComponent(caseId)}/facts` : null);
   const legal = useRead<Legal>(ok ? `/cases/${encodeURIComponent(caseId)}/legal` : null);
 
-  const back = <Link className="backlink" to={from}>‹ {from.startsWith("/cases") && !from.startsWith("/cases/") ? t("back_cases") : t("back")}</Link>;
+  const back = <Link className="backlink" to={from}>‹ {st.fromLabel ? t("back_to_page", { x: st.fromLabel }) : from.startsWith("/cases") && !from.startsWith("/cases/") ? t("back_cases") : t("back")}</Link>;
   const crumbs = [t("nav_home"), t("nav_cases")];
   const links = [null, "/cases"];
   if (c.restricted) {

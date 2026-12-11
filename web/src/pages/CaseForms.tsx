@@ -2,7 +2,7 @@ import { useState } from "react";
 import { post, type Generated } from "../api";
 import { num } from "../i18n";
 import { useApp } from "../state";
-import { Dialog, RestrictedBox, useRead } from "../ui";
+import { Dialog, RestrictedBox, splitFirst, useRead } from "../ui";
 
 type Field = { key: string; label: string; value: string | null; source: string | null; status: "filled" | "blank" | "never" };
 type Preview = { title: string; fields: Field[]; notes?: string[]; counts: { fields: number; filled: number; blank: number; never: number }; error?: string };
@@ -124,8 +124,11 @@ export default function CaseForms({ caseId }: { caseId: string }) {
         <>
           <hr className="divider" />
           <div className="h3">{t("f20_head")}</div>
-          <p className="note" style={{ marginBottom: 12 }}>{t("f20_note2")}</p>
+          <p className="note" style={{ marginBottom: 12 }}>{splitFirst(t("f20_note2"))[0]}</p>
           <div className="formgrid">{more.map((f) => <FormCard key={f.form} caseId={caseId} f={f} onPreview={(form, idx) => setOpen({ form, idx })} />)}</div>
+          {splitFirst(t("f20_note2"))[1] && (
+            <details className="read"><summary>{t("how_to_read")}</summary><p style={{ marginTop: 8 }}>{splitFirst(t("f20_note2"))[1]}</p></details>
+          )}
         </>
       )}
       {on("case_file") && (
@@ -153,7 +156,7 @@ export default function CaseForms({ caseId }: { caseId: string }) {
                 {rows.map((r, i) => (
                   <tr key={i}>
                     <td>{title(r.form)}{r.accused ? ` — A-${r.accused_index} ${r.accused}` : ""}</td>
-                    <td>{r.applies ? t("yes") : t("ckl_no") + (WHY[r.why_not] ? ": " + t(WHY[r.why_not]) : "")}</td>
+                    <td>{r.applies ? t("yes") : <>{t("ckl_no")}{WHY[r.why_not] && <span className="under">{t(WHY[r.why_not])}</span>}</>}</td>
                     <td className="num">{r.counts ? num(r.counts.filled) : ""}</td><td className="num">{r.counts ? num(r.counts.blank) : ""}</td><td className="num">{r.counts ? num(r.counts.never) : ""}</td>
                     <td>{gen(r)}</td>
                   </tr>

@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Icon, Logo } from "./Icon";
 import { roleLabel } from "./i18n";
 import { LangSwitch, StoreBadge, ThemeSwitch } from "./Login";
-import { GROUPS, HOME, visible, type NavItem } from "./nav";
+import { GROUPS, HOME, groupOf, visible, type NavItem } from "./nav";
 import { useApp } from "./state";
 
 /** "All 14 stations" for HQ, "<district> district" for a district officer, the station's name for an SI: as v2 shows it. */
@@ -73,6 +73,13 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [min, setMin] = useState(() => { try { return window.localStorage.getItem("ufir.sidebar") === "min"; } catch { return false; } });
   const [q, setQ] = useState("");
   const loc = useLocation();
+  // Sidebar groups: open or closed per browser; the group holding the current page opens when you arrive on it.
+  const [open, setOpen] = useState<Set<string>>(() => { try { return new Set(JSON.parse(window.localStorage.getItem("ufir.groups") || "[]")); } catch { return new Set(); } });
+  const keep = (n: Set<string>) => { setOpen(n); try { window.localStorage.setItem("ufir.groups", JSON.stringify([...n])); } catch { /* not kept */ } };
+  const toggle = (k: string) => { const n = new Set(open); if (n.has(k)) n.delete(k); else n.add(k); keep(n); };
+  const cur = groupOf(loc.pathname);
+  // Arriving in another group opens that group and closes the others; within a group, your own toggles stand (and are kept per browser).
+  useEffect(() => { if (cur && !(open.size === 1 && open.has(cur))) keep(new Set([cur])); }, [cur]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (loc.pathname === "/cases") setQ(new URLSearchParams(loc.search).get("q") || ""); }, [loc.pathname, loc.search]);
   const role = session?.role || "";
   const on = status ? status.features_on : null;
@@ -100,15 +107,19 @@ export default function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <aside className="sidebar card">
+        <div className="navtop"><Item item={HOME} /></div>
         <nav aria-label={t("menu")}>
-          <Item item={HOME} />
           {GROUPS.map((g) => {
             const items = g.items.filter((i) => visible(i, role, on));
             if (!items.length) return null;
+            const isOpen = min || open.has(g.key);
+            const id = "grp-" + g.key;
             return (
-              <div key={g.key} role="group" aria-label={t(g.label)}>
-                <div className="group">{t(g.label)}</div>
-                {items.map((i) => <Item key={i.key} item={i} />)}
+              <div key={g.key} className={"navgroup" + (isOpen ? " open" : "")}>
+                <button type="button" className="group" aria-expanded={isOpen} aria-controls={id} onClick={() => toggle(g.key)} title={t(g.label)}>
+                  <span>{t(g.label)}</span><Icon name="down" size={18} />
+                </button>
+                <div id={id} role="group" aria-label={t(g.label)} hidden={!isOpen}>{items.map((i) => <Item key={i.key} item={i} />)}</div>
               </div>
             );
           })}

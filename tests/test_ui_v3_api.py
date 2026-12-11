@@ -161,3 +161,74 @@ def test_viewing_writes_nothing_and_generating_writes_exactly_one_entry(reg, api
     assert _head(reg) == h0 + 2 and int(z.headers["X-Audit-Seq"]) == h0 + 2      # ONE entry for the whole batch
     ck = api.get(f"/cases/{mine}/checklist", headers=ELR).json()
     assert ck.get("case_file_seq") == h0 + 2 and _head(reg) == h0 + 2
+
+
+# ------------------------------------------------------------------------------------------------ stage 3: review lists and patterns
+LIST_READS = ["/review/pending-arrests", "/review/no-accused", "/review/repeat-accused", "/review/quantity", "/review/substance", "/review/shared-coordinates",
+              "/review/shared-coordinates?heavy_only=true", "/review/register-health", "/charging/unusual", "/patterns/where-next?limit=200",
+              "/patterns/where-next?kind=cell&limit=200", "/patterns/belts", "/patterns/movement", "/patterns/words/brand", "/patterns/words/hazard", "/patterns/spikes"]
+
+
+def _case_ids(body) -> set:
+    """Every case ID anywhere in a response."""
+    out = set()
+    if isinstance(body, dict):
+        for k, v in body.items():
+            if k in ("case_id",) and isinstance(v, str):
+                out.add(v)
+            elif k in ("case_ids", "cases") and isinstance(v, list) and all(isinstance(x, str) for x in v):
+                out |= set(v)
+            else:
+                out |= _case_ids(v)
+    elif isinstance(body, list):
+        for x in body:
+            out |= _case_ids(x)
+    return out
+
+
+def test_stage3_reads_write_nothing_and_an_si_sees_only_the_own_station(reg, api):  # noqa: F811
+    h0 = _head(reg)
+    theirs = [c for c in reg["ids"].values() if c.startswith("NZD_")]
+    mine = [c for c in reg["ids"].values() if c.startswith("ELR_")]
+    for url in LIST_READS + ["/stations", "/hotspots/ranked", "/review/notes", "/export-lists", "/patterns/groups", "/insights/status"]:
+        r = api.get(url, headers=ELR)
+        assert r.status_code == 200, url
+        assert not (_case_ids(r.json()) - set(mine)), url                    # no other station's case anywhere in the answer
+        body = {k: v for k, v in r.json().items() if k != "districts"}       # /patterns/spikes carries the station-to-district map, no case data
+        assert "NZD" not in str(body) and "Nuzvid" not in str(body), url
+        if "?" not in url and url.startswith(("/review/", "/patterns/", "/charging/")) and url != "/review/notes" and url != "/patterns/groups":
+            s = api.get(url, params={"station": "NZD"}, headers=ELR)          # asking for another station by name: the stub only
+            assert s.status_code == 403 and set(s.json()) <= STUB, url
+    assert [x["code"] for x in api.get("/stations", headers=ELR).json()["stations"]] == ["ELR"]
+    assert api.get("/case-refs", params={"ids": ",".join(theirs)}, headers=ELR).json() == {"cases": []}
+    got = api.get("/case-refs", params={"ids": ",".join(mine + theirs)}, headers=ELR).json()["cases"]
+    assert {x["case_id"] for x in got} == set(mine) and [x["date"] for x in got] == sorted((x["date"] for x in got), reverse=True)
+    assert api.get("/case-refs", params={"ids": ",".join(["X"] * 201)}, headers=ELR).status_code == 422
+    for c in theirs:
+        r = api.get(f"/cases/{c}/description", headers=ELR)
+        assert r.status_code == 403 and set(r.json()) <= STUB and "seized" not in r.text
+        r = api.get("/patterns/spikes/cases", params={"station": "NZD", "nature": "Illicitly Distilled - Liquor", "end": "2026-09-30"}, headers=ELR)
+        assert r.status_code == 403
+    flagged = api.get("/review/quantity", headers=ELR).json()["rows"][0]["case_id"]
+    assert api.get(f"/cases/{flagged}/description", headers=ELR).json()["text"]          # the stored description of a flagged case
+    assert api.get("/patterns/unit-yield", headers=ELR).status_code == 403                 # HQ only
+    assert "unit_yield" not in {x["name"] for x in api.get("/export-lists", headers=ELR).json()["lists"]}
+    assert "unit_yield" in {x["name"] for x in api.get("/export-lists", headers=HQ).json()["lists"]}
+    assert api.get("/patterns/words/source", headers=HQ).status_code == 404               # switched off stays off
+    for c in api.get("/hotspots/ranked", headers=ELR).json()["clusters"]:
+        assert set(c["stations"]) <= {"ELR"}
+    mv = api.get("/patterns/movement", headers=HQ).json()
+    assert all(f["entries"] >= mv["min_flow"] == 5 for f in mv["flows"])               # a route under 5 entries never reaches the page
+    assert _head(reg) == h0                                                              # viewing writes nothing
+
+
+def test_stage3_an_export_writes_exactly_one_entry(reg, api):  # noqa: F811
+    h0 = _head(reg)
+    r = api.post("/exports/pending", params={"format": "csv"}, headers=ELR)
+    assert r.status_code == 200 and int(r.headers["X-Audit-Seq"]) == h0 + 1 and _head(reg) == h0 + 1
+    assert int(r.headers["X-Rows"]) == len(api.get("/lists/pending", headers=ELR).json()["rows"])
+    assert "NZD" not in r.content.decode("utf-8-sig")
+    x = api.post("/exports/movement", params={"format": "xlsx"}, headers=HQ)
+    assert x.status_code == 200 and x.content[:2] == b"PK" and _head(reg) == h0 + 2
+    refused = api.post("/exports/pending", params={"format": "csv", "station": "NZD"}, headers=ELR)
+    assert refused.status_code == 403 and _head(reg) == h0 + 2                            # a refused export writes nothing

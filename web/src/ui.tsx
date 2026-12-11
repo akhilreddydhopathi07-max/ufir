@@ -109,3 +109,28 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
     </div>
   );
 }
+
+/** A v2 note split after its first sentence: [first sentence, the rest], word for word (". " in English and Telugu alike). */
+export function splitFirst(s: string): [string, string] {
+  const i = s.indexOf(". ");
+  return i < 0 ? [s, ""] : [s.slice(0, i + 1), s.slice(i + 2)];
+}
+
+/** Numbers as Python prints a float (81.0, 14.2): the committed test figures are quoted exactly as v2 quotes them. */
+export function pyF(v: number | null | undefined): string {
+  if (v === null || v === undefined) return "—";
+  return Number.isInteger(v) ? v.toFixed(1) : String(v);
+}
+
+/** Python's round() (half to even), for the few figures v2 rounds itself. */
+export function pyRound(v: number, digits = 0): number {
+  const f = 10 ** digits;
+  const x = v * f;
+  const r = Math.round(x);
+  return (Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r) / f;
+}
+
+/** Python's str.title(), which v2 applies to village and area names before showing them. */
+export function pyTitle(s: string): string {
+  return s.replace(/[A-Za-z\u00C0-\u024F]+/g, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+}

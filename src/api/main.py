@@ -282,6 +282,8 @@ def _file(r: dict, key: str, mime: str):
     headers = {"Content-Disposition": f'attachment; filename="{r["filename"]}"', "X-Audit-Seq": str(r.get("audit_seq", ""))}
     if r.get("layout"):
         headers["X-Layout"] = str(r["layout"])               # UI v3: "department" (filled in place) or "rebuilt", as the v2 screen says after generating
+    if key == "data" and r.get("rows") is not None:
+        headers["X-Rows"] = str(r["rows"])                   # UI v3: how many rows an export holds
     if key == "zip" and r.get("forms") is not None:
         headers["X-Forms"] = str(r["forms"])                 # UI v3: how many forms the case file holds
     return Response(content=r[key], media_type=mime, headers=headers)
@@ -549,6 +551,57 @@ def case_list(user: S.User = Depends(current_user)):
         for i in range(0, len(ids), 500):
             nature.update({x["case_id"]: x["nature"] for x in _V().case_refs(user, ids[i:i + 500])})
     return {"total": r["total"], "items": [{**c, "nature": nature.get(c["case_id"])} for c in r["items"]]}
+
+
+# ---- UI v3, stage 3: thin reads over existing scoped functions, for the review-list and pattern pages. None of them writes.
+def _lists_ready():
+    if not S.is_register():
+        raise HTTPException(status_code=400, detail="this endpoint needs the test-data store (UFIR_STORE=demo or testdata)")
+    if not _V().status().get("ok"):
+        raise HTTPException(status_code=503, detail="the review lists are not built for this store: python -m src.insights.build")
+
+
+@app.get("/stations", tags=["ui"], summary="The stations in the caller's scope, with the mean coordinates of their cases (for the offline drawings). Writes nothing")
+def stations_in_scope(user: S.User = Depends(current_user)):
+    j = S._jur()                                             # the same rows v2 draws (src/ui/v2/core.py c_stations)
+    return {"stations": sorted(({"code": c, "station": j[c]["station"], "district": j[c].get("district"), "lat": j[c].get("lat"), "lon": j[c].get("lon")}
+                                for c in user.stations if c in j), key=lambda x: x["station"])}
+
+
+@app.get("/hotspots/ranked", tags=["hotspots"], summary="Ranked hotspots lying wholly inside the caller's stations, as the v2 hotspot screen reads them. Writes nothing")
+def hotspots_ranked(offence: str | None = None, user: S.User = Depends(current_user)):
+    return S.ranked_hotspots(user, offence=offence)
+
+
+@app.get("/case-refs", tags=["review lists"], summary="Cr. No., date, station and offence type for up to 200 case IDs; cases outside the caller's scope are left out. Writes nothing")
+def case_refs(ids: str = Query(..., description="comma-separated case IDs, at most 200"), user: S.User = Depends(current_user)):
+    lst = [x for x in ids.split(",") if x.strip()]
+    if len(lst) > 200:
+        raise HTTPException(status_code=422, detail="at most 200 case IDs per request")
+    _lists_ready()
+    return {"cases": _V().case_refs(user, lst)}
+
+
+@app.get("/cases/{case_id}/description", tags=["review lists"], summary="A case's description as stored when the lists were built (masked). Writes nothing")
+def case_description(case_id: str, user: S.User = Depends(current_user)):
+    if not user.sees(case_id):
+        return JSONResponse(status_code=403, content=S.restricted(S._district_of_case(case_id), user))
+    _lists_ready()
+    return {"case_id": case_id, "text": _V().description(user, case_id)}
+
+
+@app.get("/review/notes", tags=["review lists"], summary="The committed test figures the review screens quote (leads 2026 test, substance hand check). Counts only; writes nothing")
+def review_notes(user: S.User = Depends(current_user)):
+    _lists_ready()
+    return {"leads": _V().leads_scores(), "substance_check": _V().substance_check()}
+
+
+@app.get("/export-lists", tags=["exports"], summary="The lists the caller may export, with their screen titles (HQ-only lists only for HQ). Writes nothing")
+def export_lists(user: S.User = Depends(current_user)):
+    from ..insights import registry
+    from ..reports import lists as L
+    return {"enabled": registry.enabled("exports"),
+            "lists": [{"name": n, "label_key": L.LISTS[n][1], "hq_only": L.LISTS[n][2]} for n in L.names() if user.role == "HQ" or not L.LISTS[n][2]]}
 
 
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"

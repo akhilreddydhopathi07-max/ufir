@@ -470,5 +470,337 @@
  "full_title": [
   "Signed in as",
   "లాగిన్ అయినవారు"
+ ],
+ "col_station_district": [
+  "Station and district column",
+  "స్టేషన్, జిల్లా కాలమ్"
+ ],
+ "col_crime_no_date": [
+  "Crime number and date column",
+  "క్రైమ్ నంబర్, తేదీ కాలమ్"
+ ],
+ "col_place": [
+  "Place of offence column",
+  "నేర స్థలం కాలమ్"
+ ],
+ "col_nature": [
+  "Nature of the crime column",
+  "నేర స్వభావం కాలమ్"
+ ],
+ "col_itemised": [
+  "Itemised seizures column",
+  "అంశాల వారీ స్వాధీనాల కాలమ్"
+ ],
+ "col_section": [
+  "Section of law column",
+  "చట్టం సెక్షన్ కాలమ్"
+ ],
+ "col_vehicles": [
+  "Number of vehicles column",
+  "వాహనాల సంఖ్య కాలమ్"
+ ],
+ "col_arrested": [
+  "Persons arrested column",
+  "అరెస్టు అయినవారి కాలమ్"
+ ],
+ "col_to_arrest": [
+  "Persons to be arrested column",
+  "అరెస్టు చేయాల్సినవారి కాలమ్"
+ ],
+ "grp_open": [
+  "Show {g}",
+  "{g} చూపించు"
+ ],
+ "rows_showing": [
+  "Showing {a} to {b} of {n}",
+  "{n}లో {a} నుండి {b} వరకు"
+ ],
+ "rows_none": [
+  "No rows for this selection.",
+  "ఈ ఎంపికకు వరుసలు లేవు."
+ ],
+ "detail_empty": [
+  "Select a row to see its details here.",
+  "వివరాలు ఇక్కడ చూడటానికి ఒక వరుసను ఎంచుకోండి."
+ ],
+ "open_case": [
+  "Open case",
+  "కేసు తెరవండి"
+ ],
+ "switched_off": [
+  "This screen is switched off.",
+  "ఈ స్క్రీన్ ఆపివేయబడింది."
+ ],
+ "ex_prepared": [
+  "Prepared",
+  "సిద్ధమైంది"
+ ],
+ "tile_filters": [
+  "Show these rows in the table",
+  "ఈ వరుసలను పట్టికలో చూపించు"
+ ],
+ "back_to_page": [
+  "Back to {x}",
+  "{x}కు తిరిగి"
+ ],
+ "s_pending": [
+  "Cases the register marks as having an accused still to be arrested, by how long ago the case was registered.",
+  "అరెస్టు చేయాల్సిన నిందితుడు ఉన్నట్లు రిజిస్టర్ చూపే కేసులు, కేసు నమోదై ఎంత కాలమైందో దాని ప్రకారం."
+ ],
+ "s_leads": [
+  "Cases with no named accused, each with persons from earlier nearby cases of the same offence type.",
+  "నిందితుడి పేరు లేని కేసులు, ప్రతి దానికి సమీపంలోని అదే రకం పాత కేసుల్లోని వ్యక్తులతో."
+ ],
+ "s_habitual": [
+  "Pseudonymised accused who appear in three or more cases within twelve months.",
+  "పన్నెండు నెలల్లో మూడు లేదా అంతకంటే ఎక్కువ కేసుల్లో కనిపించే మారుపేరు నిందితులు."
+ ],
+ "s_quantity": [
+  "Cases where the litres recorded differ from the bottle count and size in the description.",
+  "నమోదైన లీటర్లు వివరణలోని సీసాల సంఖ్య, పరిమాణానికి భిన్నంగా ఉన్న కేసులు."
+ ],
+ "s_substance": [
+  "Cases whose description names a substance that the itemised seizure cell does not list.",
+  "అంశాల వారీ స్వాధీన గడిలో లేని పదార్థాన్ని వివరణలో పేర్కొన్న కేసులు."
+ ],
+ "s_coords": [
+  "Latitude and longitude pairs recorded for several cases.",
+  "అనేక కేసులకు నమోదైన ఒకే అక్షాంశ, రేఖాంశ జతలు."
+ ],
+ "s_charging": [
+  "Cases charged differently from most cases like them, at section level.",
+  "సెక్షన్ స్థాయిలో, తమలాంటి చాలా కేసుల కంటే భిన్నంగా అభియోగం నమోదైన కేసులు."
+ ],
+ "s_health": [
+  "Counts of each register check for every station in your scope.",
+  "మీ పరిధిలోని ప్రతి స్టేషన్‌కు ప్రతి రిజిస్టర్ తనిఖీ సంఖ్యలు."
+ ],
+ "s_hotspots": [
+  "Places with repeated cases of one offence type, ranked, on an offline plot.",
+  "ఒకే నేర రకం కేసులు పదే పదే జరిగిన ప్రదేశాలు, ర్యాంకుతో, ఆఫ్‌లైన్ చిత్రంపై."
+ ],
+ "s_next": [
+  "Villages and map cells ranked for review in the month after the register ends.",
+  "రిజిస్టర్ ముగిసిన తర్వాతి నెలలో సమీక్ష కోసం ర్యాంకు ఇచ్చిన గ్రామాలు, మ్యాప్ గడులు."
+ ],
+ "s_belts": [
+  "Mandals and villages with repeated wash or black-jaggery cases.",
+  "బెల్లం ఊట లేదా నల్ల బెల్లం కేసులు పదే పదే ఉన్న మండలాలు, గ్రామాలు."
+ ],
+ "s_movement": [
+  "Where accused are recorded as living, against where their cases were registered, mandal to mandal.",
+  "నిందితులు నివసిస్తున్నట్లు నమోదైన మండలం, వారి కేసులు నమోదైన మండలం."
+ ],
+ "s_groups": [
+  "Groups of three or more accused linked by being named in the same cases.",
+  "ఒకే కేసుల్లో పేర్లు ఉండటం వల్ల కలిసిన మూడు లేదా అంతకంటే ఎక్కువ నిందితుల సమూహాలు."
+ ],
+ "s_words": [
+  "Brand and hazard words found in the masked case descriptions.",
+  "మరుగుపరచిన కేసు వివరణల్లో కనిపించిన బ్రాండ్, ప్రమాదకర పదాలు."
+ ],
+ "s_units": [
+  "Cases and seizures by the unit that detected them.",
+  "గుర్తించిన యూనిట్ వారీగా కేసులు, స్వాధీనాలు."
+ ],
+ "s_spikes": [
+  "Stations that recorded more cases of one offence type than usual in 28 days.",
+  "28 రోజుల్లో సాధారణం కంటే ఎక్కువ ఒక రకం కేసులు నమోదు చేసిన స్టేషన్లు."
+ ],
+ "t_pending_all": [
+  "Cases with an arrest pending",
+  "అరెస్టు పెండింగ్‌లో ఉన్న కేసులు"
+ ],
+ "t_pending_ph": [
+  "With placeholder IDs only",
+  "ప్లేస్‌హోల్డర్ IDలు మాత్రమే"
+ ],
+ "t_pending_named": [
+  "With a named person",
+  "పేరున్న వ్యక్తితో"
+ ],
+ "t_leads_all": [
+  "Cases with no named accused",
+  "నిందితుడి పేరు లేని కేసులు"
+ ],
+ "t_leads_with": [
+  "With at least one lead",
+  "కనీసం ఒక ఆధారంతో"
+ ],
+ "t_persons": [
+  "Persons",
+  "వ్యక్తులు"
+ ],
+ "t_qty_all": [
+  "Cases where the two differ",
+  "రెండూ భిన్నంగా ఉన్న కేసులు"
+ ],
+ "t_sb_all": [
+  "Cases",
+  "కేసులు"
+ ],
+ "t_co_points": [
+  "Shared points",
+  "ఒకే పాయింట్లు"
+ ],
+ "t_co_cases": [
+  "Cases on them",
+  "వాటిపై కేసులు"
+ ],
+ "t_cp_listed": [
+  "Charged differently",
+  "భిన్నంగా అభియోగం"
+ ],
+ "t_cp_scored": [
+  "Cases compared",
+  "పోల్చిన కేసులు"
+ ],
+ "t_hs_all": [
+  "Hotspots in this selection",
+  "ఈ ఎంపికలో హాట్‌స్పాట్‌లు"
+ ],
+ "t_hs_shown": [
+  "Shown on the plot",
+  "చిత్రంపై చూపినవి"
+ ],
+ "t_nx_v": [
+  "Villages ranked",
+  "ర్యాంకు ఉన్న గ్రామాలు"
+ ],
+ "t_nx_c": [
+  "Map cells ranked",
+  "ర్యాంకు ఉన్న మ్యాప్ గడులు"
+ ],
+ "t_nx_rv": [
+  "Villages recently risen",
+  "ఇటీవల పెరిగిన గ్రామాలు"
+ ],
+ "t_nx_rc": [
+  "Cells recently risen",
+  "ఇటీవల పెరిగిన గడులు"
+ ],
+ "t_bl_now": [
+  "Belts now",
+  "ప్రస్తుత బెల్టులు"
+ ],
+ "t_bl_villages": [
+  "Villages, 12 months",
+  "గ్రామాలు, 12 నెలలు"
+ ],
+ "t_bl_cases26": [
+  "2026 manufacturing cases in the 2025 belts",
+  "2025 బెల్టుల్లో 2026 తయారీ కేసులు"
+ ],
+ "t_bl_litres26": [
+  "2026 wash litres in the 2025 belts",
+  "2025 బెల్టుల్లో 2026 ఊట లీటర్లు"
+ ],
+ "t_mv_entries": [
+  "Accused entries",
+  "నిందితుల నమోదులు"
+ ],
+ "t_mv_moved": [
+  "From a different mandal",
+  "వేరే మండలం నుండి"
+ ],
+ "t_mv_flows": [
+  "Flows shown",
+  "చూపిన ప్రవాహాలు"
+ ],
+ "t_gp": [
+  "Groups of 3 or more",
+  "3 లేదా అంతకంటే ఎక్కువ సమూహాలు"
+ ],
+ "t_wd_brand": [
+  "Cases with a brand word",
+  "బ్రాండ్ పదం ఉన్న కేసులు"
+ ],
+ "t_wd_hazard": [
+  "Cases with a hazard word",
+  "ప్రమాదకర పదం ఉన్న కేసులు"
+ ],
+ "t_sp_now": [
+  "Alerts at the end of the register",
+  "రిజిస్టర్ చివరినాటి హెచ్చరికలు"
+ ],
+ "t_sp_hist": [
+  "Earlier alert starts",
+  "మునుపటి హెచ్చరికల ప్రారంభాలు"
+ ],
+ "pd_bands_head": [
+  "Cases by age",
+  "వయస్సు వారీగా కేసులు"
+ ],
+ "flow_lbl": [
+  "{a} to {b}",
+  "{a} నుండి {b}"
+ ],
+ "plot_title_hs": [
+  "Hotspots, offline plot",
+  "హాట్‌స్పాట్‌లు, ఆఫ్‌లైన్ చిత్రం"
+ ],
+ "plot_hint": [
+  "No map tiles: points are placed by their coordinates. A station name that would overlap another label is shown when you point at its square.",
+  "మ్యాప్ టైల్స్ లేవు: పాయింట్లు వాటి కోఆర్డినేట్‌ల ప్రకారం ఉంచబడ్డాయి. మరో లేబుల్‌పై పడే స్టేషన్ పేరు దాని చతురస్రంపై కర్సర్ ఉంచినప్పుడు కనిపిస్తుంది."
+ ],
+ "station_sq": [
+  "Station",
+  "స్టేషన్"
+ ],
+ "risen_only": [
+  "Only recently risen",
+  "ఇటీవల పెరిగినవి మాత్రమే"
+ ],
+ "wd_pick": [
+  "Select a word to see its cases.",
+  "దాని కేసులు చూడటానికి ఒక పదాన్ని ఎంచుకోండి."
+ ],
+ "hb_prov_none": [
+  "The provision texts are not in the verified index on this computer.",
+  "ఈ కంప్యూటర్‌లోని ధృవీకరించిన సూచికలో నిబంధనల పాఠం లేదు."
+ ],
+ "lead_pick": [
+  "Select a lead to see that person's earlier cases.",
+  "ఆ వ్యక్తి పాత కేసులు చూడటానికి ఒక ఆధారాన్ని ఎంచుకోండి."
+ ],
+ "in_scope_of": [
+  "{a} of {b} in your scope",
+  "మీ పరిధిలో {b}లో {a}"
+ ],
+ "network_title": [
+  "Group {g}",
+  "సమూహం {g}"
+ ],
+ "gp_cases": [
+  "Cases that link them",
+  "వారిని కలిపే కేసులు"
+ ],
+ "spike_view_now": [
+  "Alerts at the end of the register",
+  "రిజిస్టర్ చివరినాటి హెచ్చరికలు"
+ ],
+ "nx_plot": [
+  "Drawing of the village table",
+  "గ్రామ పట్టిక చిత్రం"
+ ],
+ "ex_page": [
+  "Export a list from this page",
+  "ఈ పేజీ నుండి జాబితా ఎగుమతి"
+ ],
+ "h_grp_arrests": [
+  "Arrests and accused",
+  "అరెస్టులు, నిందితులు"
+ ],
+ "h_grp_checks": [
+  "Register checks",
+  "రిజిస్టర్ తనిఖీలు"
+ ],
+ "h_grp_sections": [
+  "Sections and rules",
+  "సెక్షన్లు, నియమాలు"
+ ],
+ "mv_none": [
+  "No flow here has a point for both of its mandals, so there is nothing to draw.",
+  "ఇక్కడ ఏ ప్రవాహానికీ రెండు మండలాలకూ పాయింట్ లేదు, కాబట్టి చిత్రం లేదు."
  ]
 }

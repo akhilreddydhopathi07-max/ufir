@@ -47,7 +47,7 @@ export type Summary = { group_by: string; rows: SummaryRow[]; total: Omit<Summar
 export type Status = { ok: boolean; reason?: string | null; as_of?: string | null; features_on: string[] };
 export type Me = { user_id: string; role: string; jurisdiction: string; stations: string[]; district: string | null };
 
-export type Generated = { url: string; filename: string; seq: number | null; layout: string | null; forms: number | null };
+export type Generated = { url: string; filename: string; seq: number | null; layout: string | null; forms: number | null; rows: number | null };
 
 /** A logged action (a generated form or case file). One POST writes exactly one audit entry in the service; never called on page load. */
 export async function post(path: string, s: Session | null, params?: Record<string, string | number | null | undefined>): Promise<Generated> {
@@ -63,7 +63,7 @@ export async function post(path: string, s: Session | null, params?: Record<stri
   const cd = r.headers.get("Content-Disposition") || "";
   const m = /filename="([^"]+)"/.exec(cd);
   const n = (h: string) => (r.headers.get(h) ? Number(r.headers.get(h)) : null);
-  return { url: URL.createObjectURL(blob), filename: m ? m[1] : "download", seq: n("X-Audit-Seq"), layout: r.headers.get("X-Layout"), forms: n("X-Forms") };
+  return { url: URL.createObjectURL(blob), filename: m ? m[1] : "download", seq: n("X-Audit-Seq"), layout: r.headers.get("X-Layout"), forms: n("X-Forms"), rows: n("X-Rows") };
 }
 
 export type CaseRow = { case_id: string; station: string; district: string; cr_no: string; fir_date: string; station_code: string; n_accused: number | null; vehicle: boolean; nature: string | null };
