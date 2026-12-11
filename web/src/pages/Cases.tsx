@@ -7,12 +7,15 @@ import { useApp } from "../state";
 import { OffenceChip, Pager, RestrictedBox, ScopeFilters, useRead } from "../ui";
 
 const PAGE = 100;
+type IntakeRow = { case_id: string; prov_no: string; station_code: string; station: string; district: string; registered_at: string; offence: string | null };
+/** The log keeps UTC; the date shown is the India (IST) date. */
+const istDate = (ts: string) => new Date(new Date(ts).getTime() + 330 * 60000).toISOString().slice(0, 10);
 
 /** The case list. One read of every case in scope (the same service call as v2's list); the filters and pages work on that list,
  *  with v2's rules: Cr. No. or case ID contains the text; year; district and station. The filters live in the address, so the back
  *  link from a case returns to the same list. */
 export default function Cases() {
-  const { t, lang, session, store } = useApp();
+  const { t, lang, session, store, status } = useApp();
   const nav = useNavigate();
   const loc = useLocation();
   const [sp, setSp] = useSearchParams();
@@ -33,6 +36,12 @@ export default function Cases() {
   const reg = store?.kind === "register";
   const all = useRead<{ total: number; items: CaseRow[] }>(reg ? "/case-list" : null);
   const items = all.data?.items || [];
+  // Cases registered through u-FIR (switch new_fir), in the officer's stations: a separate block above the register list. They are
+  // never part of the register list or of any register count.
+  const nfOn = !!status && status.features_on.includes("new_fir");
+  const intake = useRead<{ cases: IntakeRow[] }>(reg && nfOn ? "/intake/cases" : null);
+  const ql0 = q.toLowerCase();
+  const entered = (intake.data?.cases || []).filter((c) => (!station || c.station_code === station) && (!district || c.district === district) && (!ql0 || c.prov_no.toLowerCase().includes(ql0)));
   const scoped = useMemo(() => items.filter((x) => (!station || x.station_code === station) && (!district || x.district === district)), [items, station, district]);
   const years = useMemo(() => Array.from(new Set(scoped.map((x) => (x.fir_date || "").slice(0, 4)).filter(Boolean))).sort().reverse(), [scoped]);
   const offences = useMemo(() => Array.from(new Set(scoped.map((x) => x.nature).filter(Boolean) as string[])).sort(), [scoped]);
@@ -74,6 +83,26 @@ export default function Cases() {
       {all.restricted && <RestrictedBox r={all.restricted} />}
       {all.failed && <div className="alert" role="alert">{t("load_failed")}</div>}
       {!all.data && !all.restricted && !all.failed && <p className="note">{t("loading")}</p>}
+      {nfOn && entered.length > 0 && (
+        <section className="card nfcard" id="cases-entered" aria-labelledby="cases-entered-h">
+          <h2 className="h3" id="cases-entered-h">{t("nav_registered")} ({num(entered.length)})</h2>
+          <div className="tablewrap inner" tabIndex={0}>
+            <table className="t" aria-labelledby="cases-entered-h">
+              <thead><tr><th>{t("rg_no")}</th><th>{t("c_date")}</th><th>{t("c_station")}</th><th>{t("c_offence")}</th><th><span className="sr">{t("nf_src_intake")}</span></th></tr></thead>
+              <tbody>
+                {entered.map((c) => (
+                  <tr key={c.case_id} className="click" onClick={() => nav("/registered/" + encodeURIComponent(c.case_id))}>
+                    <td><Link className="crno" to={"/registered/" + encodeURIComponent(c.case_id)} onClick={(e) => e.stopPropagation()}>{c.prov_no}</Link></td>
+                    <td style={{ whiteSpace: "nowrap" }}>{date(lang, istDate(c.registered_at))}</td><td>{c.station}</td><td>{c.offence || "—"}</td>
+                    <td><span className="tag">{t("nf_src_intake")}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note" style={{ margin: "8px 0 0" }}>{t("cases_entered_note")}</p>
+        </section>
+      )}
       {all.data && (
         <>
           <div className="listbar">

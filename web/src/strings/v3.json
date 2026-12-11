@@ -191,6 +191,10 @@
   "One register case: what the register records, what the officer charged, and the forms u-FIR can pre-fill.",
   "ఒక రిజిస్టర్ కేసు: రిజిస్టర్‌లో నమోదైనవి, అధికారి నమోదు చేసిన అభియోగం, u-FIR ముందుగా నింపగల ఫారాలు."
  ],
+ "cases_entered_note": [
+  "Kept in the New FIR store. They are not part of the register list below or of any register count.",
+  "కొత్త FIR స్టోర్‌లో ఉన్నాయి. ఇవి కింది రిజిస్టర్ జాబితాలో గానీ ఏ రిజిస్టర్ లెక్కలో గానీ భాగం కావు."
+ ],
  "cases_sentence": [
   "Every case in the register for your jurisdiction, newest first. Select a row to open the case.",
   "మీ పరిధిలో రిజిస్టర్‌లోని ప్రతి కేసు, కొత్తవి ముందు. కేసు తెరవడానికి వరుసను ఎంచుకోండి."

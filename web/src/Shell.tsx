@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { get } from "./api";
 import { Icon, Logo } from "./Icon";
 import { roleLabel } from "./i18n";
 import { LangSwitch, StoreBadge, ThemeSwitch } from "./Login";
@@ -84,7 +85,21 @@ export default function Shell({ children }: { children: ReactNode }) {
   const role = session?.role || "";
   const on = status ? status.features_on : null;
   const pin = (m: boolean) => { setMin(m); try { window.localStorage.setItem("ufir.sidebar", m ? "min" : "pinned"); } catch { /* not kept */ } };
-  const search = (e: FormEvent) => { e.preventDefault(); if (q.trim()) nav("/cases?q=" + encodeURIComponent(q.trim())); };
+  // The search box finds a register case by Cr. No. or case ID; with the New FIR switch on it also finds a provisional number
+  // (within the officer's stations) and opens that case's life-cycle page. A read only: nothing is logged.
+  const search = async (e: FormEvent) => {
+    e.preventDefault();
+    const s = q.trim();
+    if (!s) return;
+    if (on && on.includes("new_fir")) {
+      try {
+        const r = await get<{ cases: { case_id: string; prov_no: string }[] }>("/intake/cases", session);
+        const hit = r.cases.find((c) => c.prov_no.toLowerCase() === s.toLowerCase());
+        if (hit) { nav("/registered/" + encodeURIComponent(hit.case_id)); return; }
+      } catch { /* fall through to the register search */ }
+    }
+    nav("/cases?q=" + encodeURIComponent(s));
+  };
   const reg = store?.kind === "register";
   return (
     <div className={"shell" + (min ? " min" : "")}>

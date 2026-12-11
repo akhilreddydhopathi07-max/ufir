@@ -179,3 +179,21 @@ def test_the_registers_section_reader_fills_in_only_when_the_extractor_read_no_s
     assert all(d["text"][f["start"]:f["end"]] == f["read"] and "7-B r/w 8-B" in f["read"] for f in secs)
     d2 = c.post("/intake/extract", content=SAMPLE, headers={**ELR, "X-File-Name": "s.txt"}).json()
     assert [f["rule"] for f in d2["facts"] if f["field"] == "section"] == ["section_header_line", "section_header_line"]
+
+
+def test_cases_page_block_reads_the_scoped_list_and_register_counts_do_not_move(reg, api):  # noqa: F811
+    """The Cases page shows cases registered through u-FIR in a block of its own, read from /intake/cases (same scope as the
+    "Registered through u-FIR" page). Registering one changes no register list or count; reading the block writes nothing."""
+    c, db = api
+    before = (c.get("/case-list", headers=ELR).json()["total"], c.get("/overview", headers=ELR).json()["total"], c.get("/case-list", headers=HQ).json()["total"])
+    d = c.post("/intake/extract", content=SAMPLE, headers={**ELR, "X-File-Name": "s.txt"}).json()
+    acc = _accused(d["facts"])
+    c.post("/intake/assign", json={"draft_id": d["draft_id"], "station_code": "ELR", "io_id": "si_elr"}, headers=ELR)
+    g = c.post("/intake/register", json={"draft_id": d["draft_id"], "facts": {"accused": acc, "seizures": [{"item": "ID arrack", "quantity": "20", "unit": "L"}]}}, headers=ELR).json()
+    h = _head(db)
+    rows = c.get("/intake/cases", headers=ELR).json()["cases"]
+    assert [(r["prov_no"], r["station_code"], r["offence"]) for r in rows] == [(g["prov_no"], "ELR", "ID arrack")] and rows[0]["registered_at"]
+    assert c.get("/intake/cases", headers=NZD).json()["cases"] == [] and len(c.get("/intake/cases", headers=HQ).json()["cases"]) == 1
+    after = (c.get("/case-list", headers=ELR).json()["total"], c.get("/overview", headers=ELR).json()["total"], c.get("/case-list", headers=HQ).json()["total"])
+    assert after == before and g["case_id"] not in {x["case_id"] for x in c.get("/case-list", headers=HQ).json()["items"]}
+    assert _head(db) == h

@@ -211,6 +211,46 @@ def main() -> int:
                            ok_list and page.locator(".restricted").count() == 1 and page.locator("#rc-timeline").count() == 0 and "Anjaneyulu" not in page.inner_text("#content") and head() == 5, ""))
             shot("09_other_station_refused", full=False)
 
+            # ---- A2. the Cases page block and the header search (fix round c)
+            def api_get(path, hdr):
+                return json.load(urllib.request.urlopen(urllib.request.Request(BASE + path, headers=hdr)))
+            ELRH = {"X-Role": "SI", "X-Jurisdiction": "ELR", "X-User": "si_elr"}
+            total = api_get("/case-list", ELRH)["total"]
+            go("/cases?user=si_elr", "#case-count")
+            page.wait_for_selector("#cases-entered")
+            blk = page.inner_text("#cases-entered")
+            checks.append(("Cases page: the block 'Registered through u-FIR (1)' above the register list, with the provisional number, date, station, offence and the badge",
+                           "Registered through u-FIR (1)" in blk and "P-ELR-" in blk and "Eluru" in blk and "ID arrack" in blk and "entered in u-FIR" in blk, blk[:200]))
+            checks.append(("Cases page: the register count line is register-only (same total as the API's case list)", f"of {total:,}," in page.inner_text("#case-count") and head() == 5, page.inner_text("#case-count")))
+            shot("14_cases_block")
+            go("/?user=si_elr")
+            page.wait_for_selector(".tile .v")
+            ov = api_get("/overview", ELRH)["total"]["cases"]
+            checks.append(("Home: the cases tile is register-only", page.inner_text(".tile .v >> nth=0") == f"{ov:,}" and ov == total, f"{ov} {total}"))
+            go("/cases?user=si_elr", "#cases-entered")
+            page.click("#cases-entered tbody tr >> nth=0"); page.wait_for_selector("#rc-timeline")
+            checks.append(("Cases page: a block row opens that case's life-cycle page", "/registered/ELR_" in page.url, page.url))
+            go("/patterns/hotspots?user=si_elr")
+            page.fill("#q", "p-elr-2026-0001"); page.press("#q", "Enter"); page.wait_for_selector("#rc-timeline")
+            checks.append(("header search: a provisional number opens its life-cycle page; nothing written", "/registered/ELR_" in page.url and head() == 5, page.url))
+            page.fill("#q", "1009"); page.press("#q", "Enter"); page.wait_for_selector("#case-count")
+            checks.append(("header search: anything else still searches the register list", "/cases?q=1009" in page.url, page.url))
+            go("/cases?user=si_nzd", "#case-count")
+            page.wait_for_load_state("networkidle")
+            a_ok = page.locator("#cases-entered").count() == 0
+            page.fill("#q", "P-ELR-2026-0001"); page.press("#q", "Enter"); page.wait_for_selector("#case-count"); page.wait_for_load_state("networkidle")
+            checks.append(("another station's officer: no block on Cases, and the search does not open the case", a_ok and "/registered/" not in page.url and page.locator("#cases-entered").count() == 0, page.url))
+            st0 = api_get("/insights/status", ELRH)
+            import re as _re2
+            seen_intake = []
+            page.on("request", lambda r: seen_intake.append(r.url) if "/intake/" in r.url else None)
+            page.route(_re2.compile(r"/insights/status"), lambda r, _rq=None: r.fulfill(status=200, content_type="application/json", body=json.dumps({**st0, "features_on": [f for f in st0["features_on"] if f != "new_fir"]})))
+            seen_intake.clear()
+            go("/cases?user=si_elr", "#case-count"); page.wait_for_load_state("networkidle")
+            checks.append(("switch off: no block on Cases, no New FIR items in the sidebar, no intake request made",
+                           page.locator("#cases-entered").count() == 0 and page.locator('.sidebar a[href$="/new-fir"]').count() == 0 and not seen_intake, str(seen_intake[:2])))
+            page.unroute(_re2.compile(r"/insights/status"))
+
             # ---- B. a second FIR of the same kind (.docx), and the transfer flag
             go("/new-fir?user=si_elr", "#nf-step1")
             upload(page, tmp / "second_fir.docx")
@@ -232,6 +272,13 @@ def main() -> int:
             rows = [r.inner_text() for r in page.query_selector_all('#nf-facts tbody tr[data-field="section"]')]
             checks.append(("sections written '7-B r/w 8-B' (the register's form): read in this flow by the register's section reader", len(rows) == 2 and "7B" in rows[0] and "8B" in rows[1] and "register's section reader" in rows[0], str(rows)[:200]))
             shot("13_register_section_reader")
+            if (DEMO / "sample_fir_2_en.txt").exists():
+                go("/new-fir?user=si_elr", "#nf-step1")
+                upload(page, DEMO / "sample_fir_2_en.txt")
+                acc = accused(page)
+                page.click("#nf-next2"); page.wait_for_selector("#nf-step3")
+                c0 = page.query_selector("#nf-step3 .nfcard[data-person]").inner_text()
+                checks.append(("the second committed sample (sample_fir_2_en.txt): both accused read; A-1 has a strong candidate", len(acc) == 2 and "Madala Anjaneyulu" in acc[0] and "Strong match" in c0, str(acc)[:160]))
             if pdf_ok:
                 go("/new-fir?user=si_elr", "#nf-step1")
                 upload(page, tmp / "sample_fir_en.pdf")

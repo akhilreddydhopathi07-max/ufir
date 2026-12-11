@@ -47,3 +47,10 @@ Tag `ui-v3-newfir`, on top of `ui-v3-pre-newfir` (7c27774). Off by default; `too
 
 Checks after round b: 377 tests passed, 4 skipped (one new); browser 44 of 44 on invented data, Linux; screenshots 25. The cloud machine's Tesseract read the scan's Cr. No. correctly this time; the laptop's Linux shell (4.1.1) reads it as 5512. Stores unchanged.
 
+
+## Fix round c (tag `ui-v3-newfir-c`)
+- **Cases page**: with the switch on and at least one case in scope, a block "Registered through u-FIR (N)" sits above the register list: provisional number, date (IST), station, offence, the badge "entered in u-FIR". A row opens the life-cycle page. It reads `/intake/cases`, so the scope is the same as the "Registered through u-FIR" page. The block follows the page's station, district and text filters; it is never part of the register list, its count line or the Home tiles.
+- **Header search**: an exact provisional number (any letter case) within the officer's stations opens its life-cycle page; anything else searches the register as before.
+- "Offence" in the block is the seizure item as the extractor names it (for example "ID arrack"), not a register offence type.
+- `demo/new_fir/sample_fir_2_en.txt` (supplied) is committed. In the browser run both its accused were read and A-1 got a strong candidate; it has no answer key.
+- Checks: 378 tests passed, 4 skipped (one new: the block's list is scoped, and registering changes no register list, total or overview figure); browser 53 of 53 on invented data, Linux (block, register count unchanged, Home tile unchanged, row opens the case, search by provisional number, another station sees nothing, switch off shows nothing and makes no intake request); 26 screenshots. Stores unchanged. Not run on Windows.
