@@ -86,3 +86,26 @@ all four trust points show lit.
 ### Not run on Windows
 
 The landing page in a Windows browser, and the changed `tools/run_v3.ps1` (opening `/`, the two printed addresses, `-App`).
+
+## Stage C: the landing hero shows the restyled app (tag `ui-v3-theme-c`)
+
+- C1. The headquarters Home screen was retaken at 1920 x 1216, English, light, on the invented test register, in the new look:
+  `python tools/ui_v3_theme_check.py --hero <file>`. The "Department test data" chip and the footer line are hidden **at
+  capture time, in that script only** (a style added to the page for the one picture). The app is not changed. So the mask in
+  `landing/scripts/hero-images.py` is no longer needed: `MASK_BADGE = False`, and its note says why.
+- C2. `landing/scripts/hero-images.py` was run on it. It rewrote `landing/src/img/dashboard-{960,1280,1920}.webp`,
+  `dashboard-mobile-{640,960}.webp` and `landing/design/figures/screen-home-hq.webp`; the screenshot itself replaced
+  `landing/design/figures/dashboard-home-hq-1920-en.png`. The landing page was rebuilt with its own build in a copy outside
+  the repository, and the five image files were copied over `landing/dist/assets/img/` under the same names.
+  `index.html`, the script and the fonts came out byte-identical. `site.css` was left as committed in stage A, because
+  `input.css` did not change (the rebuild in the scratch copy picked up nine unused utility classes from its own earlier
+  output, which is not a change worth shipping).
+- C3. The caption is unchanged: "The headquarters Home screen from the working prototype, taken on an invented register."
+  The two role tags and the two floating result cards sit inside the window at 1280, 1366 and 1920 px, in English and Telugu
+  (checked by the browser script and by eye on the `c_` pictures). Below 1280 px the cards are hidden by the page's own rules.
+- C4. `tools/ui_v3_landing_check.py c_`: 102 of 102 (the stage A checks at 390, 1280, 1366 and 1920 px, English and Telugu,
+  plus the hero check at the three wide sizes). For its pictures the script now asks the browser to decode every image
+  first; without that, one full-page picture (1920, English) came out with an empty hero frame although the page was fine.
+- Pictures: `reports/ui/v3/landing/c_landing_<390|1280|1366|1920>_<en|te>_<top|full|trust>.png` and
+  `c_handoff_signin_<width>_<lang>.png` (32 files). The sign-in pictures show the restyled sign-in.
+- Tests: 394 passed, 4 skipped.

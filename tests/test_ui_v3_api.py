@@ -88,7 +88,12 @@ def test_the_built_app_is_served_under_app_and_loads_nothing_from_outside(api):
     assert assets and all(api.get(a).status_code == 200 for a in assets)
     assert api.get("/app/../requirements.txt").status_code in (200, 404) and "fastapi" not in api.get("/app/%2e%2e/requirements.txt").text
     assert not re.search(r'(?:src|href)="(?:https?:)?//', home.text)                             # no CDN, no external font
-    for f in (dist / "assets").iterdir():
+    files = sorted((dist / "assets").iterdir())
+    assert {f.suffix for f in files} <= {".js", ".css", ".woff2"}                                # the script, the style sheet and the app's own font files
+    for f in files:
+        if f.suffix == ".woff2":                                                                # a font stored in the app (binary): it is served, nothing to scan
+            assert api.get("/app/assets/" + f.name).status_code == 200
+            continue
         text = f.read_text(encoding="utf-8")
         assert not re.search(r"@import|url\(\s*['\"]?(?:https?:)?//|fonts\.googleapis|unpkg|jsdelivr|cdnjs|tile\.openstreetmap", text), f.name
 

@@ -163,3 +163,4 @@ Not tested: real Safari, iOS or Android devices, or a real projector.
 - The data-centre trust point was reworded to say what is designed and what runs today.
 - The app serves `dist/index.html` at `/` and `dist/assets/` at `/assets/` (`src/api/main.py`). `components.html` and `telugu-strings.csv` are not served.
 - The build deletes and rewrites `dist/assets/fonts` and `dist/assets/img` and writes `preview/`. In this repository, build in a copy outside the served folder and replace `dist/` afterwards.
+- The hero screenshot (`design/figures/dashboard-home-hq-1920-en.png`) is the restyled app's headquarters Home screen on the invented test register, taken by `tools/ui_v3_theme_check.py --hero` in the repository. That script hides the "Department test data" chip and the footer line at capture time, so `scripts/hero-images.py` has `MASK_BADGE = False`. This settles open item 1.

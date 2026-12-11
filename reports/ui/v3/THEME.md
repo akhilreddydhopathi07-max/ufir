@@ -48,7 +48,7 @@ stay ranked bars. Home tiles still switch the charts. `src/ui` (v1, v2) is untou
 
 ### Checks
 
-- Tests: 394 passed, 4 skipped (388 plus the 6 in `tests/test_ui_v3_theme.py`).
+- Tests: 394 passed, 4 skipped (388 plus the 6 in `tests/test_ui_v3_theme.py`) **at tag `ui-v3-theme-c`**. At tag `ui-v3-theme-b` it is 393 passed, 1 failed: `tests/test_ui_v3_api.py::test_the_built_app_is_served_under_app_and_loads_nothing_from_outside` read every file in `web/dist/assets` as text and stopped on the new font files. The app was right and the test was not; I had run that part of the suite before the new build replaced `web/dist`, so I missed it. The test now scans the script and style sheet and checks that the fonts are served. The fix is in the stage C commit.
 - Browser scripts on the invented register (Chrome on Linux): stage 2 script 21 of 21; stage 3 script 89 of 89; stage 4 script
   38 of 38; stage 5 script 45 of 45 (axe: 0 violations); New FIR 82 of 82; theme 45 of 45.
 - Stage 2 comparison on the presentation store, read-only: 223 of 223 (77 + 75 + 71), store unchanged by the runs.
@@ -57,7 +57,7 @@ stay ranked bars. Home tiles still switch the charts. `src/ui` (v1, v2) is untou
   the app's own fonts in use; no console errors; no request to another host.
 - Table rows: 936 rows on 26 pages (1366 and 1920, English and Telugu) measured against the build before the theme: none is
   taller. Telugu tables use a line height of 1.45 for this (1.5 made a few mixed Latin and Telugu rows 1 px taller).
-- Contrast (`tools/ui_v3_contrast.py`, 33 text pairs at 4.5:1 and 11 control pairs at 3:1, per theme): all meet WCAG AA.
+- Contrast (`tools/ui_v3_contrast.py`, 34 text pairs at 4.5:1 and 10 control pairs at 3:1, per theme): all meet WCAG AA.
 
   | Theme | Lowest three text pairs |
   |---|---|

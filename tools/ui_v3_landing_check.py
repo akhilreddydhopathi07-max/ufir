@@ -132,6 +132,10 @@ def main() -> int:
                         te = page.evaluate("[...document.querySelectorAll('.trust-text, .trust-pill span')].map(e => [e.textContent, e.getAttribute('data-te')])")
                         check(f"{tag}: Telugu shown for the data-centre sentence and pill",
                               any("ల్యాప్‌టాప్" in t for t, _ in te) and all(t == d for t, d in te if d) and EN_PILL not in body)
+                    # for the pictures only: decode every image now, so a tall full-page picture never catches one undrawn
+                    page.evaluate("document.querySelectorAll('img').forEach(i => { i.decoding = 'sync'; i.loading = 'eager'; })")
+                    page.evaluate("Promise.all([...document.images].map(i => i.decode().catch(() => 0)))")
+                    page.wait_for_timeout(500)
                     page.screenshot(path=str(OUT / f"{prefix}landing_{width}_{lang}_top.png"))
                     page.screenshot(path=str(OUT / f"{prefix}landing_{width}_{lang}_full.png"), full_page=True)
                     trust = page.locator(".trust-text").nth(2)

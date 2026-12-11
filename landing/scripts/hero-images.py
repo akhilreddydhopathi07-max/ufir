@@ -7,15 +7,16 @@ src/img/dashboard-mobile-{640,960}.webp (a readable crop for phones), then run n
 Also writes design/figures/screen-home-hq.webp, the screen for the optional laptop render (design/figures/laptop.html).
 Needs Pillow (pip install pillow).
 
-The current screenshot still carries the leftover "Department test data" badge, so the badge area
-is painted white (see the brief: the corrected set is pending). When the corrected screenshot
-arrives, set MASK_BADGE = False and run this again.
+The screenshot is taken on the invented test register by tools/ui_v3_theme_check.py --hero (in the u-FIR
+repository), which hides the "Department test data" chip and the footer line at capture time, in that
+script only. So nothing is painted out here: MASK_BADGE is False. Set it to True (and check BADGE_BOX
+against the top bar) only for a screenshot that still shows the chip.
 """
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-MASK_BADGE = True
+MASK_BADGE = False
 BADGE_BOX = (1128, 12, 1348, 60)      # top bar, between search and language switch
 DESKTOP_CROP = (0, 0, 1920, 1136)     # drops the footer line under the screen
 MOBILE_CROP = (310, 72, 1270, 842)    # title, filters, first counts and the monthly chart
