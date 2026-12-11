@@ -62,7 +62,7 @@ export function Hotspots() {
               <div className="grid-2 eq">
                 <section className="card panel">
                   <h2>{t("plot_title_hs")}</h2>
-                  <PointPlot label={t("plot_title_hs")} stations={plotStations} selected={L.get("sel")} onPick={(id) => L.set({ sel: id }, true)}
+                  <PointPlot label={t("plot_title_hs")} height={420} stations={plotStations} selected={L.get("sel")} onPick={(id) => L.set({ sel: id }, true)}
                     points={shown.map((c, i) => { const [col, sym] = offenceMark(c.offence); return { id: c.cluster_id, lat: c.lat, lon: c.lon, size: c.n_cases, color: col, sym, inside: String(i + 1),
                       title: `${i + 1}. ${c.offence} · ${c.n_cases} ${t("nr_cases")} · ${c.stations.map(name).join(", ")} · ${c.localities.slice(0, 2).join(", ")}` }; })}
                     legend={<Legend offences={[...new Set(shown.map((c) => c.offence))]} />} />
@@ -104,56 +104,56 @@ function nextTest(t: (k: string, v?: Record<string, string | number>) => string,
 export function WhereNext() {
   const { t, title, L, onScope } = useFrame("pt_next");
   const { lang, status } = useApp();
+  const kind: "village" | "cell" = L.get("kind") === "cell" ? "cell" : "village";     // villages first
   const v = useRead<Next>("/patterns/where-next", { ...L.scope, kind: "village", limit: 200 });
   const c = useRead<Next>("/patterns/where-next", { ...L.scope, kind: "cell", limit: 200 });
   const sts = useRead<{ stations: PlotStation[] }>("/stations");
-  const [selKind, selArea] = (L.get("sel") || ":").split(/:(.*)/s);
-  const sel = (selKind === "village" ? v.data : selKind === "cell" ? c.data : null)?.rows.find((r) => r.area === selArea);
+  const d = kind === "village" ? v.data : c.data;
+  const sel = d?.rows.find((r) => r.area === L.get("sel"));
   const drawing = !!status?.features_on.includes("next_drawing");
-  function Table({ kind, d }: { kind: "village" | "cell"; d: Next }) {
-    const only = L.get(kind === "village" ? "rv" : "rc") === "1";
-    const rows = d.rows.filter((r) => r.emerging || !only).slice(0, 100);           // v2: the first 100 of the 200 read
-    const cols: Col<Area>[] = [
-      { key: "r", label: t("c_rank"), num: true, render: (r) => num(r.rank) },
-      { key: "a", label: t("nx_area"), render: (r) => <>{pyTitle(r.label)}{r.emerging ? <span className="tag risen">{t("nx_risen")}</span> : null}</> },
-      { key: "s", label: t("nx_score"), num: true, render: (r) => String(r.score) }, { key: "9", label: t("nx_90"), num: true, render: (r) => num(r.n_90) },
-      { key: "n", label: t("nx_all"), num: true, render: (r) => num(r.n_cases) },
-    ];
-    return (
-      <section className="stack nexttable" data-kind={kind}>
-        <div className="h3" style={{ marginBottom: 0 }}>{kind === "village" ? t("nx_village") : t("nx_cell", { k: pyF(d.size_km).replace(/\.0$/, "") })}</div>
-        <p className="note">{d.method === "decay" ? t("nx_m_decay", { h: d.h }) : t("nx_m_" + d.method)}</p>
-        <p className="testline">{nextTest(t, kind, d)}</p>
-        <div><Chip on={only} label={t("nx_risen_only", { n: d.recently_risen })} onClick={() => L.set({ [kind === "village" ? "rv" : "rc"]: only ? null : "1" }, true)} /></div>
-        <DataTable rows={rows} cols={cols} rowKey={(r) => r.area} selected={selKind === kind ? selArea : null} onSelect={(r) => L.set({ sel: `${kind}:${r.area}` }, true)} label={kind} pageSize={25} />
-      </section>
-    );
-  }
+  const riseKey = kind === "village" ? "rv" : "rc";
+  const only = L.get(riseKey) === "1";
+  const cols: Col<Area>[] = [
+    { key: "r", label: t("c_rank"), num: true, render: (r) => num(r.rank) },
+    { key: "a", label: t("nx_area"), render: (r) => <>{pyTitle(r.label)}{r.emerging ? <span className="tag risen">{t("nx_risen")}</span> : null}</> },
+    { key: "s", label: t("nx_score"), num: true, render: (r) => String(r.score) }, { key: "9", label: t("nx_90"), num: true, render: (r) => num(r.n_90) },
+    { key: "n", label: t("nx_all"), num: true, render: (r) => num(r.n_cases) },
+  ];
   const em = v.data?.scores.emerging;
   return (
     <Frame group="grp_patterns" title={title} sentence={t("s_next")} line={t("for_review")} features={["forecast"]} scope={L.scope} onScope={onScope}
       howTo={[v.data && t("nx_note", { d: date(lang, v.data.as_of) }), em && t("nx_risen_note", { a: pyF(em.flagged), b: pyF(em.busy) }), drawing && t("nx_draw_note")]}
-      exportGroup="patterns" exportDefault={selKind === "cell" ? "where_next_cells" : "where_next_villages"}>
+      exportGroup="patterns" exportDefault={kind === "cell" ? "where_next_cells" : "where_next_villages"}
+      filters={<div className="seg" role="group" aria-label={t("nx_area")}>
+        <button type="button" aria-pressed={kind === "village"} onClick={() => L.set({ kind: null })} id="sw-village">{t("nx_village")}</button>
+        <button type="button" aria-pressed={kind === "cell"} onClick={() => L.set({ kind: "cell" })} id="sw-cell">{c.data ? t("nx_cell", { k: pyF(c.data.size_km).replace(/\.0$/, "") }) : "…"}</button>
+      </div>}>
       {!v.data || !c.data ? <Loading r={!v.data ? v : c} /> : (
         <>
           <Tiles tiles={[
-            { key: "v", label: t("t_nx_v"), value: num(v.data.areas) }, { key: "c", label: t("t_nx_c"), value: num(c.data.areas) },
-            { key: "rv", label: t("t_nx_rv"), value: num(v.data.recently_risen), active: L.get("rv") === "1", onClick: () => L.set({ rv: L.get("rv") === "1" ? null : "1" }, true) },
-            { key: "rc", label: t("t_nx_rc"), value: num(c.data.recently_risen), active: L.get("rc") === "1", onClick: () => L.set({ rc: L.get("rc") === "1" ? null : "1" }, true) },
+            { key: "v", label: t("t_nx_v"), value: num(v.data.areas), active: kind === "village" && !only, onClick: () => L.set({ kind: null, rv: null }) },
+            { key: "c", label: t("t_nx_c"), value: num(c.data.areas), active: kind === "cell" && !only, onClick: () => L.set({ kind: "cell", rc: null }) },
+            { key: "rv", label: t("t_nx_rv"), value: num(v.data.recently_risen), active: kind === "village" && only, onClick: () => L.set({ kind: null, rv: "1" }) },
+            { key: "rc", label: t("t_nx_rc"), value: num(c.data.recently_risen), active: kind === "cell" && only, onClick: () => L.set({ kind: "cell", rc: "1" }) },
           ]} />
-          <div className="grid-2 eq"><Table kind="village" d={v.data} /><Table kind="cell" d={c.data} /></div>
-          {sel && (
-            <section className="card pad split2" style={{ marginBottom: 18 }}>
-              <div>
+          <section className="stack nexttable" data-kind={kind} style={{ marginBottom: 12 }}>
+            <div className="h3" style={{ marginBottom: 0 }}>{kind === "village" ? t("nx_village") : t("nx_cell", { k: pyF(d!.size_km).replace(/\.0$/, "") })}</div>
+            <p className="note">{d!.method === "decay" ? t("nx_m_decay", { h: d!.h }) : t("nx_m_" + d!.method)}</p>
+            <p className="testline">{nextTest(t, kind, d!)}</p>
+            <div><Chip on={only} label={t("nx_risen_only", { n: d!.recently_risen })} onClick={() => L.set({ [riseKey]: only ? null : "1" })} /></div>
+          </section>
+          <Split table={<DataTable rows={d!.rows.filter((r) => r.emerging || !only).slice(0, 100)} cols={cols} rowKey={(r) => r.area} selected={L.get("sel")}
+            onSelect={(r) => L.set({ sel: r.area }, true)} label={kind} pageSize={25} />}
+            detail={!sel ? <DetailEmpty /> : (
+              <div className="stack">
                 <div className="h3">{pyTitle(sel.label)}</div>
                 <Facts rows={[[t("nx_score"), String(sel.score)], [t("nx_90"), num(sel.n_90)], [t("nx_prev90"), num(sel.n_prior_90)], [t("nx_risen"), sel.emerging ? t("yes") : t("ckl_no")],
                   [t("nx_all"), num(sel.n_cases)], [t("nx_last"), date(lang, sel.last)], [t("nx_main"), <OffenceChip o={sel.top_nature} />],
-                  ...(selKind === "cell" ? [[t("nx_nv"), num(sel.n_villages)] as [string, string]] : [])]} />
+                  ...(kind === "cell" ? [[t("nx_nv"), num(sel.n_villages)] as [string, string]] : [])]} />
+                <CaseRefList ids={sel.case_ids} heading={t("nx_cases_in", { a: pyTitle(sel.label) })} onOpen={(id) => L.openCase(id)} />
               </div>
-              <CaseRefList ids={sel.case_ids} heading={t("nx_cases_in", { a: pyTitle(sel.label) })} onOpen={(id) => L.openCase(id)} />
-            </section>
-          )}
-          {drawing && (
+            )} />
+          {drawing && kind === "village" && (
             <section className="card panel" style={{ marginBottom: 18 }}>
               <h2>{t("nx_draw")}</h2>
               {(() => {
@@ -162,7 +162,7 @@ export function WhereNext() {
                 const la = pts.map((p) => p.lat as number), lo = pts.map((p) => p.lon as number), pad = 0.08;
                 const near = (sts.data?.stations || []).filter((s) => s.lat !== null && s.lon !== null && (s.lat as number) >= Math.min(...la) - pad && (s.lat as number) <= Math.max(...la) + pad
                   && (s.lon as number) >= Math.min(...lo) - pad && (s.lon as number) <= Math.max(...lo) + pad);
-                return <PointPlot label={t("nx_draw")} stations={near} selected={selKind === "village" ? selArea : null} onPick={(id) => L.set({ sel: `village:${id}` }, true)}
+                return <PointPlot label={t("nx_draw")} stations={near} selected={L.get("sel")} onPick={(id) => L.set({ sel: id }, true)} height={460}
                   points={pts.map((r) => ({ id: r.area, lat: r.lat as number, lon: r.lon as number, size: Math.max(r.n_90, 0.0001), color: "var(--bar)", sym: "●", inside: String(r.rank),
                     beside: pyTitle(r.label.split(",")[0]), title: `${r.rank}. ${pyTitle(r.label)} · ${t("nx_90")}: ${r.n_90} · ${t("nx_all")}: ${r.n_cases}` }))} />;
               })()}

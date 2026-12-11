@@ -232,3 +232,46 @@ def test_stage3_an_export_writes_exactly_one_entry(reg, api):  # noqa: F811
     assert x.status_code == 200 and x.content[:2] == b"PK" and _head(reg) == h0 + 2
     refused = api.post("/exports/pending", params={"format": "csv", "station": "NZD"}, headers=ELR)
     assert refused.status_code == 403 and _head(reg) == h0 + 2                            # a refused export writes nothing
+
+
+# ------------------------------------------------------------------------------------------------ stage 4: forms, reports, Ask u-FIR
+def test_stage4_reads_write_nothing_and_an_si_gets_only_the_stub_for_another_station(reg, api):  # noqa: F811
+    h0 = _head(reg)
+    month = max(r["key"] for r in api.get("/register/summary", params={"group_by": "month"}, headers=ELR).json()["rows"])
+    y, m = month.split("-")
+    period = {"start": f"{month}-01", "end": f"{month}-28"}
+    for url, params in (("/reports/scorecard", {}), ("/reports/scorecard/ELR", {}), ("/reports/monthly", {"month": month, "station": "ELR"}),
+                        ("/reports/digest", {}), ("/forms/destruction/preview", {"station": "ELR", **period}), ("/ask/examples", {})):
+        r = api.get(url, params=params, headers=ELR)
+        assert r.status_code == 200, url
+        assert "NZD" not in r.text and "Nuzvid" not in r.text, url
+    assert [s["code"] for s in api.get("/reports/scorecard", headers=ELR).json()["stations"]] == ["ELR"]
+    for url, params in (("/reports/scorecard/NZD", {}), ("/reports/monthly", {"month": month, "station": "NZD"}), ("/reports/digest", {"station": "NZD"}),
+                        ("/forms/destruction/preview", {"station": "NZD", **period})):
+        r = api.get(url, params=params, headers=ELR)
+        assert r.status_code == 403 and set(r.json()) <= STUB, url
+    for url, params in (("/reports/monthly", {"month": month, "station": "NZD"}), ("/forms/destruction", {"station": "NZD", **period}),
+                        ("/exports/digest_pending", {"format": "csv", "station": "NZD"})):
+        r = api.post(url, params=params, headers=ELR)
+        assert r.status_code == 403 and set(r.json()) <= STUB, url
+    own = api.get("/reports/monthly", params={"month": month, "station": "ELR"}, headers=ELR).json()
+    dist = api.get("/reports/monthly", params={"month": month, "district": "Eluru"}, headers=ELR).json()   # the own district: still only the own station's counts
+    assert dist["total"] == own["total"] and dist["offence"] == own["offence"]
+    assert _head(reg) == h0                                                                      # viewing and every refusal write nothing
+
+
+def test_stage4_each_logged_action_writes_exactly_one_entry(reg, api):  # noqa: F811
+    h0 = _head(reg)
+    month = max(r["key"] for r in api.get("/register/summary", params={"group_by": "month"}, headers=ELR).json()["rows"])
+    f = api.post("/forms/destruction", params={"station": "ELR", "start": f"{month}-01", "end": f"{month}-30"}, headers=ELR)
+    assert f.status_code == 200 and f.content[:2] == b"PK" and int(f.headers["X-Audit-Seq"]) == h0 + 1 and _head(reg) == h0 + 1
+    r = api.post("/reports/monthly", params={"month": month, "station": "ELR", "lang": "te"}, headers=ELR)
+    assert r.status_code == 200 and r.content[:2] == b"PK" and int(r.headers["X-Audit-Seq"]) == h0 + 2 and _head(reg) == h0 + 2
+    e = api.post("/exports/digest_pending", params={"format": "csv"}, headers=ELR)
+    assert e.status_code == 200 and int(e.headers["X-Audit-Seq"]) == h0 + 3 and _head(reg) == h0 + 3
+    a = api.post("/ask", json={"question": "how many cases by offence type in 2026", "lang": "en"}, headers=ELR).json()
+    assert a["recognised"] and a["audit_seq"] == h0 + 4 and _head(reg) == h0 + 4
+    assert sum(x["cases"] for x in a["items"]) == sum(1 for c in reg["ids"].values() if c.startswith("ELR_2026"))
+    theirs = next(c for c in reg["ids"].values() if c.startswith("NZD_"))
+    b = api.post("/ask", json={"question": f"sections suggested for {theirs}", "lang": "en"}, headers=ELR).json()
+    assert b.get("restricted") and not b.get("items") and "seized" not in str(b.get("lines")) and _head(reg) == h0 + 5      # the red box, logged once

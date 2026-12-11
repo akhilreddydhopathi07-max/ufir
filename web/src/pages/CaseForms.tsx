@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { post, type Generated } from "../api";
 import { num } from "../i18n";
 import { useApp } from "../state";
 import { Dialog, RestrictedBox, splitFirst, useRead } from "../ui";
 
 type Field = { key: string; label: string; value: string | null; source: string | null; status: "filled" | "blank" | "never" };
-type Preview = { title: string; fields: Field[]; notes?: string[]; counts: { fields: number; filled: number; blank: number; never: number }; error?: string };
+export type Preview = { title: string; fields: Field[]; notes?: string[]; counts: { fields: number; filled: number; blank: number; never: number }; error?: string };
 type FormRef = { form: string; accused: { index: number; name: string }[] | null };
 type Ckl = { rows: { form: string; accused_index: number | null; accused: string | null; applies: boolean; why_not: string; counts: Preview["counts"] | null; generated_seq: number | null }[]; case_file_seq?: number | null };
 
@@ -43,26 +43,30 @@ function FormCard({ caseId, f, onPreview }: { caseId: string; f: FormRef; onPrev
   );
 }
 
-function PreviewDialog({ caseId, form, idx, out, onOut, onClose }: { caseId: string; form: string; idx: number | null; out: Generated | undefined; onOut: (g: Generated) => void; onClose: () => void }) {
+/** A form's preview (every field, its value or "to be filled by officer" or "never pre-filled", its source), Generate (one audit entry) and Download.
+ *  Used by a case's Department forms and by the destruction proposal; opening it writes nothing. */
+export function FormDialog({ title, previewPath, params, generatePath, more, out, onOut, onClose, head }: {
+  title: (fallback?: string) => string; previewPath: string; params: Record<string, string | number | null>; generatePath: string; more: boolean;
+  out: Generated | undefined; onOut: (g: Generated) => void; onClose: () => void; head?: (p: Preview & { n_rows?: number }) => ReactNode;
+}) {
   const { t, session } = useApp();
-  const title = useTitle();
-  const more = !P16.includes(form);
-  const pv = useRead<Preview>(`/cases/${encodeURIComponent(caseId)}/forms/${form}/preview`, { accused: idx });
+  const pv = useRead<Preview & { n_rows?: number }>(previewPath, params);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(false);
   const generate = async () => {                           // the one logged action here: one POST, one audit entry
     setBusy(true); setErr(false);
-    try { onOut(await post(`/cases/${encodeURIComponent(caseId)}/forms/${form}`, session, { accused: idx })); } catch { setErr(true); }
+    try { onOut(await post(generatePath, session, params)); } catch { setErr(true); }
     setBusy(false);
   };
   const cn = pv.data?.counts;
   const pill = (f: Field) => (f.status === "blank" ? t("blank") : more && f.label.includes("officer writes this") ? t("never_officer") : t("never"));
   return (
-    <Dialog title={title(form, pv.data?.title)} onClose={onClose} wide>
+    <Dialog title={title(pv.data?.title)} onClose={onClose} wide>
       {pv.restricted && <RestrictedBox r={pv.restricted} />}
       {!pv.data && !pv.restricted && <p className="note">{pv.failed || pv.off ? t("not_found") : t("loading")}</p>}
       {pv.data && cn && (
         <>
+          {head && head(pv.data)}
           <p className="note">{t("form_counts", { n: cn.fields, a: cn.filled, b: cn.blank, c: cn.never })} · {t("src_hover")}</p>
           {more && (pv.data.notes || []).map((n, i) => <p key={i} className="note">{n}</p>)}
           <div className="rowbtns">
@@ -89,6 +93,13 @@ function PreviewDialog({ caseId, form, idx, out, onOut, onClose }: { caseId: str
       )}
     </Dialog>
   );
+}
+
+function PreviewDialog({ caseId, form, idx, out, onOut, onClose }: { caseId: string; form: string; idx: number | null; out: Generated | undefined; onOut: (g: Generated) => void; onClose: () => void }) {
+  const title = useTitle();
+  const id = encodeURIComponent(caseId);
+  return <FormDialog title={(fb) => title(form, fb)} previewPath={`/cases/${id}/forms/${form}/preview`} generatePath={`/cases/${id}/forms/${form}`}
+    params={{ accused: idx }} more={!P16.includes(form)} out={out} onOut={onOut} onClose={onClose} />;
 }
 
 export default function CaseForms({ caseId }: { caseId: string }) {

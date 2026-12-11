@@ -604,6 +604,12 @@ def export_lists(user: S.User = Depends(current_user)):
             "lists": [{"name": n, "label_key": L.LISTS[n][1], "hq_only": L.LISTS[n][2]} for n in L.names() if user.role == "HQ" or not L.LISTS[n][2]]}
 
 
+@app.get("/ask/examples", tags=["ask"], summary="The suggestion questions v2 shows for the store in use, by question type. Writes nothing")
+def ask_examples(user: S.User = Depends(current_user)):
+    from ..chat import assistant as A
+    return {"examples": A.examples()}
+
+
 WEB_DIST = Path(__file__).resolve().parents[2] / "web" / "dist"
 if (WEB_DIST / "index.html").exists():
     app.mount("/app/assets", StaticFiles(directory=WEB_DIST / "assets"), name="ui-v3-assets")

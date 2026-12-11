@@ -6,6 +6,9 @@ import { ALL_ITEMS, V2_SECTIONS } from "./nav";
 import Case from "./pages/Case";
 import Cases from "./pages/Cases";
 import Home from "./pages/Home";
+import Ask from "./pages/Ask";
+import Forms from "./pages/Forms";
+import { Digest, Monthly, Scorecard } from "./pages/Reports";
 import { Belts, Groups, Hotspots, Movement, Spikes, Units, WhereNext, WordsPage } from "./pages/Patterns";
 import { Charging, Coords, Health, NoAccused, Pending, Quantity, Repeat, Substance } from "./pages/Review";
 import { NotFound, Soon } from "./pages/Soon";
@@ -38,6 +41,12 @@ export default function App() {
   if (loc.pathname === "/" && (qp.get("page") === "cases" || qp.get("page") === "case")) return <Navigate to="/cases" replace />;
   // v2 links: ?page=checks&sec=pending, ?page=patterns&sec=belts, ?page=hotspots
   const page = qp.get("page");
+  if (loc.pathname === "/" && (page === "ask" || qp.get("ask")) ) {
+    const keep = new URLSearchParams();
+    for (const k of ["lang", "user", "ask"]) if (qp.get(k)) keep.set(k, qp.get(k) as string);
+    return <Navigate to={{ pathname: "/ask", search: keep.toString() }} replace />;
+  }
+  if (loc.pathname === "/" && page === "forms") return <Navigate to="/forms" replace />;
   if (loc.pathname === "/" && page && (page in V2_SECTIONS || page === "hotspots")) {
     const map = V2_SECTIONS[page] || {};
     const to = page === "hotspots" ? "/patterns/hotspots" : map[qp.get("sec") || ""] || Object.values(map)[0];
@@ -67,7 +76,12 @@ export default function App() {
         <Route path="/patterns/words" element={<WordsPage />} />
         <Route path="/patterns/units" element={<Units />} />
         <Route path="/patterns/spikes" element={<Spikes />} />
-        {ALL_ITEMS.filter((i) => i.stage > 3).map((i) => (
+        <Route path="/forms" element={<Forms />} />
+        <Route path="/ask" element={<Ask />} />
+        <Route path="/reports/scorecard" element={<Scorecard />} />
+        <Route path="/reports/monthly" element={<Monthly />} />
+        <Route path="/reports/digest" element={<Digest />} />
+        {ALL_ITEMS.filter((i) => i.stage > 4).map((i) => (
           <Route key={i.key} path={i.path + "/*"} element={<Soon item={i} />} />
         ))}
         <Route path="*" element={<NotFound />} />

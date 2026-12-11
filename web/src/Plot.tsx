@@ -64,7 +64,7 @@ export function PointPlot({ points, stations, selected, onPick, height = 480, la
   const boxes: Box[] = placed.map((p) => ({ x: p.x - p.r, y: p.y - p.r, w: 2 * p.r, h: 2 * p.r }));
   const sq = st.map((s) => { const [x, y] = proj(s.lat, s.lon); return { ...s, x, y }; });
   sq.forEach((s) => boxes.push({ x: s.x - 6, y: s.y - 6, w: 12, h: 12 }));
-  const besides = placed.filter((p) => p.beside).map((p) => {
+  const besides = [...placed].sort((a, b) => Number(a.inside || 0) - Number(b.inside || 0)).filter((p) => p.beside).map((p) => {
     const w = textW(p.beside as string), h = 20;
     for (const b of [{ x: p.x + p.r + 6, y: p.y - h / 2, w, h }, { x: p.x - p.r - 6 - w, y: p.y - h / 2, w, h }]) {
       if (b.x >= 0 && b.x + w <= width && !boxes.some((o) => hit(o, b))) { boxes.push(b); return { id: p.id, b, text: p.beside as string }; }
@@ -79,6 +79,15 @@ export function PointPlot({ points, stations, selected, onPick, height = 480, la
     return null;
   }).filter(Boolean) as { code: string; b: Box; text: string }[];
   const order = [...placed].sort((a, b) => b.r - a.r);
+  // a number inside a marker is drawn only when no other marker covers it and it meets no other number (the rank stays on hover)
+  const nums = new Set<string>();
+  const numBoxes: Box[] = [];
+  for (const p of [...placed].sort((a, b) => Number(a.inside) - Number(b.inside))) {
+    if (!p.inside) continue;
+    const w = textW(p.inside), b = { x: p.x - w / 2, y: p.y - 9, w, h: 18 };
+    const covered = placed.some((o) => o !== p && order.indexOf(o) > order.indexOf(p) && Math.hypot(o.x - p.x, o.y - p.y) < o.r + 4);
+    if (!covered && !numBoxes.some((o) => hit(o, b))) { numBoxes.push(b); nums.add(p.id); }
+  }
   return (
     <div ref={ref} className="plot">
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
@@ -90,7 +99,7 @@ export function PointPlot({ points, stations, selected, onPick, height = 480, la
             aria-label={p.title} onClick={onPick ? () => onPick(p.id) : undefined} onKeyDown={onPick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(p.id); } } : undefined}>
             <title>{p.title}</title>
             <path d={shape(p.sym, p.x, p.y, p.r)} fill={p.color} fillOpacity={selected && selected !== p.id ? 0.45 : 0.9} className="ptshape" />
-            {p.inside && <text x={p.x} y={p.y + 6} textAnchor="middle" className="ptnum">{p.inside}</text>}
+            {p.inside && nums.has(p.id) && <text x={p.x} y={p.y + 6} textAnchor="middle" className="ptnum">{p.inside}</text>}
           </g>
         ))}
         {besides.map((l) => <text key={l.id} x={l.b.x} y={l.b.y + 15} className="ptlbl">{l.text}</text>)}

@@ -118,11 +118,11 @@ export function NoAccused() {
                     <span className="note">{t("lead_pick")}</span>
                     <div className="tablewrap inner small">
                       <table className="t" id="leads">
-                        <thead><tr><th className="num">{t("c_rank")}</th><th>{t("c_person")}</th><th className="num">{t("ld_earlier")}</th><th>{t("ld_last")}</th><th className="num">{t("ld_km")}</th></tr></thead>
+                        <thead><tr><th>{t("c_rank")} · {t("c_person")}</th><th className="num">{t("ld_earlier")}</th></tr></thead>
                         <tbody>{leads.data.rows.map((x, i) => (
                           <tr key={x.person_id} className={"click" + (lead?.person_id === x.person_id ? " hot" : "")} tabIndex={0}
                             onClick={() => L.set({ sub: x.person_id }, true)} onKeyDown={(e) => { if (e.key === "Enter") L.set({ sub: x.person_id }, true); }}>
-                            <td className="num">{i + 1}</td><td>{x.name}</td><td className="num">{num(x.n_cases)}</td><td className="nowrap">{date(lang, x.last_date)}</td><td className="num">{x.min_km}</td>
+                            <td><span className="crno">{i + 1}. {x.name}</span><span className="under">{t("ld_last")}: {date(lang, x.last_date)} · {t("ld_km")}: {x.min_km}</span></td><td className="num">{num(x.n_cases)}</td>
                           </tr>))}
                         </tbody>
                       </table>

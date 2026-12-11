@@ -32,9 +32,9 @@ export const GROUPS: NavGroup[] = [
     { key: "spikes", label: "pt_spikes", path: "/patterns/spikes", icon: "bell", features: ["spikes"], stage: 3 },
   ] },
   { key: "reports", label: "grp_reports", items: [
-    { key: "scorecard", label: "rp_scorecard", path: "/reports/station-scorecard", icon: "card", features: ["scorecard"], stage: 4 },
-    { key: "monthly", label: "rp_monthly", path: "/reports/monthly-report", icon: "calendar", features: ["monthly_report"], stage: 4 },
-    { key: "digest", label: "rp_digest", path: "/reports/weekly-digest", icon: "list", features: ["digest"], stage: 4 },
+    { key: "scorecard", label: "rp_scorecard", path: "/reports/scorecard", icon: "card", features: ["scorecard"], stage: 4 },
+    { key: "monthly", label: "rp_monthly", path: "/reports/monthly", icon: "calendar", features: ["monthly_report"], stage: 4 },
+    { key: "digest", label: "rp_digest", path: "/reports/digest", icon: "list", features: ["digest"], stage: 4 },
   ] },
   { key: "trust", label: "grp_trust", items: [
     { key: "components", label: "nav_ai", path: "/trust/ai-components", icon: "chip", features: ["ai_components"], stage: 5 },
@@ -63,4 +63,5 @@ export const V2_SECTIONS: Record<string, Record<string, string>> = {
     quantity: "/review/quantity", substance: "/review/substance", coords: "/review/shared-coordinates", charging: "/review/charging" },
   patterns: { next: "/patterns/where-next", belts: "/patterns/belts", movement: "/patterns/movement", groups: "/patterns/groups", words: "/patterns/words",
     units: "/patterns/units", spikes: "/patterns/spikes" },
+  reports: { scorecard: "/reports/scorecard", monthly: "/reports/monthly", digest: "/reports/digest" },
 };

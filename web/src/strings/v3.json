@@ -802,5 +802,53 @@
  "mv_none": [
   "No flow here has a point for both of its mandals, so there is nothing to draw.",
   "ఇక్కడ ఏ ప్రవాహానికీ రెండు మండలాలకూ పాయింట్ లేదు, కాబట్టి చిత్రం లేదు."
+ ],
+ "s_forms": [
+  "The I.D. liquor destruction proposal for one station and period, pre-filled from the register.",
+  "ఒక స్టేషన్, ఒక కాలానికి I.D. మద్యం ధ్వంస ప్రతిపాదన, రిజిస్టర్ నుండి ముందుగా నింపబడింది."
+ ],
+ "s_scorecard": [
+  "Counts for one station: cases, seizures, arrests, register checks and charging.",
+  "ఒక స్టేషన్ లెక్కలు: కేసులు, స్వాధీనాలు, అరెస్టులు, రిజిస్టర్ తనిఖీలు, అభియోగాలు."
+ ],
+ "s_monthly": [
+  "The counts the monthly review report prints, and the report itself as a Word file.",
+  "నెలవారీ సమీక్ష నివేదికలో ఉండే లెక్కలు, నివేదిక Word ఫైల్‌గా."
+ ],
+ "s_digest": [
+  "What changed in the latest week of the register.",
+  "రిజిస్టర్ చివరి వారంలో ఏమి మారింది."
+ ],
+ "s_ask": [
+  "Questions about the register, answered from what your role may see.",
+  "రిజిస్టర్ గురించి ప్రశ్నలు, మీ పాత్రకు కనిపించే వాటి నుండే జవాబులు."
+ ],
+ "t_dg_spikes": [
+  "New spike alerts",
+  "కొత్త పెరుగుదల హెచ్చరికలు"
+ ],
+ "t_dg_entered": [
+  "Villages that entered the where-next list",
+  "తదుపరి ఎక్కడ జాబితాలో చేరిన గ్రామాలు"
+ ],
+ "t_dg_repeat": [
+  "New cases for people on the repeat-accused list",
+  "పునరావృత నిందితుల జాబితాలోని వారికి కొత్త కేసులు"
+ ],
+ "t_dg_pending": [
+  "Pending arrests that passed 90, 180 or 365 days",
+  "90, 180 లేదా 365 రోజులు దాటిన పెండింగ్ అరెస్టులు"
+ ],
+ "ask_send": [
+  "Ask",
+  "అడగండి"
+ ],
+ "ask_you": [
+  "Your question",
+  "మీ ప్రశ్న"
+ ],
+ "mr_scope_label": [
+  "Station or district",
+  "స్టేషన్ లేదా జిల్లా"
  ]
 }

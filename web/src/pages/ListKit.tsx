@@ -32,13 +32,13 @@ export function useListState(title: string) {
   return { sp, get: (k: string) => sp.get(k), set, scope: { station, district }, role, here, openCase };
 }
 
+export const DIGEST_LISTS = ["digest_spikes", "digest_entered", "digest_repeat", "digest_pending"];
 export const CHECK_LISTS = ["pending", "no_accused", "habitual", "quantity", "bottle_count", "substance", "shared_coordinates", "register_health", "charged_differently"];
-const DIGEST_LISTS = ["digest_spikes", "digest_entered", "digest_repeat", "digest_pending"];
 
-export function Frame({ group, title, sentence, line, features, howTo, exportGroup, exportDefault, scope, onScope, filters, children, needsLists = true }: {
-  group: "grp_review" | "grp_patterns"; title: string; sentence: string; line: string; features?: string[]; howTo: ReactNode[];
-  exportGroup?: "checks" | "patterns"; exportDefault?: string; scope: { station: string | null; district: string | null };
-  onScope: (d: string | null, s: string | null) => void; filters?: ReactNode; children: ReactNode; needsLists?: boolean;
+export function Frame({ group, title, sentence, line, features, howTo, exportGroup, exportDefault, scope, onScope, filters, children, needsLists = true, noScope = false }: {
+  group: "grp_review" | "grp_patterns" | "grp_reports" | "grp_case"; title: string; sentence: string; line: string; features?: string[]; howTo: ReactNode[];
+  exportGroup?: "checks" | "patterns" | "digest"; exportDefault?: string; scope: { station: string | null; district: string | null };
+  onScope: (d: string | null, s: string | null) => void; filters?: ReactNode; children: ReactNode; needsLists?: boolean; noScope?: boolean;
 }) {
   const { t, lang, status, store } = useApp();
   const head = <PageHead crumbs={[t("nav_home"), t(group), title]} title={title} sentence={sentence} />;
@@ -50,10 +50,10 @@ export function Frame({ group, title, sentence, line, features, howTo, exportGro
     <div className="fade">
       {head}
       <div className="pageline">
-        <span className="review-line">{line}</span>
+        {line && <span className="review-line">{line}</span>}
         {status.as_of && <span className="note">{t("ck_as_of", { d: date(lang, status.as_of) })}</span>}
       </div>
-      <ScopeFilters district={scope.district} station={scope.station} onChange={onScope}>{filters}</ScopeFilters>
+      {noScope ? (filters ? <div className="filters">{filters}</div> : null) : <ScopeFilters district={scope.district} station={scope.station} onChange={onScope}>{filters}</ScopeFilters>}
       {children}
       {howTo.filter(Boolean).length > 0 && (
         <details className="read">
@@ -132,10 +132,9 @@ export function DataTable<R>({ rows, cols, rowKey, selected, onSelect, pageSize 
 export function useRefCols<R extends Ref>(withStation = true): Col<R>[] {
   const { t, lang } = useApp();
   return [
-    { key: "cr", label: t("c_crno"), render: (r) => <><span className="crno">{r.cr_no}</span><span className="under">{r.case_id}</span></> },
+    { key: "cr", label: `${t("c_crno")} · ${t("c_offence")}`, render: (r) => <><span className="crno">{r.cr_no}</span><span className="under">{r.case_id}</span><OffenceChip o={r.nature} /></> },
     { key: "date", label: t("c_date"), nowrap: true, render: (r) => date(lang, r.date) },
     ...(withStation ? [{ key: "st", label: t("c_station"), render: (r: R) => r.station }] : []),
-    { key: "off", label: t("c_offence"), render: (r) => <OffenceChip o={r.nature} /> },
   ];
 }
 
@@ -229,10 +228,11 @@ export function Description({ caseId, spans }: { caseId: string; spans: [number,
 }
 
 /** The export panel: the lists v2 offers on this page, a format, "Prepare" (one audit entry), then the download. */
-export function ExportPanel({ group, preset, scope }: { group: "checks" | "patterns"; preset?: string; scope: { station: string | null; district: string | null } }) {
+export function ExportPanel({ group, preset, scope }: { group: "checks" | "patterns" | "digest"; preset?: string; scope: { station: string | null; district: string | null } }) {
   const { t, lang, session } = useApp();
   const meta = useRead<{ enabled: boolean; lists: { name: string; label_key: string }[] }>("/export-lists");
-  const lists = useMemo(() => (meta.data?.lists || []).filter((l) => (group === "checks" ? CHECK_LISTS.includes(l.name) : !CHECK_LISTS.includes(l.name) && !DIGEST_LISTS.includes(l.name))), [meta.data, group]);
+  const lists = useMemo(() => (meta.data?.lists || []).filter((l) => (group === "checks" ? CHECK_LISTS.includes(l.name) : group === "digest" ? DIGEST_LISTS.includes(l.name)
+    : !CHECK_LISTS.includes(l.name) && !DIGEST_LISTS.includes(l.name))), [meta.data, group]);
   const [name, setName] = useState<string>("");
   const [fmt, setFmt] = useState("xlsx");
   const [busy, setBusy] = useState(false);
