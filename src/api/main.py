@@ -637,7 +637,7 @@ def intake_status(user: S.User = Depends(current_user)):
             "synthetic_available": bool(I.synthetic_path())}
 
 
-@app.post("/intake/extract", tags=["intake"], summary="Read the uploaded file (raw request body; file name in X-File-Name) and run the extractor live. The file is not stored. One audit entry in the intake store: type, size, fact counts")
+@app.post("/intake/extract", tags=["intake"], summary="Read the uploaded file (raw request body; file name in X-File-Name) and run the extractor live. The original file is not kept. The text read from it is saved in the New FIR store on this laptop so the case page can show it, and is wiped by reset. One audit entry in the intake store: type, size, fact counts")
 async def intake_extract(request: Request, x_file_name: str = Header(...), user: S.User = Depends(current_user)):
     from urllib.parse import unquote
     data = await request.body()
@@ -651,7 +651,8 @@ def intake_match(body: dict, user: S.User = Depends(current_user)):
 
 @app.post("/intake/decision", tags=["intake"], summary="The officer's decision on one candidate: same_person, different_people or unsure. One audit entry")
 def intake_decision(body: dict, user: S.User = Depends(current_user)):
-    return _intake_do(lambda I: I.decide, user, body.get("draft_id"), body.get("person_index"), body.get("source"), body.get("candidate_id"), body.get("decision"), body.get("score"))
+    return _intake_do(lambda I: I.decide, user, body.get("draft_id"), body.get("person_index"), body.get("source"), body.get("candidate_id"), body.get("decision"), body.get("score"),
+                      body.get("shown"), body.get("shown_total"))
 
 
 @app.get("/intake/station", tags=["intake"], summary="The station suggested for a place of offence, from the selected store's own village-to-station counts. Writes nothing")
@@ -666,7 +667,9 @@ def intake_assign(body: dict, user: S.User = Depends(current_user)):
 
 @app.post("/intake/register", tags=["intake"], summary="Register the case in the intake store with a provisional number. One audit entry")
 def intake_register(body: dict, user: S.User = Depends(current_user)):
-    return _intake_do(lambda I: I.register, user, body.get("draft_id"), body.get("facts") or {})
+    if "text" in body:
+        raise HTTPException(status_code=400, detail="Send the accepted facts only.")
+    return _intake_do(lambda I: I.register, user, body.get("draft_id"), body.get("facts") or {}, body.get("edits") or {})
 
 
 @app.get("/intake/cases", tags=["intake"], summary="Cases registered through u-FIR, within the caller's stations. Writes nothing")
@@ -677,6 +680,11 @@ def intake_cases(user: S.User = Depends(current_user)):
 @app.get("/intake/cases/{case_id}", tags=["intake"], summary="One case registered through u-FIR with its life cycle (403 stub outside the caller's stations). Writes nothing")
 def intake_case(case_id: str, user: S.User = Depends(current_user)):
     return _intake_do(lambda I: I.get_case, user, case_id)
+
+
+@app.get("/intake/cases/{case_id}/page", tags=["intake"], summary="Everything the case page of a case registered through u-FIR draws: top card, saved text with spans, fact list, summary, sections cited with their verified-index entries, persons with the match decisions, life cycle (403 stub outside the caller's stations). Writes nothing")
+def intake_case_page(case_id: str, lang: str = "en", user: S.User = Depends(current_user)):
+    return _intake_do(lambda I: I.case_page, user, case_id, "te" if lang == "te" else "en")
 
 
 @app.post("/intake/cases/{case_id}/stage", tags=["intake"], summary="Mark the next pending life-cycle stage done. One audit entry")

@@ -4,12 +4,12 @@ import { Icon } from "../Icon";
 import { date, num } from "../i18n";
 import { PageHead } from "../Shell";
 import { useApp } from "../state";
-import { Dialog, OffenceChip, RestrictedBox, pct, useRead } from "../ui";
+import { OffenceChip, RestrictedBox, pct, useRead } from "../ui";
 import CaseForms from "./CaseForms";
+import { DocMarks, FactsTable, StatuteDialog, SummaryTab, TabBar, type Span } from "./CaseParts";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Fact = { fact_id: string; doc_id: string; field: string; value: any; confidence: number; rule: string | null };
-type Span = { fact_id: string; field: string; start: number; end: number };
 type Person = { person_id: string; name: string; roles: string[]; other_cases_in_scope: string[]; linked_elsewhere: any[] };
 type CaseData = {
   case_id: string; meta: { station: string; district: string; cr_no: string; fir_date: string; documents: { doc_id: string; file: string }[] };
@@ -51,17 +51,7 @@ function DocView({ docId, file, hot, setHot }: { docId: string; file: string; ho
   const doc = useRead<{ text: string; spans: Span[] }>("/documents/" + docId);
   if (doc.restricted) return <RestrictedBox r={doc.restricted} />;
   if (!doc.data) return <p className="note">{doc.failed ? t("load_failed") : t("loading")}</p>;
-  const { text, spans } = doc.data;
-  const out: (string | JSX.Element)[] = [];
-  let pos = 0;
-  for (const sp of [...(spans || [])].sort((a, b) => a.start - b.start)) {
-    if (sp.start < pos) continue;
-    out.push(text.slice(pos, sp.start));
-    out.push(<mark key={sp.fact_id + sp.start} className={hot === sp.fact_id ? "hot" : ""} onMouseEnter={() => setHot(sp.fact_id)} onMouseLeave={() => setHot(null)}>{text.slice(sp.start, sp.end)}</mark>);
-    pos = sp.end;
-  }
-  out.push(text.slice(pos));
-  return (<><div className="note">{file}</div><div className="doc">{out}</div></>);
+  return <DocMarks text={doc.data.text} spans={doc.data.spans} file={file} hot={hot} setHot={setHot} />;
 }
 
 function FactsTab({ c, facts }: { c: CaseData; facts: Fact[] }) {
@@ -85,41 +75,8 @@ function FactsTab({ c, facts }: { c: CaseData; facts: Fact[] }) {
       <div>
         <div className="h3">{t("facts_n", { n: facts.length })}</div>
         <p className="note" style={{ marginBottom: 8 }}>{t("hover_fact")}</p>
-        <div className="tablewrap inner" tabIndex={0}>
-          <table className="t">
-            <thead><tr><th>{t("f_field")}</th><th>{t("f_value")}</th><th>{t("f_source")}</th><th className="num">{t("f_conf")}</th></tr></thead>
-            <tbody>
-              {facts.map((f) => (
-                <tr key={f.fact_id} className={hot === f.fact_id ? "hot" : ""} onMouseEnter={() => setHot(f.fact_id)} onMouseLeave={() => setHot(null)} tabIndex={0} onFocus={() => setHot(f.fact_id)} onBlur={() => setHot(null)}>
-                  <td>{fld(f.field)}</td><td style={{ overflowWrap: "anywhere" }}>{value(f)}</td><td>{src(f.rule)}</td><td className="num">{f.confidence.toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <FactsTable facts={facts} hot={hot} setHot={setHot} field={(f) => fld(f.field)} value={(f) => value(f)} source={(f) => src(f.rule)} conf={(f) => f.confidence.toFixed(2)} />
       </div>
-    </div>
-  );
-}
-
-function SummaryTab({ c }: { c: CaseData }) {
-  const { t, lang } = useApp();
-  return (
-    <div className="stack">
-      <div className="card pad">
-        {c.summary.map((s, i) => <div key={i} className="sentence">{s.text} <span className="tag">{t("n_facts", { n: s.fact_ids.length })}</span></div>)}
-      </div>
-      {c.timeline.length > 0 && (
-        <>
-          <div className="h3">{t("timeline")}</div>
-          <div className="tablewrap" tabIndex={0}>
-            <table className="t">
-              <thead><tr><th>{t("c_date")}</th><th>{t("a_event")}</th></tr></thead>
-              <tbody>{c.timeline.map((x, i) => <tr key={i}><td style={{ whiteSpace: "nowrap" }}>{date(lang, x.date)}</td><td>{x.text}</td></tr>)}</tbody>
-            </table>
-          </div>
-        </>
-      )}
     </div>
   );
 }
@@ -183,12 +140,7 @@ function SectionsTab({ caseId, legal }: { caseId: string; legal: Legal }) {
           {(legal.flags || []).map((f, i) => <div key={i} className="flag">{lang === "te" && f.message_te ? f.message_te : f.message || f.type || ""}</div>)}
         </div>
       </div>
-      {statute && (
-        <Dialog title={`${statute.citation} — ${statute.title || ""}`} onClose={() => setStatute(null)}>
-          <div className="doc" style={{ fontFamily: "inherit" }}>{statute.statute_passage || ""}</div>
-          <p className="note" style={{ overflowWrap: "anywhere" }}>{t("statute_src", { u: statute.source_url || "—", d: statute.fetched || "—", h: (statute.sha256_text || "").slice(0, 12) })}</p>
-        </Dialog>
-      )}
+      {statute && <StatuteDialog statute={statute} onClose={() => setStatute(null)} />}
     </>
   );
 }
@@ -264,11 +216,7 @@ export default function Case() {
         <div className="f"><div className="k">{t("sc_seizure")}</div><div className="v" id="sc-seizure">{facts.data ? (seizures.length ? seizures.map((s, i) => <div key={i}>{s}</div>) : t("sc_none")) : "…"}{vehicles ? <div>{t("sc_vehicles", { n: num(vehicles) })}</div> : null}</div></div>
         <div className="f wide"><div className="k">{t("charged_head")}</div><div className="v charged" id="sc-charged">{legal.data ? legal.data.charged?.charged || t("sc_none") : "…"}</div></div>
       </section>
-      <div className="tabs" role="tablist">
-        {TABS.map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { const n = new URLSearchParams(sp); n.set("tab", k); setSp(n, { replace: true, state: loc.state }); }}>{labels[k]}</button>
-        ))}
-      </div>
+      <TabBar tabs={TABS} labels={labels} tab={tab} onTab={(k) => { const n = new URLSearchParams(sp); n.set("tab", k); setSp(n, { replace: true, state: loc.state }); }} />
       <div role="tabpanel">
         {tab === "facts" && (facts.data ? <FactsTab c={c.data} facts={fs} /> : <p className="note">{t("loading")}</p>)}
         {tab === "summary" && <SummaryTab c={c.data} />}

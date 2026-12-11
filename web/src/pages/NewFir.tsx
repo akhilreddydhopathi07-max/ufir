@@ -1,11 +1,11 @@
 // New FIR (switch: new_fir): one guided flow from an uploaded FIR to a registered case and its life cycle. Every result comes from
 // the API live; nothing here knows the sample file. Viewing writes nothing; each action writes one entry in the intake store's own log.
 import { useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ApiError, get, postFile, postJson } from "../api";
 import { date, num } from "../i18n";
 import { useApp } from "../state";
-import { RestrictedBox, useRead } from "../ui";
+import { useRead } from "../ui";
 import { Frame, Loading, useListState } from "./ListKit";
 
 type Fact = { id: string; field: string; value: Record<string, any>; normalized: Record<string, any>; confidence: number; status: string; rule: string; start: number; end: number; read: string };
@@ -16,8 +16,6 @@ type Officer = { user_id: string; title: string };
 type StRow = { station_code: string; station: string; district: string; cases?: number; in_your_limits?: boolean; officers: Officer[] };
 type Suggest = { place: string; candidates: StRow[]; suggested: StRow | null; own: StRow | null; total: number; transfer: boolean; store: string };
 type Assigned = { station_code: string; station: string; io_id: string; io_title: string; by_title: string; at: string; transfer: boolean; audit_seq: number };
-type Stage = { stage: string; done: boolean; next: boolean; by_title?: string; at?: string };
-type IntakeCase = { case_id: string; prov_no: string; station: string; district: string; place: string; io_title: string; transfer: boolean; transfer_from: string | null; registered_at: string; facts: Record<string, any>; decisions: any[]; stages: Stage[]; audit_seq?: number };
 type Status = { ocr: boolean; text_types: string[]; image_types: string[]; stages: string[]; synthetic_available: boolean };
 
 // The parts of each fact the officer may correct.
@@ -31,7 +29,7 @@ export function Badge() {
 }
 
 /** The log keeps UTC; these screens show India time (IST, UTC+5:30). */
-function when(lang: "en" | "te", ts?: string | null) {
+export function when(lang: "en" | "te", ts?: string | null) {
   if (!ts) return "";
   const d = new Date(new Date(ts).getTime() + 330 * 60000).toISOString();
   return `${date(lang, d.slice(0, 10))}, ${d.slice(11, 16)} IST`;
@@ -43,7 +41,25 @@ const ADD_KINDS: Record<string, { field: string; value: Record<string, any> }> =
   vehicle: { field: "vehicle", value: {} }, phone: { field: "phone", value: {} }, cr_no: { field: "cr_no", value: {} }, date: { field: "date", value: { event_type: "fir" } },
 };
 
-function errText(e: unknown, fallback: string): string {
+/** One fact's value in words, the same on the Facts step and on the registered case page. */
+export function showFact(t: (k: string, v?: Record<string, string | number>) => string, lang: "en" | "te", field: string, value: Record<string, any>, normalized: Record<string, any> | null | undefined, sectionAsRead = true): string {
+  const v = (k: string) => { const x = k === "iso" ? normalized?.iso : value?.[k]; return x === null || x === undefined ? "" : String(x); };
+  if (field === "person") return [v("name_as_written"), v("relation_name") && `${value.relation_type && value.relation_type !== "unknown" ? value.relation_type : t("nf_rel")} ${v("relation_name")}`, v("age") && `${v("age")} ${t("nf_years")}`, v("village")].filter(Boolean).join(" · ");
+  if (field === "seizure") return `${v("quantity")} ${v("unit")} · ${v("item")}`;
+  if (field === "section") return normalized?.act && sectionAsRead ? `${normalized.section} — ${normalized.act}` : v("raw");
+  if (field === "date") return `${date(lang, v("iso"))}${normalized?.time ? ", " + normalized.time : ""}${value?.event_type ? ` (${value.event_type})` : ""}`;
+  if (field === "event") return String(value?.event_type || "");
+  return (EDIT[field] || []).map((k) => v(k)).filter(Boolean).join(" · ");
+}
+
+/** One fact's name in words ("Person: Accused A-1", "Place: Place of offence", "Section"). */
+export function labelFact(t: (k: string) => string, field: string, value: Record<string, any>): string {
+  if (field === "person") return `${t("nf_f_person")}: ${t("nf_role_" + value?.role) !== "nf_role_" + value?.role ? t("nf_role_" + value?.role) : value?.role || ""}${value?.accused_index && value?.role === "accused" ? " A-" + value.accused_index : ""}`;
+  if (field === "place") return `${t("nf_f_place")}: ${t(value?.role === "offence_location" ? "nf_place_offence" : "nf_place_res")}`;
+  return t("nf_f_" + field) !== "nf_f_" + field ? t("nf_f_" + field) : field;
+}
+
+export function errText(e: unknown, fallback: string): string {
   const b = e instanceof ApiError ? (e.body as { detail?: string } | null) : null;
   return b && typeof b.detail === "string" ? b.detail : fallback;
 }
@@ -126,7 +142,8 @@ export function NewFir() {
     setStep(2);
   });
   const decide = (pi: number, c: Cand, decision: string) => run(async () => {
-    const r = await postJson<{ audit_seq: number }>("/intake/decision", session, { draft_id: ex?.draft_id, person_index: pi, source: c.source, candidate_id: c.candidate_id, decision, score: c.score });
+    const r = await postJson<{ audit_seq: number }>("/intake/decision", session, { draft_id: ex?.draft_id, person_index: pi, source: c.source, candidate_id: c.candidate_id, decision, score: c.score,
+      shown: c, shown_total: m?.persons.find((p) => p.index === pi)?.candidates.length ?? null });      // what was on the screen is kept with the decision
     setDec({ ...dec, [`${pi}|${c.source}|${c.candidate_id}`]: { decision, seq: r.audit_seq } });
   });
   const toStation = () => run(async () => {
@@ -141,9 +158,19 @@ export function NewFir() {
   const assign = () => run(async () => {
     setAsg(await postJson<Assigned>("/intake/assign", session, { draft_id: ex?.draft_id, station_code: stn, io_id: io, place: accepted.place }));
   });
+  // What the officer did to the reader's facts. The server builds the case from ITS saved fact list plus these; the text is never sent back.
+  const officerEdits = () => {
+    const read = new Set((ex?.facts || []).map((f) => f.id));
+    const corrected: Record<string, Record<string, string>> = {};
+    for (const [id, e] of Object.entries(edits)) if (read.has(id) && !gone[id]) corrected[id] = e;
+    const shown: Record<string, number> = {};
+    for (const p of m?.persons || []) shown[String(p.index)] = p.candidates.length;
+    return { corrected, removed: Object.keys(gone).filter((id) => gone[id] && read.has(id)),
+      added: added.filter((f) => !gone[f.id]).map((f) => { const g = merged(f); return { field: f.field, value: g.value, normalized: g.normalized }; }), shown };
+  };
   const register = () => run(async () => {
-    const r = await postJson<{ case_id: string; in_your_limits: boolean; prov_no: string; audit_seq: number }>("/intake/register", session, { draft_id: ex?.draft_id, facts: accepted });
-    if (r.in_your_limits) nav("/registered/" + encodeURIComponent(r.case_id), { state: { seq: r.audit_seq } });
+    const r = await postJson<{ case_id: string; in_your_limits: boolean; prov_no: string; audit_seq: number }>("/intake/register", session, { draft_id: ex?.draft_id, facts: accepted, edits: officerEdits() });
+    if (r.in_your_limits) nav("/registered/" + encodeURIComponent(r.case_id) + "?tab=lifecycle", { state: { seq: r.audit_seq } });
     else { setErr(t("nf_transferred", { n: r.prov_no })); setEx(null); setStep(0); }
   });
 
@@ -163,16 +190,9 @@ export function NewFir() {
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ex, gone, added]);
-  const show = (f: Fact): string => {
-    if (f.field === "person") return [val(f, "name_as_written"), val(f, "relation_name") && `${f.value.relation_type && f.value.relation_type !== "unknown" ? f.value.relation_type : t("nf_rel")} ${val(f, "relation_name")}`, val(f, "age") && `${val(f, "age")} ${t("nf_years")}`, val(f, "village")].filter(Boolean).join(" · ");
-    if (f.field === "seizure") return `${val(f, "quantity")} ${val(f, "unit")} · ${val(f, "item")}`;
-    if (f.field === "section") return f.normalized?.act && !edits[f.id] ? `${f.normalized.section} — ${f.normalized.act}` : val(f, "raw");
-    if (f.field === "date") return `${date(lang, val(f, "iso"))}${f.normalized?.time ? ", " + f.normalized.time : ""} (${f.value.event_type})`;
-    if (f.field === "event") return String(f.value.event_type);
-    return (EDIT[f.field] || []).map((k) => val(f, k)).filter(Boolean).join(" · ");
-  };
-  const label = (f: Fact) => f.field === "person" ? `${t("nf_f_person")}: ${t("nf_role_" + f.value.role) !== "nf_role_" + f.value.role ? t("nf_role_" + f.value.role) : f.value.role}${f.value.accused_index ? " A-" + f.value.accused_index : ""}`
-    : f.field === "place" ? `${t("nf_f_place")}: ${t(f.value.role === "offence_location" ? "nf_place_offence" : "nf_place_res")}` : t("nf_f_" + f.field) !== "nf_f_" + f.field ? t("nf_f_" + f.field) : f.field;
+  const merged = (f: Fact) => { const e = edits[f.id] || {}; const value = { ...f.value }; const normalized = { ...(f.normalized || {}) }; for (const [k, x] of Object.entries(e)) { if (k === "iso") normalized.iso = x; else value[k] = x; } return { value, normalized }; };
+  const show = (f: Fact): string => { const g = merged(f); return showFact(t, lang, f.field, g.value, g.normalized, !edits[f.id]); };
+  const label = (f: Fact) => labelFact(t, f.field, f.value);
 
   return (
     <Frame group="grp_case" title={title} sentence={t("s_new_fir")} line="" features={["new_fir"]} scope={L.scope} onScope={() => undefined} noScope needsLists={false}
@@ -361,62 +381,6 @@ export function Registered() {
             </tbody>
           </table>
         </div>
-      )}
-    </Frame>
-  );
-}
-
-export function RegisteredCase() {
-  const { t, lang, session } = useApp();
-  const { caseId = "" } = useParams();
-  const title = t("nav_registered");
-  const L = useListState(title);
-  const [tick, setTick] = useState(0);
-  const [busy, setBusy] = useState(false);
-  const [seq, setSeq] = useState<number | null>(null);
-  const [err, setErr] = useState("");
-  const d = useRead<IntakeCase>("/intake/cases/" + encodeURIComponent(caseId), { v: tick });
-  const c = d.data;
-  const mark = async (stage: string) => {
-    setBusy(true); setErr("");
-    try { const r = await postJson<IntakeCase>(`/intake/cases/${encodeURIComponent(caseId)}/stage`, session, { stage }); setSeq(r.audit_seq || null); setTick(tick + 1); }
-    catch (e) { setErr(errText(e, t("load_failed"))); }
-    setBusy(false);
-  };
-  return (
-    <Frame group="grp_case" title={c ? `${title}: ${c.prov_no}` : title} sentence={t("s_registered_case")} line="" features={["new_fir"]} scope={L.scope} onScope={() => undefined} noScope needsLists={false} howTo={[t("nf_stage_note"), t("nf_how_3")]}>
-      <div style={{ marginBottom: 12 }}><Badge /> <Link to="/registered" className="backlink" style={{ marginLeft: 12 }}>‹ {t("nav_registered")}</Link></div>
-      {d.restricted ? <RestrictedBox r={d.restricted} /> : d.notFound ? <div className="alert" role="alert">{t("not_found")}</div> : !c ? <Loading r={d} /> : (
-        <>
-          {err && <div className="alert" role="alert">{err}</div>}
-          <div className="card nfcard" id="rc-sum">
-            <dl className="nf-sum">
-              <dt>{t("rg_no")}</dt><dd><b>{c.prov_no}</b> <span className="note">({t("rg_prov")})</span></dd>
-              <dt>{t("station")}</dt><dd>{c.station} — {c.district}{c.transfer ? ` · ${t("nf_transfer")}` : ""}</dd>
-              <dt>{t("nf_place_offence")}</dt><dd>{c.place || "—"}</dd>
-              <dt>{t("nf_role_accused")}</dt><dd>{(c.facts.accused || []).map((a: any) => `${a.accused_index ? "A-" + a.accused_index + " " : ""}${a.name}${a.relation_name ? `, ${a.relation_type && a.relation_type !== "unknown" ? a.relation_type : t("nf_rel")} ${a.relation_name}` : ""}`).join("; ") || "—"}</dd>
-              <dt>{t("nf_f_section")}</dt><dd>{(c.facts.sections || []).map((s: any) => s.section ? `${s.section} — ${s.act}` : s.raw).join("; ") || "—"}</dd>
-              <dt>{t("nf_f_seizure")}</dt><dd>{(c.facts.seizures || []).map((s: any) => `${s.quantity} ${s.unit} ${s.item}`).join("; ") || "—"}</dd>
-              <dt>{t("nf_io")}</dt><dd>{c.io_title}</dd>
-              <dt>{t("nf_decisions")}</dt><dd>{num(c.decisions.length)}{c.decisions.length ? ": " + c.decisions.map((x: any) => t("nf_d_" + x.decision)).join(", ") : ""}</dd>
-            </dl>
-          </div>
-          <div className="infonote" id="rc-stage-note">{t("nf_stage_note")}</div>
-          <ol className="timeline" id="rc-timeline">
-            {c.stages.map((s) => (
-              <li key={s.stage} className={s.done ? "done" : s.next ? "next" : ""} data-stage={s.stage}>
-                <span className="dot" aria-hidden="true">{s.done ? "✓" : s.next ? "▶" : "○"}</span>
-                <div>
-                  <b>{t("nf_st_" + s.stage)}</b>{" "}
-                  {s.done ? <span className="note">{t("rc_done_by", { by: s.by_title || "", at: when(lang, s.at) })}</span> : s.next ? <span className="tag prim">{t("rc_next")}</span> : <span className="note">{t("rc_pending")}</span>}
-                  {s.next && <div style={{ marginTop: 8 }}><button type="button" className="btn primary" id="rc-mark" disabled={busy} onClick={() => mark(s.stage)}>{t("rc_mark", { s: t("nf_st_" + s.stage) })}</button></div>}
-                </div>
-              </li>
-            ))}
-          </ol>
-          {seq && <p className="note" id="rc-logged">{t("nf_logged", { n: num(seq) })}</p>}
-          <p className="note">{t("rc_nothing_auto")}</p>
-        </>
       )}
     </Frame>
   );

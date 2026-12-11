@@ -14,3 +14,4 @@ Everything in this folder is invented for the demo. No real person, vehicle or p
 - The place of offence is a village name taken from the test register's own village list for Korukonda. It is a place name only.
 - Accused A-1 is a different spelling of a person in the synthetic case set, with the same father's name, village and a fitting age. Accused A-2 is new.
 - The flow is not tied to these files: any FIR of the same kind can be uploaded.
+- The original file is not kept. The text read from it is saved in the New FIR store on this laptop so the case page can show it, and is wiped by reset.

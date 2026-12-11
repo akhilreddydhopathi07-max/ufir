@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "ui" / "v3" / "newfir"
 DEMO = ROOT / "demo" / "new_fir"
 PORT = 8014
+SCRATCH = OUT
 BASE = f"http://127.0.0.1:{PORT}"
 SECOND = """ANDHRA PRADESH PROHIBITION & EXCISE DEPARTMENT
 Eluru Excise Station, Eluru Circle, Eluru District
@@ -53,6 +54,9 @@ def main() -> int:
     from playwright.sync_api import sync_playwright
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="ufir_nf_"))
+    global SCRATCH
+    SCRATCH = tmp / "shots"
+    SCRATCH.mkdir()
     intake = tmp / "intake.db"
     env = {**os.environ, "UFIR_FEATURES_ON": "new_fir", "UFIR_INTAKE_DB": str(intake)}
     srv = subprocess.Popen([sys.executable, str(ROOT / "tools" / "ui_v3_test_server.py"), "--port", str(PORT), "--rich"], cwd=ROOT, env=env)
@@ -119,7 +123,8 @@ def main() -> int:
                     page.evaluate("""() => { const s = document.createElement('style'); s.id = 'shot-pin';
                       s.textContent = '.header,.sidebar{position:absolute !important}'; document.head.appendChild(s); window.scrollTo(0, 0); }""")
                     page.wait_for_timeout(150)
-                    page.screenshot(path=str(OUT / f"{name}_{width}_{lang}{'_dark' if dark else ''}.png"), full_page=full)
+                    dest = OUT if name.startswith("d_") else SCRATCH                     # earlier rounds' pictures are not overwritten
+                    page.screenshot(path=str(dest / f"{name}_{width}_{lang}{'_dark' if dark else ''}.png"), full_page=full)
                     page.evaluate("() => document.getElementById('shot-pin')?.remove()")
                 return ctx, page, go, shot
 
@@ -184,7 +189,7 @@ def main() -> int:
             page.click("#nf-next4"); page.wait_for_selector("#nf-step5")
             checks.append(("step 5: the summary carries the corrected value", "21 L" in page.inner_text("#nf-step5"), ""))
             shot("05_review")
-            page.click("#nf-register"); page.wait_for_selector("#rc-timeline")
+            page.click("#nf-register"); page.wait_for_selector("#rc-sum")
             checks.append(("step 5: registering wrote exactly one entry and gave a provisional number", head() == 4 and "P-ELR-" in page.inner_text("#rc-sum"), ""))
             _c = sqlite3.connect(f"file:{intake}?mode=ro", uri=True)
             _a = json.loads(_c.execute("SELECT after_json FROM audit_log WHERE seq=4").fetchone()[0]); _c.close()
@@ -228,10 +233,10 @@ def main() -> int:
             ov = api_get("/overview", ELRH)["total"]["cases"]
             checks.append(("Home: the cases tile is register-only", page.inner_text(".tile .v >> nth=0") == f"{ov:,}" and ov == total, f"{ov} {total}"))
             go("/cases?user=si_elr", "#cases-entered")
-            page.click("#cases-entered tbody tr >> nth=0"); page.wait_for_selector("#rc-timeline")
+            page.click("#cases-entered tbody tr >> nth=0"); page.wait_for_selector("#rc-sum")
             checks.append(("Cases page: a block row opens that case's life-cycle page", "/registered/ELR_" in page.url, page.url))
             go("/patterns/hotspots?user=si_elr")
-            page.fill("#q", "p-elr-2026-0001"); page.press("#q", "Enter"); page.wait_for_selector("#rc-timeline")
+            page.fill("#q", "p-elr-2026-0001"); page.press("#q", "Enter"); page.wait_for_selector("#rc-sum")
             checks.append(("header search: a provisional number opens its life-cycle page; nothing written", "/registered/ELR_" in page.url and head() == 5, page.url))
             page.fill("#q", "1009"); page.press("#q", "Enter"); page.wait_for_selector("#case-count")
             checks.append(("header search: anything else still searches the register list", "/cases?q=1009" in page.url, page.url))
@@ -251,11 +256,104 @@ def main() -> int:
                            page.locator("#cases-entered").count() == 0 and page.locator('.sidebar a[href$="/new-fir"]').count() == 0 and not seen_intake, str(seen_intake[:2])))
             page.unroute(_re2.compile(r"/insights/status"))
 
+            # ---- D. round d: a registered case opens as a full case page (every tab), then a second sample in the same store
+            import re as _re3
+            cid1 = case_url.rsplit("/", 1)[1]
+            r0, hD = len(requests), head()
+            go(f"/registered/{cid1}?user=si_elr", "#rcd-facts")
+            card = page.inner_text("#rc-sum")
+            checks.append(("d top card: provisional number with the Cr. No. as written, station, FIR date as read, place, accused, seizure, sections, officer, stage; no offence chip",
+                           all(x in card for x in ("P-ELR-2026-0001", "Cr. No. as written in the FIR: 512/2026", "Eluru", "11 Dec 2026", "Gadarada", "21 L ID arrack", "Sec. 7(B) of A.P. Prohibition Act, 1995", "Sub-Inspector", "Next:")) and page.inner_text("#sc-accused") == "3" and page.locator("#rc-sum .ochip").count() == 0 and "Register up to" not in page.inner_text("#content") and "in the register" not in page.inner_text("#rcd-facts"), card[:300]))
+            checks.append(("d: the default tab is Facts; six tabs, the last is Life cycle", page.locator('.tabs [role="tab"]').count() == 6 and page.get_attribute('.tabs [role="tab"] >> nth=0', "aria-selected") == "true" and "Life cycle" in page.inner_text('.tabs [role="tab"] >> nth=5'), ""))
+            ft = page.inner_text("#rcd-facts table")
+            rows = {k: page.locator("#rcd-facts table tbody tr", has_text=k) for k in ("Corrected by officer", "Added by officer", "Read from the FIR")}
+            checks.append(("d Facts: the saved text with facts marked beside the table; Source says read / corrected / added",
+                           page.locator("#rcd-facts .doc mark").count() >= 15 and all(r.count() >= 1 for r in rows.values()) and "Maddala Anjaneyulu" in page.inner_text("#rcd-facts .doc"), str({k: r.count() for k, r in rows.items()})))
+            conf = lambda r: r.locator("td").nth(3).inner_text().strip()  # noqa: E731
+            checks.append(("d Facts: the reader's own confidence for read facts; '—' for corrected and added, never 1.00",
+                           conf(rows["Corrected by officer"].first) == "—" and conf(rows["Added by officer"].first) == "—" and _re3.fullmatch(r"0\.\d\d", conf(rows["Read from the FIR"].first)) is not None and "1.00" not in ft, ""))
+            checks.append(("d Facts: 'value as read' on hover for the corrected fact; the rule name on hover for a read fact; the removed-facts line",
+                           "20" in (rows["Corrected by officer"].first.locator(".stored").get_attribute("title") or "") and "rule" in (rows["Read from the FIR"].first.locator(".stored").get_attribute("title") or "") and "1 facts removed by the officer at registration" in page.inner_text("#rcd-removed"), ""))
+            page.hover("#rcd-facts .doc mark >> nth=3")
+            a_hot = page.locator("#rcd-facts table tbody tr.hot").count()
+            page.hover("#rcd-facts table tbody tr >> nth=1")
+            checks.append(("d Facts: hover links the text and the table both ways", a_hot == 1 and page.locator("#rcd-facts .doc mark.hot").count() >= 1, str(a_hot)))
+            shot("d_01_facts")
+            page.click('.tabs [role="tab"] >> nth=1'); page.wait_for_selector("#rcd-summary")
+            sm = page.inner_text("#rcd-summary")
+            checks.append(("d Summary: sentences each with their 'n facts' tag, then the timeline of dates read from the FIR only",
+                           page.locator("#rcd-summary .sentence").count() >= 5 and page.locator("#rcd-summary .sentence .tag").count() == page.locator("#rcd-summary .sentence").count() and "11 Dec 2026" in sm and "Sample sent" not in sm and "Assigned" not in sm and "tab=summary" in page.url, sm[:200]))
+            shot("d_02_summary")
+            page.click('.tabs [role="tab"] >> nth=2'); page.wait_for_selector("#rcd-sections")
+            sc = page.inner_text("#rcd-sections")
+            checks.append(("d Legal sections: the heading, one card per cited section (2, as the tab label says), no suggestions and no decision buttons",
+                           "Sections written in the FIR (what the officer cited)" in sc and page.locator("#rcd-sections .sugg").count() == 2 and "(2)" in page.inner_text('.tabs [role="tab"] >> nth=2') and not any(x in sc for x in ("Accept", "Reject", "Why:")) , sc[:200]))
+            page.click("#rcd-sections .sugg >> nth=0 >> button"); page.wait_for_selector("dialog[open]")
+            dl = page.inner_text("dialog[open]")
+            checks.append(("d Legal sections: the verified passage opens with its source link, fetch date and hash", "Boot Legging" in dl and "indiacode.gov.in" in dl and "2026-10-24" in dl and "d04e3dd8d449" in dl, dl[-200:]))
+            page.keyboard.press("Escape")
+            checks.append(("d Legal sections: a citation with two readings in the verified index shows both and says so", "can be read two ways" in page.inner_text("#rcd-sections .sugg >> nth=1") and page.locator("#rcd-sections .sugg >> nth=1 >> .rcd-entry").count() == 2, ""))
+            shot("d_03_sections")
+            page.click('.tabs [role="tab"] >> nth=3'); page.wait_for_selector("#rcd-persons")
+            p0 = page.inner_text("#rcd-persons .card >> nth=0")
+            roles = [c.get_attribute("data-role") for c in page.query_selector_all("#rcd-persons .card")]
+            checks.append(("d Persons: accused first; A-1 with relation, age and village as accepted",
+                           roles[:3] == ["accused"] * 3 and "A-1 · Maddala Anjaneyulu" in p0 and "s/o Adinarayana" in p0 and "36 years" in p0 and "Chintalapudi" in p0, str(roles)))
+            checks.append(("d Persons: the decision as shown at the time (candidate, source, cases, strength, reasons), the decision, who and when; others shown but not decided",
+                           all(x in p0 for x in ("Madala Anjaneyalu", "synthetic case set", "Strong match", "same father's / husband's name", "Same person", "Sub-Inspector", "IST", "2 other candidates were shown; no decision recorded.")) and "accused in 5 case(s)" in p0, p0[:400]))
+            checks.append(("d Persons: the pseudonymised-names note stays; no link into the synthetic case set", "pseudonymised" in page.inner_text("#nf-names-note") and page.locator("#rcd-persons .card >> nth=0 >> a").count() == 0, ""))
+            shot("d_04_persons")
+            page.click('.tabs [role="tab"] >> nth=4'); page.wait_for_selector("#rcd-forms")
+            checks.append(("d Forms: the note only, no buttons", "Department forms are not yet pre-filled for cases registered through u-FIR. Pilot work." in page.inner_text("#rcd-forms") and page.locator('[role="tabpanel"] button').count() == 0, ""))
+            shot("d_05_forms", full=False)
+            page.click('.tabs [role="tab"] >> nth=5'); page.wait_for_selector("#rc-timeline")
+            checks.append(("d Life cycle: the seven steps, the note and the mark-done button, as before", page.locator("#rc-timeline li").count() == 7 and page.locator("#rc-mark").count() == 1 and "to be confirmed" in page.inner_text("#rc-stage-note"), ""))
+            shot("d_06_lifecycle")
+            mine = [u for u in requests[r0:] if _re3.search(r"/(cases|documents|legal|persons)/", u.replace("/intake/cases/", "/intake-x/")) and "/app/" not in u]
+            checks.append(("d: all six tabs asked the selected store's /cases, /documents and /legal for nothing, and wrote nothing", not mine and head() == hD, str(mine[:2])))
+            page.click("#rc-mark"); page.wait_for_selector("#rc-logged"); page.wait_for_function("document.querySelectorAll('#rc-timeline li.done').length === 4")
+            checks.append(("d Life cycle: marking a stage still writes exactly one entry; the top card's stage follows", head() == hD + 1 and "Chemical Examiner's report received" in page.inner_text("#sc-stage"), page.inner_text("#sc-stage")))
+            # the second sample, in the same store
+            go("/new-fir?user=si_elr", "#nf-step1")
+            checks.append(("upload step: the short line that the original file is not kept and the text read is saved and wiped by reset", "The original file is not kept. The text read from it is saved in the New FIR store on this laptop, and is wiped by reset." in page.inner_text("#nf-step1"), ""))
+            upload(page, DEMO / "sample_fir_2_en.txt")
+            page.click("#nf-next2"); page.wait_for_selector("#nf-step3")
+            ic = page.locator("#nf-step3 .nfcard[data-person] >> nth=0 >> .nf-cand", has_text="entered in u-FIR").first
+            had_intake = ic.count() == 1
+            if had_intake:
+                ic.locator(".seg button").first.click(); page.wait_for_selector(".nf-logged")
+            page.click("#nf-next3"); page.wait_for_selector("#nf-step4"); page.click("#nf-assign"); page.wait_for_selector("#nf-assigned")
+            page.click("#nf-next4"); page.wait_for_selector("#nf-step5"); page.click("#nf-register"); page.wait_for_selector("#rc-sum")
+            url2 = page.url.split("?")[0]
+            checks.append(("second sample in the same store: its own provisional number, P-ELR-2026-0002, and the life-cycle tab after registering", "P-ELR-2026-0002" in page.inner_text("#rc-sum") and page.locator("#rc-timeline").count() == 1, page.inner_text("#rc-sum")[:80]))
+            page.click('.tabs [role="tab"] >> nth=3'); page.wait_for_selector("#rcd-persons")
+            p0 = page.locator("#rcd-persons .card >> nth=0")
+            checks.append(("second sample, Persons: A-1's decision names the first case 'registered through u-FIR' and links to its page", had_intake and "registered through u-FIR" in p0.inner_text() and p0.locator("a.caselink").count() == 1 and "P-ELR-2026-0001" in p0.locator("a.caselink").inner_text(), p0.inner_text()[:300]))
+            shot("d_07_second_sample_persons")
+            p0.locator("a.caselink").click(); page.wait_for_function("document.querySelector('#rc-sum') && document.querySelector('#rc-sum').innerText.includes('P-ELR-2026-0001')")
+            checks.append(("second sample: the link opens the first case's own page", cid1 in page.url, page.url))
+            go("/cases?user=si_elr", "#cases-entered")
+            blk = page.inner_text("#cases-entered")
+            checks.append(("Cases block: both cases, 'Registered through u-FIR (2)'", "Registered through u-FIR (2)" in blk and "P-ELR-2026-0001" in blk and "P-ELR-2026-0002" in blk, blk[:160]))
+            shot("d_08_cases_block_two")
+            opened = []
+            for i in (0, 1):
+                go("/cases?user=si_elr", "#cases-entered")
+                want = page.inner_text(f"#cases-entered tbody tr >> nth={i} >> a")
+                page.click(f"#cases-entered tbody tr >> nth={i}"); page.wait_for_selector("#rcd-facts")
+                opened.append(want in page.inner_text("#rc-sum") and want in page.inner_text("h1"))
+            checks.append(("Cases block: each row opens its own case page, on the Facts tab", opened == [True, True], str(opened)))
+            page.goto(url2 + "?user=si_nzd&tab=persons"); page.wait_for_selector(".restricted, #rc-sum")
+            checks.append(("a login outside the case's station: the restricted box on the new page too, no tabs, no content",
+                           page.locator(".restricted").count() == 1 and page.locator(".tabs").count() == 0 and "Anjaneyulu" not in page.inner_text("#content"), ""))
+            shot("d_09_other_station_refused", full=False)
+
             # ---- B. a second FIR of the same kind (.docx), and the transfer flag
+            hB = head()
             go("/new-fir?user=si_elr", "#nf-step1")
             upload(page, tmp / "second_fir.docx")
             acc = accused(page)
-            checks.append(("a second invented FIR (.docx): read live, its own accused found", len(acc) == 1 and "Chilaka Demo Rao" in acc[0] and head() == 6, str(acc)))
+            checks.append(("a second invented FIR (.docx): read live, its own accused found", len(acc) == 1 and "Chilaka Demo Rao" in acc[0] and head() == hB + 1, str(acc)))
             page.click("#nf-next2"); page.wait_for_selector("#nf-step3"); page.click("#nf-next3"); page.wait_for_selector("#nf-step4")
             sug = page.inner_text("#nf-suggest")
             checks.append(("second FIR: station suggested from the store's own counts, with the count shown", "suggested station Eluru" in sug and "cases at this place" in sug and page.locator("#nf-transfer").count() == 0, sug))
@@ -303,7 +401,14 @@ def main() -> int:
             checks.append(("Telugu sample: A-1 written in Telugu still finds the same strong candidate in the synthetic case set", "బలమైన పోలిక" in c0 and "సింథటిక్ కేసుల సమితి" in c0, c0[:200]))
             shot("03_already_known")
             page.click("#nf-next3"); page.wait_for_selector("#nf-step4"); page.click("#nf-assign"); page.wait_for_selector("#nf-assigned"); shot("04_station_officer")
-            page.click("#nf-next4"); page.wait_for_selector("#nf-step5"); page.click("#nf-register"); page.wait_for_selector("#rc-timeline"); shot("06_life_cycle")
+            page.click("#nf-next4"); page.wait_for_selector("#nf-step5"); page.click("#nf-register"); page.wait_for_selector("#rc-sum"); shot("06_life_cycle")
+            te_ok = []
+            for i, sel, name in ((0, "#rcd-facts", "d_10_facts"), (1, "#rcd-summary", "d_11_summary"), (2, "#rcd-sections", "d_12_sections"), (3, "#rcd-persons", "d_13_persons"), (4, "#rcd-forms", "d_14_forms")):
+                page.click(f'.tabs [role="tab"] >> nth={i}'); page.wait_for_selector(sel); shot(name)
+                te_ok.append(len(page.inner_text(sel)) > 20 and page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth + 2"))
+            page.click('.tabs [role="tab"] >> nth=0'); page.wait_for_selector("#rcd-facts")
+            checks.append(("Telugu sample: every tab of its case page draws in Telugu at 1366 px without sideways scroll; the Telugu text is the saved text",
+                           all(te_ok) and "మద్దాల ఆంజనేయులు" in page.inner_text("#rcd-facts .doc") and "FIR నుండి చదివింది" in page.inner_text("#rcd-facts table"), str(te_ok)))
             clipped = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
             checks.append(("Telugu screen at 1366 px: no sideways scroll on the flow", not clipped, ""))
             ctx.close()
@@ -327,7 +432,9 @@ def main() -> int:
                 ctx, page, go, shot = session(width, "en", dark)
                 go("/new-fir?user=si_elr", "#nf-step1"); upload(page, DEMO / "sample_fir_en.txt"); shot("02_facts")
                 page.click("#nf-next2"); page.wait_for_selector("#nf-step3"); shot("03_already_known")
-                go("/registered?user=si_elr", "#rg-table"); page.click("#rg-table a.caselink >> nth=0"); page.wait_for_selector("#rc-timeline"); shot("06_life_cycle")
+                go("/registered?user=si_elr", "#rg-table"); page.click("#rg-table a.caselink >> nth=0"); page.wait_for_selector("#rc-sum"); shot("d_20_facts")
+                for i, sel, name in ((1, "#rcd-summary", "d_21_summary"), (2, "#rcd-sections", "d_22_sections"), (3, "#rcd-persons", "d_23_persons"), (5, "#rc-timeline", "06_life_cycle")):
+                    page.click(f'.tabs [role="tab"] >> nth={i}'); page.wait_for_selector(sel); shot(name)
                 ctx.close()
             b.close()
         checks.append(("the selected store's own audit log did not move during the whole run", reg_head() == reg0, f"{reg_head()} vs {reg0}"))
@@ -346,7 +453,7 @@ def main() -> int:
     for name, ok, why in checks:
         print(("PASS  " if ok else "FAIL  ") + name + ("" if ok or not why else f"   [{why}]"))
     print(f"OCR engine on this machine: {'found' if ocr else 'not found'} | text PDF made for the test: {pdf_ok}")
-    print(f"screenshots: {len(list(OUT.glob('*.png')))} in {OUT.relative_to(ROOT)}")
+    print(f"screenshots: {len(list(OUT.glob('d_*.png')))} new (d_*) in {OUT.relative_to(ROOT)}; earlier rounds' pictures left as they were")
     print(f"{sum(1 for c in checks if c[1])} of {len(checks)} checks pass")
     return 0 if all(c[1] for c in checks) else 1
 

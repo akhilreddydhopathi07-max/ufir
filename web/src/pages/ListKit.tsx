@@ -35,10 +35,10 @@ export function useListState(title: string) {
 export const DIGEST_LISTS = ["digest_spikes", "digest_entered", "digest_repeat", "digest_pending"];
 export const CHECK_LISTS = ["pending", "no_accused", "habitual", "quantity", "bottle_count", "substance", "shared_coordinates", "register_health", "charged_differently"];
 
-export function Frame({ group, title, sentence, line, features, howTo, exportGroup, exportDefault, scope, onScope, filters, children, needsLists = true, noScope = false }: {
+export function Frame({ group, title, sentence, line, features, howTo, exportGroup, exportDefault, scope, onScope, filters, children, needsLists = true, noScope = false, noAsOf = false }: {
   group: "grp_review" | "grp_patterns" | "grp_reports" | "grp_case" | "grp_trust"; title: string; sentence: string; line: string; features?: string[]; howTo: ReactNode[];
   exportGroup?: "checks" | "patterns" | "digest"; exportDefault?: string; scope: { station: string | null; district: string | null };
-  onScope: (d: string | null, s: string | null) => void; filters?: ReactNode; children: ReactNode; needsLists?: boolean; noScope?: boolean;
+  onScope: (d: string | null, s: string | null) => void; filters?: ReactNode; children: ReactNode; needsLists?: boolean; noScope?: boolean; noAsOf?: boolean;
 }) {
   const { t, lang, status, store } = useApp();
   const head = <PageHead crumbs={[t("nav_home"), t(group), title]} title={title} sentence={sentence} />;
@@ -51,7 +51,7 @@ export function Frame({ group, title, sentence, line, features, howTo, exportGro
       {head}
       <div className="pageline">
         {line && <span className="review-line">{line}</span>}
-        {status.as_of && <span className="note">{t("ck_as_of", { d: date(lang, status.as_of) })}</span>}
+        {status.as_of && !noAsOf && <span className="note">{t("ck_as_of", { d: date(lang, status.as_of) })}</span>}
       </div>
       {noScope ? (filters ? <div className="filters">{filters}</div> : null) : <ScopeFilters district={scope.district} station={scope.station} onChange={onScope}>{filters}</ScopeFilters>}
       {children}

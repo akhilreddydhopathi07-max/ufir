@@ -40,7 +40,7 @@ def tables() -> dict:
 
 SCREEN = {"Shell.tsx": "header, sidebar, page head (every screen)", "Login.tsx": "sign-in", "ui.tsx": "shared parts (every screen)", "ListKit.tsx": "shared list parts (review, patterns, reports)",
           "Home.tsx": "Home", "Cases.tsx": "Cases list", "Case.tsx": "Case page", "CaseForms.tsx": "Case page: Department forms", "Forms.tsx": "Department forms",
-          "Ask.tsx": "Ask u-FIR", "Review.tsx": "Review lists", "Patterns.tsx": "Patterns", "Reports.tsx": "Reports", "Trust.tsx": "AI components / Audit log", "NewFir.tsx": "New FIR flow / Registered through u-FIR",
+          "Ask.tsx": "Ask u-FIR", "Review.tsx": "Review lists", "Patterns.tsx": "Patterns", "Reports.tsx": "Reports", "Trust.tsx": "AI components / Audit log", "NewFir.tsx": "New FIR flow / Registered through u-FIR", "RegisteredCase.tsx": "Registered case page (New FIR)", "CaseParts.tsx": "Case page (shared parts)",
           "Soon.tsx": "Unknown address", "Plot.tsx": "drawings (Patterns)", "nav.ts": "sidebar", "App.tsx": "every screen", "state.tsx": "every screen"}
 
 
@@ -50,6 +50,8 @@ def screens(key: str, src: dict) -> str:
     hit = [f.name for f, text in src.items() if f'"{key}"' in text or any(key.startswith(m) for m in re.findall(r'"([a-z0-9]+_(?:[a-z0-9]+_)?)" \+', text))]
     if not hit and key.startswith(("au_", "ai_t_")):
         return SCREEN["Trust.tsx"]
+    if not hit and key.startswith("rcd_"):
+        return SCREEN["RegisteredCase.tsx"]
     if not hit and key.startswith(("nf_", "rg_", "rc_")):
         return SCREEN["NewFir.tsx"]
     return "; ".join(dict.fromkeys(SCREEN.get(n, n) for n in hit)) or "not on a screen at present"

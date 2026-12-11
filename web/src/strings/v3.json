@@ -820,8 +820,8 @@
   "సింథటిక్ కేసుల సమితి ఈ కంప్యూటర్‌లో లేదు; u-FIR లో నమోదైన కేసుల్లో మాత్రమే వెతికాం."
  ],
  "nf_not_stored": [
-  "The uploaded file is read once and never stored. Reading it writes one entry (file type, size and fact counts) to the New FIR audit log.",
-  "అప్‌లోడ్ చేసిన ఫైల్ ఒకసారి చదవబడుతుంది, ఎప్పుడూ నిల్వ కాదు. చదవడం వల్ల కొత్త FIR ఆడిట్ లాగ్‌లో ఒక ఎంట్రీ (ఫైల్ రకం, పరిమాణం, వాస్తవాల లెక్క) నమోదవుతుంది."
+  "The original file is not kept. The text read from it is saved in the New FIR store on this laptop, and is wiped by reset. Reading it writes one entry (file type, size and fact counts) to the New FIR audit log.",
+  "అసలు ఫైల్ నిల్వ కాదు. దాని నుండి చదివిన పాఠ్యం ఈ ల్యాప్‌టాప్‌లోని కొత్త FIR స్టోర్‌లో సేవ్ అవుతుంది; రీసెట్ చేస్తే తుడిచిపెట్టబడుతుంది. చదవడం వల్ల కొత్త FIR ఆడిట్ లాగ్‌లో ఒక ఎంట్రీ (ఫైల్ రకం, పరిమాణం, వాస్తవాల లెక్క) నమోదవుతుంది."
  ],
  "nf_ocr_check": [
   "Read by OCR: check numbers against the page",
@@ -896,8 +896,8 @@
   "ఒకే పదం పేరు, వేరే ఆధారం లేదు"
  ],
  "nf_reg_note": [
-  "Registering writes the accepted facts to the New FIR store with a provisional number. The uploaded text is not stored. The Department's test register is not changed.",
-  "నమోదు చేస్తే ఆమోదించిన వాస్తవాలు తాత్కాలిక నంబర్‌తో కొత్త FIR స్టోర్‌లో రాయబడతాయి. అప్‌లోడ్ చేసిన పాఠ్యం నిల్వ కాదు. శాఖ పరీక్షా రిజిస్టర్ మారదు."
+  "Registering writes the accepted facts and the text read from the file to the New FIR store with a provisional number. The original file is not kept. The Department's test register is not changed.",
+  "నమోదు చేస్తే ఆమోదించిన వాస్తవాలు, ఫైల్ నుండి చదివిన పాఠ్యం తాత్కాలిక నంబర్‌తో కొత్త FIR స్టోర్‌లో రాయబడతాయి. అసలు ఫైల్ నిల్వ కాదు. శాఖ పరీక్షా రిజిస్టర్ మారదు."
  ],
  "nf_reg_reader": [
   "read by the register's section reader",
@@ -1218,6 +1218,138 @@
  "rc_pending": [
   "pending",
   "పెండింగ్"
+ ],
+ "rcd_as_read": [
+  "As read: {v}",
+  "చదివినట్లు: {v}"
+ ],
+ "rcd_cases": [
+  "accused in {n} case(s) in the synthetic case set",
+  "సింథటిక్ కేసుల సమితిలో {n} కేసు(ల)లో నిందితుడు"
+ ],
+ "rcd_cr_written": [
+  "Cr. No. as written in the FIR: {n}",
+  "FIR లో రాసిన క్రైమ్ నం.: {n}"
+ ],
+ "rcd_dec_head": [
+  "Match decisions recorded at registration",
+  "నమోదు సమయంలో నమోదైన పోలిక నిర్ణయాలు"
+ ],
+ "rcd_dec_none": [
+  "No decision recorded.",
+  "ఏ నిర్ణయం నమోదు కాలేదు."
+ ],
+ "rcd_dec_stored": [
+  "As stored: score {s}. What was shown at the time was not kept for this case.",
+  "నిల్వ ఉన్నది: స్కోరు {s}. అప్పుడు చూపినది ఈ కేసుకు నిల్వ కాలేదు."
+ ],
+ "rcd_facts_n": [
+  "{n} facts, each with where it came from",
+  "{n} వాస్తవాలు, ప్రతిదీ ఎక్కడి నుండి వచ్చిందో"
+ ],
+ "rcd_fir_date": [
+  "FIR date as read",
+  "చదివిన FIR తేదీ"
+ ],
+ "rcd_forms_note": [
+  "Department forms are not yet pre-filled for cases registered through u-FIR. Pilot work.",
+  "u-FIR ద్వారా నమోదైన కేసులకు శాఖ ఫారాలు ఇంకా ముందుగా నింపబడవు. పైలట్ దశ పని."
+ ],
+ "rcd_from_intake": [
+  "registered through u-FIR",
+  "u-FIR ద్వారా నమోదైనది"
+ ],
+ "rcd_hover": [
+  "Point at a fact to see where it was read in the FIR text.",
+  "వాస్తవంపై కర్సర్ ఉంచితే అది FIR పాఠ్యంలో ఎక్కడ చదివారో కనిపిస్తుంది."
+ ],
+ "rcd_kept_long": [
+  "The original file is not kept. The text read from it is saved in the New FIR store on this laptop so the case page can show it, and is wiped by reset.",
+  "అసలు ఫైల్ నిల్వ కాదు. దాని నుండి చదివిన పాఠ్యం, కేసు పేజీలో చూపడానికి, ఈ ల్యాప్‌టాప్‌లోని కొత్త FIR స్టోర్‌లో సేవ్ అవుతుంది; రీసెట్ చేస్తే తుడిచిపెట్టబడుతుంది."
+ ],
+ "rcd_next": [
+  "Next: {s}",
+  "తదుపరి: {s}"
+ ],
+ "rcd_no_next": [
+  "No stage pending",
+  "పెండింగ్ దశ లేదు"
+ ],
+ "rcd_no_text": [
+  "The FIR text was not kept for this case. It was registered before the text was kept.",
+  "ఈ కేసుకు FIR పాఠ్యం నిల్వ చేయలేదు. పాఠ్యం నిల్వ చేయడం మొదలవక ముందు ఇది నమోదైంది."
+ ],
+ "rcd_not_in_index": [
+  "Not in the verified index",
+  "ధృవీకరించిన సూచికలో లేదు"
+ ],
+ "rcd_others": [
+  "{n} other candidates were shown; no decision recorded.",
+  "మరో {n} అభ్యర్థులు చూపబడ్డారు; నిర్ణయం నమోదు కాలేదు."
+ ],
+ "rcd_removed": [
+  "{n} facts removed by the officer at registration",
+  "నమోదు సమయంలో అధికారి తొలగించిన వాస్తవాలు: {n}"
+ ],
+ "rcd_rule": [
+  "reader's rule: {r}",
+  "రీడర్ నియమం: {r}"
+ ],
+ "rcd_sec": [
+  "Section {s}",
+  "సెక్షన్ {s}"
+ ],
+ "rcd_sec_card": [
+  "Sections written in the FIR",
+  "FIR లో రాసిన సెక్షన్లు"
+ ],
+ "rcd_sec_head": [
+  "Sections written in the FIR (what the officer cited)",
+  "FIR లో రాసిన సెక్షన్లు (అధికారి పేర్కొన్నవి)"
+ ],
+ "rcd_sec_none": [
+  "No section was read from the FIR.",
+  "FIR నుండి ఏ సెక్షన్ చదవలేదు."
+ ],
+ "rcd_sec_note": [
+  "Only what the FIR cites is shown. No sections are suggested for cases registered through u-FIR, and nothing is compared with how other cases were charged.",
+  "FIR పేర్కొన్నవి మాత్రమే చూపబడతాయి. u-FIR ద్వారా నమోదైన కేసులకు సెక్షన్ల సూచనలు లేవు, ఇతర కేసుల అభియోగాలతో పోలిక లేదు."
+ ],
+ "rcd_src_accepted": [
+  "Accepted at registration",
+  "నమోదు సమయంలో ఆమోదించినది"
+ ],
+ "rcd_src_added": [
+  "Added by officer",
+  "అధికారి జోడించారు"
+ ],
+ "rcd_src_corrected": [
+  "Corrected by officer",
+  "అధికారి సరిదిద్దారు"
+ ],
+ "rcd_src_read": [
+  "Read from the FIR",
+  "FIR నుండి చదివింది"
+ ],
+ "rcd_stage": [
+  "Stage",
+  "దశ"
+ ],
+ "rcd_tab_life": [
+  "Life cycle",
+  "కేసు దశలు"
+ ],
+ "rcd_text_file": [
+  "Text read from the uploaded file. The original file is not kept.",
+  "అప్‌లోడ్ చేసిన ఫైల్ నుండి చదివిన పాఠ్యం. అసలు ఫైల్ నిల్వ కాదు."
+ ],
+ "rcd_text_head": [
+  "The FIR text as read, each fact highlighted",
+  "చదివిన FIR పాఠ్యం, ప్రతి వాస్తవం హైలైట్‌తో"
+ ],
+ "rcd_two_readings": [
+  "As written, this citation can be read two ways; both are in the verified index. The officer decides.",
+  "రాసిన విధానాన్ని బట్టి ఈ ఉల్లేఖనను రెండు విధాలుగా చదవవచ్చు; రెండూ ధృవీకరించిన సూచికలో ఉన్నాయి. నిర్ణయం అధికారిది."
  ],
  "rg_next": [
   "Next pending",

@@ -1,4 +1,7 @@
-"""The New FIR flow: read an uploaded file, extract, look for people already known, suggest the station, assign, register, life cycle."""
+"""The New FIR flow: read an uploaded file, extract, look for people already known, suggest the station, assign, register, life cycle.
+
+The original file is not kept. The text read from it is saved in the New FIR store on this laptop so the case page can show it,
+and is wiped by reset."""
 from __future__ import annotations
 
 import datetime as dt
@@ -27,7 +30,14 @@ CREATE TABLE IF NOT EXISTS intake_cases (
   registered_by TEXT, registered_title TEXT, registered_at TEXT);
 CREATE TABLE IF NOT EXISTS intake_stages (case_id TEXT, stage TEXT, done_by TEXT, done_title TEXT, done_at TEXT, PRIMARY KEY (case_id, stage));
 CREATE TABLE IF NOT EXISTS intake_drafts (draft_id TEXT PRIMARY KEY, user_id TEXT, created_at TEXT, decisions_json TEXT, assign_json TEXT);
+-- round d: the text READ from the upload and the reader's fact list, first with the draft, then with the case. New tables only, so a
+-- store made before round d still opens and its rows are not rewritten. The uploaded file's bytes are never kept.
+CREATE TABLE IF NOT EXISTS intake_draft_docs (draft_id TEXT PRIMARY KEY, created_at TEXT, text TEXT, facts_json TEXT, kind TEXT, ocr INTEGER, language TEXT);
+CREATE TABLE IF NOT EXISTS intake_case_docs (case_id TEXT PRIMARY KEY, text TEXT, facts_json TEXT, removed INTEGER, kind TEXT, ocr INTEGER, language TEXT, shown_json TEXT);
 """
+DRAFT_HOURS = 24
+EDITABLE = {"person": ["name_as_written", "relation_name", "age", "village"], "place": ["name"], "section": ["raw"], "seizure": ["item", "quantity", "unit"],
+            "date": ["iso"], "vehicle": ["as_written"], "phone": ["as_written"], "station": ["name"], "district": ["name"], "cr_no": ["cr_no"]}
 
 
 class Refused(Exception):
@@ -61,7 +71,7 @@ def reset() -> str:
         if q.exists():
             q.unlink()
     _con().close()
-    return f"intake store emptied: {p}"
+    return f"intake store emptied (cases, drafts, the saved FIR text and its audit log): {p}"
 
 
 def status_line() -> str:
@@ -200,8 +210,22 @@ def register_sections(text: str, facts: list[dict]) -> list[dict]:
     return out
 
 
+def purge_drafts(con, now: dt.datetime | None = None) -> int:
+    """Abandoned drafts: delete drafts older than 24 hours together with their saved text. Run whenever a new extract runs."""
+    cut = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(hours=DRAFT_HOURS)).isoformat(timespec="seconds")
+    old = [r[0] for r in con.execute("SELECT draft_id FROM intake_drafts WHERE created_at < ?", (cut,))]
+    old += [r[0] for r in con.execute("SELECT draft_id FROM intake_draft_docs WHERE created_at < ?", (cut,))]
+    for d in set(old):
+        con.execute("DELETE FROM intake_drafts WHERE draft_id=?", (d,))
+        con.execute("DELETE FROM intake_draft_docs WHERE draft_id=?", (d,))
+    con.commit()
+    return len(set(old))
+
+
 def extract(user: S.User, name: str, data: bytes) -> dict:
-    """Run the existing rule extractor on the uploaded file, live. One audit entry: file type, size and fact counts only."""
+    """Run the existing rule extractor on the uploaded file, live. One audit entry: file type, size and fact counts only.
+    The original file is not kept. The text read from it and the reader's fact list are saved with the draft (and moved to the
+    case at registration) so the case page can show them; reset wipes them."""
     from ..extract.rules import RuleExtractor
     from ..ingest.language import detect_language
     from ..ingest.loader import Document
@@ -218,7 +242,10 @@ def extract(user: S.User, name: str, data: bytes) -> dict:
                       "rule": f.rule, "start": f.evidence.start, "end": f.evidence.end, "read": f.evidence.text})
     facts += register_sections(text, facts)
     con = _con()
-    con.execute("INSERT INTO intake_drafts VALUES (?,?,?,?,?)", (draft, user.user_id, _now(), "[]", None))
+    purge_drafts(con)
+    now = _now()
+    con.execute("INSERT INTO intake_drafts VALUES (?,?,?,?,?)", (draft, user.user_id, now, "[]", None))
+    con.execute("INSERT INTO intake_draft_docs VALUES (?,?,?,?,?,?,?)", (draft, now, text, json.dumps(facts, ensure_ascii=False), up["kind"], int(up["ocr"]), lang))
     seq = _log(con, user, "fir_upload", draft, "extracted", {"file_type": up["kind"], "bytes": len(data), "ocr": up["ocr"], "language": lang, "facts": len(facts),
                                                               "by_field": dict(sorted(Counter(f["field"] for f in facts).items()))})
     con.close()
@@ -346,13 +373,21 @@ def _draft(con, user: S.User, draft_id: str):
     return json.loads(r[1] or "[]"), json.loads(r[2]) if r[2] else None
 
 
-def decide(user: S.User, draft_id: str, person_index: int, source: str, candidate_id: str, decision: str, score: float | None = None) -> dict:
+SHOWN_KEYS = ("name", "as_written", "relation_name", "village", "strength", "reasons", "cases", "stations", "prov_no")
+
+
+def decide(user: S.User, draft_id: str, person_index: int, source: str, candidate_id: str, decision: str, score: float | None = None,
+           shown: dict | None = None, shown_total: int | None = None) -> dict:
+    """`shown` is the candidate as it was on the officer's screen (name, where from, cases, strength, reasons): it is kept with the
+    decision so the case page can show it later without running the match again. It never goes into the audit entry."""
     if decision not in ("same_person", "different_people", "unsure"):
         raise Refused("decision must be same_person, different_people or unsure")
+    keep = {k: shown[k] for k in SHOWN_KEYS if isinstance(shown, dict) and k in shown and len(json.dumps(shown[k])) < 400} if shown else None
     con = _con()
     decisions, _ = _draft(con, user, draft_id)
     decisions = [d for d in decisions if not (d["person_index"] == person_index and d["source"] == source and d["candidate_id"] == candidate_id)]
-    d = {"person_index": person_index, "source": source, "candidate_id": candidate_id, "decision": decision, "score": score, "by": user.user_id, "at": _now()}
+    d = {"person_index": person_index, "source": source, "candidate_id": candidate_id, "decision": decision, "score": score, "by": user.user_id, "by_title": _title(user), "at": _now(),
+         "shown": keep, "shown_total": int(shown_total) if isinstance(shown_total, int) else None}
     decisions.append(d)
     con.execute("UPDATE intake_drafts SET decisions_json=? WHERE draft_id=?", (json.dumps(decisions), draft_id))
     seq = _log(con, user, "identity_match", draft_id, decision, {"person_index": person_index, "source": source, "candidate_id": candidate_id, "score": score})
@@ -415,29 +450,117 @@ def assign(user: S.User, draft_id: str, station_code: str, io_id: str, place: st
 
 
 # ------------------------------------------------------------------------------------------------ 5. register and life cycle
-def register(user: S.User, draft_id: str, facts: dict) -> dict:
-    """Write the case to the intake store with a provisional number. `facts` are the accepted facts: {accused: [...], sections: [...],
-    seizures: [...], place, date, cr_no, vehicles, phones, others}. The uploaded text is not part of it and is not stored."""
+def _has_text_key(x) -> bool:
+    if isinstance(x, dict):
+        return "text" in x or any(_has_text_key(v) for v in x.values())
+    if isinstance(x, list):
+        return any(_has_text_key(v) for v in x)
+    return False
+
+
+def _clean(v, limit: int = 300):
+    return v[:limit] if isinstance(v, str) else v if isinstance(v, (int, float)) or v is None else str(v)[:limit]
+
+
+def build_facts(saved: list[dict], edits: dict) -> tuple[list[dict], dict]:
+    """The case's fact list: the server's own saved facts, with the officer's corrections applied (the value as read is kept beside
+    it), removed facts left out and added facts appended. Each fact is marked read / corrected / added. Returns (facts, counts)."""
+    corrected = edits.get("corrected") or {}
+    removed = set(edits.get("removed") or [])
+    if not isinstance(corrected, dict) or not all(isinstance(v, dict) for v in corrected.values()):
+        raise Refused("corrected must map a fact id to its new values")
+    ids = {f["id"] for f in saved}
+    if not set(corrected) <= ids or not {x for x in removed if not str(x).startswith("A")} <= ids:
+        raise Refused("An edit names a fact the reader did not find.")
+    out, n_corr = [], 0
+    for f in saved:
+        if f["id"] in removed:
+            continue
+        g = {"id": f["id"], "field": f["field"], "value": dict(f["value"]), "normalized": dict(f.get("normalized") or {}), "confidence": f["confidence"], "status": f["status"],
+             "rule": f["rule"], "start": f["start"], "end": f["end"], "read": f.get("read", ""), "source": "read"}
+        patch = {k: _clean(v) for k, v in (corrected.get(f["id"]) or {}).items() if k in EDITABLE.get(f["field"], [])}
+        changed = {k: v for k, v in patch.items() if str(v if v is not None else "") != str((g["normalized"].get("iso") if k == "iso" else g["value"].get(k)) or "")}
+        if changed:
+            g["as_read"] = {"value": dict(f["value"]), "normalized": dict(f.get("normalized") or {})}
+            for k, v in changed.items():
+                if k == "iso":
+                    g["normalized"]["iso"] = v
+                else:
+                    g["value"][k] = v
+            if f["field"] == "section":
+                g["normalized"] = {}                       # the reader's Act and section no longer describe the corrected text
+            g["source"], g["confidence"] = "corrected", None
+            n_corr += 1
+        out.append(g)
+    added = edits.get("added") or []
+    n_add = 0
+    for i, a in enumerate(added if isinstance(added, list) else [], 1):
+        if not isinstance(a, dict) or a.get("field") not in EDITABLE or f"A{i}" in removed:
+            continue
+        v = a.get("value") if isinstance(a.get("value"), dict) else {}
+        keys = EDITABLE[a["field"]] + ["role", "relation_type", "accused_index", "event_type"]
+        val = {k: _clean(v.get(k)) for k in keys if k in v and k != "iso"}
+        norm = {"iso": _clean((a.get("normalized") or {}).get("iso"))} if a["field"] == "date" else {}
+        out.append({"id": f"A{i}", "field": a["field"], "value": val, "normalized": norm, "confidence": None, "status": "added", "rule": "added_by_officer",
+                    "start": 0, "end": 0, "read": "", "source": "added"})
+        n_add += 1
+    return out, {"corrected": n_corr, "removed": len([f for f in saved if f["id"] in removed]), "added": n_add}
+
+
+def accepted_from(facts: list[dict], language: str | None = None) -> dict:
+    """The accepted facts in the short form the list, the top card and the match pool use, derived on the server from the fact list."""
+    by = lambda k: [f for f in facts if f["field"] == k]                                    # noqa: E731
+    v = lambda f, k: f["value"].get(k)                                                      # noqa: E731
+    persons = by("person")
+    place = next((f for f in by("place") if v(f, "role") == "offence_location"), None)
+    date = next((f for f in by("date") if v(f, "event_type") == "fir"), None) or (by("date")[0] if by("date") else None)
+    return {"accused": [{"name": v(f, "name_as_written"), "relation_name": v(f, "relation_name") or None, "relation_type": v(f, "relation_type"),
+                         "age": v(f, "age") or None, "village": v(f, "village") or None, "accused_index": v(f, "accused_index"), "alias": v(f, "alias")}
+                        for f in persons if v(f, "role") == "accused"],
+            "place": (v(place, "name") if place else "") or "", "cr_no": v(by("cr_no")[0], "cr_no") if by("cr_no") else "",
+            "date": (date["normalized"].get("iso") if date else "") or "", "station_as_written": v(by("station")[0], "name") if by("station") else "",
+            "sections": [{"raw": v(f, "raw"), "act": f["normalized"].get("act"), "section": f["normalized"].get("section")} for f in by("section")],
+            "seizures": [{"item": v(f, "item"), "quantity": v(f, "quantity"), "unit": v(f, "unit")} for f in by("seizure")],
+            "vehicles": [v(f, "as_written") for f in by("vehicle")], "phones": [v(f, "as_written") for f in by("phone")],
+            "others": [{"name": v(f, "name_as_written"), "role": v(f, "role")} for f in persons if v(f, "role") != "accused"], "language": language}
+
+
+def register(user: S.User, draft_id: str, facts: dict, edits: dict | None = None) -> dict:
+    """Write the case to the intake store with a provisional number. The case's facts are built on the SERVER from the fact list it
+    saved at extraction plus `edits` = {corrected: {fact id: {key: new value}}, removed: [fact ids], added: [{field, value}],
+    shown: {accused index: candidates shown}}. The text read at extraction moves from the draft to the case. A `text` key from the
+    browser is refused: the page shows the text the server read, never text sent back."""
     con = _con()
     decisions, a = _draft(con, user, draft_id)
     if not a:
         raise Refused("Assign a station and an investigating officer first.")
-    if not isinstance(facts, dict) or "text" in facts:
+    edits = edits or {}
+    if not isinstance(facts, dict) or not isinstance(edits, dict) or _has_text_key(facts) or _has_text_key(edits):
         raise Refused("Send the accepted facts only.")
+    dd = con.execute("SELECT text, facts_json, kind, ocr, language FROM intake_draft_docs WHERE draft_id=?", (draft_id,)).fetchone()
+    counts = {"corrected": int(facts.get("corrected") or 0), "removed": int(facts.get("removed") or 0), "added": int(facts.get("added") or 0)}
+    built = None
+    if dd:                                                 # the server's own copy decides; what the browser sent as `facts` is not used
+        built, counts = build_facts(json.loads(dd[1]), edits)
+        facts = {**accepted_from(built, dd[4]), **counts}
     year = dt.date.today().year
     n = con.execute("SELECT COUNT(*) FROM intake_cases WHERE station_code=?", (a["station_code"],)).fetchone()[0] + 1
     prov = f"P-{a['station_code']}-{year}-{n:04d}"
     case_id = f"{a['station_code']}_{year}_P{n:04d}"
     now = _now()
     con.execute("INSERT INTO intake_cases VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                (case_id, prov, a["station_code"], a["station"], a["district"], facts.get("place") or a.get("place"), json.dumps(facts, ensure_ascii=False), json.dumps(decisions),
+                (case_id, prov, a["station_code"], a["station"], a["district"], facts.get("place") or a.get("place"), json.dumps(facts, ensure_ascii=False), json.dumps(decisions, ensure_ascii=False),
                  int(a["transfer"]), a["transfer_from"], a["io_id"], a["io_title"], a["by"], a["by_title"], a["at"], user.user_id, _title(user), now))
+    if built is not None:
+        shown = {str(k): int(v) for k, v in (edits.get("shown") or {}).items() if str(k).isdigit() and isinstance(v, int)} if isinstance(edits.get("shown"), dict) else {}
+        con.execute("INSERT INTO intake_case_docs VALUES (?,?,?,?,?,?,?,?)", (case_id, dd[0], json.dumps(built, ensure_ascii=False), counts["removed"], dd[2], dd[3], dd[4], json.dumps(shown)))
     con.execute("INSERT INTO intake_stages VALUES (?,?,?,?,?)", (case_id, "registered", user.user_id, _title(user), now))
     con.execute("INSERT INTO intake_stages VALUES (?,?,?,?,?)", (case_id, "assigned", a["by"], a["by_title"], a["at"]))
     con.execute("DELETE FROM intake_drafts WHERE draft_id=?", (draft_id,))
+    con.execute("DELETE FROM intake_draft_docs WHERE draft_id=?", (draft_id,))
     seq = _log(con, user, "intake_case", case_id, "registered", {"prov_no": prov, "station": a["station_code"], "accused": len(facts.get("accused") or []),
                "sections": len(facts.get("sections") or []), "seizures": len(facts.get("seizures") or []), "match_decisions": len(decisions), "transfer": a["transfer"],
-               "corrected": int(facts.get("corrected") or 0), "removed": int(facts.get("removed") or 0), "added": int(facts.get("added") or 0)},
+               **counts, "text_kept": built is not None},
                case_id=case_id, stations={a["station_code"]})
     con.close()
     return {"case_id": case_id, "prov_no": prov, "audit_seq": seq, "in_your_limits": a["station_code"] in user.stations}
@@ -509,3 +632,257 @@ def mark_stage(user: S.User, case_id: str, stage: str) -> dict:
     seq = _log(con, user, "intake_stage", case_id, stage, {"stage": stage, "of": len(STAGES)}, case_id=case_id, stations={c["station_code"]})
     con.close()
     return {**get_case(user, case_id), "audit_seq": seq}
+
+
+# ------------------------------------------------------------------------------------------------ round d: the case page
+def _table(con, name: str) -> bool:
+    return bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)).fetchone())
+
+
+@lru_cache(maxsize=1)
+def _statutes():
+    from ..legal.index import StatuteIndex                 # the verified index, read only
+    return StatuteIndex()
+
+
+_CITE = re.compile(r"(\d{1,3})\s*-?\s*([A-Za-z])?\s*((?:\(\s*[^()]{1,6}\s*\)\s*)*)")
+
+
+def cited_entries(act: str | None, raw: str, section: str | None = None) -> list[dict]:
+    """The verified-index entries a citation AS WRITTEN can mean. "7-B" or "7B" is the lettered section. "8(B)" can be clause (b)
+    of section 8 or the lettered section 8B: every reading that exists in the verified index is returned and the officer decides.
+    Nothing is returned for an Act or section that is not in the index; no title is ever supplied from anywhere else."""
+    if not act:
+        return []
+    idx = _statutes()
+    text = re.sub(r"\b(?:Sec(?:tion)?s?\.?|u\s?/\s?s)\s*", " ", raw or "", flags=re.I).strip()
+    m = _CITE.match(text) or (_CITE.match(section) if section else None)
+    if not m:
+        return []
+    num, letter, parens = m.group(1), m.group(2), re.findall(r"\(\s*([^()]+?)\s*\)", m.group(3) or "")
+    readings = []
+    if letter:
+        readings.append(num + letter.upper())
+    else:
+        if parens and len(parens[0]) == 1 and parens[0].isalpha():
+            if idx.verify(act, f"{num}({parens[0].lower()})")[0]:
+                readings.append(f"{num}({parens[0].lower()})")
+            readings.append(num + parens[0].upper())
+        else:
+            readings.append(num + "".join(f"({x})" for x in parens))
+    out, seen = [], set()
+    for r in readings:
+        base = re.match(r"\d+[A-Z]?", r).group(0)
+        e = idx.by_act_section.get((act, base))
+        if not e or e["id"] in seen or (r != base and not idx.verify(act, r)[0]):
+            continue
+        seen.add(e["id"])
+        out.append({"reading": r, "section": e["section"], "act": e["act"], "title": e.get("title"), "statute_passage": e["text"], "source_url": e["source"]["url"],
+                    "fetched": e.get("fetched"), "sha256_text": e.get("sha256_text")})
+    return out
+
+
+def _legal(facts: list[dict]) -> dict:
+    rows = []
+    for f in facts:
+        if f["field"] != "section":
+            continue
+        raw, norm = f["value"].get("raw") or "", f.get("normalized") or {}
+        act, sec = norm.get("act"), norm.get("section")
+        if not act:                                        # a corrected or added citation: read it again with the two existing readers
+            from ..extract import validators as V
+            parsed, ok = V.parse_section(raw)
+            if ok:
+                act, sec = parsed["act"], parsed["section"]
+            else:
+                hit = register_sections("Sections: " + raw + "\n", [])
+                if hit:
+                    act, sec = hit[0]["normalized"]["act"], hit[0]["normalized"]["section"]
+        entries = cited_entries(act, raw, sec)
+        rows.append({"fact_id": f["fact_id"], "citation": raw, "act": act, "source": f["source"], "entries": entries, "in_index": bool(entries)})
+    return {"sections": rows, "cited": len(rows)}
+
+
+def _qty(q) -> str:
+    """20.0 -> "20"; 19.7 -> "19.7"; a corrected value is shown as the officer typed it."""
+    if q is None:
+        return ""
+    return str(int(q)) if isinstance(q, float) and q.is_integer() else str(q)
+
+
+def _d(iso: str | None, lang: str) -> str:
+    from ..summarise.summarise import fmt_iso             # the summariser's own date words; imported, not edited
+    try:
+        return fmt_iso(iso, lang) if iso else ""
+    except Exception:
+        return iso or ""
+
+
+def summary_from_facts(facts: list[dict], lang: str = "en") -> tuple[list[dict], list[dict]]:
+    """Sentences with fixed templates, written here from the case's facts. Every sentence lists the fact ids it came from and says
+    nothing that is not in one of them. The timeline holds the dates read from the FIR only (no life-cycle steps)."""
+    en = lang != "te"
+    by = lambda k: [f for f in facts if f["field"] == k]                                    # noqa: E731
+    v = lambda f, k: (f["value"].get(k) if f else None)                                     # noqa: E731
+    out: list[dict] = []
+
+    def add(text: str, fs: list[dict]) -> None:
+        if text and fs:
+            out.append({"text": text, "fact_ids": [f["fact_id"] for f in fs]})
+
+    cr, stn, dist = (by("cr_no") or [None])[0], (by("station") or [None])[0], (by("district") or [None])[0]
+    fir = next((f for f in by("date") if v(f, "event_type") == "fir"), None)
+    secs = by("section")
+    bits, used = [], []
+    if cr:
+        bits.append((f"Cr. No. {v(cr, 'cr_no')}" if en else f"క్రైమ్ నం. {v(cr, 'cr_no')}")); used.append(cr)
+    if stn:
+        bits.append((f"station as written: {v(stn, 'name')}" if en else f"రాసినట్లు స్టేషన్: {v(stn, 'name')}")); used.append(stn)
+    if dist:
+        bits.append((f"district as written: {v(dist, 'name')}" if en else f"రాసినట్లు జిల్లా: {v(dist, 'name')}")); used.append(dist)
+    if fir and fir["normalized"].get("iso"):
+        bits.append((f"dated {_d(fir['normalized']['iso'], 'en')}" if en else f"తేదీ {_d(fir['normalized']['iso'], 'te')}")); used.append(fir)
+    add((("The FIR reads: " if en else "FIR లో ఉన్నది: ") + "; ".join(bits) + "."), used)
+    if secs:
+        cite = lambda f: str(v(f, "raw") or "")                                             # noqa: E731  (as written, not as normalised)
+        add((("Sections written in the FIR: " if en else "FIR లో రాసిన సెక్షన్లు: ") + "; ".join(cite(f) for f in secs) + "."), secs)
+    place = next((f for f in by("place") if v(f, "role") == "offence_location"), None)
+    raid = next((f for f in by("date") if v(f, "event_type") == "raid"), None)
+    if place or raid:
+        parts, used = [], []
+        if place:
+            parts.append((f"Place of offence: {v(place, 'name')}" if en else f"నేర స్థలం: {v(place, 'name')}")); used.append(place)
+        if raid and raid["normalized"].get("iso"):
+            hh = v(raid, "time_hhmm")
+            parts.append((f"raid dated {_d(raid['normalized']['iso'], 'en')}" + (f" at {hh} hrs" if hh else "")) if en else (f"దాడి తేదీ {_d(raid['normalized']['iso'], 'te')}" + (f", {hh} గంటలకు" if hh else "")))
+            used.append(raid)
+        add("; ".join(parts) + ".", used)
+
+    def person(f) -> str:
+        rel = v(f, "relation_name")
+        rt = v(f, "relation_type") if v(f, "relation_type") not in (None, "unknown") else ("s/o / w/o" if en else "తండ్రి / భర్త")
+        bits = [(f"A-{v(f, 'accused_index')} " if v(f, "accused_index") and v(f, "role") == "accused" else "") + str(v(f, "name_as_written") or "")]
+        if rel:
+            bits.append(f"{rt} {rel}")
+        if v(f, "age"):
+            bits.append(f"{v(f, 'age')} years" if en else f"{v(f, 'age')} సం.")
+        if v(f, "village"):
+            bits.append((f"of {v(f, 'village')}" if en else f"నివాసం {v(f, 'village')}"))
+        return ", ".join(bits)
+
+    acc = [f for f in by("person") if v(f, "role") == "accused"]
+    if acc:
+        add((("Accused: " if en else "నిందితులు: ") + "; ".join(person(f) for f in acc) + "."), acc)
+    seiz = by("seizure")
+    if seiz:
+        add((("Seized: " if en else "స్వాధీనం: ") + "; ".join(f"{_qty(v(f, 'quantity'))} {v(f, 'unit') or ''} {v(f, 'item') or ''}".strip() for f in seiz) + "."), seiz)
+    veh, ph = by("vehicle"), by("phone")
+    if veh:
+        add((("Vehicle: " if en else "వాహనం: ") + "; ".join(str(v(f, "as_written")) for f in veh) + "."), veh)
+    if ph:
+        add((("Phone number noted: " if en else "నమోదైన ఫోన్ నంబర్: ") + "; ".join(str(v(f, "as_written")) for f in ph) + "."), ph)
+    comp = [f for f in by("person") if v(f, "role") == "complainant"]
+    if comp:
+        add((("Complainant: " if en else "ఫిర్యాదుదారు: ") + "; ".join(str(v(f, "name_as_written")) for f in comp) + "."), comp)
+    wit = [f for f in by("person") if v(f, "role") in ("witness", "mediator")]
+    if wit:
+        add((("Mediators / witnesses: " if en else "మధ్యవర్తులు / సాక్షులు: ") + "; ".join(person(f) for f in wit) + "."), wit)
+    words = {"fir": ("FIR dated", "FIR తేదీ"), "raid": ("Raid", "దాడి")}
+    tl = []
+    for f in by("date"):
+        iso = f["normalized"].get("iso")
+        if not iso or not re.match(r"^\d{4}-\d{2}-\d{2}$", str(iso)):
+            continue
+        w = words.get(v(f, "event_type"), (str(v(f, "event_type") or "Date"), str(v(f, "event_type") or "తేదీ")))[0 if en else 1]
+        hh = v(f, "time_hhmm")
+        tl.append({"date": iso, "text": w + ((f", {hh} hrs" if en else f", {hh} గంటలకు") if hh else ""), "fact_ids": [f["fact_id"]]})
+    tl.sort(key=lambda x: x["date"])
+    return out, tl
+
+
+def case_page(user: S.User, case_id: str, lang: str = "en") -> dict:
+    """Everything the case page draws, in the shapes the register case page reads. Same guards as get_case: the restricted stub
+    outside the caller's stations, and nothing else is read before that. Reads only: no audit entry, the store is never created."""
+    c = get_case(user, case_id)
+    if c.get("restricted") or c.get("error"):
+        return c
+    con = _ro()
+    doc = con.execute("SELECT text, facts_json, removed, kind, ocr, language, shown_json FROM intake_case_docs WHERE case_id=?", (case_id,)).fetchone() if _table(con, "intake_case_docs") else None
+    seen_cases = {r[0]: (r[1], r[2]) for r in con.execute("SELECT case_id, prov_no, station_code FROM intake_cases")}
+    con.close()
+    acc_in = c["facts"]
+    if doc:
+        raw = json.loads(doc[1])
+        facts = [{"fact_id": f"{case_id}:{f['id']}", "doc_id": f"{case_id}/fir", "field": f["field"], "value": f["value"], "normalized": f.get("normalized") or {},
+                  "confidence": f["confidence"] if f["source"] == "read" else None, "rule": f["rule"], "source": f["source"], "as_read": f.get("as_read"),
+                  "start": f["start"], "end": f["end"]} for f in raw]
+        text = doc[0]
+        spans = []
+        for f in facts:
+            s, e = f["start"], f["end"]
+            while s < e and text[s].isspace():
+                s += 1
+            if f["source"] != "added" and e > s:
+                spans.append({"fact_id": f["fact_id"], "field": f["field"], "start": s, "end": e})
+        document = {"text": text, "spans": spans, "kind": doc[3], "ocr": bool(doc[4]), "language": doc[5]}
+        removed, shown_counts = int(doc[2] or 0), json.loads(doc[6] or "{}")
+    else:                                                  # registered before the text was kept: the accepted facts only
+        facts, n = [], 0
+
+        def put(field, value, normalized=None):
+            nonlocal n
+            n += 1
+            facts.append({"fact_id": f"{case_id}:K{n:03d}", "doc_id": None, "field": field, "value": value, "normalized": normalized or {}, "confidence": None,
+                          "rule": None, "source": "accepted", "as_read": None, "start": 0, "end": 0})
+        if acc_in.get("cr_no"):
+            put("cr_no", {"cr_no": acc_in["cr_no"]})
+        if acc_in.get("station_as_written"):
+            put("station", {"name": acc_in["station_as_written"]})
+        if acc_in.get("date"):
+            put("date", {"event_type": "fir"}, {"iso": acc_in["date"]})
+        for x in acc_in.get("sections") or []:
+            put("section", {"raw": x.get("raw")}, {k: x[k] for k in ("act", "section") if x.get(k)})
+        if acc_in.get("place") or c.get("place"):
+            put("place", {"name": acc_in.get("place") or c.get("place"), "role": "offence_location"})
+        for x in acc_in.get("accused") or []:
+            put("person", {"name_as_written": x.get("name"), "role": "accused", "relation_name": x.get("relation_name"), "relation_type": x.get("relation_type"),
+                           "age": x.get("age"), "village": x.get("village"), "accused_index": x.get("accused_index")})
+        for x in acc_in.get("others") or []:
+            put("person", {"name_as_written": x.get("name"), "role": x.get("role")})
+        for x in acc_in.get("seizures") or []:
+            put("seizure", {"item": x.get("item"), "quantity": x.get("quantity"), "unit": x.get("unit")})
+        for x in acc_in.get("vehicles") or []:
+            put("vehicle", {"as_written": x})
+        for x in acc_in.get("phones") or []:
+            put("phone", {"as_written": x})
+        document, removed, shown_counts = None, int(acc_in.get("removed") or 0), {}
+    sents, tl = summary_from_facts(facts, lang)
+    # persons: accused first, each with the decisions recorded at registration, as the officer saw them then
+    persons, ai = [], 0
+    people = [f for f in facts if f["field"] == "person"]
+    for f in sorted(people, key=lambda f: 0 if f["value"].get("role") == "accused" else 1):
+        v = f["value"]
+        p = {"fact_id": f["fact_id"], "name": v.get("name_as_written"), "role": v.get("role"), "accused_index": v.get("accused_index"), "relation_name": v.get("relation_name"),
+             "relation_type": v.get("relation_type"), "age": v.get("age"), "village": v.get("village"), "source": f["source"], "decisions": [], "others_shown": None}
+        if v.get("role") == "accused":
+            for d in c["decisions"]:
+                if d.get("person_index") != ai:
+                    continue
+                e = {k: d.get(k) for k in ("source", "candidate_id", "decision", "score", "by", "by_title", "at", "shown")}
+                if d.get("source") == "intake":
+                    cid = str(d.get("candidate_id") or "").split(":")[0]
+                    if cid in seen_cases and seen_cases[cid][1] in user.stations:
+                        e["link_case_id"], e["link_prov_no"] = cid, seen_cases[cid][0]
+                p["decisions"].append(e)
+            total = max([d.get("shown_total") or 0 for d in c["decisions"] if d.get("person_index") == ai] + [int(shown_counts.get(str(ai), 0))])
+            p["others_shown"] = max(0, total - len(p["decisions"])) if total else None
+            ai += 1
+        persons.append(p)
+    done = [s for s in c["stages"] if s["done"]]
+    card = {"cr_no_written": acc_in.get("cr_no") or None, "fir_date": acc_in.get("date") or None, "place": c.get("place") or acc_in.get("place") or None,
+            "accused": len(acc_in.get("accused") or []), "seizures": [f"{_qty(x.get('quantity'))} {x.get('unit') or ''} {x.get('item') or ''}".strip() for x in acc_in.get("seizures") or []],
+            "sections": [x.get("raw") or (f"{x.get('section')} — {x.get('act')}") for x in acc_in.get("sections") or []],      # as written in the FIR
+            "last_stage": done[-1]["stage"] if done else None, "next_stage": next((s["stage"] for s in c["stages"] if s["next"]), None)}
+    return {"case": c, "card": card, "has_text": document is not None, "document": document, "facts": facts, "removed": removed, "summary": sents, "timeline": tl,
+            "legal": _legal(facts), "persons": persons, "info": {"facts_total": len(facts)}}
+

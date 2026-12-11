@@ -13,7 +13,8 @@ import { Belts, Groups, Hotspots, Movement, Spikes, Units, WhereNext, WordsPage 
 import { Charging, Coords, Health, NoAccused, Pending, Quantity, Repeat, Substance } from "./pages/Review";
 import { NotFound } from "./pages/Soon";
 import { AiComponents, AuditLog } from "./pages/Trust";
-import { NewFir, Registered, RegisteredCase } from "./pages/NewFir";
+import { NewFir, Registered } from "./pages/NewFir";
+import RegisteredCase from "./pages/RegisteredCase";
 import { useApp } from "./state";
 
 export default function App() {
