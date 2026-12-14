@@ -1,0 +1,13 @@
+.git
+.venv
+**/__pycache__
+.pytest_cache
+web/node_modules
+landing/node_modules
+data/testdata
+data/custom_forms
+reports/ui
+proposal
+SUBMIT
+Claude outputs
+**/.DS_Store
