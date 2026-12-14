@@ -13,8 +13,8 @@ ENVIRONMENT="${RAILWAY_ENVIRONMENT:-95e3ed38-a31e-4185-92d2-bec59f75c032}"
 RAILWAY="$(command -v railway || echo "$HOME/.npm-global/bin/railway")"
 [ -x "$RAILWAY" ] || { echo "Railway CLI not found: npm install -g @railway/cli (or --prefix ~/.npm-global)"; exit 1; }
 [ -z "$(git status --porcelain -- src web/dist tools requirements.txt Dockerfile)" ] || echo "note: uncommitted changes are not deployed (git HEAD is)"
-OUT="$(cd "$(mktemp -d)" && pwd -P)/ufir-railway-deploy"      # resolved path: the CLI rejects /var -> /private/var
+OUT="$(mktemp -d)/ufir-railway-deploy"
 tools/railway_stage.sh "$OUT"
-cd "$OUT"
-"$RAILWAY" up . --project "$PROJECT" --service "$SERVICE" --environment "$ENVIRONMENT" --detach
+cd "$OUT"                                                       # uploads the current folder (a path argument makes the CLI fail with "prefix not found")
+"$RAILWAY" up --project "$PROJECT" --service "$SERVICE" --environment "$ENVIRONMENT" --detach
 echo "Uploaded. Follow the build: $RAILWAY logs --build --project $PROJECT --service $SERVICE --environment $ENVIRONMENT (from $OUT)"
