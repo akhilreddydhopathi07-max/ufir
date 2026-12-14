@@ -902,5 +902,93 @@
  "j_with_arrest": [
   "with an arrest",
   "అరెస్టుతో"
+ ],
+ "j_map_keys": [
+  "Map of Andhra Pradesh. Plus and minus keys zoom, arrow keys move, 0 fits the hotspots, Escape closes a pop-up.",
+  "ఆంధ్రప్రదేశ్ మ్యాప్. ప్లస్, మైనస్ కీలు జూమ్ చేస్తాయి, బాణం కీలు కదిలిస్తాయి, 0 హాట్‌స్పాట్‌లను చూపుతుంది, Escape పాప్-అప్‌ను మూసివేస్తుంది."
+ ],
+ "j_map_controls": [
+  "Map zoom",
+  "మ్యాప్ జూమ్"
+ ],
+ "j_map_zoom_in": [
+  "Zoom in",
+  "దగ్గరగా చూపు"
+ ],
+ "j_map_zoom_out": [
+  "Zoom out",
+  "దూరంగా చూపు"
+ ],
+ "j_map_fit": [
+  "Fit the hotspots",
+  "హాట్‌స్పాట్‌లన్నీ చూపు"
+ ],
+ "j_map_whole": [
+  "Show the whole state",
+  "రాష్ట్రం మొత్తం చూపు"
+ ],
+ "j_map_wheel": [
+  "Hold Ctrl (⌘ on a Mac) and scroll to zoom",
+  "జూమ్ చేయడానికి Ctrl (Macలో ⌘) నొక్కి స్క్రోల్ చేయండి"
+ ],
+ "j_map_zoom_here": [
+  "Zoom in here",
+  "ఇక్కడ దగ్గరగా చూపు"
+ ],
+ "j_map_help": [
+  "Zoom with + and −, Ctrl + scroll, a double-click or a pinch; drag to move. Select a marker for its details. Size = number of cases; colour and shape = offence type; grey squares = stations.",
+  "+ మరియు − తో, Ctrl + స్క్రోల్, డబుల్-క్లిక్ లేదా రెండు వేళ్లతో జూమ్ చేయండి; కదిలించడానికి లాగండి. వివరాల కోసం గుర్తుపై నొక్కండి. పరిమాణం = కేసుల సంఖ్య; రంగు, ఆకారం = నేర రకం; బూడిద చతురస్రాలు = స్టేషన్లు."
+ ],
+ "j_map_source": [
+  "District and mandal boundaries: datta07/INDIAN-SHAPEFILES (MIT licence), simplified; works offline.",
+  "జిల్లా, మండల సరిహద్దులు: datta07/INDIAN-SHAPEFILES (MIT లైసెన్స్), సరళీకరించినవి; ఇంటర్నెట్ లేకుండా పనిచేస్తుంది."
+ ],
+ "j_map_approx_short": [
+  "Drawn at its station: the recorded spot lies outside its district",
+  "స్టేషన్ వద్ద చూపబడింది: నమోదైన ప్రదేశం దాని జిల్లా బయట ఉంది"
+ ],
+ "j_map_approx": [
+  "Drawn at its station, dashed: the coordinates recorded for these cases lie outside their district, so they look like placeholders. Check the case records.",
+  "స్టేషన్ వద్ద, గీతల అంచుతో చూపబడింది: ఈ కేసులకు నమోదైన కోఆర్డినేట్‌లు వాటి జిల్లా బయట ఉన్నాయి, కాబట్టి అవి తాత్కాలిక విలువలుగా కనిపిస్తున్నాయి. కేసు రికార్డులు తనిఖీ చేయండి."
+ ],
+ "j_map_loading": [
+  "Loading the map…",
+  "మ్యాప్ లోడ్ అవుతోంది…"
+ ],
+ "j_hs_how": [
+  "Each marker is one hotspot on the map of Andhra Pradesh, numbered by rank. Select a marker or a table row to see its details and open its cases.",
+  "ప్రతి గుర్తు ఆంధ్రప్రదేశ్ మ్యాప్‌పై ఒక హాట్‌స్పాట్, ర్యాంకు సంఖ్యతో. వివరాలు చూడటానికి, కేసులు తెరవడానికి గుర్తుపై లేదా పట్టిక వరుసపై నొక్కండి."
+ ],
+ "j_hs_rank": [
+  "Hotspot {r}",
+  "హాట్‌స్పాట్ {r}"
+ ],
+ "j_hs_period": [
+  "Cases from",
+  "కేసుల కాలం"
+ ],
+ "j_hs_spread": [
+  "Spread",
+  "విస్తీర్ణం"
+ ],
+ "j_hs_km": [
+  "within {k} km",
+  "{k} కి.మీ. లోపు"
+ ],
+ "j_hs_see_cases": [
+  "See its {n} cases",
+  "దాని {n} కేసులు చూడండి"
+ ],
+ "j_hs_open": [
+  "Open in Hotspots",
+  "హాట్‌స్పాట్‌లలో తెరవండి"
+ ],
+ "j_map_inset": [
+  "Where this view is in Andhra Pradesh. Select a spot to move there.",
+  "ఈ దృశ్యం ఆంధ్రప్రదేశ్‌లో ఎక్కడ ఉందో. అక్కడికి వెళ్లడానికి ఒక చోట నొక్కండి."
+ ],
+ "j_hs_map_title": [
+  "Hotspots on the map of Andhra Pradesh",
+  "ఆంధ్రప్రదేశ్ మ్యాప్‌పై హాట్‌స్పాట్‌లు"
  ]
 }

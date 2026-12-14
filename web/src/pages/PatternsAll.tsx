@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../Icon";
 import { num } from "../i18n";
-import { PointPlot, type PlotStation } from "../Plot";
+import { APMap } from "../APMap";
+import type { PlotStation } from "../Plot";
 import { useApp } from "../state";
 import { offenceMark, pyTitle, useRead, type Loaded } from "../ui";
 import { Frame, useListState } from "./ListKit";
@@ -76,9 +77,16 @@ export default function PatternsAll() {
       <div className="pgrid">
         <Card id="hotspots" hue="c3" icon="target" title={t("nav_hotspots")} big={hs.data ? clusters.length : null} unit={t("j_u_hotspots")} read={hs} to={go("/patterns/hotspots")}>
           {top.length > 0 && plotStations.length > 0 && (
-            <PointPlot label={t("plot_title_hs")} height={260} stations={plotStations}
-              points={top.map((c: any, i: number) => { const [col, sym] = offenceMark(c.offence); return { id: c.cluster_id, lat: c.lat, lon: c.lon, size: c.n_cases, color: col, sym, inside: String(i + 1),
-                title: `${i + 1}. ${c.offence} · ${c.n_cases} ${t("nr_cases")}` }; })} onPick={() => undefined} />
+            <APMap label={t("j_hs_map_title")} height={300} stations={plotStations}
+              points={top.map((c: any, i: number) => { const [col, sym] = offenceMark(c.offence); const s0 = plotStations.find((s) => s.code === c.stations[0]); return { id: c.cluster_id, lat: c.lat, lon: c.lon, size: c.n_cases, color: col, sym, inside: String(i + 1),
+                districts: c.districts, near: s0 && s0.lat !== null && s0.lon !== null ? { lat: s0.lat, lon: s0.lon } : undefined,
+                title: `${i + 1}. ${c.offence} · ${c.n_cases} ${t("nr_cases")}` }; })}
+              renderPopup={(id) => { const i = top.findIndex((c: any) => c.cluster_id === id); const c: any = top[i]; if (!c) return null; return (
+                <>
+                  <div className="pophead"><span className="poprank">{t("j_hs_rank", { r: i + 1 })}</span><b>{c.offence}</b></div>
+                  <p>{num(c.n_cases)} {t("nr_cases")}, {num(c.n_recent)} {t("j_recent")} · {c.localities.slice(0, 2).map(pyTitle).join(", ")}</p>
+                  <div className="rowbtns"><Link className="btn primary" to={go("/patterns/hotspots", { sel: c.cluster_id })}>{t("j_hs_open")}</Link></div>
+                </>); }} />
           )}
           <ol>{top.map((c: any) => <li key={c.cluster_id}><Link to={go("/patterns/hotspots", { sel: c.cluster_id })}>{c.offence}</Link> · {num(c.n_cases)} {t("nr_cases")}, {num(c.n_recent)} {t("j_recent")} · {c.localities.slice(0, 2).map(pyTitle).join(", ")}</li>)}</ol>
         </Card>

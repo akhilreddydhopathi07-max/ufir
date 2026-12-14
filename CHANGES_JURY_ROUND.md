@@ -105,3 +105,43 @@ Not checked: Windows / Edge, a real phone, the generated Word files opened in Wo
 
 Found while testing (unchanged, existing behaviour): the rule extractor labels the I.D. liquor in `sample_fir_3_en` as jaggery wash and
 reads the word "along" as a person; the walkthrough shows the officer correcting both.
+
+## Hotspots map: Andhra Pradesh map, zoom, details on click (14 Dec 2026)
+
+What was wrong: the hotspot pages drew markers on a blank panel (no state, district or mandal outlines), had no zoom, and
+selecting a marker only highlighted a table row; details were in a hover tooltip.
+
+What changed (only the two hotspot views; the Where next, Movement and Groups drawings are unchanged):
+
+- **Map of Andhra Pradesh** (`web/src/APMap.tsx`): the state's 28 current districts, and when zoomed in the mandals around the
+  14 test-data stations, with district and mandal names, station squares, a km scale bar and a small locator inset showing
+  where the view sits in the state (select a spot on it to move there). The districts the hotspots fall in are tinted. Still
+  plain SVG, offline: no map tiles, no map library, no network call, no new dependency.
+- **Zoom**: + / − buttons, "fit the hotspots" and "whole state" buttons; Ctrl (⌘) + scroll, double-click, two-finger pinch;
+  drag to move. Keyboard: Tab to the map, then + / − zoom, arrow keys move, 0 fits, Escape closes a pop-up. Markers and
+  labels keep their size on screen; boundaries stay thin at every zoom.
+- **Details on click**: selecting a marker (mouse, touch, or Enter on a focused marker), or a table row, opens a pop-up:
+  rank, offence type, cases, last 90 days, priority, station, district, localities, period of the cases, spread in km, a
+  "See its N cases" button (scrolls to the case list) and "Zoom in here". It docks on the side away from its marker (a
+  bottom sheet on a phone). On All patterns the pop-up links to the hotspot on the Hotspots page.
+- **Placeholder coordinates**: 4 Chintalapudi hotspots (H102, H134, H175, H187) carry round coordinates (17.1 N, 80.0 E and
+  similar) that lie outside their own district. The map tests each hotspot against its districts' outlines; one outside them
+  is drawn at its station, dashed, fanned out so each can be selected, and its pop-up says so. The data are not changed.
+- The hotspot table no longer widens the page on screens up to 1,400 px (`.grid-2.eq` single column is now `minmax(0, 1fr)`;
+  this class is used only on the Hotspots page).
+
+Map data: `web/src/maps/ap.json` (176 KB; 69 KB compressed; loaded only when a hotspot map opens) is built by
+`tools/build_ap_map.py` from github.com/datta07/INDIAN-SHAPEFILES (MIT licence), files `ANDHRA PRADESH_NEW_DISTRICTS.geojson`
+and `ANDHRA PRADESH_SUBDISTRICTS.geojson`, simplified to about 350 m (districts) and 180 m (mandals). The raw files are not
+in git; to rebuild: download those two files, then `python tools/build_ap_map.py <districts.geojson> <subdistricts.geojson>`.
+Boundaries are for orientation, not survey use.
+
+New strings: 22 (`j_map_*`, `j_hs_*`) in `web/src/strings/jury.json`, English and Telugu.
+
+Redeploy to Railway (after committing): `tools/railway_redeploy.sh` (stages git HEAD with the compressed store and runs
+`railway up` against the existing `ufir` project; needs `railway login`).
+
+Checked: `npm run build`, contrast check, full test suite (404 passed, 4 skipped), and in a browser (HQ, demo2): the map draws the state, districts and
+mandals; + / − / fit / whole-state buttons, Ctrl + scroll, keyboard zoom; marker click and table row open the pop-up;
+"See its cases" scrolls to the list; the 4 placeholder hotspots drawn at Chintalapudi; All patterns card; dark theme; 1,024 px
+and 375 px widths without sideways scrolling; no console errors. Not checked: pinch zoom on a real phone, Safari, Windows / Edge.

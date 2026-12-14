@@ -345,7 +345,7 @@ dialog.dialog header h2 { font-size: 1.375rem; color: var(--ink); }
 .split2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; }
 @media (max-width: 1250px) { .split2 { grid-template-columns: 1fr; } }
 .grid-2.eq { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-@media (max-width: 1400px) { .grid-2.eq { grid-template-columns: 1fr; } }
+@media (max-width: 1400px) { .grid-2.eq { grid-template-columns: minmax(0, 1fr); } }
 table.t td.nowrap { white-space: nowrap; }
 table.t td .ochip span:last-child { white-space: normal; }
 table.t td .crno { font-weight: 700; color: var(--accent); display: block; }
@@ -390,6 +390,48 @@ dl.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .pt:focus-visible .ptshape { stroke: var(--focus); stroke-width: 4; }
 .ptnum { font-size: 16px; font-weight: 700; fill: #fff; pointer-events: none; }
 .ptlbl { font-size: 16px; fill: var(--ink); paint-order: stroke; stroke: var(--surface-2); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+/* AP map (APMap.tsx): districts, mandals when zoomed in, zoom buttons, marker pop-up */
+.apmap { --ap-land: #FFFFFF; --ap-land-focus: #E6EFFA; --ap-line: #8C99AA; --ap-mandal: #D3DAE3; --ap-sea: #E9EBEE; }
+:root[data-theme="dark"] .apmap { --ap-land: #11294A; --ap-land-focus: #183A63; --ap-line: #6F86A6; --ap-mandal: #26446B; --ap-sea: #0B1420; }
+.apmap { min-width: 0; }
+.apwrap { width: 100%; box-sizing: border-box; position: relative; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.apwrap:active { cursor: grabbing; }
+.apwrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.apsea { fill: var(--ap-sea); }
+.apdist { fill: var(--ap-land); stroke: none; }
+.apdist.focus { fill: var(--ap-land-focus); }
+.apmandal { fill: none; stroke: var(--ap-mandal); stroke-width: 1; }
+.apdistline { fill: none; stroke: var(--ap-line); stroke-width: 1.4; pointer-events: none; }
+.apdlbl, .apmlbl { font-size: 16px; pointer-events: none; paint-order: stroke; stroke: var(--ap-land); stroke-width: 4px; stroke-linejoin: round; }
+.apdlbl { fill: var(--body); font-weight: 600; letter-spacing: .02em; }
+.apmlbl { fill: var(--mute); font-style: italic; }
+.apscale rect { fill: var(--ink); opacity: .7; }
+.apscale text { font-size: 16px; fill: var(--ink); paint-order: stroke; stroke: var(--ap-sea); stroke-width: 4px; }
+.pt.approx .ptshape { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.apctl { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.apctl button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--control); background: var(--surface); color: var(--ink); font-size: 1.5rem; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: var(--shadow-btn); }
+.apctl button.txt { font-size: 1rem; }
+.apctl button:hover:not(:disabled) { background: var(--hover); border-color: var(--ink); }
+.apctl button:disabled { opacity: .45; cursor: default; }
+.aphint { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 6px 14px; border-radius: 999px; pointer-events: none; max-width: calc(100% - 80px); text-align: center; }
+.appop { position: absolute; z-index: 5; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 30px rgb(10 31 56 / .22); cursor: auto; user-select: text; -webkit-user-select: text; max-height: calc(100% - 20px); overflow: auto; }
+.appop .x { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font-size: 1.5rem; border-radius: 8px; cursor: pointer; }
+.appop .x:hover { background: var(--hover); }
+.appop .pophead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 36px; margin-bottom: 10px; }
+.appop .poprank { font-weight: 700; color: var(--ink); }
+.appop p { margin: 0 0 8px; }
+.appop dl.facts { margin-bottom: 10px; }
+.appop .rowbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.appop .approxnote { border-left: 3px solid var(--ink); padding-left: 10px; }
+.appop.sheet { border-radius: 14px; }
+.appop.sheet dl.facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.appop.sheet dl.facts dd { margin: 0 0 8px; }
+.apmap .pt:focus:not(:focus-visible) { outline: none; }
+.apinset { position: absolute; left: 10px; bottom: 40px; background: var(--ap-sea); border: 1px solid var(--border-strong); border-radius: 8px; padding: 4px; cursor: pointer; opacity: .95; }
+.apinland { fill: var(--ap-land); stroke: var(--ap-line); stroke-width: .6; }
+.apinview { fill: rgb(36 87 179 / .18); stroke: var(--focus); stroke-width: 2; }
+.aplegend { margin-top: 10px; }
+.aplegend .note { margin: 8px 0 0; }
 .flow { fill: none; stroke: var(--bar); stroke-opacity: .55; stroke-linecap: round; }
 .flow.click { cursor: pointer; }
 .flow:hover, .flow.on { stroke: var(--bar-2); stroke-opacity: .95; }

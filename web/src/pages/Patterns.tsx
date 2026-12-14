@@ -1,5 +1,6 @@
 // The eight pattern pages. Each reads one existing scoped endpoint; the drawings are plain SVG (Plot.tsx), offline.
 import type { Summary } from "../api";
+import { APMap } from "../APMap";
 import { date, num } from "../i18n";
 import { FlowPlot, NetworkPlot, PointPlot, type Edge, type PlotStation } from "../Plot";
 import { useApp } from "../state";
@@ -22,9 +23,10 @@ function Legend({ offences }: { offences: string[] }) {
 
 // ------------------------------------------------------------------------------------------------ hotspots
 type Cluster = { cluster_id: string; rank: number; offence: string; priority: number; n_cases: number; n_recent: number; lat: number; lon: number; stations: string[];
-  districts: string[]; localities: string[]; case_ids: string[] };
+  districts: string[]; localities: string[]; case_ids: string[]; first?: string; last?: string; radius_km?: number };
 export function Hotspots() {
   const { t, title, L, onScope } = useFrame("nav_hotspots");
+  const { lang } = useApp();
   const off = L.get("off");
   const role = L.role;
   const sumScope = { station: role !== "SI" ? L.scope.station : null, district: role === "HQ" && !L.scope.station ? L.scope.district : null };
@@ -32,6 +34,7 @@ export function Hotspots() {
   const h = useRead<{ clusters: Cluster[]; total: number }>("/hotspots/ranked", { offence: off });
   const sts = useRead<{ stations: PlotStation[] }>("/stations");
   const name = (code: string) => sts.data?.stations.find((s) => s.code === code)?.station || code;
+  const stPt = (code: string) => { const s = sts.data?.stations.find((x) => x.code === code); return s && s.lat !== null && s.lon !== null ? { lat: s.lat, lon: s.lon } : undefined; };
   // As v2: the ranked list is the caller's; a district or station filter keeps the hotspots that touch it.
   const cl = (h.data?.clusters || []).filter((c) => role === "SI" || (L.scope.station ? c.stations.includes(L.scope.station) : !L.scope.district || c.districts.includes(L.scope.district)));
   const shown = cl.slice(0, 50);
@@ -49,7 +52,7 @@ export function Hotspots() {
   ];
   return (
     <Frame group="grp_patterns" title={title} sentence={t("s_hotspots")} line={t("hs_rule")} scope={L.scope} onScope={onScope} needsLists={false}
-      howTo={[t("map_hint"), t("plot_hint")]}
+      howTo={[t("j_hs_how")]}
       filters={top.length > 0 && <>
         <Chip on={!off} label={t("all_offences")} onClick={() => L.set({ off: null })} />
         {top.map((o) => <button key={o} type="button" className="chip" aria-pressed={off === o} onClick={() => L.set({ off: o })}><OffenceChip o={o} /></button>)}
@@ -61,10 +64,25 @@ export function Hotspots() {
             <>
               <div className="grid-2 eq">
                 <section className="card panel">
-                  <h2>{t("plot_title_hs")}</h2>
-                  <PointPlot label={t("plot_title_hs")} height={420} stations={plotStations} selected={L.get("sel")} onPick={(id) => L.set({ sel: id }, true)}
+                  <h2>{t("j_hs_map_title")}</h2>
+                  <APMap label={t("j_hs_map_title")} height={460} stations={plotStations} selected={L.get("sel")} onPick={(id) => L.set({ sel: id }, true)}
+                    focusDistricts={[...new Set(shown.flatMap((c) => c.districts))]}
                     points={shown.map((c, i) => { const [col, sym] = offenceMark(c.offence); return { id: c.cluster_id, lat: c.lat, lon: c.lon, size: c.n_cases, color: col, sym, inside: String(i + 1),
+                      districts: c.districts, near: stPt(c.stations[0]),
                       title: `${i + 1}. ${c.offence} · ${c.n_cases} ${t("nr_cases")} · ${c.stations.map(name).join(", ")} · ${c.localities.slice(0, 2).join(", ")}` }; })}
+                    renderPopup={(id) => { const i = shown.findIndex((c) => c.cluster_id === id); const c = shown[i]; if (!c) return null; return (
+                      <>
+                        <div className="pophead"><span className="poprank">{t("j_hs_rank", { r: i + 1 })}</span><OffenceChip o={c.offence} /></div>
+                        <Facts rows={[
+                          [t("c_cases"), num(c.n_cases)], [t("c_recent"), num(c.n_recent)], [t("c_priority"), String(pyRound(c.priority, 1))],
+                          [t("c_station"), c.stations.map(name).join(", ")], [t("c_district"), c.districts.join(", ")],
+                          [t("c_locality"), c.localities.slice(0, 3).map(pyTitle).join(" · ")],
+                          ...(c.first ? [[t("j_hs_period"), `${date(lang, c.first)} – ${date(lang, c.last)}`] as [string, string]] : []),
+                          ...(typeof c.radius_km === "number" && c.radius_km > 0 ? [[t("j_hs_spread"), t("j_hs_km", { k: String(pyRound(c.radius_km, 1)) })] as [string, string]] : []),
+                        ]} />
+                        <div className="rowbtns"><button type="button" className="btn primary" onClick={() => document.getElementById("hs-cases")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+                          {t("j_hs_see_cases", { n: num(c.case_ids.length) })}</button></div>
+                      </>); }}
                     legend={<Legend offences={[...new Set(shown.map((c) => c.offence))]} />} />
                 </section>
                 <section>
@@ -73,7 +91,7 @@ export function Hotspots() {
                 </section>
               </div>
               {sel && (
-                <section className="card pad" style={{ marginBottom: 18 }}>
+                <section id="hs-cases" className="card pad" style={{ marginBottom: 18, scrollMarginTop: 80 }}>
                   <CaseRefList ids={sel.case_ids} heading={t("hs_cases", { r: selIdx + 1, o: sel.offence, n: sel.case_ids.length })} onOpen={(id) => L.openCase(id)} />
                 </section>
               )}
