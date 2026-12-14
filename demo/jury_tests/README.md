@@ -26,3 +26,6 @@ it never touches the demo data):
 
 Figures quoted in the walkthroughs are what the HQ view of the demo register (`UFIR_STORE=demo2`) showed on 14 Dec 2026.
 Generating a document adds one entry to the audit log, so the entry numbers you see will be higher.
+
+To present everything in one go, use the showcase pack: `demo/showcase/` (a 20-minute script and an automated check of the
+whole demo).

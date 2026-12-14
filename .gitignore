@@ -34,3 +34,6 @@ data/custom_forms/
 
 # macOS folder metadata
 .DS_Store
+
+# demo/showcase/run_showcase.py output (report and generated documents)
+showcase_output/

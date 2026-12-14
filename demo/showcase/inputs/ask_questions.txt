@@ -1,0 +1,52 @@
+# Questions for Ask u-FIR, in showcase order. One per line; "ROLE | question" asks as that demo account (HQ, DS or SI),
+# otherwise as the Commissioner (HQ). {case} = a case in the register; {station_case} = a Korukonda case.
+# Type any of them into the Ask u-FIR panel (bottom right) during the demo.
+
+# The register
+SI | how many cases in my station in 2026
+cases by offence type in 2025
+number of cases by month
+how many litres were seized by station in 2025
+ID liquor seized in 2026
+cases in Eluru between 2025 and 2026
+
+# People and groups
+repeat offenders in my jurisdiction
+accused in 3 or more cases in 12 months
+co-accused groups
+where do the accused come from
+
+# Places
+top hotspots in my jurisdiction
+hotspots for fermented jaggery wash
+where next
+manufacturing belts
+spike alerts
+
+# Review lists
+SI | pending arrests in my station
+cases with no named accused
+quantity check
+substance check
+cases that share the same coordinates
+register health
+
+# Law and charging
+sections suggested for {case}
+how is illicitly distilled liquor charged
+cases charged differently
+what does section 59 of the Excise Act say
+text of section 23 of the Prohibition Act
+
+# Forms and reports
+SI | which forms can be prepared for {station_case}
+SI | scorecard for my station
+what changed this week
+which brands appear
+DS | yield by detecting unit
+
+# Telugu and Telugu in English letters
+SI | పెండింగ్ అరెస్టులు ఎన్ని
+వచ్చే నెల ఏ గ్రామాలు
+SI | pending arrestlu enni
+ee vaaram emi marindi
