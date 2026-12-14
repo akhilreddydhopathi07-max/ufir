@@ -6,6 +6,10 @@ import { V2_SECTIONS } from "./nav";
 import Case from "./pages/Case";
 import Cases from "./pages/Cases";
 import Home from "./pages/Home";
+import Metric from "./pages/Metric";
+import PatternsAll from "./pages/PatternsAll";
+import ReportBuilder from "./pages/ReportBuilder";
+import ReviewAll from "./pages/ReviewAll";
 import Ask from "./pages/Ask";
 import Forms from "./pages/Forms";
 import { Digest, Monthly, Scorecard } from "./pages/Reports";
@@ -63,6 +67,10 @@ export default function App() {
     <Shell>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/metrics/:measure" element={<Metric />} />
+        <Route path="/review" element={<ReviewAll />} />
+        <Route path="/patterns" element={<PatternsAll />} />
+        <Route path="/reports/builder" element={<ReportBuilder />} />
         <Route path="/cases" element={<Cases />} />
         <Route path="/cases/:caseId" element={<Case />} />
         <Route path="/review/pending-arrests" element={<Pending />} />

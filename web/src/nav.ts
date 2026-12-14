@@ -14,6 +14,7 @@ export const GROUPS: NavGroup[] = [
     { key: "registered", label: "nav_registered", path: "/registered", icon: "list", features: ["new_fir"] },
   ] },
   { key: "review", label: "grp_review", items: [
+    { key: "review_all", label: "j_nav_review_all", path: "/review", icon: "list", features: ["pending", "leads", "habitual", "quantity", "substance", "coords", "charging"] },
     { key: "pending", label: "ck_pending", path: "/review/pending-arrests", icon: "clock", features: ["pending"] },
     { key: "leads", label: "nav_no_accused", path: "/review/no-named-accused", icon: "userq", features: ["leads"] },
     { key: "habitual", label: "nav_repeat", path: "/review/repeat-accused", icon: "repeat", features: ["habitual"] },
@@ -24,6 +25,7 @@ export const GROUPS: NavGroup[] = [
     { key: "health", label: "ck_health", path: "/review/register-health", icon: "pulse", features: ["health"] },
   ] },
   { key: "patterns", label: "grp_patterns", items: [
+    { key: "patterns_all", label: "j_nav_patterns_all", path: "/patterns", icon: "compass" },
     { key: "hotspots", label: "nav_hotspots", path: "/patterns/hotspots", icon: "target" },
     { key: "next", label: "pt_next", path: "/patterns/where-next", icon: "compass", features: ["forecast"] },
     { key: "belts", label: "pt_belts", path: "/patterns/belts", icon: "layers", features: ["belts"] },
@@ -37,6 +39,7 @@ export const GROUPS: NavGroup[] = [
     { key: "scorecard", label: "rp_scorecard", path: "/reports/scorecard", icon: "card", features: ["scorecard"] },
     { key: "monthly", label: "rp_monthly", path: "/reports/monthly", icon: "calendar", features: ["monthly_report"] },
     { key: "digest", label: "rp_digest", path: "/reports/digest", icon: "list", features: ["digest"] },
+    { key: "builder", label: "j_nav_builder", path: "/reports/builder", icon: "doc" },
   ] },
   { key: "trust", label: "grp_trust", items: [
     { key: "components", label: "nav_ai", path: "/trust/ai-components", icon: "chip", features: ["ai_components"] },

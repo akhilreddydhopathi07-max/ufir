@@ -692,6 +692,71 @@ def intake_case_page(case_id: str, lang: str = "en", user: S.User = Depends(curr
 def intake_stage(case_id: str, body: dict, user: S.User = Depends(current_user)):
     return _intake_do(lambda I: I.mark_stage, user, case_id, body.get("stage"))
 
+
+# ------------------------------------------------------------------------------------------------ jury round: custom forms, report builder
+# New routes only; every existing route above is unchanged. Reads write nothing; each save, upload or generated document writes
+# ONE entry to the existing audit log (names and counts only). Templates live in data/custom_forms/ (src/custom/forms.py).
+def _CF():
+    from ..custom import forms as CF
+    return CF
+
+
+def _CR():
+    from ..custom import report as CR
+    return CR
+
+
+@app.get("/forms/custom", tags=["forms"], summary="Custom forms the caller's stations may use (made by a station or HQ). Writes nothing")
+def custom_forms(user: S.User = Depends(current_user)):
+    return _CF().list_templates(user)
+
+
+@app.get("/forms/custom/catalog", tags=["forms"], summary="The FIR fields a custom form field may take its value from (key, label). Writes nothing")
+def custom_forms_catalog(user: S.User = Depends(current_user)):
+    return _CF().catalog(user)
+
+
+@app.post("/forms/custom", tags=["forms"], summary="Create a custom form: name, stations (none = all), fields (label + FIR source or 'text'). One audit entry")
+def custom_form_create(body: dict, user: S.User = Depends(current_user)):
+    return _out(_CF().save(user, body))
+
+
+@app.post("/forms/custom/upload", tags=["forms"], summary="Upload a station's Word form (.docx, raw body; name in X-File-Name) with {{placeholders}} as a new custom form. One audit entry")
+async def custom_form_upload(request: Request, x_file_name: str = Header(""), x_stations: str = Header(""), user: S.User = Depends(current_user)):
+    from urllib.parse import unquote
+    data = await request.body()
+    return _out(_CF().upload(user, data, unquote(x_file_name), [s for s in x_stations.split(",") if s.strip()]))
+
+
+@app.put("/forms/custom/{tpl_id}", tags=["forms"], summary="Change a custom form (the station that made it, or HQ). One audit entry")
+def custom_form_update(tpl_id: str, body: dict, user: S.User = Depends(current_user)):
+    return _out(_CF().save(user, body, tpl_id))
+
+
+@app.delete("/forms/custom/{tpl_id}", tags=["forms"], summary="Remove a custom form from the list (kept on disk and in the log). One audit entry")
+def custom_form_archive(tpl_id: str, user: S.User = Depends(current_user)):
+    return _out(_CF().archive(user, tpl_id))
+
+
+@app.get("/forms/custom/{tpl_id}/preview", tags=["forms"], summary="Every field of a custom form for one case, with its value and source. Writes nothing")
+def custom_form_preview(tpl_id: str, case_id: str, user: S.User = Depends(current_user)):
+    return _out(_CF().preview(user, tpl_id, case_id))
+
+
+@app.post("/forms/custom/{tpl_id}/generate", tags=["forms"], summary="The custom form for one case as .docx (the officer's edits in the body). One audit entry: counts only")
+def custom_form_generate(tpl_id: str, case_id: str, body: dict | None = None, user: S.User = Depends(current_user)):
+    return _file(_CF().generate(user, tpl_id, case_id, (body or {}).get("values")), "docx", DOCX)
+
+
+@app.get("/reports/builder", tags=["reports"], summary="Report builder: every section's count and table for the caller's scope (optionally a station or district). Writes nothing")
+def report_builder_data(station: str | None = None, district: str | None = None, user: S.User = Depends(current_user)):
+    return _out(_CR().data(user, station, district))
+
+
+@app.post("/reports/builder", tags=["reports"], summary="Generate the built report as .docx: chosen sections in order, renamed, with notes and officer-written sections, in a layout. One audit entry")
+def report_builder_generate(body: dict, user: S.User = Depends(current_user)):
+    return _file(_CR().generate(user, body), "docx", DOCX)
+
 # The landing page (landing/dist, built from landing/src): GET / and the files under /assets that the page asks for.
 # No sign-in, no store read, no audit entry. Only index.html and assets/ are served: components.html and
 # telugu-strings.csv in the same folder are not. UFIR_LANDING_DIST points at another build (used to check a build

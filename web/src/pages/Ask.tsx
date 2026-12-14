@@ -11,14 +11,14 @@ import { useApp } from "../state";
 import { OffenceChip, RestrictedBox, pyRound } from "../ui";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-type Answer = { question: string; intent: string | null; recognised: boolean; slots: any; lines: string[]; items: any[]; sources?: { cases?: string[] };
+export type Answer = { question: string; intent: string | null; recognised: boolean; slots: any; lines: string[]; items: any[]; sources?: { cases?: string[] };
   restricted?: Restricted[]; title?: string; audit_seq?: number };
-type Turn = { q: string; a: Answer | null; failed?: boolean };
+export type Turn = { q: string; a: Answer | null; failed?: boolean };
 
-const store: { user: string; turns: Turn[] } = { user: "", turns: [] };   // this tab's conversation, kept while you move between pages
+export const convo: { user: string; turns: Turn[] } = { user: "", turns: [] };   // this tab's conversation, kept while you move between pages (shared with the Ask u-FIR widget)
 const asked = new Set<string>();                                             // ?ask= questions already asked, by history entry
 
-async function ask(session: any, q: string, lang: string): Promise<Answer> {
+export async function ask(session: any, q: string, lang: string): Promise<Answer> {
   const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-Role": session.role, "X-User": session.user_id,
     ...(session.jurisdiction ? { "X-Jurisdiction": session.jurisdiction } : {}) }, body: JSON.stringify({ question: q, lang }) });
   if (!r.ok) throw new ApiError(r.status, null);
@@ -28,7 +28,7 @@ async function ask(session: any, q: string, lang: string): Promise<Answer> {
 const OFF = new Set(["Illicitly Distilled - Liquor", "Fermented Jaggery Wash", "Duty Paid - Liquor", "Duty Paid - Beer", "Public Consumption", "Non-Duty Paid - Liquor",
   "Non-Duty Paid - Beer", "Dry Ganja", "Narcotics Drugs & Psychotropic Substances"]);
 
-function AnswerBody({ a, onOpen }: { a: Answer; onOpen: (id: string) => void }) {
+export function AnswerBody({ a, onOpen }: { a: Answer; onOpen: (id: string) => void }) {
   const { t } = useApp();
   const items = a.items || [];
   const lines = a.lines || [];
@@ -108,8 +108,8 @@ export default function Ask() {
   const nav = useNavigate();
   const loc = useLocation();
   const [sp, setSp] = useSearchParams();
-  if (session && store.user !== session.user_id) { store.user = session.user_id; store.turns = []; }
-  const [turns, setTurns] = useState<Turn[]>(store.turns);
+  if (session && convo.user !== session.user_id) { convo.user = session.user_id; convo.turns = []; }
+  const [turns, setTurns] = useState<Turn[]>(convo.turns);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
   const [ex, setEx] = useState<string[]>([]);
@@ -126,11 +126,11 @@ export default function Ask() {
     if (!s || !session || busy) return;
     setBusy(true);
     const turn: Turn = { q: s, a: null };
-    store.turns = [...store.turns, turn];
-    setTurns(store.turns);
+    convo.turns = [...convo.turns, turn];
+    setTurns(convo.turns);
     try { turn.a = await ask(session, s, lang); } catch { turn.failed = true; }
-    store.turns = [...store.turns];
-    setTurns(store.turns);
+    convo.turns = [...convo.turns];
+    setTurns(convo.turns);
     setBusy(false);
     setTimeout(() => end.current?.scrollIntoView({ block: "end" }), 50);
   };

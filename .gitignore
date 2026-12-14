@@ -28,3 +28,9 @@ proposal/build/img/
 
 # P13: the Department test data stores and leftovers (confidential; never committed)
 data/testdata/
+
+# Jury round: custom form templates saved by stations at run time (src/custom/forms.py)
+data/custom_forms/
+
+# macOS folder metadata
+.DS_Store

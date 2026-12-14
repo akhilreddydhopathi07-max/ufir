@@ -7,6 +7,7 @@ import type { PlotStation } from "../Plot";
 import { useApp } from "../state";
 import { useRead } from "../ui";
 import { FormDialog, type Preview } from "./CaseForms";
+import CustomForms from "./CustomForms";
 import { Frame, Loading, useListState } from "./ListKit";
 
 const lastDay = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -34,10 +35,26 @@ export default function Forms() {
   useEffect(() => setOut(undefined), [code, start, end]);
   const total = pv.data?.fields?.find((f) => f.key === "total.litres")?.value;
   const cn = pv.data?.counts;
+  // jury round: a second tab for the forms stations make themselves (custom forms); the first tab is unchanged
+  const tab = L.get("tab") === "custom" ? "custom" : "station";
+  const tabs = (
+    <div className="seg" role="group" aria-label={t("j_cf_tabs")}>
+      <button type="button" aria-pressed={tab === "station"} onClick={() => L.set({ tab: null, tpl: null })}>{t("j_cf_tab_dept")}</button>
+      <button type="button" aria-pressed={tab === "custom"} onClick={() => L.set({ tab: "custom" })}>{t("j_cf_tab_custom")}</button>
+    </div>
+  );
+  if (tab === "custom") {
+    return (
+      <Frame group="grp_case" title={title} sentence={t("j_cf_sentence")} line="" scope={L.scope} onScope={() => undefined} needsLists={false} noScope howTo={[t("j_cf_how")]} filters={tabs}>
+        <CustomForms />
+      </Frame>
+    );
+  }
   return (
     <Frame group="grp_case" title={title} sentence={t("s_forms")} line="" scope={L.scope} onScope={() => undefined} needsLists={false} noScope
       howTo={[]}
       filters={<>
+        {tabs}
         {!si && (
           <label className="lbl">{t("station")}
             <select className="select" id="f-station" value={code || ""} onChange={(e) => L.set({ station: e.target.value, from: null, to: null })}>

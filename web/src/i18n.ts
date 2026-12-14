@@ -1,14 +1,17 @@
-// English / Telugu strings. base.json is generated from src/ui/i18n.py (tools/export_i18n.py); v3.json holds only new strings.
+// English / Telugu strings. base.json is generated from src/ui/i18n.py (tools/export_i18n.py); v3.json holds only new strings;
+// jury.json holds only the strings new in the jury round (keys start with "j_").
 import base from "./strings/base.json";
+import jury from "./strings/jury.json";
 import v3 from "./strings/v3.json";
 
 export type Lang = "en" | "te";
 type Pair = string[];
 const TABLES = base as unknown as Record<string, Record<string, Pair>>;
 const V3 = v3 as unknown as Record<string, Pair>;
+const JURY = jury as unknown as Record<string, Pair>;
 
 export function tr(lang: Lang, key: string, vars?: Record<string, string | number>): string {
-  const pair = V3[key] || TABLES.V2[key] || TABLES.T[key];
+  const pair = JURY[key] || V3[key] || TABLES.V2[key] || TABLES.T[key];
   let s = pair ? pair[lang === "te" ? 1 : 0] : key;
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
   return s;

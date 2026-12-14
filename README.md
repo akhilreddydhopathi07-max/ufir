@@ -390,6 +390,14 @@ or by hand: `$env:UFIR_STORE = "demo2"; python -m uvicorn src.api.main:app --por
 
 **Not verified.** Not run on Windows, in Edge or in Chrome on the presenting laptop; the presentation store has not been opened in a browser (its figures were compared through the API, read-only); generated Word and Excel files were not opened in Word or Excel; the new Telugu strings are not proofread; accessibility was checked with axe only, not with a screen reader. The full list is in `reports/ui/v3/SUMMARY.md`; a ten-minute click-through for Windows is in `reports/ui/v3/WINDOWS_CHECKLIST.md`.
 
+### Jury round (December 2026)
+
+Clickable home metrics with metric pages (`/app/metrics/:measure`), an Ask u-FIR pop-up on every screen, all review items in one list
+(`/app/review`), all patterns on one page with a decision pathway (`/app/patterns`), a report builder (`/app/reports/builder`),
+stations' own Department forms (`/app/forms?tab=custom`), and infographic digest and audit pages. Earlier screens and endpoints are
+unchanged. What changed, the new endpoints, how to run it on a Mac (`tools/run_v3_mac.sh`) and how to test it: `CHANGES_JURY_ROUND.md`;
+walkthroughs and sample files: `demo/jury_tests/`; tests: `tests/test_jury_round.py`.
+
 ### New FIR flow (switch `new_fir`, off by default)
 
 A five-step page in UI v3, **Case work → New FIR**: upload a typed FIR (.txt, .docx, text PDF), read the facts live with the existing rule extractor, look for people already known (the resolver's own scoring, against cases entered here and the synthetic case set), suggest the station from the selected store's own village counts and assign an officer, register the case and mark its life-cycle stages. Cases go to their own store, `data/intake/ufir_intake.db` (git-ignored), with its own chained audit log; the selected store is only read. The original file is not kept. The text read from it is saved in the New FIR store on this laptop so the case page can show it, and is wiped by reset. A registered case opens as a full case page (`/app/registered/<id>`: facts, summary, sections cited, persons, forms note, life cycle).

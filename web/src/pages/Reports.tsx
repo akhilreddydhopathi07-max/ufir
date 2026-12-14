@@ -1,6 +1,8 @@
 // Reports: station scorecard, monthly report, weekly digest (v2's reports page, one page each). Viewing writes nothing;
 // a generated report or an export writes one audit entry.
 import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Icon } from "../Icon";
 import { post, ApiError, type Generated, type Restricted, type Summary } from "../api";
 import { date, num } from "../i18n";
 import { useApp } from "../state";
@@ -104,6 +106,7 @@ export function Scorecard() {
 // ------------------------------------------------------------------------------------------------ monthly report
 export function Monthly() {
   const { t, lang, session } = useApp();
+  const nav = useNavigate();
   const title = t("rp_monthly");
   const L = useListState(title);
   const role = session?.role;
@@ -152,14 +155,22 @@ export function Monthly() {
         <>
           <div className="h3" id="mr-head">{t("mr_preview")} — {p.data.scope}, {date(lang, month)}</div>
           <div style={{ maxWidth: 960, marginBottom: 16 }}>
-            <DataTable rows={rows} rowKey={(r) => r.offence_type} label={t("mr_preview")} pageSize={100} cols={[
+            <DataTable rows={rows} rowKey={(r) => r.offence_type} label={t("mr_preview")} pageSize={100} onSelect={(r) => {
+              const q = new URLSearchParams({ month: month as string });
+              if (!r.total) q.set("offence", r.offence_type);
+              if (station) q.set("station", station);
+              if (district) q.set("district", district);
+              nav("/cases?" + q.toString(), { state: { from: L.here, fromLabel: title } });
+            }} cols={[
               { key: "o", label: t("c_offence"), render: (r) => (r.total ? <b>{r.offence_type}</b> : <OffenceChip o={r.offence_type} />) },
               { key: "a", label: t("mr_this"), num: true, render: (r) => num(r.this) }, { key: "b", label: t("mr_prev"), num: true, render: (r) => num(r.prev) },
               { key: "c", label: t("mr_year_ago"), num: true, render: (r) => num(r.year_ago) }]} />
           </div>
+          <p className="note" style={{ marginTop: -8, marginBottom: 12 }}>{t("j_mr_click")}</p>
           <div className="rowbtns">
             <button type="button" className="btn primary" id="btn-report" disabled={busy} onClick={generate}>{busy ? t("working") : t("mr_generate")}</button>
             {out && <a className="btn" href={out.url} download={out.filename}>{t("download")}</a>}
+            <Link className="btn" to="/reports/builder">{t("j_mr_customise")}</Link>
           </div>
           {out && <div className="ok" id="mr-line" role="status" style={{ marginTop: 10 }}>{t("mr_done", { n: out.seq === null ? "—" : num(out.seq) })}</div>}
           {err && (err === "failed" ? <div className="alert" role="alert">{t("load_failed")}</div> : <RestrictedBox r={err} />)}
@@ -180,19 +191,54 @@ export function Digest() {
   const refCols = useRefCols<DRef>();
   const g = d.data;
   const show = (k: string) => !blk || blk === k;
-  const tile = (k: string, label: string, n: number) => ({ key: k, label, value: num(n), active: blk === k, onClick: () => L.set({ blk: blk === k ? null : k }) });
   return (
     <Frame group="grp_reports" title={title} sentence={t("s_digest")} line={t("dg_note")} features={["digest"]} scope={L.scope} onScope={(dd, s) => L.set({ district: dd, station: s })}
       howTo={[g?.counts && t("dg_joined", { n: g.counts.repeat_joined }) + " " + t("hb_note"), t("pd_note")]} exportGroup="digest" exportDefault="digest_spikes">
       {d.restricted ? <RestrictedBox r={d.restricted} /> : !g ? <Loading r={d} /> : g.error ? <p className="note">{g.error}</p> : (
         <>
           <div className="h3" id="dg-week">{t("dg_week", { a: date(lang, g.week.from), b: date(lang, g.week.to) })}</div>
-          <Tiles tiles={[
-            ...(g.spikes !== null ? [tile("spikes", t("t_dg_spikes"), g.counts.spikes)] : []), ...(g.entered !== null ? [tile("entered", t("t_dg_entered"), g.counts.entered)] : []),
-            ...(g.repeat !== null ? [tile("repeat", t("t_dg_repeat"), g.counts.repeat_cases)] : []), ...(g.pending !== null ? [tile("pending", t("t_dg_pending"), g.counts.pending_crossed)] : []),
-          ]} />
+          {(() => {
+            const parts = [
+              g.spikes !== null && { k: "spikes", hue: "c6", icon: "bell", label: t("t_dg_spikes"), n: g.counts.spikes, d: t("j_dg_spikes_d") },
+              g.entered !== null && { k: "entered", hue: "c5", icon: "compass", label: t("t_dg_entered"), n: g.counts.entered, d: t("j_dg_entered_d") },
+              g.repeat !== null && { k: "repeat", hue: "c4", icon: "repeat", label: t("t_dg_repeat"), n: g.counts.repeat_cases, d: t("j_dg_repeat_d") },
+              g.pending !== null && { k: "pending", hue: "c3", icon: "clock", label: t("t_dg_pending"), n: g.counts.pending_crossed, d: t("j_dg_pending_d") },
+            ].filter(Boolean) as { k: string; hue: string; icon: string; label: string; n: number; d: string }[];
+            const all = parts.reduce((a, x) => a + x.n, 0);
+            const max = Math.max(1, ...parts.map((x) => x.n));
+            let acc = 0;
+            const ring = parts.map((x) => { const a = acc; acc += all ? (360 * x.n) / all : 0; return `var(--${x.hue}) ${a}deg ${acc}deg`; }).join(", ");
+            return (
+              <>
+                <div className="dgcards" role="group" aria-label={t("j_dg_cards")}>
+                  {parts.map((x) => (
+                    <button key={x.k} type="button" className={"dgcard " + x.hue} aria-pressed={blk === x.k} onClick={() => L.set({ blk: blk === x.k ? null : x.k })}>
+                      <span className="k"><span className="bubble-ic" aria-hidden="true"><Icon name={x.icon} size={20} /></span>{x.label}</span>
+                      <span className="v">{num(x.n)}</span>
+                      <span className="meter" aria-hidden="true"><i style={{ width: `${(100 * x.n) / max}%` }} /></span>
+                      <span className="d">{x.d}</span>
+                    </button>
+                  ))}
+                </div>
+                <section className="card infog" aria-label={t("j_dg_glance")}>
+                  <div className="ring" style={{ background: all ? `conic-gradient(${ring})` : "var(--surface-2)" }} role="img" aria-label={parts.map((x) => `${x.label} ${x.n}`).join(", ")}>
+                    <span className="mid"><b>{num(all)}</b><span className="note">{t("j_dg_changes")}</span></span>
+                  </div>
+                  <div className="legend2">
+                    <b>{t("j_dg_glance")}</b>
+                    {parts.map((x) => (
+                      <button key={x.k} type="button" className={x.hue} aria-pressed={blk === x.k} onClick={() => L.set({ blk: blk === x.k ? null : x.k })}>
+                        <i aria-hidden="true" />{x.label}<b>{all ? Math.round((100 * x.n) / all) : 0}%</b>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="note" style={{ flex: "1 1 260px" }}>{t("j_dg_hint")}</p>
+                </section>
+              </>
+            );
+          })()}
           {g.spikes !== null && show("spikes") && (
-            <section className="stack dgblock" style={{ marginBottom: 18 }}>
+            <section className="stack dgblock c6" style={{ marginBottom: 18 }}>
               <div className="h3" style={{ marginBottom: 0 }}>{t("dg_spikes", { n: g.counts.spikes })}</div>
               {g.spikes.length ? <Plain label="spikes" rows={g.spikes} cols={[
                 { key: "w", label: t("sp_week"), render: (r: any) => date(lang, r.date) }, { key: "s", label: t("c_station"), render: (r: any) => r.station },
@@ -201,7 +247,7 @@ export function Digest() {
             </section>
           )}
           {g.entered !== null && show("entered") && (
-            <section className="stack dgblock" style={{ marginBottom: 18 }}>
+            <section className="stack dgblock c5" style={{ marginBottom: 18 }}>
               <div className="h3" style={{ marginBottom: 0 }}>{t("dg_entered", { n: g.counts.entered })}</div>
               {g.entered.length ? <Plain label="entered" rows={g.entered} cols={[
                 { key: "r", label: t("c_rank"), num: true, render: (r: any) => num(r.rank) }, { key: "v", label: t("bl_village"), render: (r: any) => r.village },
@@ -210,7 +256,7 @@ export function Digest() {
             </section>
           )}
           {g.repeat !== null && show("repeat") && (
-            <section className="stack dgblock" style={{ marginBottom: 18 }}>
+            <section className="stack dgblock c4" style={{ marginBottom: 18 }}>
               <div className="h3" style={{ marginBottom: 0 }}>{t("dg_repeat", { n: g.counts.repeat_cases })}</div>
               {g.repeat.rows.length ? <DataTable rows={g.repeat.rows as DRef[]} rowKey={(r) => r.case_id + (r.name || "")} onSelect={(r) => L.openCase(r.case_id)} label="repeat"
                 cols={[...refCols, { key: "p", label: t("c_person"), render: (r) => r.name }]} /> : <p className="note">{t("dg_none")}</p>}
@@ -218,7 +264,7 @@ export function Digest() {
             </section>
           )}
           {g.pending !== null && show("pending") && (
-            <section className="stack dgblock" style={{ marginBottom: 18 }}>
+            <section className="stack dgblock c3" style={{ marginBottom: 18 }}>
               <div className="h3" style={{ marginBottom: 0 }}>{t("dg_pending", { n: g.counts.pending_crossed })}</div>
               {g.pending.rows.length ? <DataTable rows={g.pending.rows as DRef[]} rowKey={(r) => r.case_id} onSelect={(r) => L.openCase(r.case_id)} label="pending"
                 cols={[...refCols, { key: "m", label: t("dg_mark"), num: true, render: (r) => num(r.mark || 0) }, { key: "a", label: t("pd_age"), num: true, render: (r) => num(r.age_days || 0) }]} />

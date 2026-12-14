@@ -1,0 +1,18 @@
+{
+ "kind": "ufir-report-layout",
+ "version": 1,
+ "title": "Monthly crime review - East Godavari",
+ "subtitle": "For the district review meeting (invented layout for the jury test)",
+ "layout": "standard",
+ "lang": "en",
+ "sections": [
+  {"key": "kpis", "title": "Headline numbers", "note": ""},
+  {"key": "by_month", "title": "", "note": "Compare the last month with the one before it."},
+  {"key": "by_offence", "title": "What was seized, by offence type", "note": ""},
+  {"key": "pending", "title": "", "note": "Station officers to report progress on cases pending over 180 days."},
+  {"key": "repeat", "title": "", "note": ""},
+  {"key": "hotspots", "title": "Hotspots to watch", "note": ""},
+  {"key": "spikes", "title": "", "note": ""},
+  {"key": "custom", "title": "Action taken and plans", "text": "Joint raids planned with the neighbouring station on the two manufacturing belts.\nRequest for two more vehicles for night patrols."}
+ ]
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { get } from "./api";
+import AskWidget from "./AskWidget";
 import { Icon, Logo } from "./Icon";
 import { roleLabel } from "./i18n";
 import { LangSwitch, StoreBadge, ThemeSwitch } from "./Login";
@@ -29,7 +30,7 @@ function Item({ item }: { item: NavItem }) {
     if (el && el.classList.contains("active") && el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
   }, [loc.pathname]);
   return (
-    <NavLink ref={ref} to={item.path} end={item.path === "/"} className={({ isActive }) => "navitem" + (isActive ? " active" : "")} title={label}>
+    <NavLink ref={ref} to={item.path} end={item.path === "/" || item.path === "/review" || item.path === "/patterns"} className={({ isActive }) => "navitem" + (isActive ? " active" : "")} title={label}>
       <Icon name={item.icon} />
       <span>{label}</span>
     </NavLink>
@@ -84,6 +85,16 @@ export default function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { if (loc.pathname === "/cases") setQ(new URLSearchParams(loc.search).get("q") || ""); }, [loc.pathname, loc.search]);
   const role = session?.role || "";
   const on = status ? status.features_on : null;
+  // jury round: on a phone-width screen the sidebar always shows as icons (the same "min" layout the pin button gives), so the page keeps its width
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width: 760px)").matches);
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const m = window.matchMedia("(max-width: 760px)");
+    const f = () => setNarrow(m.matches);
+    m.addEventListener("change", f);
+    return () => m.removeEventListener("change", f);
+  }, []);
+  const mini = min || narrow;
   const pin = (m: boolean) => { setMin(m); try { window.localStorage.setItem("ufir.sidebar", m ? "min" : "pinned"); } catch { /* not kept */ } };
   // The search box finds a register case by Cr. No. or case ID; with the New FIR switch on it also finds a provisional number
   // (within the officer's stations) and opens that case's life-cycle page. A read only: nothing is logged.
@@ -102,7 +113,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   };
   const reg = store?.kind === "register";
   return (
-    <div className={"shell" + (min ? " min" : "")}>
+    <div className={"shell" + (mini ? " min" : "") + (narrow ? " narrow" : "")}>
       <a className="skip" href="#content">{t("skip")}</a>
       <header className="header">
         <Link to="/" className="brand">
@@ -127,7 +138,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           {GROUPS.map((g) => {
             const items = g.items.filter((i) => visible(i, role, on));
             if (!items.length) return null;
-            const isOpen = min || open.has(g.key);
+            const isOpen = mini || open.has(g.key);
             const id = "grp-" + g.key;
             return (
               <div key={g.key} className={"navgroup" + (isOpen ? " open" : "")}>
@@ -148,6 +159,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       </aside>
       <div className="main">
         <main className="content" id="content">{children}</main>
+        <AskWidget />
         <footer className="footer" id="page-footer">{t(loc.pathname === "/new-fir" ? "nf_footer_new" : loc.pathname === "/registered" || loc.pathname.startsWith("/registered/") ? "nf_footer_reg" : reg ? "register_footer" : "synthetic_footer")}</footer>
       </div>
     </div>

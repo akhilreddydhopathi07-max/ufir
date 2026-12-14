@@ -59,7 +59,11 @@ type Row = { seq: number; ts: string | null; actor_id: string | null; role: stri
 type Log = { total_visible: number; not_in_your_jurisdiction: number; rows: Row[] };
 type Chain = { ok: boolean; rows_checked: number; head_hash?: string; first_bad_seq?: number; reason?: string };
 const EVENTS: [string | null, string][] = [[null, "ev_all"], ["officer_action", "ev_officer"], ["ai_output", "ev_ai"], ["query", "ev_query"]];
-const OBJECTS = ["query", "department_form", "legal_suggestion", "fact", "draft", "identity_merge", "consistency_flag"];   // v2's list
+const OBJECTS = ["query", "department_form", "legal_suggestion", "fact", "draft", "identity_merge", "consistency_flag", "custom_form", "custom_form_template", "ufir_report"];   // v2's list + jury round
+// jury round: one colour per kind of entry (the word stays; the colour only repeats it)
+const EV_HUE: Record<string, string> = { officer_action: "c6", ai_output: "c1", query: "c3" };
+const OBJ_HUE: Record<string, string> = { query: "c3", department_form: "c2", legal_suggestion: "c7", fact: "c1", draft: "c8", identity_merge: "c4", consistency_flag: "c5",
+  custom_form: "c2", custom_form_template: "c7", ufir_report: "c8", review_card: "c4", network: "c4", risk_score: "c5", export: "c5" };
 const KEEP = ["form", "layout", "fields", "filled", "blank", "never", "cases", "intent", "n_cases", "recognised", "decision", "action"];
 const TABLES = base as unknown as Record<string, Record<string, string[]>>;
 const PAGE = 50;
@@ -87,6 +91,7 @@ export function AuditLog() {
   const ot = OBJECTS.includes(L.get("ot") || "") ? L.get("ot") : null;
   const page = Math.max(1, Number(L.get("p")) || 1);
   const log = useRead<Log>("/audit", { limit: PAGE, offset: (page - 1) * PAGE, event_type: ev, object_type: ot });
+  const recent = useRead<Log>("/audit", { limit: 1000 });              // the latest 1,000 entries in scope, for the picture on top (a read; writes nothing)
   const [chain, setChain] = useState<Chain | "busy" | "failed" | null>(null);
   const verify = () => {
     if (!session) return;
@@ -123,10 +128,47 @@ export function AuditLog() {
         <button type="button" className="btn primary" id="btn-verify" onClick={verify} disabled={chain === "busy"}>{t("verify")}</button>
       </>}>
       <div className="infonote" id="au-note">{t("audit_note")}</div>
+      {recent.data && recent.data.rows.length > 0 && (() => {
+        const rs = recent.data.rows;
+        const byEv = new Map<string, number>(); const byObj = new Map<string, number>(); const byDay = new Map<string, number>();
+        for (const r of rs) { byEv.set(r.event_type, (byEv.get(r.event_type) || 0) + 1); byObj.set(r.object_type, (byObj.get(r.object_type) || 0) + 1); const dd = (r.ts || "").slice(0, 10); if (dd) byDay.set(dd, (byDay.get(dd) || 0) + 1); }
+        let acc = 0;
+        const evs = [...byEv.entries()].sort((a, b) => b[1] - a[1]);
+        const ring = evs.map(([k, n]) => { const a = acc; acc += (360 * n) / rs.length; return `var(--${EV_HUE[k] || "c7"}) ${a}deg ${acc}deg`; }).join(", ");
+        const days = [...byDay.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-21);
+        const dmax = Math.max(1, ...days.map((x) => x[1]));
+        const objs = [...byObj.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+        return (
+          <section className="card infog" aria-label={t("j_au_picture")}>
+            <div className="ring" style={{ background: `conic-gradient(${ring})` }} role="img" aria-label={evs.map(([k, n]) => `${k} ${n}`).join(", ")}>
+              <span className="mid"><b>{num(rs.length)}</b><span className="note">{t("j_au_latest")}</span></span>
+            </div>
+            <div className="legend2">
+              <b>{t("a_event")}</b>
+              {evs.map(([k, n]) => (
+                <button key={k} type="button" className={EV_HUE[k] || "c7"} aria-pressed={ev === k} disabled={!EVENTS.some(([e]) => e === k)} onClick={() => L.set({ ev: ev === k ? null : k, p: null })}><i aria-hidden="true" />{word("", "au_ev_", k)}<b>{num(n)}</b></button>
+              ))}
+            </div>
+            <div className="legend2">
+              <b>{t("a_object")}</b>
+              {objs.map(([k, n]) => (
+                <button key={k} type="button" className={OBJ_HUE[k] || "c7"} aria-pressed={ot === k} disabled={!OBJECTS.includes(k)} onClick={() => L.set({ ot: ot === k ? null : k, p: null })}><i aria-hidden="true" />{word("OBJECT_TEXT", "au_obj_", k)}<b>{num(n)}</b></button>
+              ))}
+            </div>
+            <div className="stack c1" style={{ flex: "1 1 260px", gap: 6 }}>
+              <b>{t("j_au_by_day")}</b>
+              <div className="daybars" role="img" aria-label={days.map(([dd, n]) => `${dd}: ${n}`).join(", ")}>
+                {days.map(([dd, n]) => <span key={dd} title={`${date(lang, dd)}: ${num(n)}`} style={{ height: `${Math.max(4, (100 * n) / dmax)}%` }} />)}
+              </div>
+              <span className="note">{days.length ? `${date(lang, days[0][0])} – ${date(lang, days[days.length - 1][0])}` : ""}</span>
+            </div>
+          </section>
+        );
+      })()}
       {chain === "busy" && <p className="note" role="status">{t("loading")}</p>}
       {chain === "failed" && <div className="alert" role="alert">{t("load_failed")}</div>}
       {chain && typeof chain === "object" && (
-        <div className={"chainline" + (chain.ok ? "" : " bad")} id="chain-line" role="status">
+        <div className={"chainline big" + (chain.ok ? "" : " bad")} id="chain-line" role="status">
           {chain.ok ? `✓ ${t("verify_ok", { n: num(chain.rows_checked) })} · ${(chain.head_hash || "").slice(0, 16)}…` : `✕ ${t("verify_bad", { n: num(chain.first_bad_seq || 0) })}${chain.reason ? " — " + chain.reason : ""}`}
         </div>
       )}
@@ -147,7 +189,7 @@ export function AuditLog() {
                     <tr key={r.seq} data-seq={r.seq}>
                       <td className="num">{num(r.seq)}</td><td className="nowrap" title={r.ts || ""}>{when(lang, r.ts)}</td><td>{actor(r.actor_id)}</td>
                       <td>{r.role ? <span className="stored" title={r.role}>{roleLabel(lang, r.role)}</span> : <span className="note">—</span>}</td>
-                      <td>{word("", "au_ev_", r.event_type)}</td><td>{word("OBJECT_TEXT", "au_obj_", r.object_type)}</td><td>{word("ACTION_TEXT", "au_act_", r.action)}</td><td>{detail(r)}</td>
+                      <td><span className={"evchip " + (EV_HUE[r.event_type] || "c7")}>{word("", "au_ev_", r.event_type)}</span></td><td><span className={"evchip " + (OBJ_HUE[r.object_type] || "c7")}>{word("OBJECT_TEXT", "au_obj_", r.object_type)}</span></td><td>{word("ACTION_TEXT", "au_act_", r.action)}</td><td>{detail(r)}</td>
                     </tr>
                   ))}
                 </tbody>

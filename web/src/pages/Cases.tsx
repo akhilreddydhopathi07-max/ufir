@@ -23,6 +23,7 @@ export default function Cases() {
   const q = (sp.get("q") || "").trim();
   const year = sp.get("year") || "";
   const offence = sp.get("offence") || "";
+  const month = /^\d{4}-\d{2}$/.test(sp.get("month") || "") ? (sp.get("month") as string) : "";      // jury round: a month bar on Home opens its cases
   const district = role === "HQ" ? sp.get("district") : null;
   const station = role !== "SI" ? sp.get("station") : null;
   const page = Math.max(1, Number(sp.get("p")) || 1);
@@ -47,8 +48,8 @@ export default function Cases() {
   const offences = useMemo(() => Array.from(new Set(scoped.map((x) => x.nature).filter(Boolean) as string[])).sort(), [scoped]);
   const rows = useMemo(() => {
     const ql = q.toLowerCase();
-    return scoped.filter((x) => (!ql || x.cr_no.toLowerCase().includes(ql) || x.case_id.toLowerCase().includes(ql)) && (!year || (x.fir_date || "").startsWith(year)) && (!offence || x.nature === offence));
-  }, [scoped, q, year, offence]);
+    return scoped.filter((x) => (!ql || x.cr_no.toLowerCase().includes(ql) || x.case_id.toLowerCase().includes(ql)) && (!year || (x.fir_date || "").startsWith(year)) && (!month || (x.fir_date || "").startsWith(month)) && (!offence || x.nature === offence));
+  }, [scoped, q, year, month, offence]);
   const pages = Math.max(1, Math.ceil(rows.length / PAGE));
   const cur = Math.min(page, pages);
   const shown = rows.slice((cur - 1) * PAGE, cur * PAGE);
@@ -77,8 +78,23 @@ export default function Cases() {
             </select>
           </>
         )}
-        {(q || year || offence || district || station) && <button type="button" className="btn" onClick={() => setSp(new URLSearchParams(), { replace: true })}>{t("clear_filters")}</button>}
+        {month && <span className="filterpill">{t("j_month_pill", { m: date(lang, month) })}<button type="button" aria-label={t("j_remove_filter")} onClick={() => set({ month: null })}>✕</button></span>}
+        {(q || year || month || offence || district || station) && <button type="button" className="btn" onClick={() => setSp(new URLSearchParams(), { replace: true })}>{t("clear_filters")}</button>}
       </ScopeFilters>
+
+      <section className="card upload-cta" id="upload" aria-labelledby="upload-h">
+        <span className="bubble-ic c2" aria-hidden="true">⬆</span>
+        <div className="t">
+          <b id="upload-h">{t("j_up_head")}</b>
+          <p className="note" style={{ margin: "4px 0 0" }}>{t(nfOn ? "j_up_on" : "j_up_off")}</p>
+        </div>
+        {nfOn ? (
+          <>
+            <Link className="btn primary" to="/new-fir">{t("j_up_btn")}</Link>
+            <Link className="btn" to="/registered">{t("nav_registered")}</Link>
+          </>
+        ) : <code className="note">UFIR_FEATURES_ON=new_fir</code>}
+      </section>
 
       {all.restricted && <RestrictedBox r={all.restricted} />}
       {all.failed && <div className="alert" role="alert">{t("load_failed")}</div>}

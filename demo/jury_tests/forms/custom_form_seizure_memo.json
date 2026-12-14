@@ -1,0 +1,15 @@
+{
+ "name": "Seizure memo (jury test)",
+ "description": "Invented example of a station's own form, made field by field. POST this body to /forms/custom.",
+ "stations": [],
+ "fields": [
+  {"label": "Cr. No.", "source": "1.fir_no"},
+  {"label": "Date", "source": "1.date"},
+  {"label": "Station", "source": "1.ps"},
+  {"label": "District", "source": "1.district"},
+  {"label": "Sections of law", "source": "2.acts_sections"},
+  {"label": "Place of seizure", "source": "5.place"},
+  {"label": "First accused", "source": "7.accused[1].name"},
+  {"label": "Seizing officer's remarks", "source": "text", "default": ""}
+ ]
+}

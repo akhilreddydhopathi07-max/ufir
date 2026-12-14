@@ -85,3 +85,28 @@ export async function postFile<T>(path: string, s: Session | null, file: File): 
   if (!r.ok) throw new ApiError(r.status, out);
   return out as T;
 }
+
+/** Jury round: a logged action whose request is JSON and whose answer is a file (a custom form, a built report). One audit entry. */
+export async function postJsonFile(path: string, s: Session | null, body: unknown, params?: Record<string, string | null | undefined>): Promise<Generated> {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params || {})) if (v) q.set(k, v);
+  const r = await fetch(path + (q.toString() ? "?" + q.toString() : ""), { method: "POST", headers: { ...headers(s), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) {
+    let b: unknown = null;
+    try { b = await r.json(); } catch { b = null; }
+    throw new ApiError(r.status, b);
+  }
+  const blob = await r.blob();
+  const m = /filename="([^"]+)"/.exec(r.headers.get("Content-Disposition") || "");
+  const n = (h: string) => (r.headers.get(h) ? Number(r.headers.get(h)) : null);
+  return { url: URL.createObjectURL(blob), filename: m ? m[1] : "download.docx", seq: n("X-Audit-Seq"), layout: r.headers.get("X-Layout"), forms: null, rows: null };
+}
+
+/** Jury round: JSON request with a method other than POST (PUT to change, DELETE to remove a custom form). */
+export async function sendJson<T>(method: "PUT" | "DELETE", path: string, s: Session | null, body?: unknown): Promise<T> {
+  const r = await fetch(path, { method, headers: { ...headers(s), "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+  let out: unknown = null;
+  try { out = await r.json(); } catch { out = null; }
+  if (!r.ok) throw new ApiError(r.status, out);
+  return out as T;
+}

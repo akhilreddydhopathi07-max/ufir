@@ -1,0 +1,906 @@
+{
+ "au_obj_custom_form": [
+  "Station's own form",
+  "స్టేషన్ స్వంత ఫారం"
+ ],
+ "au_obj_custom_form_template": [
+  "Station form design",
+  "స్టేషన్ ఫారం రూపకల్పన"
+ ],
+ "au_obj_ufir_report": [
+  "Built report",
+  "తయారైన నివేదిక"
+ ],
+ "j_all_checks": [
+  "All checks",
+  "అన్ని తనిఖీలు"
+ ],
+ "j_all_measures": [
+  "Every measure, side by side",
+  "అన్ని అంశాలు, పక్కపక్కనే"
+ ],
+ "j_answering": [
+  "Answering…",
+  "సమాధానం ఇస్తోంది…"
+ ],
+ "j_arrested": [
+  "Arrested",
+  "అరెస్టయినవి"
+ ],
+ "j_ask_forms_head": [
+  "Department forms",
+  "శాఖ ఫారాలు"
+ ],
+ "j_ask_full": [
+  "Full page",
+  "పూర్తి పేజీ"
+ ],
+ "j_ask_hello": [
+  "Hello! Ask about cases, seizures, hotspots, repeat accused, pending arrests or the text of a section. Try one of these:",
+  "నమస్తే! కేసులు, స్వాధీనాలు, హాట్‌స్పాట్‌లు, పునరావృత నిందితులు, పెండింగ్ అరెస్టులు లేదా సెక్షన్ వచనం గురించి అడగండి. వీటిలో ఒకటి ప్రయత్నించండి:"
+ ],
+ "j_ask_next": [
+  "Continue with",
+  "తర్వాత అడగండి"
+ ],
+ "j_ask_see": [
+  "See it in full: {p}",
+  "పూర్తిగా చూడండి: {p}"
+ ],
+ "j_au_by_day": [
+  "Entries per day",
+  "రోజుకు నమోదులు"
+ ],
+ "j_au_latest": [
+  "latest entries",
+  "తాజా నమోదులు"
+ ],
+ "j_au_picture": [
+  "The audit log at a glance",
+  "ఆడిట్ లాగ్ ఒక్క చూపులో"
+ ],
+ "j_back_home": [
+  "Back to Home",
+  "హోమ్‌కు తిరిగి"
+ ],
+ "j_bar_hint": [
+  "select a bar to open that month's cases",
+  "ఆ నెల కేసులు తెరవడానికి ఒక బార్‌ను ఎంచుకోండి"
+ ],
+ "j_bar_hint_cases": [
+  "Select a bar to open its cases.",
+  "కేసులు తెరవడానికి బార్‌ను ఎంచుకోండి."
+ ],
+ "j_brands": [
+  "Brand names",
+  "బ్రాండ్ పేర్లు"
+ ],
+ "j_by_district": [
+  "by district",
+  "జిల్లా వారీగా"
+ ],
+ "j_by_month": [
+  "by month",
+  "నెలవారీగా"
+ ],
+ "j_by_offence": [
+  "by offence type",
+  "నేర రకం వారీగా"
+ ],
+ "j_by_station": [
+  "by station",
+  "స్టేషన్ వారీగా"
+ ],
+ "j_by_year": [
+  "by year",
+  "సంవత్సరం వారీగా"
+ ],
+ "j_cases_flagged": [
+  "Cases with a check",
+  "తనిఖీ ఉన్న కేసులు"
+ ],
+ "j_cf_add_common": [
+  "Add the common fields",
+  "సాధారణ క్షేత్రాలు జోడించండి"
+ ],
+ "j_cf_add_field": [
+  "Add a field",
+  "క్షేత్రం జోడించండి"
+ ],
+ "j_cf_all_stations": [
+  "All stations",
+  "అన్ని స్టేషన్లు"
+ ],
+ "j_cf_blank": [
+  "blank - write it if you know it",
+  "ఖాళీ - తెలిస్తే రాయండి"
+ ],
+ "j_cf_case_ph": [
+  "Find a case by Cr. No. or case ID",
+  "Cr. No. లేదా కేసు ID తో కేసు వెతకండి"
+ ],
+ "j_cf_desc": [
+  "What it is for (optional)",
+  "దేనికోసం (ఐచ్ఛికం)"
+ ],
+ "j_cf_edit": [
+  "Change",
+  "మార్చండి"
+ ],
+ "j_cf_editing": [
+  "Change \"{f}\"",
+  "\"{f}\" మార్చండి"
+ ],
+ "j_cf_field_label": [
+  "Field",
+  "క్షేత్రం"
+ ],
+ "j_cf_field_source": [
+  "Value comes from",
+  "విలువ మూలం"
+ ],
+ "j_cf_fields": [
+  "{n} fields, {m} filled from the register",
+  "{n} క్షేత్రాలు, {m} రిజిస్టర్ నుండి నింపబడతాయి"
+ ],
+ "j_cf_fields_head": [
+  "Fields: a label, and where the value comes from",
+  "క్షేత్రాలు: ఒక లేబుల్, విలువ ఎక్కడ నుండి వస్తుంది"
+ ],
+ "j_cf_fill": [
+  "Fill for a case",
+  "కేసు కోసం నింపండి"
+ ],
+ "j_cf_fill_head": [
+  "Fill \"{f}\" for a case",
+  "కేసు కోసం \"{f}\" నింపండి"
+ ],
+ "j_cf_for_stations": [
+  "For which stations",
+  "ఏ స్టేషన్ల కోసం"
+ ],
+ "j_cf_generate": [
+  "Generate the form (.docx)",
+  "ఫారం తయారు చేయండి (.docx)"
+ ],
+ "j_cf_generated": [
+  "Form generated ({l}). Audit log entry {n}.",
+  "ఫారం తయారైంది ({l}). ఆడిట్ లాగ్ నమోదు {n}."
+ ],
+ "j_cf_has_docx": [
+  "station's own Word layout",
+  "స్టేషన్ స్వంత Word అమరిక"
+ ],
+ "j_cf_how": [
+  "Values come from the same First Information Report fields the Department forms use, with their source shown. The officer checks and can change every value before generating. Saving, uploading and generating each write one audit entry (names and counts, never values).",
+  "విలువలు శాఖ ఫారాలు వాడే FIR క్షేత్రాల నుండే, వాటి మూలంతో సహా వస్తాయి. తయారు చేసే ముందు అధికారి ప్రతి విలువను చూసి మార్చవచ్చు. సేవ్, అప్‌లోడ్, తయారీ ప్రతిదీ ఒక ఆడిట్ నమోదు చేస్తాయి (పేర్లు, సంఖ్యలు మాత్రమే, విలువలు కాదు)."
+ ],
+ "j_cf_intro": [
+  "Make a form for your station once, then fill it for any case in a few seconds. Or upload your station's own Word form with {{placeholders}}: u-FIR keeps your layout and fills the blanks.",
+  "మీ స్టేషన్ కోసం ఒకసారి ఫారం తయారు చేయండి, తర్వాత ఏ కేసుకైనా కొన్ని సెకన్లలో నింపండి. లేదా మీ స్టేషన్ Word ఫారాన్ని {{placeholders}} తో అప్‌లోడ్ చేయండి: u-FIR మీ అమరికను ఉంచి ఖాళీలు నింపుతుంది."
+ ],
+ "j_cf_make": [
+  "Make a new form",
+  "కొత్త ఫారం తయారు చేయండి"
+ ],
+ "j_cf_name": [
+  "Name of the form",
+  "ఫారం పేరు"
+ ],
+ "j_cf_name_ph": [
+  "e.g. Seizure memo - Eluru station",
+  "ఉదా. స్వాధీన మెమో - ఏలూరు స్టేషన్"
+ ],
+ "j_cf_none": [
+  "No custom forms yet for your stations. Make one or upload one.",
+  "మీ స్టేషన్లకు ఇంకా స్వంత ఫారాలు లేవు. ఒకటి తయారు చేయండి లేదా అప్‌లోడ్ చేయండి."
+ ],
+ "j_cf_placeholders": [
+  "Write a placeholder in double braces wherever a value should go. These names are filled from the register; any other name becomes a field the officer writes:",
+  "విలువ రావాల్సిన చోట రెండు బ్రేసుల్లో ప్లేస్‌హోల్డర్ రాయండి. ఈ పేర్లు రిజిస్టర్ నుండి నింపబడతాయి; మరే పేరైనా అధికారి రాసే క్షేత్రం అవుతుంది:"
+ ],
+ "j_cf_placeholders_head": [
+  "How to prepare a Word form for upload",
+  "అప్‌లోడ్ కోసం Word ఫారం ఎలా సిద్ధం చేయాలి"
+ ],
+ "j_cf_remove": [
+  "Remove",
+  "తీసివేయండి"
+ ],
+ "j_cf_remove_q": [
+  "Remove the form \"{f}\" from the list? It stays in the audit log.",
+  "\"{f}\" ఫారాన్ని జాబితా నుండి తీసివేయాలా? ఇది ఆడిట్ లాగ్‌లో ఉంటుంది."
+ ],
+ "j_cf_save": [
+  "Save the form",
+  "ఫారం సేవ్ చేయండి"
+ ],
+ "j_cf_saved": [
+  "\"{f}\" saved.",
+  "\"{f}\" సేవ్ అయింది."
+ ],
+ "j_cf_sentence": [
+  "Forms a station designs itself, or uploads as its own Word file, pre-filled by u-FIR for any case.",
+  "స్టేషన్ స్వయంగా రూపొందించే లేదా తన Word ఫైల్‌గా అప్‌లోడ్ చేసే ఫారాలు, ఏ కేసుకైనా u-FIR ముందే నింపుతుంది."
+ ],
+ "j_cf_source": [
+  "Source",
+  "మూలం"
+ ],
+ "j_cf_src_text": [
+  "Written by the officer",
+  "అధికారి రాస్తారు"
+ ],
+ "j_cf_tab_custom": [
+  "Station's own forms",
+  "స్టేషన్ స్వంత ఫారాలు"
+ ],
+ "j_cf_tab_dept": [
+  "Department forms",
+  "శాఖ ఫారాలు"
+ ],
+ "j_cf_table_layout": [
+  "u-FIR table layout",
+  "u-FIR పట్టిక అమరిక"
+ ],
+ "j_cf_tabs": [
+  "Kind of form",
+  "ఫారం రకం"
+ ],
+ "j_cf_upload": [
+  "Upload a Word form (.docx)",
+  "Word ఫారం అప్‌లోడ్ (.docx)"
+ ],
+ "j_cf_uploaded": [
+  "\"{f}\" added: {n} fields, {m} filled from the register. Audit log entry {s}.",
+  "\"{f}\" జోడించబడింది: {n} క్షేత్రాలు, {m} రిజిస్టర్ నుండి. ఆడిట్ లాగ్ నమోదు {s}."
+ ],
+ "j_cf_value": [
+  "Value (check, and change if needed)",
+  "విలువ (చూడండి, అవసరమైతే మార్చండి)"
+ ],
+ "j_charging_sub": [
+  "charged differently from most cases like them",
+  "ఇలాంటి చాలా కేసులకు భిన్నంగా సెక్షన్లు పెట్టినవి"
+ ],
+ "j_chart_measure": [
+  "Show in the charts",
+  "చార్టుల్లో చూపించు"
+ ],
+ "j_check": [
+  "Check",
+  "తనిఖీ"
+ ],
+ "j_checks_on_case": [
+  "Every check on this case",
+  "ఈ కేసుపై అన్ని తనిఖీలు"
+ ],
+ "j_click_open": [
+  "select to open the cases",
+  "కేసులు తెరవడానికి ఎంచుకోండి"
+ ],
+ "j_coords_sub": [
+  "points shared by 5 or more cases ({n} cases)",
+  "5 లేదా ఎక్కువ కేసులు పంచుకున్న స్థానాలు ({n} కేసులు)"
+ ],
+ "j_cut_by": [
+  "Break down",
+  "విభజన"
+ ],
+ "j_dg_cards": [
+  "What changed this week",
+  "ఈ వారం ఏమి మారింది"
+ ],
+ "j_dg_changes": [
+  "changes",
+  "మార్పులు"
+ ],
+ "j_dg_entered_d": [
+  "villages new to the where-next list",
+  "తదుపరి జాబితాలో కొత్త గ్రామాలు"
+ ],
+ "j_dg_glance": [
+  "The week at a glance",
+  "ఈ వారం ఒక్క చూపులో"
+ ],
+ "j_dg_hint": [
+  "Select a card or a colour to show only that block below; select it again to show all.",
+  "కింద ఆ భాగం మాత్రమే చూపడానికి ఒక కార్డు లేదా రంగును ఎంచుకోండి; అన్నీ చూపడానికి మళ్లీ ఎంచుకోండి."
+ ],
+ "j_dg_pending_d": [
+  "arrests pending past 90, 180 or 365 days",
+  "90, 180 లేదా 365 రోజులు దాటిన పెండింగ్ అరెస్టులు"
+ ],
+ "j_dg_repeat_d": [
+  "new cases of repeat accused",
+  "పునరావృత నిందితుల కొత్త కేసులు"
+ ],
+ "j_dg_spikes_d": [
+  "more cases than usual at a station",
+  "ఒక స్టేషన్‌లో సాధారణం కంటే ఎక్కువ కేసులు"
+ ],
+ "j_emerging": [
+  "rising",
+  "పెరుగుతోంది"
+ ],
+ "j_entries": [
+  "entries",
+  "నమోదులు"
+ ],
+ "j_expected": [
+  "expected",
+  "తో పోలిస్తే"
+ ],
+ "j_go_metric": [
+  "cases by month",
+  "నెలవారీ కేసులు"
+ ],
+ "j_go_seizures": [
+  "seizures by offence type",
+  "నేర రకం వారీగా స్వాధీనాలు"
+ ],
+ "j_groups": [
+  "Groups ({b})",
+  "సమూహాలు ({b})"
+ ],
+ "j_groups_note": [
+  "Accused in the same case; not evidence of an organisation.",
+  "ఒకే కేసులో నిందితులు; సంస్థకు సాక్ష్యం కాదు."
+ ],
+ "j_hazards": [
+  "Hazard words",
+  "ప్రమాద పదాలు"
+ ],
+ "j_highest": [
+  "Highest",
+  "అత్యధికం"
+ ],
+ "j_home_sentence": [
+  "Cases and seizures in your jurisdiction. Every number opens the screen behind it; the review queue below lists what needs an officer's eye today.",
+  "మీ పరిధిలోని కేసులు, స్వాధీనాలు. ప్రతి సంఖ్యపై నొక్కితే దాని వివరాల తెర తెరుచుకుంటుంది; కింద ఉన్న సమీక్ష జాబితా ఈ రోజు అధికారి చూడాల్సినవి చూపిస్తుంది."
+ ],
+ "j_in_90": [
+  "cases in 90 days",
+  "90 రోజుల్లో కేసులు"
+ ],
+ "j_ins_avg": [
+  "litres seized per case, on average",
+  "ఒక్కో కేసుకు సగటున స్వాధీనమైన లీటర్లు"
+ ],
+ "j_ins_hot": [
+  "hotspots in your jurisdiction; open all patterns",
+  "మీ పరిధిలోని హాట్‌స్పాట్‌లు; అన్ని నమూనాలు తెరవండి"
+ ],
+ "j_ins_rate": [
+  "accused entries marked arrested ({a} of {n})",
+  "అరెస్టయినట్లు నమోదైన నిందితులు ({n} లో {a})"
+ ],
+ "j_ins_trend": [
+  "cases in {m} ({a}) against the month before ({b})",
+  "{m} లో కేసులు ({a}), గత నెలతో పోలిస్తే ({b})"
+ ],
+ "j_leads_sub": [
+  "{n} with a lead for review",
+  "{n} కేసుల్లో సమీక్ష కోసం ఆధారం ఉంది"
+ ],
+ "j_loading_lists": [
+  "Reading the review lists…",
+  "సమీక్ష జాబితాలు చదువుతోంది…"
+ ],
+ "j_measure": [
+  "Measure",
+  "అంశం"
+ ],
+ "j_members": [
+  "members",
+  "సభ్యులు"
+ ],
+ "j_metric_sentence": [
+  "The same register figures, cut the way you choose. Select any bar or row to open the cases behind it.",
+  "అదే రిజిస్టర్ సంఖ్యలు, మీకు కావలసిన విధంగా విభజించి. వెనుక ఉన్న కేసులు తెరవడానికి ఏ బార్ లేదా వరుసనైనా ఎంచుకోండి."
+ ],
+ "j_metric_title": [
+  "{m} {b}",
+  "{m} {b}"
+ ],
+ "j_month_pill": [
+  "Month: {m}",
+  "నెల: {m}"
+ ],
+ "j_mr_click": [
+  "Select a row to open that month's cases of that offence type.",
+  "ఆ నెల ఆ నేర రకం కేసులు తెరవడానికి వరుసను ఎంచుకోండి."
+ ],
+ "j_mr_customise": [
+  "Customise in the report builder",
+  "నివేదిక రూపకర్తలో మార్చండి"
+ ],
+ "j_multi_cases": [
+  "Cases with 2 or more checks",
+  "2 లేదా ఎక్కువ తనిఖీలున్న కేసులు"
+ ],
+ "j_nav_builder": [
+  "Report builder",
+  "నివేదిక రూపకర్త"
+ ],
+ "j_nav_patterns_all": [
+  "All patterns",
+  "అన్ని నమూనాలు"
+ ],
+ "j_nav_review_all": [
+  "All review items",
+  "అన్ని సమీక్ష అంశాలు"
+ ],
+ "j_no_alerts": [
+  "No spike alert at the end of the register.",
+  "రిజిస్టర్ చివరలో పెరుగుదల హెచ్చరిక లేదు."
+ ],
+ "j_off_all": [
+  "Show all {n} offence types",
+  "అన్ని {n} నేర రకాలు చూపించు"
+ ],
+ "j_off_fewer": [
+  "Show the top 8 only",
+  "మొదటి 8 మాత్రమే చూపించు"
+ ],
+ "j_off_table": [
+  "Open as a table",
+  "పట్టికగా తెరవండి"
+ ],
+ "j_open_cases_month": [
+  "Opens that month's cases",
+  "ఆ నెల కేసులను తెరుస్తుంది"
+ ],
+ "j_open_cases_offence": [
+  "Opens the cases of this offence type",
+  "ఈ నేర రకం కేసులను తెరుస్తుంది"
+ ],
+ "j_open_full": [
+  "Open in full",
+  "పూర్తిగా తెరవండి"
+ ],
+ "j_open_list_of": [
+  "Open the list: {l}",
+  "జాబితా తెరవండి: {l}"
+ ],
+ "j_open_these": [
+  "Opens these cases",
+  "ఈ కేసులను తెరుస్తుంది"
+ ],
+ "j_pathway": [
+  "From pattern to decision",
+  "నమూనా నుండి నిర్ణయం వరకు"
+ ],
+ "j_patterns_how": [
+  "Every card reads the same lists as its own page; nothing here is a finding about a person. Co-accused groups are people accused in the same case, not evidence of an organisation.",
+  "ప్రతి కార్డు దాని స్వంత పేజీ చదివే జాబితాలనే చదువుతుంది; ఇక్కడ ఏదీ ఒక వ్యక్తి గురించి నిర్ధారణ కాదు. సహ-నిందితుల సమూహాలు అంటే ఒకే కేసులో నిందితులు, ఒక సంస్థకు సాక్ష్యం కాదు."
+ ],
+ "j_patterns_sentence": [
+  "Where it happens, where it may happen next, who acts together and what changed - on one page, each card opening its full screen.",
+  "ఎక్కడ జరుగుతోంది, తర్వాత ఎక్కడ జరగవచ్చు, ఎవరు కలిసి పనిచేస్తున్నారు, ఏమి మారింది - ఒకే పేజీలో, ప్రతి కార్డు దాని పూర్తి తెరను తెరుస్తుంది."
+ ],
+ "j_patterns_title": [
+  "All patterns",
+  "అన్ని నమూనాలు"
+ ],
+ "j_persons": [
+  "persons",
+  "వ్యక్తులు"
+ ],
+ "j_points": [
+  "points",
+  "స్థానాలు"
+ ],
+ "j_qa_ask": [
+  "Ask u-FIR",
+  "u-FIR ని అడగండి"
+ ],
+ "j_qa_forms": [
+  "Department forms",
+  "శాఖ ఫారాలు"
+ ],
+ "j_qa_patterns": [
+  "All patterns",
+  "అన్ని నమూనాలు"
+ ],
+ "j_qa_report": [
+  "Build a report",
+  "నివేదిక తయారు చేయండి"
+ ],
+ "j_qa_review": [
+  "All review items",
+  "అన్ని సమీక్ష అంశాలు"
+ ],
+ "j_qa_upload": [
+  "Register or upload a case",
+  "కేసు నమోదు / ఫైల్ అప్‌లోడ్"
+ ],
+ "j_queue_all": [
+  "See every item in one list",
+  "అన్ని అంశాలను ఒకే జాబితాలో చూడండి"
+ ],
+ "j_queue_sub": [
+  "What the register checks found for an officer to look at - for review, not a conclusion",
+  "అధికారి చూడాల్సినవిగా రిజిస్టర్ తనిఖీలు గుర్తించినవి - సమీక్ష కోసం, నిర్ధారణ కాదు"
+ ],
+ "j_queue_title": [
+  "Today's review queue",
+  "ఈ రోజు సమీక్ష జాబితా"
+ ],
+ "j_quick": [
+  "Quick actions",
+  "త్వరిత చర్యలు"
+ ],
+ "j_rb_add": [
+  "Add a missing section",
+  "లేని విభాగం జోడించండి"
+ ],
+ "j_rb_add_custom": [
+  "Write your own section",
+  "మీ స్వంత విభాగం రాయండి"
+ ],
+ "j_rb_bad_file": [
+  "This is not a u-FIR report layout file.",
+  "ఇది u-FIR నివేదిక అమరిక ఫైల్ కాదు."
+ ],
+ "j_rb_count_open": [
+  "open the screen behind this count",
+  "ఈ సంఖ్య వెనుక ఉన్న తెర తెరవండి"
+ ],
+ "j_rb_custom_default": [
+  "Officer's section",
+  "అధికారి విభాగం"
+ ],
+ "j_rb_default_title": [
+  "Review report",
+  "సమీక్ష నివేదిక"
+ ],
+ "j_rb_design": [
+  "Design the report",
+  "నివేదిక రూపొందించండి"
+ ],
+ "j_rb_done": [
+  "Report generated. Audit log entry {n}.",
+  "నివేదిక తయారైంది. ఆడిట్ లాగ్ నమోదు {n}."
+ ],
+ "j_rb_down": [
+  "Move down",
+  "కిందికి"
+ ],
+ "j_rb_generate": [
+  "Generate the report (.docx)",
+  "నివేదిక తయారు చేయండి (.docx)"
+ ],
+ "j_rb_how1": [
+  "Every count comes from the same lists as the screens, within your jurisdiction. Select a count in the preview to open the screen behind it and check or change the cases.",
+  "ప్రతి సంఖ్య మీ పరిధిలో, తెరలు చదివే జాబితాల నుండే వస్తుంది. వెనుక ఉన్న తెర తెరిచి కేసులు చూడటానికి లేదా మార్చడానికి ప్రివ్యూలో ఒక సంఖ్యను ఎంచుకోండి."
+ ],
+ "j_rb_how2": [
+  "Generating writes one entry to the audit log (layout, language and the number of sections and tables; never the text you wrote).",
+  "తయారు చేయడం ఆడిట్ లాగ్‌లో ఒక నమోదు చేస్తుంది (అమరిక, భాష, విభాగాలు, పట్టికల సంఖ్య; మీరు రాసిన వచనం కాదు)."
+ ],
+ "j_rb_how3": [
+  "Your layout is remembered in this browser; save it to a file to use it on another laptop.",
+  "మీ అమరిక ఈ బ్రౌజర్‌లో గుర్తుంటుంది; మరో ల్యాప్‌టాప్‌లో వాడటానికి ఫైల్‌గా సేవ్ చేయండి."
+ ],
+ "j_rb_layout": [
+  "Layout",
+  "అమరిక"
+ ],
+ "j_rb_layout_compact": [
+  "Compact (one summary table)",
+  "సంక్షిప్తం (ఒకే సారాంశ పట్టిక)"
+ ],
+ "j_rb_layout_landscape": [
+  "Landscape (wide tables)",
+  "అడ్డంగా (వెడల్పు పట్టికలు)"
+ ],
+ "j_rb_layout_standard": [
+  "Standard (headings and tables)",
+  "సాధారణం (శీర్షికలు, పట్టికలు)"
+ ],
+ "j_rb_line": [
+  "u-FIR report, not a Department form",
+  "u-FIR నివేదిక, శాఖ ఫారం కాదు"
+ ],
+ "j_rb_load": [
+  "Load a layout file",
+  "అమరిక ఫైల్ లోడ్ చేయండి"
+ ],
+ "j_rb_mark": [
+  "u-FIR report, not a Department form",
+  "u-FIR నివేదిక, శాఖ ఫారం కాదు"
+ ],
+ "j_rb_more_rows": [
+  "…and {n} more rows in the Word file",
+  "…Word ఫైల్‌లో మరో {n} వరుసలు"
+ ],
+ "j_rb_note": [
+  "Your note under this section",
+  "ఈ విభాగం కింద మీ గమనిక"
+ ],
+ "j_rb_note_ph": [
+  "Add a note under this section (optional)",
+  "ఈ విభాగం కింద గమనిక జోడించండి (ఐచ్ఛికం)"
+ ],
+ "j_rb_preview": [
+  "Preview",
+  "ప్రివ్యూ"
+ ],
+ "j_rb_preview_hint": [
+  "Live preview. Select a count to open the screen behind it.",
+  "సజీవ ప్రివ్యూ. వెనుక ఉన్న తెర తెరవడానికి సంఖ్యను ఎంచుకోండి."
+ ],
+ "j_rb_print": [
+  "Print or save as PDF",
+  "ముద్రించండి లేదా PDF గా సేవ్ చేయండి"
+ ],
+ "j_rb_remove": [
+  "Remove",
+  "తీసివేయండి"
+ ],
+ "j_rb_rename": [
+  "Section heading",
+  "విభాగ శీర్షిక"
+ ],
+ "j_rb_report_title": [
+  "Title",
+  "శీర్షిక"
+ ],
+ "j_rb_reset": [
+  "Start again",
+  "మళ్లీ ప్రారంభించండి"
+ ],
+ "j_rb_save": [
+  "Save layout to a file",
+  "అమరికను ఫైల్‌గా సేవ్ చేయండి"
+ ],
+ "j_rb_scope": [
+  "Scope: {s} · Register up to {d}",
+  "పరిధి: {s} · రిజిస్టర్ {d} వరకు"
+ ],
+ "j_rb_section": [
+  "Section",
+  "విభాగం"
+ ],
+ "j_rb_sections": [
+  "Sections ({n})",
+  "విభాగాలు ({n})"
+ ],
+ "j_rb_sentence": [
+  "Choose the sections, their order, names and layout, add your own notes or sections, see the report with live counts and generate it.",
+  "విభాగాలు, వాటి క్రమం, పేర్లు, అమరిక ఎంచుకోండి, మీ గమనికలు లేదా విభాగాలు జోడించండి, సజీవ సంఖ్యలతో నివేదిక చూసి తయారు చేయండి."
+ ],
+ "j_rb_subtitle": [
+  "Subtitle (optional)",
+  "ఉపశీర్షిక (ఐచ్ఛికం)"
+ ],
+ "j_rb_subtitle_ph": [
+  "For the monthly crime review meeting",
+  "నెలవారీ నేర సమీక్ష సమావేశం కోసం"
+ ],
+ "j_rb_text": [
+  "Text of your section",
+  "మీ విభాగ వచనం"
+ ],
+ "j_rb_text_empty": [
+  "(nothing written yet)",
+  "(ఇంకా ఏమీ రాయలేదు)"
+ ],
+ "j_rb_text_ph": [
+  "Write this section: action taken, plans, requests…",
+  "ఈ విభాగం రాయండి: తీసుకున్న చర్య, ప్రణాళికలు, అభ్యర్థనలు…"
+ ],
+ "j_rb_title": [
+  "Report builder",
+  "నివేదిక రూపకర్త"
+ ],
+ "j_rb_up": [
+  "Move up",
+  "పైకి"
+ ],
+ "j_recent": [
+  "in the last 90 days",
+  "గత 90 రోజుల్లో"
+ ],
+ "j_remove_filter": [
+  "Remove this filter",
+  "ఈ ఫిల్టర్ తీసివేయండి"
+ ],
+ "j_repeat_sub": [
+  "3 or more cases in 365 days (pseudonymised)",
+  "365 రోజుల్లో 3 లేదా ఎక్కువ కేసులు (మారుపేర్లు)"
+ ],
+ "j_review_how1": [
+  "One row per case and check; a case found by more than one check appears once for each, with a note. Select a row to see every check on that case and open it.",
+  "ఒక్కో కేసు, తనిఖీకి ఒక వరుస; ఒకటి కంటే ఎక్కువ తనిఖీల్లో వచ్చిన కేసు ప్రతిదానికి ఒకసారి, గమనికతో కనిపిస్తుంది. ఆ కేసుపై అన్ని తనిఖీలు చూడటానికి, తెరవడానికి వరుసను ఎంచుకోండి."
+ ],
+ "j_review_how2": [
+  "Shared coordinates lists points with 5 or more cases. The full detail of each check stays on its own page under Review lists.",
+  "పంచుకున్న నిర్దేశాంకాలు 5 లేదా ఎక్కువ కేసులున్న స్థానాలను చూపిస్తాయి. ప్రతి తనిఖీ పూర్తి వివరాలు సమీక్ష జాబితాల కింద దాని స్వంత పేజీలో ఉంటాయి."
+ ],
+ "j_review_sentence": [
+  "Every check in one list - pending arrests, no named accused, repeat accused, quantity, substance, shared coordinates and charging - each row linked to its case number.",
+  "అన్ని తనిఖీలు ఒకే జాబితాలో - పెండింగ్ అరెస్టులు, పేరులేని నిందితులు, పునరావృత నిందితులు, పరిమాణం, పదార్థం, పంచుకున్న నిర్దేశాంకాలు, సెక్షన్లు - ప్రతి వరుస దాని కేసు నంబరుతో అనుసంధానమై ఉంటుంది."
+ ],
+ "j_review_title": [
+  "All review items",
+  "అన్ని సమీక్ష అంశాలు"
+ ],
+ "j_row_hint": [
+  "select a row to open those cases",
+  "ఆ కేసులు తెరవడానికి ఒక వరుసను ఎంచుకోండి"
+ ],
+ "j_rv_charging": [
+  "Charged {a}; most like it: {b}",
+  "పెట్టినవి {a}; ఇలాంటి చాలా కేసుల్లో: {b}"
+ ],
+ "j_rv_coords": [
+  "Same coordinates as {n} other cases · {v}",
+  "మరో {n} కేసుల నిర్దేశాంకాలే · {v}"
+ ],
+ "j_rv_leads": [
+  "No named accused · {n} leads for review",
+  "నిందితుల పేరు లేదు · సమీక్ష కోసం {n} ఆధారాలు"
+ ],
+ "j_rv_more": [
+  "+{n} more check(s) on this case",
+  "ఈ కేసుపై మరో {n} తనిఖీ(లు)"
+ ],
+ "j_rv_multi": [
+  "Cases with more than one check ({n})",
+  "ఒకటి కంటే ఎక్కువ తనిఖీలున్న కేసులు ({n})"
+ ],
+ "j_rv_noleads": [
+  "No named accused · no lead yet",
+  "నిందితుల పేరు లేదు · ఇంకా ఆధారం లేదు"
+ ],
+ "j_rv_pending": [
+  "Arrest pending {d} days · {n} named, {p} placeholder",
+  "అరెస్టు {d} రోజులుగా పెండింగ్ · {n} పేరున్నవారు, {p} ప్లేస్‌హోల్డర్"
+ ],
+ "j_rv_quantity": [
+  "Bottles x size = {a} L, register says {b} L",
+  "సీసాలు x పరిమాణం = {a} లీ, రిజిస్టర్‌లో {b} లీ"
+ ],
+ "j_rv_repeat": [
+  "Repeat accused {p} · {n} cases in 365 days",
+  "పునరావృత నిందితుడు {p} · 365 రోజుల్లో {n} కేసులు"
+ ],
+ "j_rv_substance": [
+  "Description names {a}; itemised: {b}",
+  "వివరణలో {a}; జాబితాలో: {b}"
+ ],
+ "j_spike_next": [
+  "Next step: check the cases behind the alert, then the review list.",
+  "తదుపరి: హెచ్చరిక వెనుక ఉన్న కేసులు చూడండి, తర్వాత సమీక్ష జాబితా."
+ ],
+ "j_stations": [
+  "stations",
+  "స్టేషన్లు"
+ ],
+ "j_step1": [
+  "Where is it happening?",
+  "ఎక్కడ జరుగుతోంది?"
+ ],
+ "j_step1_d": [
+  "Hotspots by offence type",
+  "నేర రకం వారీగా హాట్‌స్పాట్‌లు"
+ ],
+ "j_step2": [
+  "Where may it happen next?",
+  "తర్వాత ఎక్కడ జరగవచ్చు?"
+ ],
+ "j_step2_d": [
+  "Where next and manufacturing belts",
+  "తదుపరి ప్రాంతాలు, తయారీ బెల్టులు"
+ ],
+ "j_step3": [
+  "Who is involved?",
+  "ఎవరు ఉన్నారు?"
+ ],
+ "j_step3_d": [
+  "Co-accused groups, movement, brand and hazard words",
+  "సహ-నిందితుల సమూహాలు, కదలిక, బ్రాండ్, ప్రమాద పదాలు"
+ ],
+ "j_step4": [
+  "What should we do now?",
+  "ఇప్పుడు ఏమి చేయాలి?"
+ ],
+ "j_step4_d": [
+  "Spike alerts, then the review list and a report",
+  "పెరుగుదల హెచ్చరికలు, తర్వాత సమీక్ష జాబితా, నివేదిక"
+ ],
+ "j_table_hint": [
+  "Select a row to open its cases. Accused entries as the register row says.",
+  "కేసులు తెరవడానికి వరుసను ఎంచుకోండి. నిందితుల నమోదులు రిజిస్టర్ వరుసలో ఉన్నట్లుగా."
+ ],
+ "j_tile_go_month": [
+  "By month",
+  "నెలవారీగా"
+ ],
+ "j_tile_go_offence": [
+  "By offence type",
+  "నేర రకం వారీగా"
+ ],
+ "j_tile_go_station": [
+  "By station",
+  "స్టేషన్ వారీగా"
+ ],
+ "j_tile_open": [
+  "Open the breakdown of {m}",
+  "{m} విభజనను తెరవండి"
+ ],
+ "j_tiles_label": [
+  "Headline numbers; each opens its own breakdown",
+  "ముఖ్య సంఖ్యలు; ప్రతిదీ దాని విభజనను తెరుస్తుంది"
+ ],
+ "j_to_arrest": [
+  "To be arrested",
+  "అరెస్టు చేయాల్సినవి"
+ ],
+ "j_total": [
+  "Total",
+  "మొత్తం"
+ ],
+ "j_u_belts": [
+  "belts",
+  "బెల్టులు"
+ ],
+ "j_u_groups": [
+  "groups of 3 or more",
+  "3 లేదా ఎక్కువ మంది సమూహాలు"
+ ],
+ "j_u_hotspots": [
+  "hotspots",
+  "హాట్‌స్పాట్‌లు"
+ ],
+ "j_u_moved": [
+  "accused entries from another mandal ({p}%)",
+  "మరో మండలం నుండి నిందితుల నమోదులు ({p}%)"
+ ],
+ "j_u_risen": [
+  "areas risen recently",
+  "ఇటీవల పెరిగిన ప్రాంతాలు"
+ ],
+ "j_u_units": [
+  "detecting units",
+  "గుర్తించిన యూనిట్లు"
+ ],
+ "j_u_words": [
+  "cases naming a brand",
+  "బ్రాండ్ పేరున్న కేసులు"
+ ],
+ "j_up_btn": [
+  "Upload a case file",
+  "కేసు ఫైల్ అప్‌లోడ్"
+ ],
+ "j_up_head": [
+  "Register a new case or upload a case file",
+  "కొత్త కేసు నమోదు చేయండి లేదా కేసు ఫైల్ అప్‌లోడ్ చేయండి"
+ ],
+ "j_up_off": [
+  "The upload-and-register flow is switched off on this laptop. Start u-FIR with this setting to turn it on:",
+  "అప్‌లోడ్-నమోదు ప్రక్రియ ఈ ల్యాప్‌టాప్‌లో ఆపివేయబడింది. దీన్ని ఆన్ చేయడానికి ఈ సెట్టింగ్‌తో u-FIR ప్రారంభించండి:"
+ ],
+ "j_up_on": [
+  "Upload an FIR (.txt, .docx, .pdf or a photo of a printed page). u-FIR reads it, pulls out the facts with the place in the text they came from, and compares each accused with every case already in the register before you register it.",
+  "FIR ను అప్‌లోడ్ చేయండి (.txt, .docx, .pdf లేదా ముద్రిత పేజీ ఫోటో). u-FIR దాన్ని చదివి, వాస్తవాలను అవి వచ్చిన వచన భాగంతో సహా తీస్తుంది, నమోదు చేసే ముందు ప్రతి నిందితుడిని రిజిస్టర్‌లోని అన్ని కేసులతో పోలుస్తుంది."
+ ],
+ "j_villages3": [
+  "villages with 3+ cases",
+  "3+ కేసుల గ్రామాలు"
+ ],
+ "j_vs": [
+  "against",
+  "అంచనా"
+ ],
+ "j_what": [
+  "What to check",
+  "ఏమి చూడాలి"
+ ],
+ "j_with_arrest": [
+  "with an arrest",
+  "అరెస్టుతో"
+ ]
+}

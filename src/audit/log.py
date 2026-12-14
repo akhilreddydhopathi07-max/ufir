@@ -33,8 +33,15 @@ CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit_log BEGIN SE
 """
 
 
+_SCHEMA_OBJECTS = {"audit_log", "idx_audit_object", "idx_audit_case", "audit_no_update", "audit_no_delete"}
+
+
 def ensure(con: sqlite3.Connection) -> None:
-    con.executescript(AUDIT_SCHEMA)
+    # Skip the script when every object is already there: newer SQLite (3.5x) refuses even CREATE TRIGGER IF NOT EXISTS
+    # on a read-only connection, which the read-only store checks (demo_store.head, verify_chain) use.
+    have = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE name IN (%s)" % ",".join("?" * len(_SCHEMA_OBJECTS)), sorted(_SCHEMA_OBJECTS))}
+    if have != _SCHEMA_OBJECTS:
+        con.executescript(AUDIT_SCHEMA)
 
 
 def _canon(row: dict) -> str:

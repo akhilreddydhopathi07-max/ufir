@@ -28,14 +28,16 @@ TEXT = [  # (text colour, background, where it is used)
     ("suggest", "suggest-bg", "'for review' tag"),
     ("red", "red-bg", "outside-your-jurisdiction box"),
     ("bg", "ink", "chart tooltip"), ("ink", "mark-bg", "fact marked in the text"), ("mark-hot-ink", "mark-hot", "fact under the pointer"),
-]
+] + [p for i in range(1, 9) for p in (                    # jury round: the eight infographic colours
+    (f"c{i}", "surface", f"infographic colour {i}: figure on a card"), (f"c{i}", "bg", f"infographic colour {i}: figure on the page"),
+    (f"c{i}", f"c{i}-bg", f"infographic colour {i}: label on its soft fill"), ("ink", f"c{i}-bg", f"text on infographic fill {i}"))]
 # The focus ring is drawn 2 px outside the control, so it touches the page or the card, never the control's own fill.
 CONTROL = [
     ("control", "surface", "border of button, chip, select, input"), ("control", "bg", "control border on the page"),
     ("focus", "bg", "focus ring on the page"), ("focus", "surface", "focus ring on a card"),
     ("suggest", "surface", "dashed outline of a suggestion"), ("officer", "surface", "solid outline of a decision"),
     ("accent", "surface", "selected tile outline"), ("bar", "surface", "chart series"), ("bar-2", "surface", "chart series, selected"), ("sq", "surface-2", "station square on a map"),
-]
+] + [(f"c{i}", "surface", f"infographic colour {i}: bar or ring segment") for i in range(1, 9)]
 
 
 def tokens() -> dict[str, dict[str, str]]:
