@@ -19,6 +19,7 @@ folium>=0.17
 jinja2>=3.1.2
 streamlit>=1.40
 pandas>=2.0
+openpyxl>=3.1          # reads the Department's TESTDATA.xlsx (register build and its tests)
 
 # P16: fills the Department's Word forms (.docx)
 python-docx>=1.1

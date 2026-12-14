@@ -10,7 +10,6 @@ Each stage writes reports/testdata/p12_metrics/<stage>.json - counts, timings an
 from __future__ import annotations
 
 import json
-import resource
 import sqlite3
 import sys
 import time
@@ -20,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import os
+from src.peak_rss import peak_rss_mb  # noqa: E402
 PUBLISHED_DB = ROOT / "data" / "testdata" / "ufir_testdata.db"
 # SQLite needs to delete its journal files; where the repository folder forbids deletes (the device VM mount) set
 # UFIR_P12_WORKDB to a local working path and run the `publish` stage to copy the finished store into data/testdata/.
@@ -36,7 +36,7 @@ def guard():
 
 def finish(stage: str, t0: float, out: dict):
     out = {"stage": stage, "seconds": round(time.perf_counter() - t0, 2),
-           "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1), **out}
+           "peak_rss_mb": peak_rss_mb(), **out}
     METRICS.mkdir(parents=True, exist_ok=True)
     (METRICS / f"{stage}.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     print(json.dumps(out, indent=1, default=str))

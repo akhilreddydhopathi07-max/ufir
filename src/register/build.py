@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import resource
 import sqlite3
 import sys
 import time
@@ -21,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from src.peak_rss import peak_rss_mb  # noqa: E402
 from src.register.importer import REGISTER_DB, import_register  # noqa: E402
 
 STEPS = ["import", "jurisdiction", "persons", "legal", "hotspots", "consistency", "audit"]
@@ -85,7 +85,7 @@ def run(xlsx: Path | None, db: Path, steps: list[str]) -> dict:
     prev = con.execute("SELECT value FROM store_meta WHERE key='build_timings'").fetchone()
     allt = {**(json.loads(prev[0]) if prev else {}), **timings}
     con.execute("INSERT OR REPLACE INTO store_meta VALUES ('build_timings', ?)", (json.dumps(allt),))
-    con.execute("INSERT OR REPLACE INTO store_meta VALUES ('build_peak_rss_mb', ?)", (str(round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)),))
+    con.execute("INSERT OR REPLACE INTO store_meta VALUES ('build_peak_rss_mb', ?)", (str(peak_rss_mb()),))
     con.commit(); con.close()
     J.set_active(None)
     return {"timings": allt, "steps": out, "db": str(db), "bytes": db.stat().st_size}
